@@ -12,6 +12,7 @@ import { SmartAiContent } from '../../src/renderer/src/components/smart-ai/Smart
 import { SmartAiRows } from '../../src/renderer/src/components/smart-ai/SmartAiRows'
 import { describeCardContract, type CardContractSubject } from './card-contract'
 import { renderL12Card } from './l12-helper'
+import { ProjectCardRows } from '../../src/renderer/src/components/project-card'
 
 const L11_PROJECT: DashboardProject = {
   id: 'vp-ashutosh-card-profilehome', name: 'Profile Home', clientName: 'Profile Home',
@@ -42,7 +43,7 @@ const SUBJECTS: CardContractSubject[] = [
     view: { specialKind: null, selectedCardId: L12_PROJECT.id },
     label: 'Project Card',
     render: () => renderL12Card(L12_PROJECT.id, L12_PROJECT.name, 'freelance'),
-    knownFailure: 'L12 DashboardPage renders KpiTiles without sidebar Overview/About/Xomni tabs directly inside DashboardPage'
+    renderTabs: () => <ProjectCardRows projectId={L12_PROJECT.id} selected active="dashboard" onSelect={() => undefined} scope={[]} />
   }
 ]
 

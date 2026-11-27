@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { useChildPreview } from '../../src/renderer/src/components/smart-ai/card-common/ChildCardPage'
 import { SmartAiRows } from '../../src/renderer/src/components/smart-ai/SmartAiRows'
 import { isProfileHomeId, profileHomeIdForProfile } from '../../src/shared/profile-home'
 import { SYSTEM_CONTROLLED_ID, VOID_PLANS_CARDS, VOID_PLANS_PROFILES, VOID_PLANS_SEED_PEOPLE, VOID_PLANS_WORKSPACES } from '../../src/voidsplan'
@@ -73,7 +74,7 @@ describe('Profile Home separation & Void Plans System-Controlled / Ashutosh Clon
     }
   })
 
-  it('renders Individual Profile cards and Profile cards hub in order inside Profile Home sidebar', () => {
+  it('renders OUR SCOPE (its project cards) right after Smart AI, then Individual Profile cards, inside Profile Home sidebar', () => {
     useDashboardStore.setState({
       snapshot: {
         projects: [
@@ -113,10 +114,21 @@ describe('Profile Home separation & Void Plans System-Controlled / Ashutosh Clon
       } as never
     })
     render(<SmartAiRows projectId="profile-home-prof-1" selected active="dashboard" onSelect={vi.fn()} />)
+    const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid'))
+    expect(groups.slice(0, 4)).toEqual(['smart-group-start', 'smart-group-smart-ai', 'smart-group-our-scope-project-cards-l12', 'smart-group-life'])
+    expect(screen.getByTestId('smart-group-our-scope-project-cards-l12').textContent).toContain('Our Scope · Project Cards (L12) (1)')
     expect(screen.getByTestId('smart-group-individual-profile-cards')).toBeTruthy()
-    expect(screen.getByTestId('smart-group-profile-cards-hub')).toBeTruthy()
     expect(screen.queryByTestId('smart-group-ways-to-earn')).toBeNull()
     expect(screen.getByTestId('smart-row-profile-cards-hub').textContent).toContain('All Profile Cards')
     expect(screen.getByTestId('smart-hub-card-proj-content-1').textContent).toContain('Content Card 01')
+  })
+  it('a project card in Profile Home\'s OUR SCOPE is shown inside Profile Home first, like every card\'s children', () => {
+    cleanup()
+    const picked: string[] = []
+    useDashboardStore.setState({ snapshot: { projects: [{ project: { id: 'proj-x', name: 'X card', profileId: 'prof-1', cardType: 'freelance' } }, { project: { id: 'profile-home-prof-1', name: 'Profile Home', profileId: 'prof-1', cardType: 'smart_ai' } }] as never, pinnedOrder: [], syncStatus: {} as never } as never })
+    render(<SmartAiRows projectId="profile-home-prof-1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
+    fireEvent.click(screen.getByTestId('smart-hub-card-proj-x'))
+    expect(picked).toEqual(['smart:card-child'])
+    expect(useChildPreview.getState().child).toMatchObject({ cardId: 'proj-x', level: 'L12' })
   })
 })

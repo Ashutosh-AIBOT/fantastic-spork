@@ -2,7 +2,8 @@ import { PAGES } from '../../../../shared/person-pages'
 
 /** The sidebar of a Smart AI card, in order: Start, Smart AI, Life, Ways to earn, Money, Journey (Profile Home adds its laptop dropdowns after). */
 export interface SmartRow { id: string; group: string; title: string; icon: string; kind: 'page' | 'xomni' | 'tab' }
-const PAGE_ROWS: readonly SmartRow[] = PAGES.map((p): SmartRow => ({ id: p.id, group: p.group, title: p.title, icon: p.icon, kind: 'page' }))
+// In the sidebar the Start row is "About" like on every card (the page itself keeps its title "About me").
+const PAGE_ROWS: readonly SmartRow[] = PAGES.map((p): SmartRow => ({ id: p.id, group: p.group, title: p.id === 'about' && p.group === 'Start' ? 'About' : p.title, icon: p.icon, kind: 'page' }))
 const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'xomni', group: 'Smart AI', title: 'Xomni', icon: '🪐', kind: 'xomni' },
   { id: 'hermes', group: 'Smart AI', title: 'Hermes', icon: '🪽', kind: 'tab' },
@@ -19,16 +20,18 @@ const LOGS_ROWS: readonly SmartRow[] = [
   { id: 'card-keys', group: 'Keys & access', title: 'Keys & access', icon: '🔑', kind: 'page' },
   { id: 'card-logs', group: 'Logs', title: 'Card logs', icon: '📜', kind: 'page' }
 ]
+/** OUR SCOPE of a Profile Home: its own project cards (L12), right after SMART AI like on every card. */
+export const SCOPE_GROUP = 'Our Scope · Project Cards (L12)'
 const HUB_ROWS: readonly SmartRow[] = [
-  { id: 'profile-cards-hub', group: 'Profile cards hub', title: 'All Profile Cards', icon: '🗂️', kind: 'page' }
+  { id: 'profile-cards-hub', group: SCOPE_GROUP, title: 'All Profile Cards', icon: '🗂️', kind: 'page' }
 ]
-/** Order: Start, Smart AI, Life, Individual Profile cards, Profile cards hub, Money, Journey, then (Profile Home only) the laptop sections (computer-rows.ts), and Logs last. */
+/** Order: Start, Smart AI, Our Scope (project cards), Life, Individual Profile cards, Money, Journey, then (Profile Home only) the laptop sections (computer-rows.ts), and Logs last. */
 export const SMART_ROWS: readonly SmartRow[] = [
   ...PAGE_ROWS.filter((r) => r.group === 'Start'),
   ...COMMON_START,
   ...SMART_AI_ROWS,
-  ...PAGE_ROWS.filter((r) => r.group === 'Life' || r.group === 'Individual Profile cards'),
   ...HUB_ROWS,
+  ...PAGE_ROWS.filter((r) => r.group === 'Life' || r.group === 'Individual Profile cards'),
   ...PAGE_ROWS.filter((r) => r.group !== 'Start' && r.group !== 'Life' && r.group !== 'Individual Profile cards'),
   ...LOGS_ROWS
 ]

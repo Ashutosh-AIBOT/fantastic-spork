@@ -8,13 +8,12 @@ import { AppIcon } from '../../../renderer/src/components/AppIcon'
 import { layoutItemsFor, type BaseAppLayoutKey } from '../../../shared/base-app-presets'
 import type { AppId } from '../../../shared/types'
 import type { DashboardProject } from '../../../shared/dashboard-contract'
-import { XomniLogo } from '../../../renderer/src/components/XomniLogo'
 import { useActiveCompanyId } from '../../../renderer/src/lib/active-company'
 import { useWebsiteTabs } from '../../../renderer/src/lib/card-websites'
 import { announceCardTab } from '../../../renderer/src/lib/card-tab-events'
 import { CardRemoveOrDeleteModal } from './CardRemoveOrDeleteModal'
 import { cardLabel } from '../../../shared/card-label'
-import { CardLogsTabRow } from './CardLogsTabRow'
+import { isAgentPreset, ProjectCardRows, type ProjectScopeItem } from '../../../renderer/src/components/project-card'
 interface BasicSidebarProjectTreeProps {
   baseAppLayout?: BaseAppLayoutKey
   onNewProject?: () => void
@@ -125,7 +124,7 @@ export function BasicSidebarProjectTree({
   }
 
   const handleSelectTab = (projectId: string, tab: string): void => {
-    if (tab === 'dashboard' || tab === 'xomni' || tab === 'ai' || tab.startsWith('smart:') || tab.startsWith('c:page:') || tab.startsWith('card-')) {
+    if (tab === 'dashboard' || tab === 'about' || tab === 'xomni' || tab === 'ai' || tab.startsWith('smart:') || tab.startsWith('c:page:') || tab.startsWith('card-')) {
       void window.api?.profiles?.setEmbedVisible?.(false)
       void window.api?.profiles?.clearCardSlackEmbed?.()
     } else {
@@ -321,95 +320,16 @@ export function BasicSidebarProjectTree({
               {isOpen && project.cardType === 'smart_ai' && (
                 <div className="basic-project-children"><SmartAiRows projectId={projectId} selected={isSelectedProject} active={basicActiveTab} onSelect={handleSelectTab} /></div>
               )}
-              {isOpen && project.cardType !== 'smart_ai' && (
-                <div className="basic-project-children">
-                  {(() => {
-                    const isDashActive = isSelectedProject && (!basicActiveTab || basicActiveTab === 'dashboard')
-                    return (
-                      <button
-                        type="button"
-                        className={`basic-project-tab-btn${isDashActive ? ' is-active' : ''}`}
-                        onClick={() => handleSelectTab(projectId, 'dashboard')}
-                      >
-                        <span style={{ fontSize: '12px', lineHeight: 1 }} aria-hidden>
-                          📊
-                        </span>
-                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          Dashboard
-                        </span>
-                      </button>
-                    )
-                  })()}
-
-                  {(() => {
-                    const isAiActive = isSelectedProject && (basicActiveTab === 'ai' || basicActiveTab === 'xomni')
-                    return (
-                      <button
-                        type="button"
-                        className={`basic-project-tab-btn${isAiActive ? ' is-active' : ''}`}
-                        onClick={() => handleSelectTab(projectId, 'xomni')}
-                      >
-                        <XomniLogo size={16} />
-                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          Talk to Project AI
-                        </span>
-                      </button>
-                    )
-                  })()}
-
-                  {(project.system ? siteTabs(projectId) : layoutItemsFor(baseAppLayout, project.cardType, jobLayout)).map((preset) => {
-                    const tabKey = preset.appId ?? `c:preset:${preset.id}`
-                    const isActive = isSelectedProject && basicActiveTab === tabKey
-
-                    return (
-                      <button
-                        key={preset.id}
-                        type="button"
-                        className={`basic-project-tab-btn${isActive ? ' is-active' : ''}`}
-                        onClick={() => handleSelectTab(projectId, tabKey)}
-                      >
-                        {preset.appId ? (
-                          <AppIcon appId={preset.appId as AppId} size={13} />
-                        ) : (
-                          <span style={{ fontSize: '13px', lineHeight: 1 }} aria-hidden>
-                            {preset.icon || '🌐'}
-                          </span>
-                        )}
-                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {preset.name}
-                        </span>
-                        {preset.appId === 'slack' && Boolean(project.teamId) && <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#22c55e' }} title="Slack connected" />}
-                      </button>
-                    )
-                  })}
-
-                  <CardLogsTabRow active={isSelectedProject && basicActiveTab === 'card-logs'} onClick={() => handleSelectTab(projectId, 'card-logs')} />
-                  {(() => {
-                    const targetProfile = profiles.find((p) => p.id === project.profileId) ?? profiles[0]
-                    const cardCustomLinks = project.system ? [] : targetProfile?.customLinks ?? []
-                    return cardCustomLinks.map((link) => {
-                      const tabKey = `c:link:${link.id}`
-                      const isActive = isSelectedProject && basicActiveTab === tabKey
-
-                      return (
-                        <button
-                          key={link.id}
-                          type="button"
-                          className={`basic-project-tab-btn${isActive ? ' is-active' : ''}`}
-                          onClick={() => handleSelectTab(projectId, tabKey)}
-                        >
-                          <span style={{ fontSize: '13px', lineHeight: 1 }} aria-hidden>
-                            🔗
-                          </span>
-                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {link.name}
-                          </span>
-                        </button>
-                      )
-                    })
-                  })()}
-                </div>
-              )}
+              {isOpen && project.cardType !== 'smart_ai' && (() => {
+                // L12 like every card: START, SMART AI, OUR SCOPE (its websites, apps and links), Keys & access, Logs.
+                const targetProfile = profiles.find((p) => p.id === project.profileId) ?? profiles[0]
+                const presets = (project.system ? siteTabs(projectId) : layoutItemsFor(baseAppLayout, project.cardType, jobLayout)).filter((preset) => !isAgentPreset(preset.id))
+                const scope: ProjectScopeItem[] = [
+                  ...presets.map((preset) => ({ id: preset.id, icon: preset.appId ? <AppIcon appId={preset.appId as AppId} size={13} /> : preset.icon || '🌐', label: preset.name, tab: preset.appId ?? `c:preset:${preset.id}` })),
+                  ...(project.system ? [] : targetProfile?.customLinks ?? []).map((link) => ({ id: `link-${link.id}`, icon: '🔗', label: link.name, tab: `c:link:${link.id}` }))
+                ]
+                return <div className="basic-project-children"><ProjectCardRows projectId={projectId} selected={isSelectedProject} active={basicActiveTab} onSelect={handleSelectTab} scope={scope} /></div>
+              })()}
             </div>
           )
         })

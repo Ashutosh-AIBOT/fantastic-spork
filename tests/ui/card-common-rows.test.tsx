@@ -3,6 +3,12 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlanetCardRows } from '../../src/renderer/src/components/planet-card/PlanetCardRows'
 import { ProfileCardRows } from '../../src/renderer/src/components/profile-card'
+import { PlaceCardRows } from '../../src/renderer/src/components/place-card'
+import { IdentityCardRows } from '../../src/renderer/src/components/identity-card'
+import { ProjectCardRows } from '../../src/renderer/src/components/project-card'
+import { useCelestialStore } from '../../src/renderer/src/lib/celestial-store'
+import { useCosmos } from '../../src/renderer/src/lib/cosmos'
+import { HOME_PATH } from '../../src/shared/cosmos'
 import { useChildPreview } from '../../src/renderer/src/components/smart-ai/card-common/ChildCardPage'
 import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import { CardCommonPage } from '../../src/renderer/src/components/smart-ai'
@@ -104,5 +110,46 @@ describe('P13: every card has Permissions, Schedules & checks and Logs, in the P
     fireEvent.click(screen.getByTestId('profile-card-row-home'))
     expect(useSpecialCardUi.getState().activeTab).toBe('card-child')
     expect(useChildPreview.getState().child).toMatchObject({ cardId: 'profile-home-p1', level: 'L11', name: 'Profile Home' })
+  })
+
+  const groupTitles = (): string[] => Array.from(document.querySelectorAll('[data-testid^="level-group-"]')).map((b) => (b.textContent ?? '').replace(/[▾▸]/g, '').trim())
+
+  it('L7 Place: OUR SCOPE is only its identities; the other places (siblings) and Create place are not here', () => {
+    useSpecialCardUi.setState({ activeKind: 'place', placeId: 'people', activeTab: 'overview' })
+    useCurrentCard.setState({ ctx: { cardId: 'L7:people', level: 'L7', label: 'Earthly Being' } })
+    render(<PlaceCardRows />)
+    expect(groupTitles().map((t) => t.split(' ')[0])).toEqual(['Start', 'Smart', 'Our', 'Keys', 'Logs'])
+    expect(document.querySelector('[data-testid^="place-switch-"]')).toBeNull()
+    expect(screen.queryByText('+ Create place')).toBeNull()
+  })
+
+  it('L6 Earth: OUR SCOPE holds its places (built-in and created) and Create place, and no Identities row', () => {
+    useCosmos.setState({ path: HOME_PATH })
+    useCelestialStore.setState({ entities: [{ id: 'my-place', level: 'L7', name: 'My Place', icon: '🏕️', parentId: 'earth' }] as never })
+    useCurrentCard.setState({ ctx: { cardId: 'L6:earth', level: 'L6', label: 'Earth', path: EARTH_PATH } })
+    render(<PlanetCardRows />)
+    expect(screen.getByTestId('planet-custom-place-my-place')).toBeTruthy()
+    expect(screen.getByTestId('planet-create-place')).toBeTruthy()
+    expect(screen.queryByTestId('planet-row-identities')).toBeNull()
+    fireEvent.click(screen.getByTestId('planet-custom-place-my-place'))
+    expect(useSpecialCardUi.getState().activeTab).toBe('card-child')
+    useCelestialStore.setState({ entities: [] })
+  })
+
+  it('L8 Identity: START has no Home row that skips to Profile Home', () => {
+    useSpecialCardUi.setState({ activeKind: 'identity', activeTab: 'overview' })
+    useCurrentCard.setState({ ctx: { cardId: 'L8:u1', level: 'L8', label: 'Ashutosh' } })
+    render(<IdentityCardRows />)
+    expect(screen.queryByTestId('identity-row-home')).toBeNull()
+    expect(groupTitles()[0]).toBe('Start')
+  })
+
+  it('L12 Project card: START, SMART AI, OUR SCOPE · Websites & apps, Keys & access, Logs — the same order as every card', () => {
+    useCurrentCard.setState({ ctx: { cardId: 'proj-1', level: 'L12', label: 'Client work' } })
+    const picked: string[] = []
+    render(<ProjectCardRows projectId="proj-1" selected active="dashboard" onSelect={(_, t) => picked.push(t)} scope={[{ id: 'slack', icon: '💬', label: 'Slack', tab: 'slack' }]} />)
+    expect(groupTitles()).toEqual(['Start', 'Smart AI', 'Our Scope · Websites & apps (1)', 'Keys & access', 'Logs'])
+    for (const id of ['dashboard', 'about', 'permissions', 'schedules', 'xomni', 'openclaw', 'mcp', 'slack', 'keys', 'logs']) fireEvent.click(screen.getByTestId(id === 'slack' ? 'project-scope-slack' : `project-row-${id}`))
+    expect(picked).toEqual(['dashboard', 'about', 'card-permissions', 'card-schedules', 'xomni', 'c:preset:openclaw', 'card-mcp', 'slack', 'card-keys', 'card-logs'])
   })
 })

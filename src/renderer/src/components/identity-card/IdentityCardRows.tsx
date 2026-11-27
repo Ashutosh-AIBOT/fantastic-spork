@@ -1,7 +1,6 @@
 import React from 'react'
 import { useActiveCompanyId } from '../../lib/active-company'
 import { useCompaniesList } from '../../lib/card-data'
-import { openProfileHome } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { switchTo } from '../../lib/switch'
 import { buildSmartAiGroup, LevelCardSidebar, type SidebarGroup } from '../cards/LevelCardSidebar'
@@ -36,17 +35,8 @@ export function IdentityCardRows(): React.JSX.Element {
           active: activeTab === 'about',
           testId: 'identity-row-about',
           onClick: () => setTab('about')
-        },
-        {
-          id: 'home',
-          icon: '🏡',
-          label: 'Home',
-          testId: 'identity-row-home',
-          onClick: () => {
-            closeSpecial()
-            void openProfileHome()
-          }
         }
+        // No "Home" here: Profile Home is reached through its Workspace → Profile (OUR SCOPE), never by skipping levels.
       ]
     },
     buildSmartAiGroup(activeTab, setTab),

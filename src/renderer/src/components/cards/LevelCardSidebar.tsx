@@ -4,7 +4,8 @@ import { matchesQuery, useCollapsedGroups } from '../../lib/cards/sidebar-memory
 
 export interface SidebarRowItem {
   id: string
-  icon: string
+  /** An emoji, or an app logo (L12 website/app rows). */
+  icon: React.ReactNode
   label: string
   badge?: string | number
   /** `alert` = a red count that needs the person (Permissions); default is a quiet count. */
@@ -72,13 +73,16 @@ export function buildSmartAiGroup(
 /** Shared collapsible sidebar for L1–L10 cards (START, SMART AI, and level-specific Children groups). */
 export function LevelCardSidebar({
   testId,
-  groups
+  groups,
+  memoryId
 }: {
   testId: string
   groups: SidebarGroup[]
+  /** Whose folded groups to remember (default: the card on screen); an L12 tree passes each project's own id. */
+  memoryId?: string
 }): React.JSX.Element {
-  const cardId = useCurrentCard((st) => st.ctx.cardId)
-  const [collapsed, toggle] = useCollapsedGroups(cardId)
+  const currentId = useCurrentCard((st) => st.ctx.cardId)
+  const [collapsed, toggle] = useCollapsedGroups(memoryId ?? currentId)
   const [query, setQuery] = useState('')
   // Search this card: only matching rows, every group open while searching; Enter opens the first match.
   const shown = query.trim() ? groups.map((g) => ({ ...g, items: g.items.filter((i) => matchesQuery(i.label, query)) })).filter((g) => g.items.length > 0) : groups

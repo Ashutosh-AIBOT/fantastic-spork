@@ -20,11 +20,12 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('Domain Scrapper card tabs', () => {
-  it('shows Dashboard, Talk to Project AI and then only the websites that are on, with no chat apps or AI tools', async () => {
+  it('shows START, SMART AI (Xomni) and OUR SCOPE with only the websites that are on, with no chat apps or AI tools', async () => {
     useDashboardStore.setState({ snapshot: { projects: [entry({ id: 'sys-003-news', system: true, cardType: 'domain_scraper', name: 'Physics · News', clientName: 'Physics', profileId: 'sys-pr-01-003', companyId: 'sys-co-01' })], pinnedOrder: [], manualTokens: [], syncIntervalSeconds: 60, teamWorkspace: null, updatedAt: '' } as any, cosmicSelectedCardId: 'sys-003-news', basicActiveTab: 'dashboard' })
     render(<BasicSidebarProjectTree />)
     expect(await screen.findByText('Alpha Journal')).toBeTruthy(); expect(screen.getByText('Beta Weekly')).toBeTruthy()
-    expect(screen.getByText('Dashboard')).toBeTruthy(); expect(screen.getByText('Talk to Project AI')).toBeTruthy()
+    expect(screen.getByText('Dashboard')).toBeTruthy(); expect(screen.getByText('Xomni')).toBeTruthy()
+    expect(screen.getByText('Our Scope · Websites & apps (2)')).toBeTruthy()
     for (const gone of ['Gamma Off', 'Slack', 'Microsoft Teams', 'WhatsApp', 'Claude', 'ChatGPT', 'AgentWork']) expect(screen.queryByText(gone), gone).toBeNull()
   })
   it('a Freelancer card keeps Slack, Teams, WhatsApp, Claude, ChatGPT and AgentWork', async () => {

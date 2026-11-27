@@ -143,13 +143,10 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
   })
 
   it('clicking child tab updates basicActiveTab and selects project', () => {
-    const { getAllByText } = render(<BasicSidebarProjectTree baseAppLayout="standard" />)
+    const { getAllByText, getAllByTestId } = render(<BasicSidebarProjectTree baseAppLayout="standard" />)
 
-    // Talk to Project AI button sets basicActiveTab = 'xomni'
-    const aiBtn = getAllByText('Talk to Project AI')[0]
-    expect(aiBtn).toBeDefined()
-    fireEvent.click(aiBtn)
-    expect(useDashboardStore.getState().basicActiveTab).toBe('xomni')
+    // SMART AI (Xomni = the card's AI, Hermes = its agent tab) and START (About, Permissions) like every level.
+    for (const [row, tab] of [['xomni', 'xomni'], ['hermes', 'c:preset:hermes'], ['about', 'about'], ['permissions', 'card-permissions']]) { fireEvent.click(getAllByTestId(`project-row-${row}`)[0]!); expect(useDashboardStore.getState().basicActiveTab).toBe(tab) }
 
     const slackBtn = getAllByText('Slack')[0]
     fireEvent.click(slackBtn)

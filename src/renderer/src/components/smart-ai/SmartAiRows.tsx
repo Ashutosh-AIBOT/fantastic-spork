@@ -6,14 +6,15 @@ import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { cardLabel } from '../../../../shared/card-label'
 import { isProfileHomeId } from '../../../../shared/profile-home'
 import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
-import { SMART_ROWS, PAGE_KEY, slugOfCard } from './smart-pages'
+import { SMART_ROWS, PAGE_KEY, SCOPE_GROUP, slugOfCard } from './smart-pages'
+import { previewChild } from './card-common/ChildCardPage'
 import { useCardBadges } from './card-common/card-common'
 import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
 import { computerHits, SmartRowsSearch } from './SmartRowsSearch'
 import { WaysTypeRows } from './WaysTypeRows'
 
 const EMPTY_ITEMS: never[] = []
-const groupSlug = (g: string): string => g.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const groupSlug = (g: string): string => g.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
 const groupBtnStyle: React.CSSProperties = {
   display: 'flex',
@@ -81,7 +82,7 @@ export function SmartAiRows({
         ) : null
         const isOpen = !collapsed[g]
         const isWaysGroup = g === 'Individual Profile cards'
-        const isHubGroup = g === 'Profile cards hub'
+        const isHubGroup = g === SCOPE_GROUP
         return (
           <React.Fragment key={g}>
           {computerBeforeLogs}
@@ -93,7 +94,7 @@ export function SmartAiRows({
               onClick={() => toggleGroup(g)}
               style={groupBtnStyle}
             >
-              <span>{g}</span>
+              <span>{isHubGroup ? `${g} (${hubCards.length})` : g}</span>
               <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>{isOpen ? '▾' : '▸'}</span>
             </button>
 
@@ -143,7 +144,7 @@ export function SmartAiRows({
                         type="button"
                         data-testid={`smart-hub-card-${hc.id}`}
                         className="basic-project-tab-btn"
-                        onClick={() => selectProjectFromNavbar(hc.id, hc.profileId)}
+                        onClick={previewChild((t) => onSelect(projectId, `${PAGE_KEY}${t}`), { cardId: hc.id, level: 'L12', name: cardLabel(hc) || hc.name, icon: '📁', subtitle: 'project card', open: () => selectProjectFromNavbar(hc.id, hc.profileId) })}
                       >
                         <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>📁</span>
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

@@ -25,7 +25,7 @@ describe('Smart AI card', () => {
   it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
     const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
-    expect(titles).toEqual(['🧭Dashboard', '🪪About me', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '🏡Home', '🏫School', '🎓College', '🗂️All Profile Cards', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔑Keys & access', '📜Card logs'])
+    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔑Keys & access', '📜Card logs'])
     for (const g of ['my-computer', 'security-center', 'cleanup-and-sync', 'command-center']) expect(screen.queryByTestId(`smart-group-${g}`)).toBeNull()
     for (const id of ['dashboard', 'about', 'xomni', 'hermes']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
     expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes'])
