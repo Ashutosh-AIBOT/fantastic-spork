@@ -17,7 +17,6 @@ import { HubsPage } from '../../../hubs/ui'
 import { HomeMessage } from '../components/browser/nav-mode'
 import { StartPage } from '../components/browser/StartPage'
 import { SlackViewport } from '../../../All-Scrapping/suites-collection/full-control/slack/renderer'
-import { ObserverView } from '../../../cards-collection/freelancer/renderer'
 import { CosmicWorkspaceView } from '../../../cards-collection/freelancer/renderer'
 import { DashboardView } from '../../../cards-collection/freelancer/renderer'
 import { WorkspaceCardContent } from '../components/workspace-card'
@@ -85,8 +84,6 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   isNewTab,
   handleOmniboxNavigate,
   handleBoundsChange,
-  showObserverView,
-  setShowObserverView,
   showCosmicCard,
   sidebarLook,
   showDashboard,
@@ -207,8 +204,6 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
             ) : null}
           </div>
         )
-      ) : showObserverView ? (
-        <ObserverView onBack={() => setShowObserverView(false)} />
       ) : showCosmicCard ? (
         <CosmicWorkspaceView sidebarLook={sidebarLook} />
       ) : showDashboard ? (

@@ -5,6 +5,7 @@ import { profileKind } from '../../../../shared/contracts/profiles'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useActiveUserCards } from '../../lib/card-data'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
+import { ObserverStrip } from './ObserverStrip'
 import { CardXomniView } from '../cards/CardShell'
 import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 import { WorkspaceOverviewPage } from './WorkspaceOverviewPage'
@@ -56,7 +57,10 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
   }
 
   if (activeTab === 'xomni') {
+    // Observer = Xomni: what it watches on top, then the chat with it, all inside this card.
     return (
+      <div style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0 }}>
+      <ObserverStrip />
       <CardXomniView
         testId="workspace-card-xomni"
         level="L9"
@@ -66,6 +70,7 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
         hint="Ask about all profiles and project cards inside this workspace."
         suggestions={['Summarize all profiles in this workspace', 'Which cards need attention?']}
       />
+      </div>
     )
   }
 

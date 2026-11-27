@@ -2,12 +2,9 @@ import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { INFO_FOOTNOTE, tocOf } from '../../../../shared/cosmos-info'
 import { aboutPage, healthPage } from '../../../../shared/cosmos-info'
 import { CountryInfoPage } from '../country/CountryInfoPage'
-import { ObserverPage } from '../observer/ObserverPage'
-import { ProfileAgentPage, TracePage, XomniPage } from '../agents'
-import { useAgentPages } from '../../lib/agent-pages'
+import { TracePage } from '../agents'
 import { VoidPage } from '../void'
 import { useVoidUi } from '../../lib/void-ui'
-import { useObserverUi } from '../../lib/observer-ui'
 import { useCosmosInfo } from '../../lib/cosmos-info'
 import { useCountryUi } from '../../lib/country-ui'
 import { AboutPage } from './AboutPage'
@@ -21,12 +18,10 @@ import { HealthPage } from './HealthPage'
 export function CosmosInfoHost(): React.JSX.Element | null {
   const { scope, page: cosmosPage, close: closeCosmos } = useCosmosInfo()
   const countryPage = useCountryUi((s) => s.page)
-  const observerOpen = useObserverUi((s) => s.open)
   const voidOpen = useVoidUi((s) => s.open)
-  const agentsOpen = useAgentPages((s) => s.page !== null)
-  const xomniOpen = useAgentPages((s) => s.xomni !== null)
-  const page = cosmosPage ?? countryPage ?? (observerOpen ? 'observer' : voidOpen ? 'void' : agentsOpen ? 'agents' : xomniOpen ? 'xomni' : null) // a planet, country or Observer page: all fill the app under the top bar
-  const close = (): void => { closeCosmos(); useCountryUi.getState().close(); useObserverUi.getState().hide(); useVoidUi.getState().hide(); useAgentPages.getState().close() }
+  // Only information pages (About/Health, a country, the Void) fill the app here. The Observer and Xomni are never a page: they live inside a card.
+  const page = cosmosPage ?? countryPage ?? (voidOpen ? 'void' : null)
+  const close = (): void => { closeCosmos(); useCountryUi.getState().close(); useVoidUi.getState().hide() }
   const [top, setTop] = useState(112)
   useLayoutEffect(() => {
     if (!page) return undefined
@@ -44,8 +39,9 @@ export function CosmosInfoHost(): React.JSX.Element | null {
     window.addEventListener('keydown', esc)
     return () => { void window.api?.profiles?.setEmbedVisible?.(true); window.removeEventListener('keydown', esc) }
   }, [page])
-  if (!page) return null
-  if (!cosmosPage) return page === 'observer' ? <ObserverPage top={top} /> : page === 'agents' ? <><ProfileAgentPage top={top} /><TracePage /></> : page === 'xomni' ? <><XomniPage top={top} /><TracePage /></> : page === 'void' ? <VoidPage top={top} /> : <CountryInfoPage top={top} />
+  // How an answer was made opens from any chat, inside a card too, so it is drawn whether a page is open or not.
+  if (!page) return <TracePage />
+  if (!cosmosPage) return page === 'void' ? <VoidPage top={top} /> : <CountryInfoPage top={top} />
   const head = cosmosPage === 'about' ? aboutPage(scope) : healthPage(scope)
   return (
     <div className="info-page" role="dialog" aria-modal="true" aria-label={head.title} data-testid="info-page" style={{ top }}>

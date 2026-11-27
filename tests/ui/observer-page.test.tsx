@@ -7,6 +7,9 @@ import { useProfileStore } from '../../src/renderer/src/hooks/useProfiles'
 import { useActiveCompanyId } from '../../src/renderer/src/lib/active-company'
 import { useInfoClass } from '../../src/renderer/src/lib/cosmos-info'
 import { useObserverUi } from '../../src/renderer/src/lib/observer-ui'
+import { useAgentPages } from '../../src/renderer/src/lib/agent-pages'
+import { useSpecialCardUi } from '../../src/renderer/src/lib/special-card-ui'
+import { ObserverStrip } from '../../src/renderer/src/components/workspace-card/ObserverStrip'
 import { renderHook } from '@testing-library/react'
 
 const co = (id: string, name: string) => ({ id, name, createdAt: '', updatedAt: '' })
@@ -20,26 +23,30 @@ beforeEach(() => {
 })
 afterEach(cleanup)
 
-describe('Observer page', () => {
-  it('opens in the app under the top bar with the Void heading, and watches only the profiles and cards of its own workspace', async () => {
+describe('Observer = Xomni, always inside a card (never a page of its own)', () => {
+  it('opening the Observer opens the Workspace card on its Xomni tab; no full page is drawn', () => {
+    useSpecialCardUi.getState().closeSpecialCard()
     render(<CosmosInfoHost />)
-    expect(screen.queryByTestId('observer-page')).toBeNull()
     act(() => useObserverUi.getState().show())
-    expect(await screen.findByTestId('observer-heading')).toBeTruthy(); expect(screen.getByTestId('observer-page').textContent).toContain('Void inside me? Nah, I am the Void itself.')
+    expect(useSpecialCardUi.getState()).toMatchObject({ activeKind: 'workspace', activeTab: 'xomni' })
+    expect(useObserverUi.getState().open).toBe(false)
+    expect(screen.queryByTestId('observer-page')).toBeNull()
+    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-9') // the bar up to the Workspace dropdown, like any Workspace card
+  })
+  it('the Xomni tab of the Workspace card shows what the Observer watches, only of its own workspace, above the chat', async () => {
+    render(<ObserverStrip />)
     await waitFor(() => expect(screen.getByTestId('observer-workspace').textContent).toBe('WorkingSpace01'))
     const stats = screen.getByTestId('observer-stats').textContent!
     expect(stats).toMatch(/2Profiles watched/); expect(stats).toMatch(/2Cards watched/); expect(stats).toMatch(/3New messages/); expect(stats).toMatch(/1Reading now/)
     expect(screen.getByTestId('observer-profiles').textContent).toContain('Ashutosh · 2 cards')
-    expect(screen.getByTestId('observer-quote').textContent).toContain('stepping stone')
-    const page = screen.getByTestId('observer-page').textContent!
-    expect(page).not.toContain('Acme redesign'); expect(page).not.toContain('Other space'); expect(screen.queryByTestId('observer-cards')).toBeNull()
+    const text = screen.getByTestId('observer-strip').textContent!
+    expect(text).not.toContain('Acme redesign'); expect(text).not.toContain('Other space')
   })
-  it('gives the top bar the dropdowns up to Profile, and Esc returns to the app', async () => {
-    expect(renderHook(() => useInfoClass()).result.current).toBe('')
-    render(<CosmosInfoHost />)
-    act(() => useObserverUi.getState().show())
-    expect(renderHook(() => useInfoClass()).result.current).toBe(' is-info is-info-8')
-    const { fireEvent } = await import('@testing-library/react')
-    fireEvent.keyDown(window, { key: 'Escape' }); expect(useObserverUi.getState().open).toBe(false); expect(screen.queryByTestId('observer-page')).toBeNull()
+  it('Xomni of the planet opens in the Planet card, Xomni of a workspace in that Workspace card', () => {
+    act(() => useAgentPages.getState().openXomni('planet', 'earth'))
+    expect(useSpecialCardUi.getState()).toMatchObject({ activeKind: 'planet', activeTab: 'xomni' })
+    act(() => useAgentPages.getState().openXomni('workspace', 'c2'))
+    expect(useSpecialCardUi.getState()).toMatchObject({ activeKind: 'workspace', activeTab: 'xomni' })
+    expect(useActiveCompanyId.getState().id).toBe('c2')
   })
 })

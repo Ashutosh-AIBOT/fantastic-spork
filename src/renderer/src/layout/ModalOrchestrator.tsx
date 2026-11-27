@@ -1,3 +1,4 @@
+import { useObserverUi } from '../lib/observer-ui'
 import React from 'react'
 import type { AppSettings } from '../../../shared/ipc-contract'
 import type { AppId, Profile } from '../../../shared/types'
@@ -334,10 +335,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
           setToast('Syncing all project cards…')
           void window.api?.logs?.logAction('sync', 'info', 'Manual sync triggered for all projects')
         }}
-        onOpenObserver={() => {
-          setShowObserverView(true)
-          void window.api?.logs?.logAction('nav', 'info', 'Opened Observer View')
-        }}
+        onOpenObserver={() => { useObserverUi.getState().show(); void window.api?.logs?.logAction('nav', 'info', 'Opened Observer (Workspace card Xomni)') }} // Observer = Xomni, inside the Workspace card
       />
 
       {/* Unified Global Settings Hub: single source of truth for all global configs */}
@@ -459,7 +457,7 @@ export const ModalOrchestrator: React.FC<ModalOrchestratorProps> = ({
           }}
           onSelectProfile={(id) => void handleSelectProfile(id)}
           onOpenCustomLink={(pId, link) => void handleSelectCustomLink(pId, link)}
-          onOpenObserver={() => setShowObserverView(true)}
+          onOpenObserver={() => { setAccountsModalOpen(false); useObserverUi.getState().show() }}
           company={activeCompany} companies={companies}
         />
       ) : null}

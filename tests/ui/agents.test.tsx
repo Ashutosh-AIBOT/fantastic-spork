@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FormattedAnswer } from '../../src/renderer/src/components/agents/FormattedAnswer'
 import { CxShell } from '../../src/renderer/src/components/agents/CxShell'
 import { AnswerSources, referencesOf } from '../../src/renderer/src/components/agents/AnswerSources'
-import { ProfileAgentPage, ScopeAgentChat, TracePage, XomniPage } from '../../src/renderer/src/components/agents'
+import { ProfileAgentPage, ScopeAgentChat, TracePage } from '../../src/renderer/src/components/agents'
 import { useAgentPages } from '../../src/renderer/src/lib/agent-pages'
 
 const info = { scope: 'profile', id: 'p1', name: 'Crime and safety', workspace: 'India', about: 'Crime, police and courts.', profiles: [], cards: [{ id: 'c1', name: 'Crime · News', section: 'News', sites: 24, websites: ['Site A', 'Site B'], profile: 'Crime and safety', key: 'card' }, { id: 'c2', name: 'Crime · Numbers', section: 'Numbers', sites: 12, websites: [], profile: 'Crime and safety', key: 'global' }] }
@@ -62,16 +62,6 @@ describe('agents', () => {
     expect(screen.getAllByTestId('trace-node')).toHaveLength(3); expect(screen.getByText('What happened?')).toBeTruthy(); expect(screen.getByText('3 agents took part')).toBeTruthy(); expect(screen.getByText('matched 3.2')).toBeTruthy(); expect(screen.getByText('Child answer')).toBeTruthy()
     fireEvent.click(screen.getByText('Close')); expect(useAgentPages.getState().trace).toBeNull()
   })
-  it('Planet Xomni lists the workspaces, chats with the planet agent, and shows the earlier questions with a way back to how they were answered', async () => {
-    agentInfo.mockResolvedValue({ ok: true, value: { scope: 'planet', id: 'earth', name: 'Planet', workspace: '', about: '', profiles: [], cards: [], workspaces: [{ id: 'w-in', name: 'India', profiles: 14, cards: 28 }], history: [] } })
-    const traces = vi.fn().mockResolvedValue({ ok: true, value: [{ n: 4, at: Date.now() - 120000, scope: 'planet', id: 'earth', question: 'How many workspaces?', answer: 'Two' }] }); const trace = vi.fn().mockResolvedValue({ ok: true, value: { row: { n: 4, question: 'How many workspaces?' }, detail: { answer: 'Two', ai: false, steps: [] } } })
-    Object.assign(window, { api: { collections: { agentAsk, agentInfo, agentTraces: traces, agentTrace: trace }, dashboard: { saveAiSettings } } })
-    useAgentPages.getState().openXomni('planet', 'earth'); render(<XomniPage top={100} />)
-    await waitFor(() => expect(screen.getByText('Connected observers')).toBeTruthy()); fireEvent.click(screen.getByText('Connected observers')); expect(screen.getAllByTestId('xomni-workspace')).toHaveLength(1); expect(screen.getByTestId('xomni-title').textContent).toContain('1 workspaces, 14 profiles, 28 cards'); expect(screen.getByTestId('xomni-page').textContent).toContain('Planet Xomni')
-    fireEvent.click(screen.getByText('How many workspaces, profiles and cards do you control?')); expect(agentAsk).toHaveBeenCalledWith({ scope: 'planet', id: 'earth', message: 'How many workspaces, profiles and cards do you control?' })
-    await waitFor(() => expect(screen.getAllByTestId('past-question')).toHaveLength(1)); fireEvent.click(screen.getByTestId('past-question')); await waitFor(() => expect(screen.getAllByTestId('msg-user').map((e) => e.textContent)).toContain('How many workspaces?')) // an earlier chat comes back into the conversation
-    fireEvent.click(screen.getByTestId('xomni-workspace')); expect(useAgentPages.getState().xomni).toEqual({ scope: 'workspace', id: 'w-in' })
-  })
   it('the sources sidebar gives each agent\'s short reference and the links they gave, once each', () => {
     const step = { scope: 'workspace', id: 'w', name: 'India', ok: true, ms: 1000, answer: 'Top', children: [{ scope: 'profile', id: 'p', name: 'Crime', ok: true, ms: 500, answer: '- **Fire in Delhi** — The Hindu · https://www.thehindu.com/news/fire\n- Same https://www.thehindu.com/news/fire' }] }
     expect(referencesOf([step] as never)).toEqual([{ url: 'https://www.thehindu.com/news/fire', title: 'Fire in Delhi', by: 'Crime' }])
@@ -96,11 +86,6 @@ describe('agents', () => {
     fireEvent.click(screen.getByTestId('toggle-right')); expect(screen.getByTestId('cx-right').className).toContain('collapsed'); expect(root.style.getPropertyValue('--cx-r')).toBe('44px')
     unmount(); render(shell()); expect(screen.getByTestId('cx-left').className).toContain('collapsed'); expect(screen.getByTestId('cx-right').className).toContain('collapsed') // remembered
     fireEvent.click(screen.getByTestId('toggle-left')); fireEvent.click(screen.getByTestId('toggle-right')); localStorage.removeItem('cosmic:cx-layout')
-  })
-  it('the Observer page of a workspace has only its own Observer (with its code), not the other workspaces', async () => {
-    agentInfo.mockImplementation(async (r: { scope: string }) => ({ ok: true, value: r.scope === 'planet' ? { scope: 'planet', id: 'earth', name: 'Planet', code: 'X0', workspace: '', about: '', profiles: [], cards: [], workspaces: [{ id: 'w1', name: 'India', code: 'O11', profiles: 14, cards: 28 }, { id: 'w2', name: 'Japan', code: 'O12', profiles: 14, cards: 28 }] } : { scope: 'workspace', id: 'w1', name: 'India', code: 'O11', workspace: '', about: '', profiles: [{ id: 'p', name: 'P', code: 'P21', cards: 2 }], cards: [] } }))
-    useAgentPages.getState().openXomni('workspace', 'w1'); render(<XomniPage top={100} />)
-    await waitFor(() => expect(screen.getByTestId('xomni-observer').textContent).toContain('O11')); expect(screen.getByTestId('xomni-observer').textContent).toContain('India'); expect(screen.queryByTestId('xomni-workspace')).toBeNull(); expect(screen.queryByText('Japan')).toBeNull()
   })
   it('the tool calls of an answer are one quiet line in the chat, opened only when you want them; the right sidebar has sections that minimise', async () => {
     render(<><ScopeAgentChat scope="profile" id="p1" title="Agent" suggestions={['What is new today?']} /><AnswerSources answer={{ answer: 'a', ai: true, question: 'q', steps: [{ scope: 'profile', id: 'p1', name: 'Crime', code: 'P21', ok: true, ms: 1500, children: [{ scope: 'card', id: 'c1', name: 'Crime · News', code: 'C31', ok: true, ms: 800, answer: 'card reply' }], answer: 'x' }] } as never} /></>)
