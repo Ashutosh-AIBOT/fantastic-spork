@@ -43,10 +43,11 @@ export interface ResolvedAiSettings {
   keyLevel?: KeyLevel // which level supplied the key; the UI shows it
 }
 
-/** The NVIDIA key pool (plan v4 §S.1): when set, the global key + the extra keys are shared by every caller. */
+/** The NVIDIA key pool + AI mode (plan v4 §S): when set, the global key + the extra keys are shared by every caller. */
 export interface AiKeyPoolSeam {
   provider(config: { modelPrimary: string; modelFallback?: string; timeoutMs?: number; maxTokens?: number; enableThinking?: boolean }): NimProvider | null
   refresh(): Promise<void>
+  mode?(): string // in Local mode every call (also a card's own key) goes to the laptop model
 }
 
 interface AiSettingsServiceOptions {
@@ -135,7 +136,7 @@ export class AiSettingsService {
   async getProvider(projectId?: string, tabId?: string): Promise<NimProvider | null> {
     const resolved = await this.resolveSettings(projectId, tabId)
     // A card's or tab's own key stays its own; the global key (or none) goes through the shared pool.
-    if (this.pool && (resolved.keyLevel === 'global' || !resolved.apiKey)) {
+    if (this.pool && (resolved.keyLevel === 'global' || !resolved.apiKey || this.pool.mode?.() === 'local')) {
       const pooled = this.pool.provider({ modelPrimary: resolved.chatModel, modelFallback: resolved.modelFallback, timeoutMs: this.timeoutMs, maxTokens: this.maxTokens, enableThinking: this.enableThinking })
       if (pooled) return pooled
     }

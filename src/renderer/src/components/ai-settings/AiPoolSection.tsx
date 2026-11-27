@@ -70,7 +70,10 @@ export function AiPoolSection(): React.JSX.Element {
           </button>
         ))}
       </div>
-      <span className="settings-hint" style={{ margin: 0 }}>{AI_MODES.find((m) => m.id === (view?.mode ?? 'cloud'))?.hint}</span>
+      <span data-testid="ai-mode-hint" className="settings-hint" style={{ margin: 0 }}>
+        {AI_MODES.find((m) => m.id === (view?.mode ?? 'cloud'))?.hint}
+        {view && view.mode !== 'cloud' && (view.local ? ` · local model: ${view.local}` : ' · the local model is not installed yet (Local model below)')}
+      </span>
 
       <strong style={{ fontSize: 13 }}>NVIDIA keys</strong>
       {view && <span data-testid="ai-pool-capacity" className="settings-hint" style={{ margin: 0 }}>{capacityLine(view)}</span>}

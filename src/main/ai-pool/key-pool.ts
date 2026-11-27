@@ -59,6 +59,9 @@ export class KeyPool {
   private readonly random: () => number
   private readonly log: (line: string) => void
   backgroundShare: number
+  /** Most background requests per UTC day (AI-3); your own requests are never capped by it. */
+  backgroundDailyCap = Number.POSITIVE_INFINITY
+  private bg = { day: '', used: 0 }
 
   constructor(opts: PoolOptions = {}) {
     this.now = opts.now ?? Date.now
@@ -127,12 +130,17 @@ export class KeyPool {
   async acquire(priority: AiPriority, opts: { deadlineMs?: number; exclude?: ReadonlySet<string>; signal?: AbortSignal } = {}): Promise<Lease> {
     const exclude = opts.exclude ?? new Set<string>()
     const deadline = this.now() + (opts.deadlineMs ?? 20_000)
+    if (priority === 'background') {
+      const day = utcDay(this.now())
+      if (this.bg.day !== day) this.bg = { day, used: 0 }
+      if (this.bg.used >= this.backgroundDailyCap) throw new NoKeyAvailableError(nextUtcDay(this.now()))
+    }
     if (priority === 'interactive') this.interactiveWaiting += 1
     try {
       for (;;) {
         if (opts.signal?.aborted) { const e = new Error('The operation was aborted'); e.name = 'AbortError'; throw e }
         const s = priority === 'background' && this.interactiveWaiting > 0 ? null : this.pick(priority, exclude)
-        if (s) return this.lease(s)
+        if (s) { if (priority === 'background') this.bg.used += 1; return this.lease(s) }
         const at = this.nextReadyAt(priority, exclude)
         if (at === null || at > deadline) throw new NoKeyAvailableError(at)
         await this.sleep(Math.max(10, Math.min(250, at - this.now())))
@@ -175,7 +183,7 @@ export class KeyPool {
       return { id: s.key.id, label: s.key.label, fingerprint: s.key.fingerprint, rpm: s.key.rpm, state: s.state, until: s.until || null, budgetLeft: Math.floor(s.tokens), inFlight: s.inFlight, usedToday: s.usedToday, lastError: s.lastError }
     })
     const count = (st: AiPoolKeyState): number => keys.filter((k) => k.state === st).length
-    return { keys, capacityRpm: keys.reduce((n, k) => n + k.rpm, 0), ready: count('ready'), cooling: count('cooling') + count('error'), drained: count('drained'), invalid: count('invalid'), backgroundShare: this.backgroundShare }
+    return { keys, capacityRpm: keys.reduce((n, k) => n + k.rpm, 0), ready: count('ready'), cooling: count('cooling') + count('error'), drained: count('drained'), invalid: count('invalid'), backgroundShare: this.backgroundShare, backgroundToday: this.bg.day === utcDay(t) ? this.bg.used : 0, backgroundDailyCap: Number.isFinite(this.backgroundDailyCap) ? this.backgroundDailyCap : null }
   }
 }
 

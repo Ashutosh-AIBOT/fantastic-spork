@@ -32,6 +32,9 @@ export interface AiPoolStats {
   drained: number
   invalid: number
   backgroundShare: number
+  /** Background requests used today and the daily cap (null: no cap). */
+  backgroundToday: number
+  backgroundDailyCap: number | null
 }
 
 /** One key as the settings list shows it. `source: 'global'` is the key saved in the AI settings (always key 1). */
@@ -45,6 +48,6 @@ export interface AiPoolKeyView {
   source: 'global' | 'pool'
 }
 
-export interface AiPoolView { keys: AiPoolKeyView[]; stats: AiPoolStats; mode: AiMode; warnedMultiAccount: boolean }
+export interface AiPoolView { keys: AiPoolKeyView[]; stats: AiPoolStats; mode: AiMode; warnedMultiAccount: boolean; /** The installed local model's name, or null. */ local: string | null }
 
 export type AiPoolResult<T> = { ok: true; value: T } | { ok: false; error: string }

@@ -6,6 +6,7 @@ import { atomicWriteFileSync } from '../storage/atomic-write'
 import type { AiMode, AiPoolKeyView, AiPoolView, AiPriority } from '../../shared/ai-pool'
 import { KeyPool, outcomeOf, type PoolKey } from './key-pool'
 import { PooledNimProvider, type KeyProviderFactory } from './pooled-provider'
+import { ModeProvider, type LocalModel } from './mode-provider'
 
 export const NIM_SERVICE = 'nvidia-nim'
 /** The key saved in the AI settings is always pool key 1 (no migration: it stays where it is). */
@@ -15,7 +16,7 @@ export const DEFAULT_CONCURRENT = 4
 const GRANT = { cardId: 'settings-ai', cardPath: [{ level: 'L1' as const, id: 'settings-ai', name: 'Settings → AI' }], includeChildren: false, agents: ['xomni' as const] }
 
 interface KeyConfig { rpm?: number; maxConcurrent?: number; enabled?: boolean }
-interface PoolFile { keys?: Record<string, KeyConfig>; mode?: AiMode; warnedMultiAccount?: boolean; backgroundShare?: number }
+interface PoolFile { keys?: Record<string, KeyConfig>; mode?: AiMode; warnedMultiAccount?: boolean; backgroundShare?: number; backgroundDailyCap?: number | null }
 
 const clampInt = (v: unknown, lo: number, hi: number, d: number): number => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d }
 
@@ -39,11 +40,20 @@ export class AiPoolService {
   readonly pool: KeyPool
   private secrets = new Map<string, string>()
   private members: AiPoolKeyView[] = []
+  private local: LocalModel | null = null
+  private currentMode: AiMode
 
   constructor(private readonly deps: AiPoolDeps) {
     this.pool = new KeyPool({ now: deps.now, log: deps.log, sleep: deps.sleep })
-    this.pool.backgroundShare = this.read().backgroundShare ?? 0.7
+    const f = this.read()
+    this.pool.backgroundShare = f.backgroundShare ?? 0.7
+    this.pool.backgroundDailyCap = f.backgroundDailyCap ?? Number.POSITIVE_INFINITY
+    this.currentMode = f.mode ?? 'cloud'
   }
+
+  /** The laptop model (plan v4 §T); set once the local runtime exists. */
+  setLocal(local: LocalModel | null): void { this.local = local }
+  localInstalled(): boolean { return this.local?.installed() === true }
 
   private read(): PoolFile {
     if (!existsSync(this.deps.file)) return {}
@@ -79,11 +89,12 @@ export class AiPoolService {
 
   view(): AiPoolView {
     const f = this.read()
-    return { keys: this.members, stats: this.pool.stats(), mode: f.mode ?? 'cloud', warnedMultiAccount: f.warnedMultiAccount === true }
+    return { keys: this.members, stats: this.pool.stats(), mode: this.currentMode, warnedMultiAccount: f.warnedMultiAccount === true, local: this.local?.installed() ? this.local.label() : null }
   }
 
-  mode(): AiMode { return this.read().mode ?? 'cloud' }
-  setMode(mode: AiMode): void { if (!['cloud', 'hybrid', 'local'].includes(mode)) throw new Error('Unknown AI mode.'); this.write((f) => { f.mode = mode }) }
+  mode(): AiMode { return this.currentMode }
+  setMode(mode: AiMode): void { if (!['cloud', 'hybrid', 'local'].includes(mode)) throw new Error('Unknown AI mode.'); this.write((f) => { f.mode = mode }); this.currentMode = mode }
+  setBackgroundDailyCap(cap: number | null): void { const c = cap === null ? null : clampInt(cap, 0, 1_000_000, 2000); this.pool.backgroundDailyCap = c ?? Number.POSITIVE_INFINITY; this.write((f) => { f.backgroundDailyCap = c }) }
   setBackgroundShare(share: number): void { const s = Math.min(0.95, Math.max(0.1, Number(share) || 0.7)); this.pool.backgroundShare = s; this.write((f) => { f.backgroundShare = s }) }
   acknowledgeMultiAccount(): void { this.write((f) => { f.warnedMultiAccount = true }) }
 
@@ -139,9 +150,17 @@ export class AiPoolService {
 
   secretOf = (id: string): string | null => this.secrets.get(id) ?? null
 
-  /** The pooled provider (null when no enabled key exists). */
-  provider(config: Omit<NimProviderConfig, 'apiKey'>, priority: AiPriority = 'interactive'): PooledNimProvider | null {
-    if (this.pool.size === 0) return null
-    return new PooledNimProvider(this.pool, this.secretOf, config, priority, this.deps.factory)
+  /**
+   * The provider for the current mode (null when nothing can answer: no key and no local model).
+   * Cloud: the pooled NVIDIA provider. Hybrid / Local: a ModeProvider over the pool and the laptop model. In Hybrid
+   * your own requests wait at most 3 s for a key before the laptop model answers.
+   */
+  provider(config: Omit<NimProviderConfig, 'apiKey'>, priority: AiPriority = 'interactive'): NimProvider | null {
+    const mode = this.currentMode
+    const waitMs = mode === 'hybrid' && priority === 'interactive' ? 3000 : 20_000
+    const pooled = this.pool.size ? new PooledNimProvider(this.pool, this.secretOf, config, priority, this.deps.factory, waitMs) : null
+    if (mode === 'cloud') return pooled
+    if (!pooled && !this.localInstalled() && mode === 'hybrid') return null
+    return new ModeProvider(pooled, this.local, () => this.currentMode, priority === 'background', config)
   }
 }
