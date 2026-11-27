@@ -1,3 +1,4 @@
+import type { AiMode, AiPoolKeyView, AiPoolResult, AiPoolView } from '../../ai-pool'
 import type {
   AgentBridgeStatus,
   BackupCleanupPlan,
@@ -138,6 +139,14 @@ export interface CollectionsApi {
   keysRemove: (q: { id: string }) => Promise<CollectionsResult<boolean>>
   keysReplace: (q: { id: string; value: string }) => Promise<CollectionsResult<KeyView>>
   keysReveal: (q: { id: string; agent: string; allowed: boolean }) => Promise<CollectionsResult<KeyView>>
+  /** Settings → AI: the NVIDIA key pool and the AI mode (plan v4 §S). Never returns a key value. */
+  aiPoolView: () => Promise<AiPoolResult<AiPoolView>>
+  aiPoolAdd: (q: { label: string; value: string; rpm?: number }) => Promise<AiPoolResult<AiPoolKeyView>>
+  aiPoolUpdate: (q: { id: string; rpm?: number; maxConcurrent?: number; enabled?: boolean }) => Promise<AiPoolResult<AiPoolKeyView>>
+  aiPoolRemove: (q: { id: string }) => Promise<AiPoolResult<boolean>>
+  aiPoolTest: (q: { id: string }) => Promise<AiPoolResult<{ ok: boolean; error?: string; models?: number }>>
+  aiPoolSetMode: (q: { mode: AiMode }) => Promise<AiPoolResult<AiMode>>
+  aiPoolAcknowledge: () => Promise<AiPoolResult<boolean>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>

@@ -1,0 +1,147 @@
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { NimProvider, type NimProviderConfig } from '../dashboard/ai-provider'
+import type { KeyStore } from '../keys'
+import { atomicWriteFileSync } from '../storage/atomic-write'
+import type { AiMode, AiPoolKeyView, AiPoolView, AiPriority } from '../../shared/ai-pool'
+import { KeyPool, outcomeOf, type PoolKey } from './key-pool'
+import { PooledNimProvider, type KeyProviderFactory } from './pooled-provider'
+
+export const NIM_SERVICE = 'nvidia-nim'
+/** The key saved in the AI settings is always pool key 1 (no migration: it stays where it is). */
+export const GLOBAL_KEY_ID = 'global'
+export const DEFAULT_RPM = 40
+export const DEFAULT_CONCURRENT = 4
+const GRANT = { cardId: 'settings-ai', cardPath: [{ level: 'L1' as const, id: 'settings-ai', name: 'Settings → AI' }], includeChildren: false, agents: ['xomni' as const] }
+
+interface KeyConfig { rpm?: number; maxConcurrent?: number; enabled?: boolean }
+interface PoolFile { keys?: Record<string, KeyConfig>; mode?: AiMode; warnedMultiAccount?: boolean; backgroundShare?: number }
+
+const clampInt = (v: unknown, lo: number, hi: number, d: number): number => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d }
+
+export interface AiPoolDeps {
+  file: string
+  keys: () => KeyStore | null
+  /** The key saved in the AI settings (Global), or null. */
+  globalKey: () => Promise<string | null>
+  now?: () => number
+  log?: (line: string) => void
+  factory?: KeyProviderFactory
+  sleep?: (ms: number) => Promise<void>
+}
+
+/**
+ * Settings → AI → NVIDIA keys (plan v4 §S.1): the AI settings key plus any number of extra keys (kept encrypted in
+ * the P16 KeyStore as service `nvidia-nim`), each with its own requests-per-minute and on/off. Builds the pooled
+ * provider every AI feature uses.
+ */
+export class AiPoolService {
+  readonly pool: KeyPool
+  private secrets = new Map<string, string>()
+  private members: AiPoolKeyView[] = []
+
+  constructor(private readonly deps: AiPoolDeps) {
+    this.pool = new KeyPool({ now: deps.now, log: deps.log, sleep: deps.sleep })
+    this.pool.backgroundShare = this.read().backgroundShare ?? 0.7
+  }
+
+  private read(): PoolFile {
+    if (!existsSync(this.deps.file)) return {}
+    try { const v = JSON.parse(readFileSync(this.deps.file, 'utf8')) as unknown; return v && typeof v === 'object' ? (v as PoolFile) : {} } catch { return {} }
+  }
+  private write(patch: (f: PoolFile) => void): void {
+    const f = this.read(); patch(f)
+    mkdirSync(dirname(this.deps.file), { recursive: true, mode: 0o700 })
+    atomicWriteFileSync(this.deps.file, JSON.stringify(f, null, 2), { mode: 0o600 })
+  }
+
+  /** Re-reads the keys (after any change in Settings or the AI settings key). */
+  async refresh(): Promise<void> {
+    const cfg = this.read().keys ?? {}
+    const secrets = new Map<string, string>()
+    const members: AiPoolKeyView[] = []
+    const viewOf = (id: string, label: string, fingerprint: string, source: AiPoolKeyView['source']): AiPoolKeyView => {
+      const c = cfg[id] ?? {}
+      return { id, label, fingerprint, source, rpm: clampInt(c.rpm, 1, 10_000, DEFAULT_RPM), maxConcurrent: clampInt(c.maxConcurrent, 1, 64, DEFAULT_CONCURRENT), enabled: c.enabled !== false }
+    }
+    const global = await this.deps.globalKey().catch(() => null)
+    if (global) { secrets.set(GLOBAL_KEY_ID, global); members.push(viewOf(GLOBAL_KEY_ID, 'Main key (AI settings)', `…${global.slice(-4)}`, 'global')) }
+    const store = this.deps.keys()
+    for (const k of store?.listService(NIM_SERVICE) ?? []) {
+      const value = store!.serviceSecret(k.id, NIM_SERVICE)
+      if (!value || [...secrets.values()].includes(value)) continue // unreadable here, or the same key twice
+      secrets.set(k.id, value); members.push(viewOf(k.id, k.label, k.fingerprint, 'pool'))
+    }
+    this.secrets = secrets
+    this.members = members
+    this.pool.setKeys(members.filter((m) => m.enabled).map((m): PoolKey => ({ id: m.id, label: m.label, fingerprint: m.fingerprint, rpm: m.rpm, maxConcurrent: m.maxConcurrent })))
+  }
+
+  view(): AiPoolView {
+    const f = this.read()
+    return { keys: this.members, stats: this.pool.stats(), mode: f.mode ?? 'cloud', warnedMultiAccount: f.warnedMultiAccount === true }
+  }
+
+  mode(): AiMode { return this.read().mode ?? 'cloud' }
+  setMode(mode: AiMode): void { if (!['cloud', 'hybrid', 'local'].includes(mode)) throw new Error('Unknown AI mode.'); this.write((f) => { f.mode = mode }) }
+  setBackgroundShare(share: number): void { const s = Math.min(0.95, Math.max(0.1, Number(share) || 0.7)); this.pool.backgroundShare = s; this.write((f) => { f.backgroundShare = s }) }
+  acknowledgeMultiAccount(): void { this.write((f) => { f.warnedMultiAccount = true }) }
+
+  async add(input: { label: string; value: string; rpm?: number }): Promise<AiPoolKeyView> {
+    const store = this.deps.keys()
+    if (!store) throw new Error('The key store is not ready yet.')
+    const value = input.value.trim()
+    if (!/^[\w.-]{20,512}$/.test(value)) throw new Error('That does not look like an NVIDIA key (nvapi-…).')
+    if ([...this.secrets.values()].includes(value)) throw new Error('This key is already in the list.')
+    const k = store.add({ label: input.label.trim() || `NVIDIA key ${this.members.length + 1}`, service: NIM_SERVICE, value, grant: GRANT })
+    if (input.rpm !== undefined) this.write((f) => { f.keys = { ...f.keys, [k.id]: { ...f.keys?.[k.id], rpm: clampInt(input.rpm, 1, 10_000, DEFAULT_RPM) } } })
+    await this.refresh()
+    return this.members.find((m) => m.id === k.id)!
+  }
+
+  async update(id: string, patch: { rpm?: number; maxConcurrent?: number; enabled?: boolean }): Promise<AiPoolKeyView> {
+    if (!this.members.some((m) => m.id === id)) throw new Error('No such key.')
+    this.write((f) => {
+      const c = { ...f.keys?.[id] }
+      if (patch.rpm !== undefined) c.rpm = clampInt(patch.rpm, 1, 10_000, DEFAULT_RPM)
+      if (patch.maxConcurrent !== undefined) c.maxConcurrent = clampInt(patch.maxConcurrent, 1, 64, DEFAULT_CONCURRENT)
+      if (patch.enabled !== undefined) c.enabled = patch.enabled === true
+      f.keys = { ...f.keys, [id]: c }
+    })
+    await this.refresh()
+    return this.members.find((m) => m.id === id)!
+  }
+
+  /** Removes an extra key (the main key is removed in the AI settings). */
+  async remove(id: string): Promise<boolean> {
+    if (id === GLOBAL_KEY_ID) throw new Error('The main key is changed in the AI settings above.')
+    const done = this.deps.keys()?.remove(id) ?? false
+    this.write((f) => { if (f.keys) delete f.keys[id] })
+    await this.refresh()
+    return done
+  }
+
+  /** One small call (the model list) with that key; a good answer clears its cooling / drained / rejected state. */
+  async test(id: string): Promise<{ ok: boolean; error?: string; models?: number }> {
+    const secret = this.secrets.get(id)
+    if (!secret) return { ok: false, error: 'No such key, or it cannot be read on this computer.' }
+    const factory = this.deps.factory ?? ((c: NimProviderConfig) => new NimProvider(c))
+    try {
+      const models = await factory({ apiKey: secret, modelPrimary: 'test', timeoutMs: 15_000 }).listModels()
+      this.pool.reset(id)
+      return { ok: true, models: models.length }
+    } catch (err) {
+      const o = outcomeOf(err)
+      const why = o.kind === 'invalid' ? 'NVIDIA rejected this key.' : o.kind === 'rate-limited' ? 'Rate limited right now; it will be used again when it cools down.' : o.kind === 'drained' ? 'No credit left on this key.' : err instanceof Error ? err.message : String(err)
+      return { ok: false, error: why }
+    }
+  }
+
+  secretOf = (id: string): string | null => this.secrets.get(id) ?? null
+
+  /** The pooled provider (null when no enabled key exists). */
+  provider(config: Omit<NimProviderConfig, 'apiKey'>, priority: AiPriority = 'interactive'): PooledNimProvider | null {
+    if (this.pool.size === 0) return null
+    return new PooledNimProvider(this.pool, this.secretOf, config, priority, this.deps.factory)
+  }
+}

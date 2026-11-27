@@ -1,6 +1,7 @@
 import { APP_DISPLAY_NAME } from '../../../shared/brand'
 import type { AppSettings } from '../../../shared/ipc-contract'
 import { modKey } from '../lib/shortcut-label'
+import { AiPoolSection } from './ai-settings'
 
 interface SettingsPanelProps {
   open: boolean
@@ -135,6 +136,8 @@ export function SettingsPanel({
             onChange={(e) => onChange({ splitViewEnabled: e.target.checked })}
           />
         </label>
+
+        <AiPoolSection />
 
         <div className="settings-actions">
           <button type="button" className="btn secondary" onClick={onExportProfiles}>

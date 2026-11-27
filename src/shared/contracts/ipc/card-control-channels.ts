@@ -38,5 +38,12 @@ export const CardControlChannels = {
   KeysRevoke: 'keys:revoke',
   KeysRemove: 'keys:remove',
   KeysReplace: 'keys:replace',
-  KeysReveal: 'keys:reveal'
+  KeysReveal: 'keys:reveal',
+  AiPoolView: 'ai-pool:view',
+  AiPoolAdd: 'ai-pool:add',
+  AiPoolUpdate: 'ai-pool:update',
+  AiPoolRemove: 'ai-pool:remove',
+  AiPoolTest: 'ai-pool:test',
+  AiPoolSetMode: 'ai-pool:set-mode',
+  AiPoolAcknowledge: 'ai-pool:acknowledge'
 } as const

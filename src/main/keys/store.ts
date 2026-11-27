@@ -56,6 +56,15 @@ export class KeyStore {
     return this.load().filter((k) => k.grants.some((g) => covers(g, path))).map((k) => this.view(k, path))
   }
 
+  /** Main only (no IPC): every key of one service, e.g. the NVIDIA pool of Settings → AI. */
+  listService(service: string): KeyView[] { return this.load().filter((k) => k.service === service).map((k) => this.view(k)) }
+  /** Main only (no IPC): a service key's value, for the app's own calls (the NVIDIA pool). Null when unreadable. */
+  serviceSecret(id: string, service: string): string | null {
+    const k = this.load().find((x) => x.id === id && x.service === service)
+    if (!k) return null
+    try { return this.cipher.decrypt(k.cipher) } catch { return null }
+  }
+
   add(input: { label: string; service: string; value: string; grant: KeyGrant }): KeyView {
     const value = input.value.trim()
     if (!input.label.trim()) throw new Error('Give the key a name.')

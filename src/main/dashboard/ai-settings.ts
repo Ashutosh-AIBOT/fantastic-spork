@@ -43,8 +43,15 @@ export interface ResolvedAiSettings {
   keyLevel?: KeyLevel // which level supplied the key; the UI shows it
 }
 
+/** The NVIDIA key pool (plan v4 §S.1): when set, the global key + the extra keys are shared by every caller. */
+export interface AiKeyPoolSeam {
+  provider(config: { modelPrimary: string; modelFallback?: string; timeoutMs?: number; maxTokens?: number; enableThinking?: boolean }): NimProvider | null
+  refresh(): Promise<void>
+}
+
 interface AiSettingsServiceOptions {
   store: AiSettingsStore
+  pool?: AiKeyPoolSeam
   tabKeys?: Pick<TabKeyStore, 'get'>
   defaults: AiDefaults
   timeoutMs?: number
@@ -69,9 +76,11 @@ export class AiSettingsService {
   private readonly maxTokens: number | undefined
   private readonly enableThinking: boolean
   private readonly providers = new Map<string, NimProvider>()
+  private readonly pool?: AiKeyPoolSeam
 
   constructor(options: AiSettingsServiceOptions) {
     this.store = options.store
+    this.pool = options.pool
     this.tabKeys = options.tabKeys
     this.defaults = options.defaults
     this.timeoutMs = options.timeoutMs
@@ -125,6 +134,11 @@ export class AiSettingsService {
   /** A ready provider, or null when no key is configured anywhere. */
   async getProvider(projectId?: string, tabId?: string): Promise<NimProvider | null> {
     const resolved = await this.resolveSettings(projectId, tabId)
+    // A card's or tab's own key stays its own; the global key (or none) goes through the shared pool.
+    if (this.pool && (resolved.keyLevel === 'global' || !resolved.apiKey)) {
+      const pooled = this.pool.provider({ modelPrimary: resolved.chatModel, modelFallback: resolved.modelFallback, timeoutMs: this.timeoutMs, maxTokens: this.maxTokens, enableThinking: this.enableThinking })
+      if (pooled) return pooled
+    }
     if (!resolved.apiKey) return null
     const cacheKey = `${resolved.apiKey}\u0000${resolved.chatModel}\u0000${resolved.modelFallback ?? ''}`
     const cached = this.providers.get(cacheKey)
@@ -223,6 +237,7 @@ export class AiSettingsService {
     if (payload.apiKey !== undefined) {
       this.providers.clear()
       await this.store.markVerified('not-configured')
+      await this.pool?.refresh().catch(() => undefined)
     }
     return this.publicView()
   }
@@ -232,9 +247,7 @@ export class AiSettingsService {
     projectId?: string
   ): Promise<{ ok: boolean; error?: string; models?: number }> {
     const resolved = await this.resolveSettings(projectId)
-    if (!resolved.apiKey) {
-      return { ok: false, error: 'No API key configured yet.' }
-    }
+    if (!resolved.apiKey) return { ok: false, error: 'No API key configured yet.' }
     try {
       const provider = await this.getProvider(projectId)
       const models = await provider!.listModels()
@@ -256,30 +269,16 @@ export class AiSettingsService {
   async listModels(projectId?: string): Promise<DashboardAiModelsResult> {
     const resolved = await this.resolveSettings(projectId)
     if (!resolved.apiKey) {
-      return {
-        models: [],
-        embeddingModels: [],
-        source: resolved.keySource,
-        error: 'No API key configured yet.'
-      }
+      return { models: [], embeddingModels: [], source: resolved.keySource, error: 'No API key configured yet.' }
     }
     try {
       const provider = await this.getProvider(projectId)
       const all = (await provider!.listModels()).filter(Boolean)
       const embeddingModels = [...new Set(all.filter((id) => /embed/i.test(id)))].sort()
       const models = [...new Set(all.filter((id) => !/embed/i.test(id)))].sort()
-      return {
-        models,
-        embeddingModels,
-        source: resolved.keySource
-      }
+      return { models, embeddingModels, source: resolved.keySource }
     } catch (err) {
-      return {
-        models: [],
-        embeddingModels: [],
-        source: resolved.keySource,
-        error: err instanceof Error ? err.message : 'Could not load the model list'
-      }
+      return { models: [], embeddingModels: [], source: resolved.keySource, error: err instanceof Error ? err.message : 'Could not load the model list' }
     }
   }
 
