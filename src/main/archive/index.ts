@@ -11,8 +11,8 @@ import { ArchiveService } from './service'
 export { ArchiveService, type ArchiveCandidate, type ArchivePack, type ArchiveDeps } from './service'
 export { sealPack, openPack, bucketFor, BUCKETS } from './pack'
 
-export interface ArchiveSettings { account: string; repo: string; keepDays: number }
-const DEFAULTS: ArchiveSettings = { account: 'yamiclaws', repo: 'yamiclaws/cosmic-archive-1', keepDays: 365 }
+export interface ArchiveSettings { account: string; repo: string; keepDays: number; /** Upload to a public repo too (encrypted packs only). Off by default. */ allowPublic: boolean }
+const DEFAULTS: ArchiveSettings = { account: 'yamiclaws', repo: 'yamiclaws/cosmic-archive-1', keepDays: 365, allowPublic: false }
 
 /** GitHub says whether a repo is private; anything else (public, missing, no access) is "not private". */
 export async function repoIsPrivate(fetchFn: Fetch, repo: string, token: string): Promise<boolean> {
@@ -35,6 +35,7 @@ export function registerArchiveIpc(userData: string): void {
       db: k.store.db,
       keys: () => vault.archiveAccess().keys,
       stagingDir: workPath(userData, '50-archive-staging'),
+      allowPublic: () => settings().allowPublic === true,
       backend: async () => {
         const s = settings(); const { fetch } = vault.archiveAccess()
         const token = (): Promise<string> => getGitHubToken(s.account)
@@ -50,7 +51,7 @@ export function registerArchiveIpc(userData: string): void {
   handleInvoke(IpcChannels.ArchiveView, async () => run(() => { const s = settings(); const a = service(); return { settings: s, candidates: a.candidates(Date.now() - s.keepDays * 86_400_000), packs: a.packs() } })())
   handleInvoke(IpcChannels.ArchiveSettings, async (q: Partial<ArchiveSettings>) => run(() => {
     const cur = settings()
-    const next: ArchiveSettings = { account: /^[\w.-]{1,64}$/.test(String(q?.account ?? '')) ? String(q!.account) : cur.account, repo: /^[\w.-]{1,100}\/[\w.-]{1,100}$/.test(String(q?.repo ?? '')) ? String(q!.repo) : cur.repo, keepDays: Math.max(30, Math.min(3650, Math.round(Number(q?.keepDays ?? cur.keepDays)) || cur.keepDays)) }
+    const next: ArchiveSettings = { account: /^[\w.-]{1,64}$/.test(String(q?.account ?? '')) ? String(q!.account) : cur.account, repo: /^[\w.-]{1,100}\/[\w.-]{1,100}$/.test(String(q?.repo ?? '')) ? String(q!.repo) : cur.repo, keepDays: Math.max(30, Math.min(3650, Math.round(Number(q?.keepDays ?? cur.keepDays)) || cur.keepDays)), allowPublic: typeof q?.allowPublic === 'boolean' ? q.allowPublic : cur.allowPublic }
     atomicWriteFileSync(file, JSON.stringify(next, null, 2), { mode: 0o600 }); return next
   })())
   handleInvoke(IpcChannels.ArchiveBuild, async (q: { source?: string; month?: string }) => run(() => service().build(String(q?.source ?? ''), String(q?.month ?? '')))())

@@ -8,7 +8,7 @@ import { installFakeApi } from '../contract/fake-api'
 type Api = { collections: Record<string, ReturnType<typeof vi.fn>> }
 const api = (): Api['collections'] => (window as unknown as { api: Api }).api.collections
 const pack = { id: 'bbc:2025-01:0:1', source: 'bbc', month: '2025-01', kind: 'items', items: 120, bytes: 1048576, repo: 'yamiclaws/cosmic-archive-1', uploadedAt: 1, verifiedAt: 2, removedLocalAt: null, createdAt: 1 }
-const VIEW: ArchiveView = { settings: { account: 'yamiclaws', repo: 'yamiclaws/cosmic-archive-1', keepDays: 365 }, candidates: [{ source: 'cnn', month: '2025-02', items: 40 }], packs: [pack] }
+const VIEW: ArchiveView = { settings: { account: 'yamiclaws', repo: 'yamiclaws/cosmic-archive-1', keepDays: 365, allowPublic: false }, candidates: [{ source: 'cnn', month: '2025-02', items: 40 }], packs: [pack] }
 
 beforeEach(() => {
   installFakeApi()
@@ -21,7 +21,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks() })
 describe('Settings → Archive', () => {
   it('shows the private repo, what can be archived and each pack\'s state; every step is a click', async () => {
     await act(async () => { render(<ArchiveSection />) })
-    expect(screen.getByTestId('archive').textContent).toMatch(/Private repo yamiclaws\/cosmic-archive-1/)
+    expect(screen.getByTestId('archive').textContent).toMatch(/Repo yamiclaws\/cosmic-archive-1/)
     await act(async () => { fireEvent.click(screen.getByText('Seal')) })
     expect(api().archiveBuild).toHaveBeenCalledWith({ source: 'cnn', month: '2025-02' })
     expect(screen.getByTestId('archive-packs').textContent).toMatch(/uploaded and verified/)

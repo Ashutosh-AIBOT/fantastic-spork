@@ -62,7 +62,7 @@ describe('archive service: pack → upload → verify → remove (your click) �
     ks.ingest('bbc', [{ title: 'New story today', url: 'https://bbc.ex/new', publishedAt: null, snippet: 'New.', sourceId: 'bbc:f', siteId: 'bbc', hash: 'n1', fetchedAt: new Date(Date.UTC(2026, 10, 27)).toISOString() }])
   })
   afterEach(() => { ks.close(); rmSync(dir, { recursive: true, force: true }) })
-  const make = (repo = fakeRepo()) => new ArchiveService({ db: ks.db, keys: () => keys, backend: async () => repo.be, stagingDir: join(dir, 'staging'), now: () => Date.UTC(2026, 10, 27) })
+  const make = (repo = fakeRepo(), allowPublic = false) => new ArchiveService({ db: ks.db, keys: () => keys, backend: async () => repo.be, stagingDir: join(dir, 'staging'), now: () => Date.UTC(2026, 10, 27), allowPublic: () => allowPublic })
 
   it('offers only the old months, then archives, verifies and (on click) removes the bodies; search still finds the title', async () => {
     const a = make()
@@ -99,6 +99,13 @@ describe('archive service: pack → upload → verify → remove (your click) �
     await expect(bad.upload(id!)).rejects.toThrow(/Verify failed/)
     expect(readdirSync(join(dir, 'staging'))).toHaveLength(1)
     expect(() => bad.removeLocal(id!)).toThrow()
+  })
+
+  it('a public repo works only after the person allowed it; what lands there is still sealed', async () => {
+    const repo = fakeRepo(false); const a = make(repo, true)
+    const [id] = a.build('bbc', '2025-01')
+    expect((await a.upload(id!)).verifiedAt).not.toBeNull()
+    for (const b of repo.store.values()) expect(b.toString('latin1')).not.toMatch(/Old|budget|cricket|bbc/)
   })
 
   it('privacy check: only GitHub saying private=true counts', async () => {

@@ -14,7 +14,7 @@
   - padding to 1 / 4 / 16 / 48 MB buckets;
   - an authenticated header, so a pack renamed to another id doesn't open.
 - **Names:** remote names are keyed hashes. The manifest is a sealed object.
-- **Upload:** refused unless GitHub says the repo is private. After upload, the pack is downloaded again, checked byte for byte and opened with our key; only then is it `verified` and the staged file deleted.
+- **Upload:** refused unless GitHub says the repo is private, or the person switched on "allow a public repo" in Settings → Archive (off by default). Pack headers hold only a keyed hash of the pack id, never a site name or month. After upload, the pack is downloaded again, checked byte for byte and opened with our key; only then is it `verified` and the staged file deleted.
 - **Local removal:** only on the person's click, and only for a verified pack. Text, versions and observations go; title, address, dates, importance and story stay, so search still finds the item as archived.
 - **Restore:** puts everything back with the original times.
 - **Never:** secret-class data, plain text in staging, or token values. The token comes from `gh auth token --user <account>` with `GITHUB_TOKEN`/`GH_TOKEN` stripped.

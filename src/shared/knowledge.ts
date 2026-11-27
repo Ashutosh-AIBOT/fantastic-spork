@@ -64,6 +64,6 @@ export function knowledgeNodeOf(ctx: { cardId: string; level: string; label?: st
 
 
 /** Settings → Archive (plan v4 §U). */
-export interface ArchiveSettingsView { account: string; repo: string; keepDays: number }
+export interface ArchiveSettingsView { account: string; repo: string; keepDays: number; allowPublic: boolean }
 export interface ArchivePackView { id: string; source: string; month: string; kind: string; items: number; bytes: number; repo: string | null; uploadedAt: number | null; verifiedAt: number | null; removedLocalAt: number | null; createdAt: number }
 export interface ArchiveView { settings: ArchiveSettingsView; candidates: Array<{ source: string; month: string; items: number }>; packs: ArchivePackView[] }

@@ -9,7 +9,7 @@ import { open, seal, type VaultKeys } from '../data-vault'
  *  2. Key commitment: HMAC-SHA256(data key, pack id) in the header, so a wrong key can never "successfully" open a
  *     pack (AES-GCM alone is not key-committing).
  *  3. Hidden size: the compressed body is padded with random bytes to a fixed bucket (1 / 4 / 16 / 48 MB).
- *  4. The header (pack id, commitment, wrapped key) is authenticated as the body's additional data, so a single changed byte,
+ *  4. The header (a keyed hash of the pack id, the commitment, the wrapped key) is authenticated as the body's additional data, so a single changed byte,
  *     a swapped header or a pack renamed to another id fails to open.
  * Format: "CAP1" | u32 header length | header JSON | 12-byte nonce | 16-byte tag | body.
  */
@@ -19,7 +19,9 @@ const TAG = 16
 export const BUCKETS = [1, 4, 16, 48].map((mb) => mb * 1024 * 1024)
 export const MAX_PACK_BYTES = BUCKETS.at(-1)! - 64 * 1024
 
-interface Header { v: 1; packId: string; commit: string; wrapped: string }
+/** `id` is a keyed hash of the pack id: the header never shows which site or month a pack holds. */
+interface Header { v: 1; id: string; commit: string; wrapped: string }
+const idOf = (keys: VaultKeys, packId: string): string => createHmac('sha256', keys.mac).update(`cosmic-archive/id/v1|${packId}`).digest('hex')
 
 const commitOf = (dk: Buffer, packId: string): Buffer => createHmac('sha256', dk).update(`cosmic-archive/commit/v1|${packId}`).digest()
 
@@ -47,7 +49,7 @@ export function sealPack(keys: VaultKeys, packId: string, records: readonly unkn
   const plain = Buffer.from(records.map((r) => JSON.stringify(r)).join('\n'), 'utf8')
   const body = pad(brotliCompressSync(plain, { params: { [Z.BROTLI_PARAM_QUALITY]: 9 } }))
   const dk = randomBytes(32)
-  const header: Header = { v: 1, packId, commit: commitOf(dk, packId).toString('hex'), wrapped: seal(keys, dk).toString('base64') }
+  const header: Header = { v: 1, id: idOf(keys, packId), commit: commitOf(dk, packId).toString('hex'), wrapped: seal(keys, dk).toString('base64') }
   const hb = Buffer.from(JSON.stringify(header), 'utf8')
   const hl = Buffer.alloc(4); hl.writeUInt32BE(hb.length)
   const aad = Buffer.concat([MAGIC, hl, hb])
@@ -66,7 +68,7 @@ export function openPack(keys: VaultKeys, packId: string, sealed: Buffer): unkno
   const aad = sealed.subarray(0, 8 + hlen)
   let h: Header
   try { h = JSON.parse(sealed.subarray(8, 8 + hlen).toString('utf8')) as Header } catch { throw new Error('This pack is damaged (bad header).') }
-  if (h.v !== 1 || h.packId !== packId) throw new Error(`This is not pack ${packId}: it cannot be trusted.`)
+  if (h.v !== 1 || h.id !== idOf(keys, packId)) throw new Error(`This is not pack ${packId}: it cannot be trusted.`)
   const dk = open(keys, Buffer.from(h.wrapped, 'base64')) // throws on a wrong vault key or a changed wrapped key
   const want = Buffer.from(h.commit, 'hex'); const got = commitOf(dk, packId)
   if (want.length !== got.length || !timingSafeEqual(want, got)) throw new Error('The pack key does not match its commitment: it cannot be trusted.')

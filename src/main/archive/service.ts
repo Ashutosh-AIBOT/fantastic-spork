@@ -17,6 +17,8 @@ export interface ArchiveDeps {
   backend: () => Promise<Backend & { repo: string; isPrivate: () => Promise<boolean> }>
   stagingDir: string
   now?: () => number
+  /** The person chose a public repo (data stays encrypted; only that the archive exists and its rough size are visible). */
+  allowPublic?: () => boolean
 }
 
 const monthOf = (t: number): string => new Date(t).toISOString().slice(0, 7)
@@ -80,7 +82,7 @@ export class ArchiveService {
     const file = this.stagingFile(id)
     if (!existsSync(file)) throw new Error('This pack is not in the staging folder (already uploaded?).')
     const be = await this.d.backend()
-    if (!(await be.isPrivate())) throw new Error(`Refused: ${be.repo} is not a private repository. The archive is only stored in a private repo.`)
+    if (!(await be.isPrivate()) && !this.d.allowPublic?.()) throw new Error(`Refused: ${be.repo} is not a private repository. Turn on "allow a public repo" in Settings → Archive if you want that (the data stays encrypted).`)
     const sealed = readFileSync(file)
     const rid = this.remoteId(id)
     await be.putMany([{ id: rid, sealed }], `archive pack ${createHash('sha256').update(id).digest('hex').slice(0, 12)}`)

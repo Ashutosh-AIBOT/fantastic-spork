@@ -29,7 +29,10 @@ export function ArchiveSection(): React.JSX.Element {
       <strong>Archive (encrypted, on GitHub)</strong>
       {v ? (
         <>
-          <span className="settings-hint" style={{ margin: 0 }}>Private repo <code>{v.settings.repo}</code> (account {v.settings.account}) · keeps the last {v.settings.keepDays} days on this laptop. Sealed with the vault key + a key per pack; the repo is checked to be private before every upload.</span>
+          <span className="settings-hint" style={{ margin: 0 }}>Repo <code>{v.settings.repo}</code> (account {v.settings.account}) · keeps the last {v.settings.keepDays} days on this laptop. Sealed with the vault key + a key per pack{v.settings.allowPublic ? '; a public repo is allowed (only encrypted packs with random names are uploaded).' : '; the repo is checked to be private before every upload.'}</span>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}>
+            <input type="checkbox" data-testid="archive-allow-public" checked={v.settings.allowPublic} onChange={(e) => { const on = e.target.checked; if (on && !window.confirm('Allow a public repo? Everything uploaded is encrypted (AES-256, random names, padded sizes), but anyone can see that the archive exists, when it was updated and roughly how big it is.')) return; void api().archiveSettings({ allowPublic: on }).then(() => load()) }} /> allow a public repo (data stays encrypted)
+          </label>
           <strong style={{ fontSize: 13 }}>Ready to archive ({v.candidates.length})</strong>
           {v.candidates.length === 0 && <span className="settings-hint" style={{ margin: 0 }}>Nothing older than {v.settings.keepDays} days.</span>}
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, display: 'grid', gap: 4 }}>
