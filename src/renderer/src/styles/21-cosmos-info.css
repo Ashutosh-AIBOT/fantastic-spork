@@ -82,10 +82,10 @@
 @media (max-width: 1000px) { .info-layout { grid-template-columns: 1fr; } .info-toc { position: static; grid-auto-flow: column; overflow-x: auto; } .info-head { padding: 14px 16px; } .info-scroll { padding: 18px 14px 60px; } .info-section { padding: 18px; } .info-status { flex-wrap: wrap; } .info-status p { margin: 0; } .info-timeline li { grid-template-columns: 1fr; gap: 4px; } }
 
 /* The Void button: only the round picture, no box, no outline, no label. */
-.void-orb { appearance: none; border: 0; outline: 0; background: transparent; box-shadow: none; padding: 0; margin: 0; width: 30px; height: 30px; justify-content: center; display: inline-flex; align-items: center; cursor: pointer; border-radius: 50%; }
+.void-orb { position: relative; appearance: none; border: 0; outline: 0; background: transparent; box-shadow: none; padding: 0; margin: 0; width: 28px; height: 28px; justify-content: center; display: inline-flex; align-items: center; cursor: pointer; border-radius: 50%; overflow: visible; }
 .void-orb:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .void-orb img { display: block; }
-.cosmic-navbar-selector-container.void-slot { min-width: 0 !important; width: 30px !important; flex: none !important; }
+.cosmic-navbar-selector-container.void-slot { min-width: 0 !important; width: 28px !important; flex: none !important; }
 
 /* The thin line shown while the world or space is being switched. */
 @keyframes world-switch-slide { from { background-position: 200% 0; } to { background-position: -200% 0; } }

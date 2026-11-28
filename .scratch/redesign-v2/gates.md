@@ -67,3 +67,16 @@
   - `npx vitest run`: **553 / 553 test files passed (4,198 / 4,198 tests passed)**, including `tests/architecture` (14 files, 123 tests).
   - `node scripts/redesign-metrics.mjs`: `Inline style={{ count: 1808`, `Inline color-style lines: 0`, `Hex literals (total): 62 (CSS: 51, TSX/TS: 11)`, `Hex literals (non-token CSS): 0`, `rgb/hsl calls (total): 12 (CSS: 12, TSX: 0)`, `CSS files / total lines: 91 files / 13718 lines`.
 
+
+## Review & Parity Hardening (`feat/redesign-v2`)
+
+- **Fixes Applied**:
+  - **TopBar Breadcrumb Circles & Tooltips**: Updated `Dropdown.tsx`, `PinNavButton.tsx`, `17-nav-mode.css`, `21-cosmos-info.css`, and `02-components/menu-modal.css` so `.is-compact` breadcrumb triggers remain `28×28` circles with `overflow: visible`, sr-only `.cosmic-navbar-selector-label`, `[aria-expanded="true"]` accent ring, and 250ms `[data-tooltip]` popovers (instead of expanding into 280px pills). Removed duplicate native `title` attributes from `[data-tooltip]` tabs/new-tab in `OmniboxBarCosmicTabStrip1.tsx`, swapped in `PlusIcon` + `14×14` `strokeWidth="1.5"` window controls, raised hovered tooltip z-index, suppressed tooltips on open menus, and anchored left-edge tooltips.
+  - **Sidebar Cascade & Paging**: Removed the overriding `.basic-project-tab-btn` rules in `02-sidebar/part-04.css` (which loaded after `02-components/sidebar.css` and masked `.side-row[aria-current="page"]`), cleaned legacy class references across `SmartAiRows.tsx`, `WaysTypeRows.tsx`, `ProfileComputerDropdowns.tsx`, `LevelCardSidebar.tsx`, `SmartRowsSearch.tsx`, and `ToolboxDropdown.tsx`, and added `title` tooltips to truncated sidebar `hubCards`.
+  - **Activity Paging, Dynamic Stages & Guardrails**: Wrapped `CardActivityPage.tsx` in `PagedRows` (`25/50/100`) and adjusted `.list-row.is-compact` (`min-height: 40px`) in `02-components/table-loading.css`; computed active stage dynamically in `GoalAndStagesSection.tsx`; pruned 9 unused utility shims from `11-cosmic-browser/part-07.css`; extended `tests/architecture/design-tokens.test.ts` to ban inline `outline`, `fill`, and `stroke` styles (removing 6 inline `outline: 'none'` overrides).
+- **Verification**:
+  - `npm run typecheck`: passed (`tsconfig.node.json` + `tsconfig.web.json`).
+  - `npm run check:tokens`: passed (`157` CSS vars, light & dark WCAG contrast pass).
+  - `npm run verify:boundary`: passed.
+  - `npx vitest run`: **553 / 553 test files passed (4,200 / 4,200 tests passed)**, including `tests/architecture`.
+  - `node scripts/redesign-metrics.mjs`: `Inline style={{ count: 1808`, `Inline color-style lines: 0`, `Hex literals (total): 62 (CSS: 51, TSX/TS: 11)`, `Hex literals (non-token CSS): 0`, `rgb/hsl calls (total): 12 (CSS: 12, TSX/TS: 0)`, `CSS files / total lines: 91 files / 13700 lines`.

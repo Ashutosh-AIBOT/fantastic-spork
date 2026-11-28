@@ -55,7 +55,7 @@ export function ProfileComputerDropdowns({
                     type="button"
                     data-testid={`smart-row-${item.id}`}
                     aria-current={isOn ? 'page' : undefined}
-                    className={`basic-project-tab-btn side-row${isOn ? ' is-active' : ''}`}
+                    className={`side-row${isOn ? ' is-active' : ''}`}
                     onClick={() => open(item)}
                   >
                     <span className="side-item-icon" aria-hidden>{item.icon}</span>

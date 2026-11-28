@@ -24,7 +24,7 @@ const BANNED_INLINE_COLOR_PROPS = new Set([
   'color', 'background', 'backgroundColor', 'border', 'borderColor',
   'borderTop', 'borderBottom', 'borderLeft', 'borderRight',
   'borderTopColor', 'borderBottomColor', 'borderLeftColor', 'borderRightColor',
-  'outlineColor', 'boxShadow', 'textShadow', 'accentColor'
+  'outline', 'outlineColor', 'fill', 'stroke', 'boxShadow', 'textShadow', 'accentColor'
 ])
 
 const stripCssComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, '')

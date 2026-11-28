@@ -13,7 +13,7 @@ import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
 import { homeTabTitle, useCosmos, useHomeView, useObservatory } from '../../../lib/cosmos'
-import { GlobeIcon, MessageCircleIcon, SparkIcon } from '../../common/ShellIcons'
+import { GlobeIcon, MessageCircleIcon, PlusIcon, SparkIcon } from '../../common/ShellIcons'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useSetupNav } from '../../welcome'
 import { useInfoClass } from '../../../lib/cosmos-info'
@@ -147,7 +147,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                           ct.onClick()
                         }
                       }}
-                      title={ct.title}
                       data-tooltip={ct.title}
                     >
                       <span className="cosmic-tab-favicon" aria-hidden="true">{ct.icon}</span>
@@ -180,7 +179,6 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                       onSelectTab?.(tab.id)
                     }
                   }}
-                  title={tabTitle}
                   data-tooltip={tabTitle}
                 >
                   <span className="cosmic-tab-favicon" aria-hidden="true">
@@ -213,11 +211,10 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               type="button"
               className="cosmic-tab-new"
               onClick={onNewTab}
-              title="New tab"
               aria-label="Open new tab"
               data-tooltip="New tab"
             >
-              +
+              <PlusIcon size={16} />
             </button>
           </div>
     
@@ -235,8 +232,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                 title="Minimize"
                 aria-label="Minimize window"
               >
-                <svg width="10" height="1" viewBox="0 0 10 1">
-                  <rect width="10" height="1" fill="currentColor" />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M5 12h14" />
                 </svg>
               </button>
               <button
@@ -246,8 +243,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                 title="Maximize"
                 aria-label="Maximize window"
               >
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor">
-                  <rect x="0.5" y="0.5" width="9" height="9" strokeWidth="1" />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="5" y="5" width="14" height="14" rx="2" />
                 </svg>
               </button>
               <button
@@ -257,8 +254,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                 title="Close"
                 aria-label="Close window"
               >
-                <svg width="10" height="10" viewBox="0 0 10 10">
-                  <path d="M1 1L9 9M9 1L1 9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
               </button>
             </div>

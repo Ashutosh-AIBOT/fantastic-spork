@@ -256,37 +256,13 @@
   color: var(--text);
 }
 
-[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%) translateY(-2px);
-  padding: 6px 10px;
-  border-radius: var(--radius-md);
-  background: var(--menu-bg);
-  border: 1px solid var(--menu-border);
-  box-shadow: var(--shadow-lg);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
+.cosmic-tab:hover,
+.cosmic-tab:focus-visible,
+.navbar-pin-btn:hover,
+.navbar-pin-btn:focus-visible,
+.cosmic-tab-new:hover,
+.cosmic-tab-new:focus-visible {
   z-index: var(--z-tooltip);
-  transition: opacity var(--dur-fast) var(--ease) 0ms, transform var(--dur-fast) var(--ease) 0ms;
-}
-[data-tooltip]:hover::after,
-[data-tooltip]:focus-visible::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-  transition-delay: 250ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-tooltip]:hover::after,
-  [data-tooltip]:focus-visible::after {
-    transition-delay: 0ms;
-  }
 }
 
 /* Row 2: Omnibox Navigation Row */

@@ -271,7 +271,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           data-testid="apis-search-input"
-          className="u-s2 u-bd u-text" style={{ borderRadius: 6, padding: '5px 12px', fontSize: 12, width: 220, outline: 'none' }}
+          className="u-s2 u-bd u-text" style={{ borderRadius: 6, padding: '5px 12px', fontSize: 12, width: 220 }}
         />
       </div>
 
@@ -455,7 +455,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                         [selectedEndpoint.id]: e.target.value
                       }))
                     }
-                    className="u-bg u-bd u-text" style={{ borderRadius: 6, padding: 10, fontSize: 11.5, fontFamily: 'monospace', resize: 'vertical', outline: 'none' }}
+                    className="u-bg u-bd u-text" style={{ borderRadius: 6, padding: 10, fontSize: 11.5, fontFamily: 'monospace', resize: 'vertical' }}
                   />
                 </div>
               )}

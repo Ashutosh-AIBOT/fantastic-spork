@@ -68,7 +68,7 @@ export function SmartAiRows({
         type="button"
         data-testid={`smart-row-${r.id}`}
         aria-current={on ? 'page' : undefined}
-        className={`basic-project-tab-btn side-row${on ? ' is-active' : ''}`}
+        className={`side-row${on ? ' is-active' : ''}`}
         onClick={() => {
           if (r.kind === 'tab') {
             void window.api?.profiles?.setEmbedVisible?.(true)
@@ -137,7 +137,7 @@ export function SmartAiRows({
                       type="button"
                       data-testid="smart-row-profile-cards-hub"
                       aria-current={selected && active === `${PAGE_KEY}profile-cards-hub` ? 'page' : undefined}
-                      className={`basic-project-tab-btn side-row${selected && active === `${PAGE_KEY}profile-cards-hub` ? ' is-active' : ''}`}
+                      className={`side-row${selected && active === `${PAGE_KEY}profile-cards-hub` ? ' is-active' : ''}`}
                       onClick={() => onSelect(projectId, `${PAGE_KEY}profile-cards-hub`)}
                     >
                       <span className="side-item-icon" aria-hidden>🗂️</span>
@@ -149,7 +149,8 @@ export function SmartAiRows({
                         key={hc.id}
                         type="button"
                         data-testid={`smart-hub-card-${hc.id}`}
-                        className="basic-project-tab-btn side-row"
+                        className="side-row"
+                        title={cardLabel(hc) || hc.name}
                         onClick={previewChild((t) => onSelect(projectId, `${PAGE_KEY}${t}`), { cardId: hc.id, level: 'L12', name: cardLabel(hc) || hc.name, icon: '📁', subtitle: 'project card', open: () => selectProjectFromNavbar(hc.id, hc.profileId) })}
                       >
                         <span className="side-item-icon" aria-hidden>📁</span>
@@ -160,7 +161,7 @@ export function SmartAiRows({
                       <button
                         type="button"
                         data-testid="smart-cards-show-more"
-                        className="basic-project-tab-btn side-row"
+                        className="side-row"
                         onClick={() => setCardLimit((n) => n + 10)}
                       >
                         <span className="side-item-icon" aria-hidden>▾</span>
@@ -171,7 +172,7 @@ export function SmartAiRows({
                     <button
                       type="button"
                       data-testid="smart-add-cards-btn"
-                      className="basic-project-tab-btn side-row side-add-cards"
+                      className="side-row side-add-cards"
                       onClick={() => useCreateCardUi.getState().open('freelance')}
                     >
                       <span className="side-item-icon" aria-hidden>➕</span>
@@ -189,7 +190,7 @@ export function SmartAiRows({
                         type="button"
                         data-testid={`smart-row-${item.id}`}
                         aria-current={extraActive ? 'page' : undefined}
-                        className={`basic-project-tab-btn side-row${extraActive ? ' is-active' : ''}`}
+                        className={`side-row${extraActive ? ' is-active' : ''}`}
                         onClick={() => {
                           void window.api?.profiles?.setEmbedVisible?.(false)
                           void window.api?.profiles?.clearCardSlackEmbed?.()

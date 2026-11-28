@@ -116,4 +116,8 @@ export const CompassIcon = (p: IconProps): React.JSX.Element => (
   <Svg {...p}><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z" /></Svg>
 )
 
+export const PlusIcon = (p: IconProps): React.JSX.Element => (
+  <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg>
+)
+
 

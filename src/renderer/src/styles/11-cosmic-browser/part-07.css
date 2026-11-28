@@ -110,8 +110,6 @@
 .flex-1 { flex: 1 1 0%; }
 .flex-col { flex-direction: column; }
 .items-center { align-items: center; }
-.items-start { align-items: flex-start; }
-.items-end { align-items: flex-end; }
 .justify-center { justify-content: center; }
 .justify-between { justify-content: space-between; }
 .gap-1 { gap: 4px; }
@@ -125,26 +123,21 @@
 .relative { position: relative; }
 .absolute { position: absolute; }
 .fixed { position: fixed; }
-.inset-0 { inset: 0; }
 .overflow-hidden { overflow: hidden; }
 .overflow-y-auto { overflow-y: auto; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .select-none { user-select: none; }
 
-.h-3\.5 { height: 14px; }
 .w-5 { width: 20px; } .h-5 { height: 20px; }
 .w-6 { width: 24px; } .h-6 { height: 24px; }
 .w-8 { width: 32px; } .h-8 { height: 32px; }
-.w-12 { width: 48px; } .h-12 { height: 48px; }
+.h-12 { height: 48px; }
 
 .p-1 { padding: 4px; }
-.p-2 { padding: 8px; }
 .p-3 { padding: 12px; }
 .p-4 { padding: 16px; }
 .p-6 { padding: 24px; }
-.px-2 { padding-left: 8px; padding-right: 8px; }
 .px-3 { padding-left: 12px; padding-right: 12px; }
-.px-4 { padding-left: 16px; padding-right: 16px; }
 .px-6 { padding-left: 24px; padding-right: 24px; }
 .py-1 { padding-top: 4px; padding-bottom: 4px; }
 .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
@@ -163,7 +156,6 @@
 .border-r { border-right-width: 1px; border-right-style: solid; }
 
 .text-xs { font-size: 12px; line-height: 16px; }
-.text-sm { font-size: 14px; line-height: 20px; }
 .text-base { font-size: 16px; line-height: 24px; }
 .font-medium { font-weight: 500; }
 .font-semibold { font-weight: 600; }

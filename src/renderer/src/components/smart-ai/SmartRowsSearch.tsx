@@ -11,7 +11,7 @@ export function SmartRowsSearch({ hits, query }: { hits: readonly SearchHit[]; q
   return (
     <div data-testid="smart-search-results" className="side-group-block">
       {found.map((h) => (
-        <button key={h.id} type="button" data-testid={`smart-search-${h.id}`} className="basic-project-tab-btn" onClick={h.pick}>
+        <button key={h.id} type="button" data-testid={`smart-search-${h.id}`} className="side-row" onClick={h.pick}>
           <span className="side-item-icon" aria-hidden>{h.icon}</span>
           <span className="side-item-label">{h.title}</span>
           <span className="side-search-where">{h.where}</span>

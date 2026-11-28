@@ -52,6 +52,54 @@
   z-index: var(--z-tooltip);
 }
 
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-2px);
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--menu-bg);
+  border: 1px solid var(--menu-border);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--z-tooltip);
+  transition: opacity var(--dur-fast) var(--ease) 0ms, transform var(--dur-fast) var(--ease) 0ms;
+}
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  transition-delay: 250ms;
+}
+[data-tooltip][aria-expanded="true"]::after {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.navbar-pin-btn[data-tooltip]::after,
+.cosmic-navbar-selectors-group > :nth-child(-n+2) [data-tooltip]::after {
+  left: 0;
+  transform: translateY(-2px);
+}
+.navbar-pin-btn[data-tooltip]:hover::after,
+.navbar-pin-btn[data-tooltip]:focus-visible::after,
+.cosmic-navbar-selectors-group > :nth-child(-n+2) [data-tooltip]:hover::after,
+.cosmic-navbar-selectors-group > :nth-child(-n+2) [data-tooltip]:focus-visible::after {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tooltip]:hover::after,
+  [data-tooltip]:focus-visible::after {
+    transition-delay: 0ms;
+  }
+}
+
 .scrim {
   position: fixed;
   inset: 0;

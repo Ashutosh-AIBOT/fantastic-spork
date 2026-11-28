@@ -4,6 +4,7 @@ import type { CardLevelId } from '../../../../../shared/card-levels'
 import { ALL_ACTIVITY_KINDS, CardActivityCombinedBar } from './CardActivityCombinedBar'
 import { describeActivityEvent } from './CardActivityRow'
 import { CardActivityList } from './CardActivityList'
+import { PagedRows } from '../../PagedRows'
 
 function downloadBlob(content: string, filename: string, mime: string): void {
   const url = URL.createObjectURL(new Blob([content], { type: mime }))
@@ -168,7 +169,7 @@ export function CardActivityPage(): React.JSX.Element {
             ))}
           </div>
           <div data-testid="activity-events" style={{ display: 'grid', gap: 4 }}>
-            <CardActivityList events={filteredEvents} />
+            <PagedRows items={filteredEvents} pageSize={100} pageSizes={[25, 50, 100]} from="first" renderPage={(pageEvents) => <CardActivityList events={pageEvents} />} />
           </div>
         </section>
       </div>

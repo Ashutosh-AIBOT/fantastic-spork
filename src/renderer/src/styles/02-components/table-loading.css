@@ -25,8 +25,8 @@
   padding: 0 var(--space-4);
   border-top: 1px solid var(--border);
 }
-.list-row.is-compact { height: 40px; font-size: var(--fs-small); }
-.list-row.is-compact.activity-row-line { border-top: 0; gap: 8px; padding: 0 10px; }
+.list-row.is-compact { min-height: 40px; height: auto; font-size: var(--fs-small); }
+.list-row.is-compact.activity-row-line { border-top: 0; gap: 8px; padding: 4px 10px; flex-wrap: wrap; }
 
 .pager {
   display: flex;

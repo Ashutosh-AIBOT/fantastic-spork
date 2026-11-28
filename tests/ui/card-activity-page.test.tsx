@@ -38,4 +38,14 @@ describe('Command Center → Card Activity', () => {
     await act(async () => { fireEvent.click(screen.getByTestId('export-csv-btn')) })
     expect(exp).toHaveBeenLastCalledWith({ kinds: ['click'], levels: ['L12'], limit: 1000 }, 'csv')
   })
+
+  it('pages long activity logs via PagedRows (25/50/100)', async () => {
+    const many = Array.from({ length: 120 }, (_, i) => ({ t: 1000 + i, kind: 'click', cardId: 'vp-a', level: 'L12', detail: `ev-${i}` }))
+    read.mockResolvedValueOnce(ok(many))
+    render(<CardActivityPage />)
+    await act(async () => undefined)
+    expect(screen.getByTestId('paged-rows-page').textContent).toBe('Page 1 of 2 · 120 items')
+    fireEvent.change(screen.getByTestId('paged-rows-size'), { target: { value: '25' } })
+    expect(screen.getByTestId('paged-rows-page').textContent).toBe('Page 1 of 5 · 120 items')
+  })
 })

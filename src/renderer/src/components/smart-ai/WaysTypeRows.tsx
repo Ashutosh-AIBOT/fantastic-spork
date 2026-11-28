@@ -26,7 +26,7 @@ export function WaysTypeRows({ projectId, selected, active, counts, onSelect }: 
       <div key={t.id} className="side-row-wrap"
         draggable={isPinned} onDragStart={() => setDragging(t.id)} onDragEnd={() => setDragging(null)}
         onDragOver={(e) => { if (isPinned && dragging) e.preventDefault() }} onDrop={() => { if (dragging) move(dragging, t.id); setDragging(null) }}>
-        <button type="button" data-testid={`smart-cardtype-${t.id}`} aria-current={selected && active === typeKey ? 'page' : undefined} className={`basic-project-tab-btn side-row side-row-flex${selected && active === typeKey ? ' is-active' : ''}`} onClick={() => onSelect(projectId, typeKey)} title={t.description}>
+        <button type="button" data-testid={`smart-cardtype-${t.id}`} aria-current={selected && active === typeKey ? 'page' : undefined} className={`side-row side-row-flex${selected && active === typeKey ? ' is-active' : ''}`} onClick={() => onSelect(projectId, typeKey)} title={t.description}>
           <span className="side-item-icon" aria-hidden>{icon}</span>
           <span className="side-item-label">{rest.join(' ') || t.label}</span>
           {count > 0 ? <span className="side-count-pill">{count}</span> : null}
@@ -42,7 +42,7 @@ export function WaysTypeRows({ projectId, selected, active, counts, onSelect }: 
       {groups.pinned.map((t) => row(t, true))}
       {groups.used.map((t) => row(t, false))}
       {groups.more.length ? (
-        <button type="button" data-testid="smart-cardtype-more" className="basic-project-tab-btn" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen}>
+        <button type="button" data-testid="smart-cardtype-more" className="side-row" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen}>
           <span className="side-item-icon" aria-hidden>{moreOpen ? '▾' : '▸'}</span>
           <span className="side-item-label-muted">More ({groups.more.length})</span>
         </button>

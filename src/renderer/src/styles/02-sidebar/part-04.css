@@ -263,32 +263,3 @@
   gap: 2px;
   padding: 2px 0 4px 18px;
 }
-
-.basic-project-tab-btn {
-  display: flex;
-  align-items: center;
-  min-height: 34px;
-  gap: 8px;
-  padding: 5px 10px;
-  border-radius: var(--radius-md);
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 0.82rem;
-  text-align: left;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  min-width: 0;
-}
-
-.basic-project-tab-btn:hover {
-  background: var(--hover);
-  color: var(--text);
-}
-
-.basic-project-tab-btn.is-active {
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--accent);
-}

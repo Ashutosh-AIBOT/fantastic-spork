@@ -82,7 +82,7 @@ export const StartPage: React.FC<StartPageProps> = ({ onNavigate }) => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="cosmic-omnibox-input u-accent u-sh-0 u-bd-0 u-clear"
-          style={{ fontSize: '14px', outline: 'none' }}
+          style={{ fontSize: '14px' }}
           autoFocus
         />
         {query && (

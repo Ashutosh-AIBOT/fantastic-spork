@@ -196,7 +196,7 @@ export function AgentPromptHubModalAddPlatformPanel1({ c }: { c: AgentPromptHubM
                         ? 'E.g. Flag any unanswered question older than 2 hours. Do not mark items without verified commits...'
                         : 'E.g. Always thank the client, clarify milestone criteria before approving deliverables...'
                     }
-                    className="u-bg u-bd u-text" style={{ width: '100%', borderRadius: 8, padding: '10px 12px', fontSize: 12.5, fontFamily: 'inherit', resize: 'vertical', outline: 'none' }}
+                    className="u-bg u-bd u-text" style={{ width: '100%', borderRadius: 8, padding: '10px 12px', fontSize: 12.5, fontFamily: 'inherit', resize: 'vertical' }}
                   />
                 </div>
     

@@ -60,6 +60,8 @@ describe('T-03 characterization: Dropdown family & selectors', () => {
     const btnA = screen.getByTestId('dd-a')
     const btnB = screen.getByTestId('dd-b')
     expect(btnA.getAttribute('aria-expanded')).toBe('false')
+    expect(btnA.getAttribute('data-tooltip')).toBe('First')
+    expect(btnB.getAttribute('data-tooltip')).toBe('Second')
 
     fireEvent.click(btnA)
     expect(btnA.getAttribute('aria-expanded')).toBe('true')

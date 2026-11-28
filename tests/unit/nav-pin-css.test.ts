@@ -23,4 +23,8 @@ describe('the three sizes of the top bar dropdowns', () => {
   it('in full size the tabs give way first but keep room for a couple of tabs', () => {
     expect(css).toMatch(/cosmic-tabs-scroll-area\s*\{\s*flex-shrink:\s*6;\s*min-width:\s*200px/)
   })
+  it('compact breadcrumb buttons stay 28px circles with visible tooltip overflow (no 280px pill expansion)', () => {
+    expect(css).toMatch(/\.is-compact \.cosmic-navbar-selector-btn\s*\{[^}]*width:\s*28px;[^}]*height:\s*28px;[^}]*overflow:\s*visible/)
+    expect(css).not.toMatch(/\.is-compact[\s\S]*max-width:\s*280px/)
+  })
 })

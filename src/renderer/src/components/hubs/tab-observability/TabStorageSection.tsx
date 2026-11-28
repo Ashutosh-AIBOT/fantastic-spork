@@ -204,7 +204,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="storage-search-input"
-            className="u-s2 u-bd u-text" style={{ borderRadius: 6, padding: '5px 12px', fontSize: 12, width: 200, outline: 'none' }}
+            className="u-s2 u-bd u-text" style={{ borderRadius: 6, padding: '5px 12px', fontSize: 12, width: 200 }}
           />
 
           <button

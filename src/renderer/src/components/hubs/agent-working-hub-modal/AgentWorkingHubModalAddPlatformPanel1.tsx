@@ -74,7 +74,7 @@ export function AgentWorkingHubModalAddPlatformPanel1({ c }: { c: AgentWorkingHu
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search triggers or replies..."
-                className="u-bg u-bd u-text" style={{ width: '100%', borderRadius: 8, padding: '7px 10px', fontSize: 12, outline: 'none' }}
+                className="u-bg u-bd u-text" style={{ width: '100%', borderRadius: 8, padding: '7px 10px', fontSize: 12 }}
               />
     
               <div

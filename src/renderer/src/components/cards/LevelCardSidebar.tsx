@@ -105,7 +105,7 @@ export function LevelCardSidebar({
                     type="button"
                     data-testid={item.testId}
                     aria-current={item.active ? 'page' : undefined}
-                    className={`basic-project-tab-btn side-row${item.active ? ' is-active' : ''}`}
+                    className={`side-row${item.active ? ' is-active' : ''}`}
                     onClick={item.onClick}
                   >
                     <span className="side-item-icon" aria-hidden>{item.icon}</span>

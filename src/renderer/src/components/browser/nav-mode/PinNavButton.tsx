@@ -13,7 +13,7 @@ export function PinNavButton(): React.JSX.Element {
   const info = INFO[size]
   const label = `Dropdowns: ${info.now}. Click: ${info.next}`
   return (
-    <button type="button" className="navbar-pin-btn" data-mode={size} aria-label={label} title={label} data-testid="navbar-pin" onClick={cycle}>
+    <button type="button" className="navbar-pin-btn" data-mode={size} aria-label={label} data-tooltip={label} data-testid="navbar-pin" onClick={cycle}>
       <span aria-hidden>{info.icon}</span>
     </button>
   )

@@ -48,7 +48,7 @@ export function ToolboxDropdown({ cardKey, onOpen, active }: { cardKey: string; 
             )
           })}
           {onOpen ? PAGES.map((p) => (
-            <button key={p.tab} type="button" data-testid={`toolbox-page-${p.tab}`} className={`basic-project-tab-btn${active === p.tab ? ' is-active' : ''}`} onClick={() => onOpen(p.tab)}><span aria-hidden>{p.icon}</span><span className="side-item-label-muted">{p.title}</span></button>
+            <button key={p.tab} type="button" data-testid={`toolbox-page-${p.tab}`} aria-current={active === p.tab ? 'page' : undefined} className={`side-row${active === p.tab ? ' is-active' : ''}`} onClick={() => onOpen(p.tab)}><span aria-hidden>{p.icon}</span><span className="side-item-label-muted">{p.title}</span></button>
           )) : null}
           <div className="toolbox-actions">
             <button type="button" data-testid="toolbox-refresh" disabled={busy} onClick={refresh} className="toolbox-refresh-btn">{busy ? 'Updating…' : view.apis + view.mcps === 0 ? 'Download the lists' : 'Update the lists'}</button>

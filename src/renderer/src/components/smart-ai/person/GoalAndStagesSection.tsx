@@ -12,6 +12,10 @@ export function GoalAndStagesSection({
   stages,
   onSetStages
 }: GoalAndStagesSectionProps): React.JSX.Element {
+  const currentStage =
+    stages.find((st) => /current|in progress|active/i.test(st.s))?.n ??
+    stages.find((st) => !/done|complete/i.test(st.s))?.n ??
+    1
   return (
     <section
       className="card"
@@ -45,20 +49,23 @@ export function GoalAndStagesSection({
           gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))'
         }}
       >
-        {stages.map((s) => (
+        {stages.map((s) => {
+          const isCurrent = s.n === currentStage
+          return (
           <li
             key={s.n}
             className="option-card"
-            aria-selected={s.n === 1}
+            aria-selected={isCurrent}
             style={{ fontSize: 13 }}
           >
-            <b className={s.n === 1 ? 'u-accent' : 'u-text'}>Stage {s.n}</b>
+            <b className={isCurrent ? 'u-accent' : 'u-text'}>Stage {s.n}</b>
             <div className="u-muted" style={{ fontSize: 12, marginTop: 2 }}>{s.t || 'Target not set yet'}</div>
-            <div className={s.n === 1 ? 'u-warn' : 'u-accent'} style={{ fontWeight: 600, fontSize: 11, marginTop: 4 }}>
+            <div className={isCurrent ? 'u-warn' : 'u-accent'} style={{ fontWeight: 600, fontSize: 11, marginTop: 4 }}>
               {s.s}
             </div>
           </li>
-        ))}
+          )
+        })}
       </ol>
       <div>
         <button
