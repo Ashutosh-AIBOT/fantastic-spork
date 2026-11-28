@@ -46,7 +46,7 @@ export function ThreatCategoriesGrid({
         </ul>
         <div data-testid="category-findings-table">
           {catFindings.length === 0 ? <p style={{ color: muted }}>No findings in this category.</p> : catFindings.map((f) => (
-            <div key={f.id} style={{ padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+            <div key={f.id} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
               <strong>[{f.level}]</strong> {f.summary} {f.path ? <code style={{ color: muted }}>{f.path}</code> : null}
             </div>
           ))}
