@@ -11,6 +11,8 @@ import { appSchedules, appSystemJobs } from '../schedules'
 import { appKeys } from '../keys'
 import { app } from 'electron'
 import { appToolbox } from '../toolbox'
+import { appResearch } from '../research'
+import { appAiPool } from '../ai-pool'
 import { appKnowledge, tools as kTools, type Scope as KScope, type ToolName as KTool } from '../knowledge'
 
 /** Plan v4 §J: the knowledge store for MCP agents (looked up per call: it starts with the scrapers). */
@@ -27,7 +29,7 @@ function knowledgeDeps(): NonNullable<CardControlDeps['knowledge']> {
     },
     tool: async (node, name, args) => { const t = kTools[name as KTool] as ((db: unknown, s: KScope, a: unknown) => unknown) | undefined; if (!t) throw new Error('Unknown knowledge tool.'); return t(k().store.db, await k().scopeOf(node), args) },
     feedback: (id, by, signal) => k().store.feedback(id, by, signal),
-    ask: (node, q) => k().ask(node, q)
+    ask: (node, q, opts) => k().ask(node, q, opts)
   }
 }
 import type { CardControlDeps } from './deps'
@@ -85,6 +87,7 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       }
     },
     knowledge: knowledgeDeps(),
+    get research(): CardControlDeps['research'] { const r = appResearch(); return r ? { start: (q, m, b, c) => r.start(q, m, b, c), get: (id) => r.jobs.get(id), cancel: (id) => r.cancel(id), aiMode: () => appAiPool()?.mode() ?? 'cloud' } : undefined },
     get toolbox() { return appToolbox(app.getPath('userData')) },
     cards: {
       pathOf: (id) => cardActivity()?.pathOf(id) ?? null,

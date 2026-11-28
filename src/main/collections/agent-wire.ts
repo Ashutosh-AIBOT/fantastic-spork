@@ -55,8 +55,8 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     evidence: evidenceOf
   })
   // Plan v4 scope: a level reads only the websites of the cards under it (a card its own; The Void / the planet everything).
-  if (deps.userData) createKnowledge(deps.userData).setAsk(async (node, question) => {
-    const r = await hub.ask({ scope: node.scope === 'void' ? 'planet' : node.scope, id: node.scope === 'void' ? 'earth' : node.id, message: question } as AgentAskRequest)
+  if (deps.userData) createKnowledge(deps.userData).setAsk(async (node, question, opts) => {
+    const r = await hub.ask({ scope: node.scope === 'void' ? 'planet' : node.scope, id: node.scope === 'void' ? 'earth' : node.id, message: question, mode: opts?.mode, budgetSec: opts?.budgetSec } as AgentAskRequest)
     if (!r.ok) throw new Error(r.error)
     return { answer: r.value.answer, ai: r.value.ai, traceId: r.value.traceId, asked: (r.value.steps ?? []).map((s) => ({ scope: s.scope, name: s.name, ok: s.ok })) }
   })

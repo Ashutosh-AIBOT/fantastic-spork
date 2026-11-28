@@ -1,5 +1,7 @@
 import { knowledgeNodeOf, type KnowledgeNode, type SummaryKind, type SummaryPeriod } from '../../../shared/knowledge'
+import { modeAllowed, type AnswerMode } from '../../../shared/answer-modes'
 import type { CardControlDeps } from '../deps'
+import { _jobOwners } from './research'
 import type { CardTool, ToolContext } from '../types'
 
 /**
@@ -57,13 +59,16 @@ export function knowledgeTools(d: CardControlDeps): CardTool[] {
     {
       name: 'ask_xomni', title: 'Ask Xomni of this card', tier: 'read', cardPack: true,
       description: 'Ask the Xomni of this card a question: it asks the agents below it, adds the dated facts from everything under it and answers back up, with sources and the trace of who was asked. Same answer the person gets in the card.',
-      input: { type: 'object', properties: { question: { type: 'string' } }, required: ['question'] },
+      input: { type: 'object', properties: { question: { type: 'string' }, mode: { type: 'string', enum: ['fast', 'toolkit', 'deep', 'timeline'], description: 'fast (default), toolkit, deep or timeline: see list_answer_modes.' }, budget_seconds: { type: 'integer', minimum: 10, maximum: 1800 }, async: { type: 'boolean', description: 'deep/timeline only: return a job_id at once; read it with research_result.' } }, required: ['question'] },
       run: async (a, ctx) => {
         const k = need(d)
         if (!k.ask) throw new Error('Xomni is not ready yet.')
         const q = String(a.question ?? '').trim().slice(0, 2000)
         if (!q) throw new Error('Ask something first.')
-        return { note: DATA_NOTE, answer: await k.ask(nodeOfSession(ctx), q) }
+        const mode = ['fast', 'toolkit', 'deep', 'timeline'].includes(String(a.mode)) ? (String(a.mode) as AnswerMode) : 'fast'; const budgetSec = Number(a.budget_seconds) || undefined
+        if (mode !== 'fast' && d.research) { const ok = modeAllowed(mode, d.research.aiMode()); if (!ok.ok) return { error: ok.reason } }
+        if (a.async === true && (mode === 'deep' || mode === 'timeline') && d.research) { const j = d.research.start(q, mode, budgetSec ?? 180, ctx.card ? { scope: ctx.card.level === 'L11' ? 'profile' : 'card', id: ctx.card.id } : { scope: 'planet', id: 'earth' }); _jobOwners.set(j.id, ctx.card?.id ?? `person:${ctx.personId}`); return { job_id: j.id } }
+        return { note: DATA_NOTE, answer: await k.ask(nodeOfSession(ctx), q, { mode, budgetSec }) }
       }
     },
     {

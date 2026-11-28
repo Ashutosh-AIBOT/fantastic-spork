@@ -1,4 +1,6 @@
 import type { KeyView } from '../../shared/card-keys'
+import type { AiMode, AnswerMode } from '../../shared/answer-modes'
+import type { ResearchJob } from '../../shared/research'
 import type { KnowledgeNode, SummaryKind, SummaryPeriod } from '../../shared/knowledge'
 import type { Cadence, SystemJob, UserSchedule } from '../../shared/schedules'
 import type { CardLevelId } from '../../shared/card-levels'
@@ -40,8 +42,10 @@ export interface CardControlDeps {
     summary: (node: KnowledgeNode, kind: SummaryKind, period: SummaryPeriod) => Promise<unknown>
     tool: (node: KnowledgeNode, name: string, args: Record<string, unknown>) => Promise<unknown>
     feedback: (itemId: number, by: string, signal: 'useful' | 'noise') => void
-    ask?: (node: KnowledgeNode, question: string) => Promise<unknown>
+    ask?: (node: KnowledgeNode, question: string, opts?: { mode?: AnswerMode; budgetSec?: number }) => Promise<unknown>
   }
+  /** The research engine, for agents that start a Deep or Timeline job and read it later. */
+  research?: { start: (q: string, mode: AnswerMode, budgetSec: number, ctx: { scope: string; id: string }) => ResearchJob; get: (id: string) => ResearchJob | null; cancel: (id: string) => boolean; aiMode: () => AiMode }
   /** Agent Toolbox: the free-API and MCP-server finders (local indexes) and their switches. */
   toolbox?: import('../toolbox').Toolbox
   /** P15 card pack: where a card sits (its saved path) and its schedules; optional so older fakes keep working. */

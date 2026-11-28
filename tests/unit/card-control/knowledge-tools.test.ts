@@ -51,7 +51,7 @@ describe('plan v4 §J: MCP agents get Xomni\'s knowledge powers, scoped to their
     const { call, k } = control()
     const r = await call('ask_xomni', { question: 'what changed today?' }, PROFILE_HOME)
     expect(JSON.stringify(r)).toMatch(/answer to what changed today\?/)
-    expect(k.ask).toHaveBeenCalledWith({ scope: 'profile', id: 'p1', name: 'Profile Home' }, 'what changed today?')
+    expect(k.ask).toHaveBeenCalledWith({ scope: 'profile', id: 'p1', name: 'Profile Home' }, 'what changed today?', { mode: 'fast', budgetSec: undefined })
   })
 
   it('feedback only on items inside the card', async () => {

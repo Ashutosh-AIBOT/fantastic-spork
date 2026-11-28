@@ -22,6 +22,8 @@ export { wireKnowledge } from './wire'
 /** Minimal key-value view of the scrapers' database (their `history/`, `items/`, `runs/` documents). */
 export interface KvLike { read(k: string): string | null | Promise<string | null>; list(prefix: string): string[] | Promise<string[]> }
 
+/** How a question should be answered (mode and time budget); default is Fast. */
+export interface AskOpts { mode?: import('../../shared/answer-modes').AnswerMode; budgetSec?: number }
 export interface Knowledge {
   store: KnowledgeStore
   summaries: Summaries
@@ -34,14 +36,14 @@ export interface Knowledge {
   chat(): Chat | null
   goals(): Promise<string>
   /** Xomni of a level (the agent hub): asks down, answers up. Set by the agents wiring. */
-  setAsk(ask: (node: KnowledgeNode, question: string) => Promise<unknown>): void
+  setAsk(ask: (node: KnowledgeNode, question: string, opts?: AskOpts) => Promise<unknown>): void
   /** Meaning-based search (K-5): where embeddings come from (looked up per use, so the AI mode is respected). */
   setEmbedder(e: () => KnowledgeEmbedder | null): void
   /** Embeds up to `batch` items that need a vector; returns how many. Background priority. */
   indexVectors(batch?: number): Promise<number>
   /** Scoped hybrid search: keywords + (when embeddings are available) meaning, fused. Falls back to keywords alone. */
   hybrid(node: KnowledgeNode, text: string, o?: Parameters<typeof search>[3]): Promise<Hit[]>
-  ask(node: KnowledgeNode, question: string): Promise<unknown>
+  ask(node: KnowledgeNode, question: string, opts?: AskOpts): Promise<unknown>
   /** Dual-write from the scrapers: a read's items and its run record. */
   onRead(siteId: string, items: readonly InItem[]): void
   onRun(siteId: string, run: InRun): void
@@ -70,7 +72,7 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
   let resolver: (node: KnowledgeNode) => Promise<Scope> = async (n) => (n.scope === 'void' || n.scope === 'planet' ? null : [])
   let chat: Chat | null = null
   let goals: () => Promise<string> = async () => ''
-  let asker: ((node: KnowledgeNode, question: string) => Promise<unknown>) | null = null
+  let asker: ((node: KnowledgeNode, question: string, opts?: AskOpts) => Promise<unknown>) | null = null
   let embedder: () => KnowledgeEmbedder | null = () => null
   const qcache = new Map<string, { q: Int8Array; at: number }>() // one question asked at many levels is embedded once a minute
   const hybrid = async (node: KnowledgeNode, text: string, o: Parameters<typeof search>[3] = {}): Promise<Hit[]> => {
@@ -105,7 +107,7 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
       saveVectors(store.db, e.model, todo.map((t, i) => ({ id: t.id, v: t.v, vec: vecs[i]! })), now())
       return todo.length
     },
-    ask: async (node, question) => { if (!asker) throw new Error('Xomni is not ready yet.'); return asker(node, question) },
+    ask: async (node, question, opts) => { if (!asker) throw new Error('Xomni is not ready yet.'); return asker(node, question, opts) },
     goals: () => goals(),
     setGoals: (g) => { goals = g; void g().then((t) => { store.watchWords = new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3)) }).catch(() => undefined) },
     // A read is copied in slices of 10 items with a pause between them, so the app never stalls on a big read.

@@ -5,7 +5,7 @@ import { IpcChannels } from '../../shared/ipc-contract'
 import type { AgentScope, ModeRunner } from '../../shared/contracts/collections'
 import { handleInvoke } from '../ipc/handle'
 import { appToolbox } from '../toolbox'
-import { createResearch } from './engine'
+import { createResearch, setAppResearch } from './engine'
 import { createModeRunner, loopDepsFor, type ModePorts } from './modes'
 import type { Msg } from './loop'
 import type { PageDeps } from './read-page'
@@ -30,7 +30,7 @@ export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: 
     chat: async (m, signal) => { const t = await Promise.race([o.chat(m, 900), new Promise<never>((_r, rej) => signal.addEventListener('abort', () => rej(new Error('aborted')), { once: true }))]); if (!t) throw new Error('No model answered.'); return t },
     evidence: o.evidence, toolbox: () => appToolbox(app.getPath('userData')), page: pageDeps, save: o.save
   }
-  const engine = createResearch(o.db, (ctx) => loopDepsFor(ports, ctx)); engine.jobs.markInterrupted()
+  const engine = createResearch(o.db, (ctx) => loopDepsFor(ports, ctx)); engine.jobs.markInterrupted(); setAppResearch(engine)
   engine.events.on((e) => { for (const w of BrowserWindow.getAllWindows()) { if (!w.isDestroyed()) w.webContents.send(IpcChannels.CollectionsResearchProgress, e) } })
   handleInvoke(IpcChannels.CollectionsResearchCancel, (jobId: unknown) => ({ ok: true as const, value: engine.cancel(String(jobId)) }))
   return createModeRunner(ports, engine)

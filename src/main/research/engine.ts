@@ -39,3 +39,8 @@ export function createResearch(db: DatabaseSync, loopFor: (ctx: ResearchCtx) => 
     wait(id: string): Promise<ResearchJob> { const j = jobs.get(id); if (j && !['queued', 'running'].includes(j.state)) return Promise.resolve(j); return new Promise((res) => done.set(id, [...(done.get(id) ?? []), res])) }
   }
 }
+
+let current: ReturnType<typeof createResearch> | null = null
+/** The app's research engine (set once when the agents are wired), for the MCP tools. */
+export const setAppResearch = (r: ReturnType<typeof createResearch>): void => { current = r }
+export const appResearch = (): ReturnType<typeof createResearch> | null => current
