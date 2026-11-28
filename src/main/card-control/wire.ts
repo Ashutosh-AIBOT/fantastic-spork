@@ -9,6 +9,8 @@ import { buildCardControl } from './build'
 import type { ToolContext } from './types'
 import { appSchedules, appSystemJobs } from '../schedules'
 import { appKeys } from '../keys'
+import { app } from 'electron'
+import { appToolbox } from '../toolbox'
 import { appKnowledge, tools as kTools, type Scope as KScope, type ToolName as KTool } from '../knowledge'
 
 /** Plan v4 §J: the knowledge store for MCP agents (looked up per call: it starts with the scrapers). */
@@ -83,6 +85,7 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       }
     },
     knowledge: knowledgeDeps(),
+    get toolbox() { return appToolbox(app.getPath('userData')) },
     cards: {
       pathOf: (id) => cardActivity()?.pathOf(id) ?? null,
       schedules: (q) => schedules().list(q),

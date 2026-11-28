@@ -42,6 +42,8 @@ export interface CardControlDeps {
     feedback: (itemId: number, by: string, signal: 'useful' | 'noise') => void
     ask?: (node: KnowledgeNode, question: string) => Promise<unknown>
   }
+  /** Agent Toolbox: the free-API and MCP-server finders (local indexes) and their switches. */
+  toolbox?: import('../toolbox').Toolbox
   /** P15 card pack: where a card sits (its saved path) and its schedules; optional so older fakes keep working. */
   cards?: {
     pathOf: (cardId: string) => Array<{ level: CardLevelId; id: string; name?: string }> | null
