@@ -35,4 +35,16 @@ describe('a card\'s reading schedule', () => {
     await a.apply(ids, false, null); expect(a.schedule(ids).on).toBe(0)
     await expect(a.apply(['Bad Id!'], true, null)).rejects.toThrow('not a list of websites')
   })
+
+  it('defaults weeklyDay to 0, persists valid updates, and rejects invalid weekdays', async () => {
+    const io = mem()
+    const a = await createGlobalScope(io)
+    expect(a.weeklyDay()).toBe(0)
+    await a.setWeeklyDay(3)
+    expect(a.weeklyDay()).toBe(3)
+    const b = await createGlobalScope(io)
+    expect(b.weeklyDay()).toBe(3)
+    await expect(b.setWeeklyDay(9)).rejects.toThrow()
+    await expect(b.setWeeklyDay('x')).rejects.toThrow()
+  })
 })
