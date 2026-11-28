@@ -1,6 +1,8 @@
 import type { SuiteGroup } from '../../collections'
 import type { PowerState } from '../../powers'
 import type { TraceEvent, TraceOutcome } from '../../trace'
+import type { AnswerMode, ToolHint } from '../../answer-modes'
+import type { TimelineEntry } from '../../research'
 
 export type CollectionsResult<T> = { ok: true; value: T } | { ok: false; error: string }
 
@@ -105,10 +107,10 @@ export interface ScrapingAskRequest { projectId: string; message: string }
 
 /** The levels of agents: a card's agent, a profile's agent (all its cards), a workspace's agent (the Observer: all its profiles) and the planet's agent (all the workspaces). */
 export type AgentScope = 'card' | 'profile' | 'workspace' | 'planet'
-export interface AgentAskRequest { scope: AgentScope; id: string; message: string }
+export interface AgentAskRequest { scope: AgentScope; id: string; message: string; /** How to answer (default `fast`). */ mode?: AnswerMode; /** Seconds a Deep or Timeline answer may research. */ budgetSec?: number; /** A tool the person asked for with /api, /mcp or /connect. */ toolHint?: ToolHint }
 /** One agent that was asked: the question it got, what it knew itself, what it answered and the agents it asked in turn. */
 export interface AgentStep { scope: AgentScope; id: string; name: string; /** The short code of the agent: X0 for the planet, O11, O12 ... for the Observers, P21, P22 ... for profiles, C31, C32 ... for cards. */ code?: string; answer: string; ok: boolean; ms: number; /** The question it was given. */ asked?: string; /** How well its knowledge matched the question when it was chosen. */ score?: number; /** What the agent knows about itself and what is under it (the facts it answers counts and structure from). */ knows?: string; ai?: boolean; /** Set when the agent answered with a tool (a direct count, no AI): which tool and how it was called. */ tool?: { name: string; call: string }; children?: AgentStep[] }
-export interface AgentAnswer { answer: string; steps: AgentStep[]; /** True when the answer was written with the AI key; false when it is the plain joined answers. */ ai: boolean; /** The saved record of this answer (who was asked what, and what each said). */ traceId?: number; question?: string }
+export interface AgentAnswer { answer: string; /** The mode that produced it. */ mode?: AnswerMode; /** Fast only: the stored evidence was thin, so "Research deeper" is offered. */ weak?: boolean; /** A budget ended before the job finished: the answer is what was found until then. */ partial?: { reason: string; at: number }; timeline?: TimelineEntry[]; /** The research job behind it. */ research?: string; steps: AgentStep[]; /** True when the answer was written with the AI key; false when it is the plain joined answers. */ ai: boolean; /** The saved record of this answer (who was asked what, and what each said). */ traceId?: number; question?: string }
 export interface AgentTraceRow { n: number; at: number; scope: AgentScope; id: string; question: string; answer: string }
 export interface AgentCardInfo { id: string; name: string; code?: string; /** The part of the name after the profile ("News", "Numbers and official data"). */ section: string; /** How many websites the card follows. */ sites: number; /** Names of the websites the card follows (the first 40). */ websites: string[]; profile: string; /** Which key the card's agent uses: its own (card), the global one, or none. */ key: 'tab' | 'card' | 'global' | 'none' }
 export interface AgentInfo { scope: AgentScope; id: string; name: string; code?: string; workspace: string; /** The workspaces under the planet agent. */ workspaces?: Array<{ id: string; name: string; code?: string; profiles: number; cards: number }>; /** Counts day by day. */ history?: Array<Record<string, number | string>>; /** What the profile is about, in a sentence or two. */ about: string; profiles: Array<{ id: string; name: string; code?: string; cards: number }>; cards: AgentCardInfo[] }
