@@ -32,6 +32,16 @@ describe('P17 Today strip', () => {
     await screen.findByText(/1 error\(s\) today/)
     expect((await screen.findByTestId('today-morning')).textContent).toContain('All good')
   })
+  it('nothing to report → no strip at all (no "no schedules / nothing waiting / no errors" chips)', async () => {
+    api().collections.cardControlApprovals = vi.fn(async () => ({ ok: true, value: { pending: [], history: [] } }))
+    api().collections.schedulesList = vi.fn(async () => ({ ok: true, value: [] }))
+    api().collections.activityRead = vi.fn(async () => ({ ok: true, value: [] }))
+    api().collections.laptopMorningReport = vi.fn(async () => ({ ok: true, value: {} }))
+    render(<CardTodayStrip />)
+    await new Promise((r) => setTimeout(r, 50))
+    expect(screen.queryByTestId('card-today-strip')).toBeNull()
+    expect(document.body.textContent).not.toMatch(/no schedules|nothing waiting|no errors today/)
+  })
   it('hidden on every other page of the card', () => {
     useSpecialCardUi.setState({ activeKind: 'cosmos', activeTab: 'card-logs' })
     render(<CardTodayStrip />)
