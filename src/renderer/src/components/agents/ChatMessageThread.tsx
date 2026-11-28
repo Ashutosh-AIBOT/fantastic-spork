@@ -19,7 +19,8 @@ export function ChatMessageThread({
   theme,
   scope,
   endRef,
-  onActive
+  onActive,
+  onResearchDeeper
 }: {
   messages: ChatMsg[]
   busy: boolean
@@ -27,6 +28,8 @@ export function ChatMessageThread({
   scope: AgentScope
   endRef: RefObject<HTMLDivElement | null>
   onActive?: (a: AgentAnswer | null) => void
+  /** Shown under a weak Fast answer; switches the answer mode to Deep. */
+  onResearchDeeper?: () => void
 }): React.JSX.Element {
   return (
     <div data-testid="chat-thread" className="pa-thread">
@@ -61,6 +64,7 @@ export function ChatMessageThread({
                 <button type="button" className="pa-info-btn" onClick={() => void navigator.clipboard?.writeText(m.text)}>
                   Copy
                 </button>
+                {m.answer?.weak && m.answer.mode === 'fast' && onResearchDeeper ? <button type="button" className="pa-info-btn" data-testid="research-deeper" onClick={onResearchDeeper}>Research deeper</button> : null}
                 {m.ai === false && scope !== 'card' ? (
                   <span className="pa-note">Joined from the agents' replies (no AI key worked)</span>
                 ) : null}

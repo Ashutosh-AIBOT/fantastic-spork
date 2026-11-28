@@ -8,6 +8,9 @@ import { AiModeBar } from '../ai-settings'
 import { ScopeChatComposer } from './ScopeChatComposer'
 import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
 import { engineTurns, engineUnavailable, readEngine, saveEngine } from './engine-chat'
+import { ModeBar } from './ModeBar'
+import { useAiMode, useAnswerMode } from './use-answer-mode'
+import { parseSlash } from '../../../../shared/answer-modes'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 
 const NONE: ChatMsg[] = []
@@ -45,6 +48,8 @@ export function ScopeAgentChat({
   const seeded = (): ChatMsg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
   const [messages, setMessages] = useState<ChatMsg[]>(kept.get(key) ?? seeded())
   const [text, setText] = useState('')
+  const [chosen, setChosen] = useAnswerMode(scope, id)
+  const aiMode = useAiMode(messages.length)
   const [busy, setBusy] = useState(false)
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
@@ -88,10 +93,17 @@ export function ScopeAgentChat({
   })
 
   const send = async (q: string): Promise<void> => {
-    const message = q.trim()
+    let message = q.trim()
     if (!message || busy) return
     setText('')
     setSlashQuery(null)
+    // /fast /toolkit /deep /timeline /budget /api /mcp <question>: a bare one only sets the chip; with a question it sets the chip and asks.
+    const sl = parseSlash(message); const asMode = sl.mode ?? chosen.mode
+    if ((sl.mode || sl.budgetSec) && !(sl.toolHint && !sl.rest)) {
+      setChosen({ mode: asMode, budgetSec: sl.budgetSec ?? (sl.mode ? null : chosen.budgetSec) })
+      if (!sl.rest) return
+      message = sl.rest
+    }
 
     // Check for local slash command execution
     const local = executeLocalSlashCommand(message, {
@@ -120,7 +132,7 @@ export function ScopeAgentChat({
         const r = await window.api.collections.agentBridgeAskEngine({ engine, message, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } })
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
       } else {
-        const r = await window.api.collections.agentAsk({ scope, id, message })
+        const r = await window.api.collections.agentAsk({ scope, id, message, mode: asMode, ...(sl.budgetSec ?? chosen.budgetSec ? { budgetSec: sl.budgetSec ?? chosen.budgetSec ?? undefined } : {}), ...(sl.toolHint ? { toolHint: sl.toolHint } : {}) })
         if (r.ok) {
           const v: AgentAnswer = r.value
           onResult?.(v.steps)
@@ -226,6 +238,7 @@ export function ScopeAgentChat({
           </p>
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
           {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
+          {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
           <ScopeChatComposer
             boxRef={box}
             text={text}
@@ -257,10 +270,12 @@ export function ScopeAgentChat({
             scope={scope}
             endRef={end}
             onActive={onActive}
+            onResearchDeeper={aiMode === 'local' ? undefined : () => setChosen({ mode: 'deep', budgetSec: null })}
           />
           <div className="pa-dock">
             <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
             {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
+            {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
             <ScopeChatComposer
               boxRef={box}
               text={text}

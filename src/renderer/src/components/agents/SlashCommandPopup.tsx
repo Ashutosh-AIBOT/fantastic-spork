@@ -20,7 +20,7 @@ export function SlashCommandPopup({
 
   useEffect(() => {
     const activeEl = listRef.current?.children[selectedIndex] as HTMLElement | undefined
-    activeEl?.scrollIntoView({ block: 'nearest' })
+    activeEl?.scrollIntoView?.({ block: 'nearest' })
   }, [selectedIndex])
 
   if (commands.length === 0) return null

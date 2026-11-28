@@ -1,12 +1,7 @@
 import type { EngineType } from './engine-themes'
+import { MODE_COMMANDS, type SlashCommand } from '../../lib/composer-commands'
 
-export interface SlashCommand {
-  name: string
-  syntax: string
-  description: string
-  icon: string
-  category: 'Life Goal' | 'Stage 1' | 'MCP' | 'System' | 'Agents' | 'Session'
-}
+export type { SlashCommand }
 
 export interface SlashContext {
   personId?: string
@@ -18,6 +13,7 @@ export interface SlashContext {
 }
 
 export const SLASH_COMMANDS: readonly SlashCommand[] = [
+  ...MODE_COMMANDS,
   {
     name: 'goal',
     syntax: '/goal',
@@ -31,13 +27,6 @@ export const SLASH_COMMANDS: readonly SlashCommand[] = [
     description: 'Check Stage 1 Family Safety Runway ($5,000/mo target & buffer)',
     icon: '🛡️',
     category: 'Stage 1'
-  },
-  {
-    name: 'mcp',
-    syntax: '/mcp',
-    description: 'Inspect Card MCP server tools and copy Stdio connect command',
-    icon: '⚡',
-    category: 'MCP'
   },
   {
     name: 'status',
@@ -103,6 +92,7 @@ export function executeLocalSlashCommand(
   const parts = trimmed.slice(1).split(/\s+/)
   const cmd = parts[0]?.toLowerCase()
   const arg = parts[1]?.toLowerCase()
+  if (cmd === 'mcp' && parts.length > 1) return { handled: false } // `/mcp <question>` is the Toolkit shortcut; plain `/mcp` shows the server info
 
   if (cmd === 'clear') {
     context.clearMessages?.()

@@ -1,3 +1,4 @@
+import { modeAllowed, type AiMode } from '../../shared/answer-modes'
 import type { AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentStep, AgentTraceRow, CollectionsResult } from '../../shared/contracts/collections'
 import { logAgentChatActivity } from '../card-activity'
 import { census, type CensusWorkspace } from './agent-census'
@@ -25,8 +26,13 @@ export interface HubDeps {
   keyLevel?: (projectId: string) => Promise<'tab' | 'card' | 'global' | 'none'>
   /** Plan v4 §H fast path: dated, cited facts from the knowledge store under this level (its whole subtree), or ''. */
   evidence?: (scope: AgentScope, id: string, question: string) => Promise<string>
+  /** The AI mode of the app (cloud / hybrid / local); Deep and Timeline need the cloud model. */
+  aiMode?: () => AiMode
   now?: () => number
 }
+/** Fewer stored facts than this under a level and a Fast answer is called weak ("Research deeper" is offered). */
+export const WEAK_EVIDENCE = 2
+const evidenceCount = (t: string): number => (t.match(/^\[K\d+\]/gm) ?? []).length
 const FANOUT: Record<AgentScope, [number, number]> = { card: [0, 0], profile: [6, 8], workspace: [5, 5], planet: [3, 3] } // [normal, when asked about failures]
 /** At most this many card agents are asked for one question, however many agents are above them (each may use the AI). */
 const CARD_BUDGET = 20
@@ -124,7 +130,7 @@ export function createAgentHub(deps: HubDeps) {
     const steps = await limited(chosen, scope === 'planet' ? 2 : PARALLEL, async (k) => ({ ...(await run(k.scope, k.id, q, x, budget)), score: score.get(`${k.scope}|${k.id}`) ?? 0 }))
     const stored = deps.evidence ? await deps.evidence(scope, id, q).catch(() => '') : ''
     const c = await compose(name, scope, q, own, steps, steps.length ? steps.map((s) => s.id) : (x.byProfile.get(id) ?? []).slice(0, 2).map((cd) => cd.id), stored)
-    return { scope, id, name, code: codeOf(scope, id), asked: q, knows: own, answer: c.text, ok: steps.length === 0 || steps.some((s) => s.ok), ms: now() - t0, ai: c.ai, children: steps }
+    return { scope, id, name, code: codeOf(scope, id), asked: q, knows: own, answer: c.text, ok: steps.length === 0 || steps.some((s) => s.ok), ms: now() - t0, ai: c.ai, children: steps, weak: evidenceCount(stored) < WEAK_EVIDENCE }
   }
   async function compose(who: string, scope: AgentScope, q: string, own: string, steps: AgentStep[], keyOf: string[], facts = ''): Promise<{ text: string; ai: boolean }> {
     const replies = steps.map((s) => `▸ ${s.name}\n${s.ok ? s.answer : `(no answer: ${s.answer})`}`).join('\n\n')
@@ -142,11 +148,13 @@ export function createAgentHub(deps: HubDeps) {
     async ask(req: AgentAskRequest): Promise<CollectionsResult<AgentAnswer>> {
       try {
         const question = String(req?.message ?? '').trim(); if (!question) return fail('Ask something first.')
+        const mode = req.mode ?? 'fast'; const allowed = modeAllowed(mode, deps.aiMode?.() ?? 'cloud'); if (!allowed.ok) return fail(allowed.reason ?? 'This mode is not available.') // refused before any model call
+        // Counts and the laptop's health are answered by their own tools first, in every mode (see run()); only the other modes add steps after that.
         const x = await context(); const id = req.scope === 'planet' ? 'earth' : req.id
         if (req.scope === 'card' && !x.cards.some((c) => c.id === id)) return fail('This card no longer exists.')
         const step = await run(req.scope, id, question, x)
         if (req.scope === 'card' && !step.ok) return fail(step.answer)
-        const value: AgentAnswer = { answer: step.answer, steps: [step], ai: Boolean(step.ai), question }
+        const value: AgentAnswer = { answer: step.answer, steps: [step], ai: Boolean(step.ai), question, mode, weak: step.tool ? false : Boolean(step.weak) }
         value.traceId = mem.saveTrace(req.scope, id, question, step.answer, value); mem.prune()
         const scopeLevel = req.scope === 'planet' ? 'L6' : req.scope === 'workspace' ? 'L9' : req.scope === 'profile' ? 'L10' : 'L12'
         const parentCardId = req.scope === 'card' ? id : `${req.scope}:${id}`

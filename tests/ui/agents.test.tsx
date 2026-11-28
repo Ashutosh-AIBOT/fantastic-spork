@@ -22,7 +22,7 @@ describe('agents', () => {
     render(<ScopeAgentChat scope="profile" id="p1" title="Agent of Crime" suggestions={['What is new today?']} />)
     fireEvent.click(screen.getByText('What is new today?'))
     await waitFor(() => expect(screen.getByTestId('msg-agent').textContent).toContain('Two murders were reported.'))
-    expect(agentAsk).toHaveBeenCalledWith({ scope: 'profile', id: 'p1', message: 'What is new today?' }); fireEvent.click(screen.getByTestId('show-information')); expect(useAgentPages.getState().trace?.steps[0]!.children).toHaveLength(1) // the answer can be opened to see who was asked
+    expect(agentAsk).toHaveBeenCalledWith({ scope: 'profile', id: 'p1', message: 'What is new today?', mode: 'fast' }); fireEvent.click(screen.getByTestId('show-information')); expect(useAgentPages.getState().trace?.steps[0]!.children).toHaveLength(1) // the answer can be opened to see who was asked
   })
   it('an agent that cannot answer says so in the chat', async () => {
     agentAsk.mockResolvedValue({ ok: false, error: 'No key' }); render(<ScopeAgentChat scope="workspace" id="w" title="Observer" />)

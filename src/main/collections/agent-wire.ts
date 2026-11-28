@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { AgentMemory } from './agent-memory'
 import { createAgentHub, type HubChat } from './agent-hub'
 import { appKnowledge, createKnowledge } from '../knowledge'
+import { appAiPool } from '../ai-pool'
 import type { CollectionsIpcDeps } from './ipc'
 import { laptopAnswer, XOMNI_MISSION } from '../laptop'
 import { loadBoard } from '../../All-Scrapping/shared-leader-readers'
@@ -38,7 +39,7 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     return { ok: true, value: 'Ask me about this laptop (CPU, memory, disk, temperature, services) or about the agents on it.' }
   }
   const memory = new AgentMemory(join(deps.userData ?? '.', 'agents', 'agents.sqlite'))
-  const hub = createAgentHub({ memory,
+  const hub = createAgentHub({ memory, aiMode: () => appAiPool()?.mode() ?? 'cloud',
     cards: async () => (await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; name: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)).map((p) => ({ id: p.id, name: p.name, profileId: p.profileId, companyId: p.companyId })),
     profileNames: () => names('profiles'), workspaceNames: () => names('workspaces'),
     askCard: (projectId, message) => smartCard(projectId, message, () => askCard({ projectId, message })), chat, sites: extra.sites, websites: extra.websites ? (id) => extra.websites!(id).map(nameOf) : undefined, about: profileAbout, keyLevel: deps.aiKeyLevel,
