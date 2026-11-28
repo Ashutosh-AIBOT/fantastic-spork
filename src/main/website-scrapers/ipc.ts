@@ -1,7 +1,7 @@
 import { createKnowledge, type InRun, type Knowledge } from '../knowledge'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
-  PARALLEL_SITES, RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
+  PARALLEL_SITES, RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createHealthLog, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
   type PoliteHttp, type Rung, type ScraperService, type SiteSummaryRecord
 } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { CUSTOM_SITES as jobSites } from '../../All-Scrapping/jobs-scrapper/job-engine'
@@ -53,7 +53,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   }
   void probePageFromEnv(userData)
   const contact = createContact(io)
-  const states = createStateStore(io); const stats = createStatsStore(io); const rawHistory = createHistoryStore(io)
+  const states = createStateStore(io); const stats = createStatsStore(io); const rawHistory = createHistoryStore(io); const healthLog = createHealthLog(io)
   // Plan v4 dual-write: every read and run also goes to the knowledge store (history kept beyond 120 days, gates, stories); the scrapers never wait for it.
   const knowledge = createKnowledge(userData)
   const history: typeof rawHistory = { ...rawHistory, add: async (site, items) => { await rawHistory.add(site, items); knowledge.onRead(site, items) } }
@@ -73,7 +73,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     let fetcher: PoliteHttp | null = null
     const lazyHttp: PoliteHttp = { get: (url, o) => { if (!fetcher) { const limiter = new RateLimiter(2000, PARALLEL_SITES); const mine = contact.value() || undefined; const robots = createRobots(createRawFetcher({ limiter, contact: mine })); fetcher = routeHttp(createFetcher({ limiter, robots, contact: mine }), createBrowserHttp(() => partitionForTab(userData, 'naukri', 'persist:scraper-naukri')), ['naukri.com']) } return fetcher.get(url, o) } }
     service = createScraperService({
-      http: lazyHttp, store: withRunCopy(createLatestStore(io), knowledge), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, history, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
+      http: lazyHttp, store: withRunCopy(createLatestStore(io), knowledge), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, history, healthLog, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
       load: async (id) => { const loader = loaderOf(id); if (!loader) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id), hintOf(id)); const mod = await loader(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
       settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) },
       perMinute: 30,

@@ -5,6 +5,7 @@ import type { StateStore } from '../state/site-state'
 import { createArchive } from './archive'
 import { DEFAULT_SCHEDULE, createLearned } from './learned'
 import type { HistoryStore } from '../store/history'
+import type { HealthLogStore } from '../store/health-log'
 import type { StatsStore } from './stats'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
@@ -41,7 +42,7 @@ export interface ServiceDeps {
   /** The numbers of each site for the dashboards, updated after every run. */
   stats?: StatsStore
   /** Everything every read found, kept by day (what the dashboard shows for a chosen day). */
-  history?: HistoryStore
+  history?: HistoryStore; healthLog?: HealthLogStore
   /** Small saved settings (which sites are switched off). */
   load(siteId: string): Promise<SiteScraper>
   settings: { read(): Promise<string | null>; write(text: string): Promise<void> }
@@ -72,7 +73,7 @@ export function createScraperService(deps: ServiceDeps) {
       const scraper = await deps.load(siteId)
       const site = { ...s, schedule: plan(s.id), latestN: deps.latestOf?.(s.id) ?? (poolIds.has(s.id) ? 50 : 100), killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
-      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats, history: deps.history, state: deps.state }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
+      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats, history: deps.history, state: deps.state, healthLog: deps.healthLog }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
       await learned.after(siteId, run)
     } catch (e) {
       await deps.store.addRun(siteId, { at: now(), outcome: 'error', rung: null, items: 0, newItems: 0, durationMs: 0, reason: e instanceof Error ? e.message : String(e) })
