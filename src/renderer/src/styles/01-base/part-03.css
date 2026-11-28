@@ -124,53 +124,6 @@ button:disabled {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 18%, transparent);
 }
 
-/* Buttons: base + variants */
-.btn {
-  font: 600 13px/1 inherit;
-  padding: 10px 16px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background .15s, border-color .15s, transform .05s;
-}
-
-.btn:active {
-  transform: translateY(1px);
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-label);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--accent);
-}
-
-.btn-secondary:hover {
-  background: var(--hover);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  border-color: var(--border);
-  padding: 7px 12px;
-  font-weight: 500;
-}
-
-.btn-ghost:hover {
-  background: var(--hover);
-  color: var(--text);
-}
-
 /* Segmented control (view mode) */
 .segmented {
   display: inline-flex;

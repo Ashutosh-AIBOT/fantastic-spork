@@ -4,7 +4,7 @@
  *
  * Automated verification script enforcing the Dual-Repo Stabilization & Boundary Policy:
  * 1. Confirms all modular platform suites (Slack, Teams, WhatsApp) exist and are registered.
- * 2. Confirms universal PlatformThinBar and PlatformControlModal exist.
+ * 2. Confirms universal OmniboxBarCosmicBookmarksBar3 and PlatformControlModal exist.
  * 3. Confirms zero blacklisted bloat files exist in the repository root.
  * 4. Confirms zero prohibited AgentWork control leaks in clean platform components.
  */
@@ -45,14 +45,14 @@ if (!existsSync(registryPath) || !existsSync(contractPath)) {
   console.log('[PASS] PlatformBackendRegistry and contracts verified.');
 }
 
-// 3. Verify Universal Thin Bar & Control Modals
-const thinBarPath = join(root, 'src/renderer/src/platforms/components/PlatformThinBar.tsx');
+// 3. Verify Universal Topbar Bookmarks Row & Control Modals
+const thinBarPath = join(root, 'src/renderer/src/components/browser/omnibox-bar/OmniboxBarCosmicBookmarksBar3.tsx');
 const controlModalPath = join(root, 'src/renderer/src/platforms/components/PlatformControlModal.tsx');
 if (!existsSync(thinBarPath) || !existsSync(controlModalPath)) {
-  console.error('[FAIL] Missing universal PlatformThinBar or PlatformControlModal');
+  console.error('[FAIL] Missing OmniboxBarCosmicBookmarksBar3 or PlatformControlModal');
   errors++;
 } else {
-  console.log('[PASS] Universal PlatformThinBar and PlatformControlModal verified.');
+  console.log('[PASS] Universal OmniboxBarCosmicBookmarksBar3 and PlatformControlModal verified.');
 }
 
 // 4. Verify Blacklisted Bloat Files are not present in clean build

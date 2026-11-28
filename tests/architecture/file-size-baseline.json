@@ -69,7 +69,6 @@
   "src/renderer/src/components/hubs/tab-observability/TabSecurityRadarSection.tsx": 574,
   "src/renderer/src/components/hubs/tab-observability/TabStorageSection.tsx": 374,
   "src/renderer/src/components/hubs/TabObservabilityHubModal.tsx": 399,
-  "src/renderer/src/components/layout/DualSidebarLayout.tsx": 508,
   "src/renderer/src/demo/fixtures.ts": 356,
   "src/renderer/src/hooks/useProfiles.ts": 476,
   "src/renderer/src/layout/ModalOrchestrator.tsx": 501,

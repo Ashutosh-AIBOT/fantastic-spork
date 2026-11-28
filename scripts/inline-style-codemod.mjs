@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const ROOT = path.resolve(process.cwd(), 'src/renderer/src')
-const SKIP_FILES = new Set(['AppIcon.tsx', 'XomniLogo.tsx', 'ShellIcons.tsx', 'xomni-image.ts', 'void-image.ts', 'profile-avatar.ts'])
+const SKIP_FILES = new Set(['AppIcon.tsx', 'XomniLogo.tsx', 'ShellIcons.tsx', 'xomni-image.ts', 'void-image.ts'])
 
 const COLOR_MAP = [
   ['#ffffff', 'var(--text)'],

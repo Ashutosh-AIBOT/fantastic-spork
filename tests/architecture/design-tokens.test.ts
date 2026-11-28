@@ -17,9 +17,6 @@ const TSX_ICON_ALLOWLIST = new Set([
   'src/renderer/src/components/XomniLogo.tsx',
   'src/renderer/src/components/common/ShellIcons.tsx'
 ])
-const TS_COLOR_ALLOWLIST = new Set([
-  'src/renderer/src/lib/profile-avatar.ts'
-])
 const BANNED_INLINE_COLOR_PROPS = new Set([
   'color', 'background', 'backgroundColor', 'border', 'borderColor',
   'borderTop', 'borderBottom', 'borderLeft', 'borderRight',
@@ -79,9 +76,7 @@ describe('design token guardrails (T-30)', () => {
     const tsxFiles = walk(RENDERER_SRC, (n) => n.endsWith('.tsx')).filter(
       (abs) => !TSX_ICON_ALLOWLIST.has(posixRel(abs))
     )
-    const tsFiles = walk(RENDERER_SRC, (n) => n.endsWith('.ts')).filter(
-      (abs) => !TS_COLOR_ALLOWLIST.has(posixRel(abs))
-    )
+    const tsFiles = walk(RENDERER_SRC, (n) => n.endsWith('.ts'))
     const violations: string[] = []
     for (const abs of [...tsxFiles, ...tsFiles]) {
       if (RAW_COLOR_RE.test(readText(abs))) violations.push(posixRel(abs))

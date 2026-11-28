@@ -105,57 +105,22 @@
   padding: 20px;
 }
 
-.cosmic-modal-card {
-  width: 100%;
-  max-width: 420px;
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 24px;
-  box-shadow: var(--shadow-lg);
-}
-
-.cosmic-input {
-  width: 100%;
-  height: 38px;
-  background: var(--field);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0 12px;
-  color: var(--text);
-  font-size: 13px;
-  outline: none;
-  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
-  box-sizing: border-box;
-}
-.cosmic-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-soft);
-}
-
-/* --- 8. Core Utility Shim (Enabling Flex, Grid, Spacing & Sizing in Vanilla CSS) --- */
+/* --- 8. Core Utility Shim (Active utilities referenced by renderer JSX) --- */
 .flex { display: flex; }
 .flex-1 { flex: 1 1 0%; }
 .flex-col { flex-direction: column; }
-.flex-row { flex-direction: row; }
 .items-center { align-items: center; }
 .items-start { align-items: flex-start; }
 .items-end { align-items: flex-end; }
 .justify-center { justify-content: center; }
 .justify-between { justify-content: space-between; }
-.justify-end { justify-content: flex-end; }
-.justify-start { justify-content: flex-start; }
 .gap-1 { gap: 4px; }
 .gap-1\.5 { gap: 6px; }
 .gap-2 { gap: 8px; }
-.gap-2\.5 { gap: 10px; }
 .gap-3 { gap: 12px; }
 .gap-4 { gap: 16px; }
-.gap-6 { gap: 24px; }
 .w-full { width: 100%; }
 .h-full { height: 100%; }
-.w-screen { width: 100vw; }
-.h-screen { height: 100vh; }
 .shrink-0 { flex-shrink: 0; }
 .relative { position: relative; }
 .absolute { position: absolute; }
@@ -166,19 +131,11 @@
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .select-none { user-select: none; }
 
-.w-3 { width: 12px; } .h-3 { height: 12px; }
-.w-3\.5 { width: 14px; } .h-3\.5 { height: 14px; }
-.w-4 { width: 16px; } .h-4 { height: 16px; }
+.h-3\.5 { height: 14px; }
 .w-5 { width: 20px; } .h-5 { height: 20px; }
 .w-6 { width: 24px; } .h-6 { height: 24px; }
-.w-7 { width: 28px; } .h-7 { height: 28px; }
 .w-8 { width: 32px; } .h-8 { height: 32px; }
-.w-9 { width: 36px; } .h-9 { height: 36px; }
 .w-12 { width: 48px; } .h-12 { height: 48px; }
-.w-14 { width: 56px; }
-.w-16 { width: 64px; } .h-16 { height: 64px; }
-.w-60 { width: 240px; }
-.w-72 { width: 288px; }
 
 .p-1 { padding: 4px; }
 .p-2 { padding: 8px; }
@@ -192,11 +149,9 @@
 .py-1 { padding-top: 4px; padding-bottom: 4px; }
 .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
 .py-2 { padding-top: 8px; padding-bottom: 8px; }
-.py-3 { padding-top: 12px; padding-bottom: 12px; }
 .py-4 { padding-top: 16px; padding-bottom: 16px; }
 
 .rounded { border-radius: 4px; }
-.rounded-md { border-radius: 6px; }
 .rounded-lg { border-radius: 8px; }
 .rounded-xl { border-radius: 12px; }
 .rounded-2xl { border-radius: 16px; }
@@ -206,12 +161,10 @@
 .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
 .border-t { border-top-width: 1px; border-top-style: solid; }
 .border-r { border-right-width: 1px; border-right-style: solid; }
-.border-l { border-left-width: 1px; border-left-style: solid; }
 
 .text-xs { font-size: 12px; line-height: 16px; }
 .text-sm { font-size: 14px; line-height: 20px; }
 .text-base { font-size: 16px; line-height: 24px; }
-.text-lg { font-size: 18px; line-height: 28px; }
 .font-medium { font-weight: 500; }
 .font-semibold { font-weight: 600; }
 .font-bold { font-weight: 700; }

@@ -7,47 +7,6 @@
   border-radius: 999px;
 }
 
-/* Empty state */
-.empty-state {
-  max-width: 560px;
-  margin: 56px auto;
-  padding: 40px 32px;
-  text-align: center;
-  background: var(--surface-1);
-  border: 1.5px dashed var(--border);
-  border-radius: 14px;
-}
-
-.empty-state .icon {
-  width: 44px;
-  height: 44px;
-  margin: 0 auto 14px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--hover);
-  color: var(--info);
-  font-size: 22px;
-}
-
-.empty-state h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-}
-
-.empty-state p {
-  margin: 0 0 20px;
-  color: var(--text-muted);
-}
-
-.empty-state strong {
-  color: var(--text);
-}
-
-.empty-state .btn {
-  margin-top: 8px;
-}
-
 .btn-apply {
   margin-top: 8px;
   border-radius: 8px;
@@ -55,16 +14,6 @@
   font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.02em;
-}
-
-.btn.ghost {
-  background: transparent;
-  color: var(--text-muted);
-}
-
-.btn.compact {
-  padding: 4px 10px;
-  font-size: 0.85rem;
 }
 
 .nav-tree {
