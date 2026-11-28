@@ -48,7 +48,6 @@ export function CardTypePage({
 
   if (!meta) return <p style={{ color: muted }}>Unknown card type.</p>
 
-  const accent = meta.accent
   const [icon, ...rest] = meta.label.split(' ')
   const cleanTitle = rest.join(' ') || meta.label
   const totalSources = cards.reduce((sum, c) => sum + (c.sources?.length ?? 0), 0)
@@ -59,8 +58,8 @@ export function CardTypePage({
       <header
         style={{
           ...card,
-          background: `linear-gradient(135deg, rgba(${accent}, 0.16), rgba(15, 23, 42, 0.9))`,
-          border: `1px solid rgba(${accent}, 0.35)`,
+          background: 'color-mix(in srgb, var(--accent) 10%, var(--surface-1))',
+          border: `1px solid color-mix(in srgb, var(--accent) 35%, transparent)`,
           display: 'grid',
           gap: 16
         }}
@@ -76,9 +75,9 @@ export function CardTypePage({
                 display: 'grid',
                 placeItems: 'center',
                 fontSize: 26,
-                background: `rgba(${accent}, 0.18)`,
-                border: `1px solid rgba(${accent}, 0.4)`,
-                boxShadow: `0 0 22px rgba(${accent}, 0.25)`
+                background: `color-mix(in srgb, var(--accent) 18%, transparent)`,
+                border: `1px solid color-mix(in srgb, var(--accent) 40%, transparent)`,
+                boxShadow: 'var(--shadow-sm)'
               }}
             >
               {icon}
@@ -94,15 +93,15 @@ export function CardTypePage({
                     fontWeight: 700,
                     padding: '3px 10px',
                     borderRadius: 99,
-                    background: meta.ready ? `rgba(${accent}, 0.2)` : 'rgba(255,255,255,0.06)',
-                    color: meta.ready ? `rgb(${accent})` : '#94a3b8',
-                    border: meta.ready ? `1px solid rgba(${accent}, 0.4)` : '1px solid rgba(255,255,255,0.1)'
+                    background: meta.ready ? `color-mix(in srgb, var(--accent) 20%, transparent)` : 'var(--hover)',
+                    color: meta.ready ? 'var(--accent-label)' : 'var(--text-muted)',
+                    border: meta.ready ? `1px solid color-mix(in srgb, var(--accent) 40%, transparent)` : '1px solid var(--border)'
                   }}
                 >
                   {meta.ready ? 'Ready' : 'Coming soon'}
                 </span>
               </div>
-              <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5, lineHeight: 1.5 }}>{meta.description}</p>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13.5, lineHeight: 1.5 }}>{meta.description}</p>
             </div>
           </div>
 
@@ -113,9 +112,9 @@ export function CardTypePage({
             style={{
               padding: '10px 18px',
               borderRadius: 10,
-              border: `1px solid rgba(${accent}, 0.6)`,
-              background: `rgba(${accent}, 0.26)`,
-              color: '#f8fafc',
+              border: `1px solid color-mix(in srgb, var(--accent) 60%, transparent)`,
+              background: `color-mix(in srgb, var(--accent) 26%, transparent)`,
+              color: 'var(--text)',
               fontSize: 13,
               fontWeight: 700,
               cursor: 'pointer'
@@ -136,12 +135,12 @@ export function CardTypePage({
               style={{
                 padding: '10px 14px',
                 borderRadius: 10,
-                background: 'rgba(10, 14, 26, 0.55)',
-                border: '1px solid rgba(255,255,255,0.07)'
+                background: 'var(--surface-2)',
+                border: '1px solid var(--border)'
               }}
             >
-              <div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '.06em' }}>{stat.label}</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: '#f8fafc', marginTop: 2 }}>{stat.value}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{stat.label}</div>
+              <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text)', marginTop: 2 }}>{stat.value}</div>
             </div>
           ))}
         </div>
@@ -162,9 +161,9 @@ export function CardTypePage({
                 style={{
                   padding: '7px 12px',
                   borderRadius: 8,
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  background: 'rgba(15, 23, 42, 0.8)',
-                  color: '#f8fafc',
+                  border: '1px solid var(--border)',
+                  background: 'var(--surface-2)',
+                  color: 'var(--text)',
                   fontSize: 12.5,
                   minWidth: 200
                 }}
@@ -177,9 +176,9 @@ export function CardTypePage({
                   style={{
                     padding: '6px 10px',
                     borderRadius: 8,
-                    border: statusFilter === f ? `1px solid rgba(${accent}, 0.55)` : '1px solid rgba(255,255,255,0.08)',
-                    background: statusFilter === f ? `rgba(${accent}, 0.2)` : 'rgba(255,255,255,0.03)',
-                    color: statusFilter === f ? '#f8fafc' : '#94a3b8',
+                    border: statusFilter === f ? `1px solid color-mix(in srgb, var(--accent) 55%, transparent)` : '1px solid var(--border)',
+                    background: statusFilter === f ? `color-mix(in srgb, var(--accent) 20%, transparent)` : 'var(--surface-1)',
+                    color: statusFilter === f ? 'var(--text)' : 'var(--text-muted)',
                     fontSize: 12,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -202,7 +201,7 @@ export function CardTypePage({
                 index={idx}
                 icon={icon}
                 cleanTitle={cleanTitle}
-                accent={accent}
+                accent={meta.accent}
                 profileName={profileMap.get(p.profileId) ?? p.profileId}
               />
             ))}
@@ -212,7 +211,7 @@ export function CardTypePage({
             style={{
               padding: '28px 20px',
               borderRadius: 12,
-              border: '1px dashed rgba(255,255,255,0.14)',
+              border: '1px dashed var(--border-strong)',
               textAlign: 'center',
               color: muted,
               display: 'grid',
@@ -220,7 +219,7 @@ export function CardTypePage({
               justifyItems: 'center'
             }}
           >
-            <div style={{ fontSize: 14, color: '#cbd5e1', fontWeight: 600 }}>
+            <div style={{ fontSize: 14, color: 'var(--text-secondary)', fontWeight: 600 }}>
               {cards.length === 0 ? `No ${cleanTitle} cards created yet.` : 'No cards match your filter.'}
             </div>
             <div style={{ fontSize: 12.5 }}>

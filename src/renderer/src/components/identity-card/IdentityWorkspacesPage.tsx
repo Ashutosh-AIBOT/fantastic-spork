@@ -30,8 +30,8 @@ export function IdentityWorkspacesPage({
           const pCount = profiles.filter((p) => p.companyId === ws.id).length
           const cCount = cards.filter((c) => c.companyId === ws.id).length
           return (
-            <div key={ws.id} style={{ ...card, background: 'rgba(15,23,42,0.78)', border: '1px solid rgba(59,130,246,0.3)', gap: 10 }}>
-              <strong style={{ fontSize: 16, color: '#f8fafc' }}>🗂️ {ws.name}</strong>
+            <div key={ws.id} style={{ ...card, background: 'var(--surface-2)', border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)', gap: 10 }}>
+              <strong style={{ fontSize: 16, color: 'var(--text)' }}>🗂️ {ws.name}</strong>
               <div style={{ fontSize: 12.5, color: muted }}>👤 {pCount} profiles · 📁 {cCount} cards</div>
               <button
                 type="button"
@@ -40,7 +40,7 @@ export function IdentityWorkspacesPage({
                   void switchTo({ mode: 'company' })
                   openWorkspaceCard('overview')
                 }}
-                style={{ justifySelf: 'start', padding: '7px 14px', borderRadius: 8, border: '1px solid rgba(59,130,246,0.45)', background: 'rgba(59,130,246,0.18)', color: '#f8fafc', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
+                style={{ justifySelf: 'start', padding: '7px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--info) 45%, transparent)', background: 'color-mix(in srgb, var(--info) 18%, transparent)', color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
               >
                 Open Workspace Card →
               </button>

@@ -38,9 +38,9 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
           style={{
             padding: '8px 16px',
             borderRadius: 10,
-            border: '1px solid rgba(139, 92, 246, 0.5)',
-            background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(59, 130, 246, 0.22))',
-            color: '#f8fafc',
+            border: '1px solid color-mix(in srgb, var(--accent) 50%, transparent)',
+            background: 'var(--accent)',
+            color: 'var(--text)',
             fontSize: 13,
             fontWeight: 700,
             cursor: 'pointer'
@@ -54,7 +54,6 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
           {matchingCards.map((p) => {
             const meta = typeMeta.get(p.cardType ?? 'freelance')
-            const accent = meta?.accent ?? '139, 92, 246'
             return (
               <div
                 key={p.id}
@@ -62,8 +61,8 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
                 style={{
                   padding: '14px 16px',
                   borderRadius: 12,
-                  background: 'rgba(15, 23, 42, 0.65)',
-                  border: `1px solid rgba(${accent}, 0.35)`,
+                  background: 'var(--surface-2)',
+                  border: `1px solid color-mix(in srgb, var(--accent) 35%, transparent)`,
                   display: 'grid',
                   gap: 10
                 }}
@@ -75,20 +74,20 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
                       fontWeight: 700,
                       padding: '3px 8px',
                       borderRadius: 99,
-                      background: `rgba(${accent}, 0.16)`,
-                      color: `rgb(${accent})`,
-                      border: `1px solid rgba(${accent}, 0.3)`
+                      background: `color-mix(in srgb, var(--accent) 16%, transparent)`,
+                      color: 'var(--accent-label)',
+                      border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`
                     }}
                   >
                     {meta?.label ?? '📁 Project Card'}
                   </span>
                   {p.workflowStatus ? (
-                    <span style={{ fontSize: 11, color: '#94a3b8', textTransform: 'capitalize' }}>
+                    <span style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'capitalize' }}>
                       {p.workflowStatus}
                     </span>
                   ) : null}
                 </div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: '#f8fafc' }}>{p.name}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{p.name}</div>
                 <button
                   type="button"
                   onClick={() => selectProjectFromNavbar(p.id, p.profileId)}
@@ -96,9 +95,9 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
                     justifySelf: 'start',
                     padding: '6px 12px',
                     borderRadius: 8,
-                    border: '1px solid rgba(255,255,255,0.14)',
-                    background: 'rgba(255,255,255,0.06)',
-                    color: '#e2e8f0',
+                    border: '1px solid var(--border-strong)',
+                    background: 'var(--hover)',
+                    color: 'var(--text)',
                     fontSize: 12,
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -115,7 +114,7 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
           style={{
             padding: '16px 18px',
             borderRadius: 12,
-            border: '1px dashed rgba(255,255,255,0.14)',
+            border: '1px dashed var(--border-strong)',
             color: muted,
             fontSize: 13,
             display: 'grid',
@@ -132,9 +131,9 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
                     fontSize: 11,
                     padding: '2px 8px',
                     borderRadius: 99,
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: '#94a3b8'
+                    background: 'var(--surface-1)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--text-muted)'
                   }}
                 >
                   {t.label}{t.ready ? '' : ' (Soon)'}

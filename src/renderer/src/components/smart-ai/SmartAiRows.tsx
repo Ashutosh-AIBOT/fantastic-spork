@@ -22,10 +22,10 @@ const groupBtnStyle: React.CSSProperties = {
   alignItems: 'center',
   justifyContent: 'space-between',
   width: '100%',
-  background: 'rgba(255,255,255,0.03)',
-  border: '1px solid rgba(255,255,255,0.06)',
+  background: 'var(--surface-1)',
+  border: '1px solid var(--border)',
   borderRadius: 6,
-  color: '#94a3b8',
+  color: 'var(--text-muted)',
   letterSpacing: '.12em',
   textTransform: 'uppercase',
   padding: '5px 8px',
@@ -72,7 +72,7 @@ export function SmartAiRows({
   return (
     <div data-testid="smart-ai-rows" style={{ display: 'grid', gap: 4 }}>
       <input aria-label="Search this card" data-testid="smart-ai-search" placeholder="Search this card…" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setQuery('') }}
-        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)', color: '#e2e8f0' }} />
+        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface-1)', color: 'var(--text)' }} />
       {query.trim() ? <SmartRowsSearch query={query} hits={[
         ...SMART_ROWS.map((r) => ({ id: r.id, icon: r.icon, title: r.title, where: r.group, pick: () => { void window.api?.profiles?.setEmbedVisible?.(r.kind === 'tab'); onSelect(projectId, keyOf(r)) } })),
         ...(isProfileHomeId(projectId) ? computerHits(projectId, onSelect) : []),
@@ -112,9 +112,9 @@ export function SmartAiRows({
                       onClick={() => useCreateCardUi.getState().open('freelance')}
                       style={{
                         marginTop: 4,
-                        color: '#a78bfa',
-                        border: '1px dashed rgba(139, 92, 246, 0.35)',
-                        background: 'rgba(139, 92, 246, 0.06)'
+                        color: 'var(--accent-label)',
+                        border: '1px dashed color-mix(in srgb, var(--accent) 35%, transparent)',
+                        background: 'color-mix(in srgb, var(--accent) 6%, transparent)'
                       }}
                     >
                       <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>➕</span>
@@ -134,7 +134,7 @@ export function SmartAiRows({
                       <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>🗂️</span>
                       <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>All Profile Cards</span>
                       {hubCards.length > 0 ? (
-                        <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: 'rgba(139, 92, 246, 0.2)', color: '#c4b5fd' }}>
+                        <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: 'color-mix(in srgb, var(--accent) 20%, transparent)', color: 'var(--accent-label)' }}>
                           {hubCards.length}
                         </span>
                       ) : null}
@@ -182,7 +182,7 @@ export function SmartAiRows({
                       >
                         <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{r.icon}</span>
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>
-                        {badgeOf(r.id) > 0 ? <span data-testid={`smart-row-${r.id}-badge`} style={{ fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'rgba(239,68,68,.22)', color: '#fca5a5' }}>{badgeOf(r.id)}</span> : null}
+                        {badgeOf(r.id) > 0 ? <span data-testid={`smart-row-${r.id}-badge`} style={{ fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'color-mix(in srgb, var(--danger) 22%, transparent)', color: 'var(--danger)' }}>{badgeOf(r.id)}</span> : null}
                       </button>
                     )
                   })

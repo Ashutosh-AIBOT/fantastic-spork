@@ -11,10 +11,10 @@ import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
 import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 
-const muted = '#94a3b8'
+const muted = 'var(--text-muted)'
 const card: React.CSSProperties = {
-  background: 'rgba(15, 23, 42, 0.72)',
-  border: '1px solid rgba(255, 255, 255, 0.08)',
+  background: 'var(--surface-2)',
+  border: '1px solid var(--border)',
   borderRadius: 14,
   padding: 18,
   display: 'grid',
@@ -61,23 +61,23 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
   return (
     <section className="ws-content is-bare" data-testid="profile-card-page" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-        <header style={{ ...card, background: `linear-gradient(135deg, rgba(${meta.accent}, 0.16), rgba(15,23,42,0.9))`, border: `1px solid rgba(${meta.accent}, 0.38)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+        <header style={{ ...card, background: 'color-mix(in srgb, var(--accent) 10%, var(--surface-1))', border: `1px solid color-mix(in srgb, var(--accent) 38%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div>
             <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>
               {meta.icon} L10 · Profile Card: {name}
             </h1>
-            <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
+            <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
               Inherits {meta.name} ({meta.title}) · {profileCards.length} L12 Project Card(s) & 1 L11 Profile Home.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" onClick={() => { closeSpecial(); void openProfileHomeForProfile(profile) }} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid rgba(34,197,94,0.5)', background: 'rgba(34,197,94,0.2)', color: '#f8fafc', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => { closeSpecial(); void openProfileHomeForProfile(profile) }} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid color-mix(in srgb, var(--success) 50%, transparent)', background: 'color-mix(in srgb, var(--success) 20%, transparent)', color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
               🏠 Open L11 Profile Home
             </button>
-            <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 14px', borderRadius: 10, border: `1px solid rgba(${meta.accent}, 0.5)`, background: `rgba(${meta.accent}, 0.22)`, color: '#f8fafc', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 14px', borderRadius: 10, border: `1px solid color-mix(in srgb, var(--accent) 50%, transparent)`, background: `color-mix(in srgb, var(--accent) 22%, transparent)`, color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
               🤖 Open Profile Xomni
             </button>
-            <button type="button" onClick={() => closeSpecial()} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(15,23,42,0.65)', color: '#cbd5e1', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => closeSpecial()} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid var(--border-strong)', background: 'var(--surface-2)', color: 'var(--text-secondary)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
               ↩️ Exit
             </button>
           </div>
@@ -86,7 +86,7 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
         {activeTab === 'about' ? (
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>📖 About {name}</h3>
-            <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13.5 }}>
               {meta.description} Every L10 Profile houses an L11 Profile Home and L12 Project Cards.
             </p>
           </section>
@@ -94,12 +94,12 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>📊 {name} Dashboard</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
-              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fafc' }}>{profileCards.length}</div>
+              <div style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+                <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text)' }}>{profileCards.length}</div>
                 <div style={{ fontSize: 12, color: muted }}>L12 Project Cards</div>
               </div>
-              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fafc' }}>{profile?.companyId || 'Workspace'}</div>
+              <div style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+                <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text)' }}>{profile?.companyId || 'Workspace'}</div>
                 <div style={{ fontSize: 12, color: muted }}>L9 Parent Workspace</div>
               </div>
             </div>
@@ -112,8 +112,8 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
                 {profileCards.map((p) => (
-                  <div key={p.id} style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.75)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                    <strong style={{ fontSize: 14, color: '#f8fafc' }}>📁 {cardLabel(p) || 'Project'}</strong>
+                  <div key={p.id} style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+                    <strong style={{ fontSize: 14, color: 'var(--text)' }}>📁 {cardLabel(p) || 'Project'}</strong>
                     <div style={{ fontSize: 11.5, color: muted, marginTop: 4 }}>{p.cardType || 'project'}</div>
                   </div>
                 ))}

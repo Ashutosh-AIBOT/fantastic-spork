@@ -5,7 +5,7 @@ import { card, ghost, input, muted, primary } from '../person/ui'
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const when = (iso: string | null | undefined): string => (iso ? new Date(iso).toLocaleString() : '—')
-const PILL: Record<ScheduleOutcome, [string, string]> = { ok: ['ok', '#86efac'], warn: ['needs a look', '#fcd34d'], error: ['failed', '#fca5a5'], never: ['not run yet', '#94a3b8'] }
+const PILL: Record<ScheduleOutcome, [string, string]> = { ok: ['ok', 'var(--success)'], warn: ['needs a look', 'var(--warning)'], error: ['failed', 'var(--danger)'], never: ['not run yet', 'var(--text-muted)'] }
 
 /** System jobs a card shows: laptop jobs on The Void, the person's Identity and Profile Home; all-card jobs everywhere. */
 export function systemJobsFor(ctx: Pick<CardContext, 'level'>, jobs: readonly SystemJob[]): SystemJob[] {
@@ -37,7 +37,7 @@ function AddForm({ onAdd }: { onAdd: (title: string, cadence: Cadence, note: str
       {type === 'once' ? <input aria-label="Date and time" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} style={{ ...input, width: 'auto' }} /> : <input aria-label="Time" type="time" value={time} onChange={(e) => setTime(e.target.value)} style={{ ...input, width: 'auto' }} />}
       <input aria-label="Note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ ...input, width: 200 }} />
       <button type="button" style={primary} onClick={() => void submit()}>Add</button>
-      {err ? <span role="alert" style={{ color: '#fca5a5', fontSize: 12 }}>{err}</span> : null}
+      {err ? <span role="alert" style={{ color: 'var(--danger)', fontSize: 12 }}>{err}</span> : null}
     </div>
   )
 }
@@ -78,12 +78,12 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
       </header>
       <div role="tablist" style={{ display: 'flex', gap: 6 }}>
         {(['user', 'system'] as const).map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={tab === t} data-testid={`schedules-tab-${t}`} style={{ ...ghost, borderColor: tab === t ? 'rgba(167,139,250,.8)' : undefined }} onClick={() => setTab(t)}>
+          <button key={t} type="button" role="tab" aria-selected={tab === t} data-testid={`schedules-tab-${t}`} style={{ ...ghost, borderColor: tab === t ? 'color-mix(in srgb, var(--accent) 80%, transparent)' : undefined }} onClick={() => setTab(t)}>
             {t === 'user' ? `For you (${mine.length})` : `System (${shownJobs.length})`}
           </button>
         ))}
       </div>
-      {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
+      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
       {tab === 'user' ? (
         <section style={card}>
           <AddForm onAdd={add} />
@@ -92,7 +92,7 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
           </label>
           {mine.length === 0 ? <span style={{ color: muted }}>No schedules on this card yet.</span> : null}
           {mine.map((s) => (
-            <div key={s.id} data-testid={`user-schedule-${s.id}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '8px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,.08)', opacity: s.enabled ? 1 : 0.6 }}>
+            <div key={s.id} data-testid={`user-schedule-${s.id}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', opacity: s.enabled ? 1 : 0.6 }}>
               <span><strong>{s.title}</strong> <span style={{ color: muted }}>· {cadenceText(s.cadence)}{s.cardId !== ctx.cardId ? ` · on ${s.cardPath?.at(-1)?.name ?? s.cardId}` : ''}{s.note ? ` · ${s.note}` : ''}</span></span>
               <span style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: muted }}>
                 last: {when(s.lastFiredAt)}
@@ -107,7 +107,7 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
       ) : (
         <section style={card} data-testid="system-jobs">
           {shownJobs.map((j) => (
-            <div key={j.id} data-testid={`system-job-${j.id}`} style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,.08)' }}>
+            <div key={j.id} data-testid={`system-job-${j.id}`} style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)' }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}><strong>{j.title}</strong><Outcome o={j.lastOutcome} /></span>
               <span style={{ color: muted, fontSize: 12 }}>{j.cadenceText} · next: {when(j.nextRun)} · last: {when(j.lastRun)}{j.detail ? ` · ${j.detail}` : ''}</span>
             </div>

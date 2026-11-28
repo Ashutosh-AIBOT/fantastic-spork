@@ -4,13 +4,13 @@ import { knowledgeNodeOf, SUMMARY_KINDS, type KnowledgeHit, type KnowledgeStats,
 
 const api = (): Window['api']['collections'] => window.api.collections
 const fmt = (t: number | null | undefined): string => (t ? new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—')
-const box: React.CSSProperties = { background: 'rgba(15,23,42,0.72)', border: '1px solid var(--border)', borderRadius: 12, padding: 14 }
+const box: React.CSSProperties = { background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 12, padding: 14 }
 const muted = 'var(--text-muted)'
 
 function Cites({ s }: { s: SummaryView }): React.JSX.Element | null {
   const list = (s.cites as Array<{ n?: number; title?: string; url?: string; source?: string }>).filter((c) => typeof c === 'object' && c.url)
   if (!list.length) return null
-  return <ol style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 12, color: muted }}>{list.map((c) => <li key={`${c.n}-${c.url}`} value={c.n}><a href={c.url} target="_blank" rel="noreferrer" style={{ color: '#7dd3fc' }}>{c.title}</a> · {c.source}</li>)}</ol>
+  return <ol style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 12, color: muted }}>{list.map((c) => <li key={`${c.n}-${c.url}`} value={c.n}><a href={c.url} target="_blank" rel="noreferrer" style={{ color: 'var(--info)' }}>{c.title}</a> · {c.source}</li>)}</ol>
 }
 
 /**
@@ -65,7 +65,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
         </div>
         {sum && <span data-testid="summary-meta" style={{ fontSize: 12, color: muted }}>{sum.period} {sum.start} · built {fmt(sum.builtAt)} by {sum.by === 'ai' ? 'the AI' : 'counting'}{sum.stale ? ' · newer data has arrived' : ' · up to date'}</span>}
         {sum && <Cites s={sum} />}
-        {err && <span role="alert" style={{ color: '#f85149', fontSize: 13 }}>{err}</span>}
+        {err && <span role="alert" style={{ color: 'var(--danger)', fontSize: 13 }}>{err}</span>}
       </div>
 
       {hist.length > 1 && (
@@ -86,7 +86,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
           <ul data-testid="knowledge-hits" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 }}>
             {hits.map((h) => (
               <li key={h.id} style={{ fontSize: 13 }}>
-                <a href={h.url} target="_blank" rel="noreferrer" style={{ color: '#7dd3fc', fontWeight: 600 }}>{h.title}</a>
+                <a href={h.url} target="_blank" rel="noreferrer" style={{ color: 'var(--info)', fontWeight: 600 }}>{h.title}</a>
                 <div style={{ color: muted, fontSize: 12 }}>{h.source} · {h.publishedConf === 'site' ? 'published' : 'first seen'} {fmt(h.publishedAt ?? h.firstSeenAt)} · seen {fmt(h.firstSeenAt)}{h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}{h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance {Math.round(h.importance)}{h.archived ? ' · archived (Restore in Settings → Archive)' : ''}</div>
                 {h.snippet && <div style={{ fontSize: 12.5 }}>{h.snippet.slice(0, 220)}</div>}
                 {h.why && <div style={{ color: muted, fontSize: 11 }}>why: {h.why}</div>}

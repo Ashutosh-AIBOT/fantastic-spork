@@ -56,9 +56,9 @@ export function ProfileCardsHubPage({
           style={{
             padding: '8px 14px',
             borderRadius: 8,
-            border: '1px solid rgba(139, 92, 246, 0.45)',
-            background: 'rgba(139, 92, 246, 0.14)',
-            color: '#c4b5fd',
+            border: '1px solid color-mix(in srgb, var(--accent) 45%, transparent)',
+            background: 'color-mix(in srgb, var(--accent) 14%, transparent)',
+            color: 'var(--accent-label)',
             fontWeight: 700,
             cursor: 'pointer'
           }}
@@ -75,9 +75,9 @@ export function ProfileCardsHubPage({
         style={{
           padding: '8px 12px',
           borderRadius: 8,
-          border: '1px solid rgba(255,255,255,0.12)',
-          background: 'rgba(255,255,255,0.04)',
-          color: '#f8fafc',
+          border: '1px solid var(--border)',
+          background: 'var(--surface-1)',
+          color: 'var(--text)',
           fontSize: 13
         }}
       />

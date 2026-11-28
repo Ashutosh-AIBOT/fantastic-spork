@@ -21,7 +21,7 @@ export function CountryInfoPage({ top }: { top: number }): React.JSX.Element | n
       <main className="info-scroll">
         <div style={{ width: 'min(1240px, 100%)', margin: '0 auto' }}>
           {page === 'more' ? (
-            <section data-testid="country-more" style={{ padding: '8px 0', display: 'grid', gap: 8 }}><h3 style={{ margin: 0 }}>🔜 Coming soon</h3><p style={{ margin: 0, color: '#9aa0a6' }}>This page is for what comes next about {c.name}. For now everything is in About.</p></section>
+            <section data-testid="country-more" style={{ padding: '8px 0', display: 'grid', gap: 8 }}><h3 style={{ margin: 0 }}>🔜 Coming soon</h3><p style={{ margin: 0, color: 'var(--text-muted)' }}>This page is for what comes next about {c.name}. For now everything is in About.</p></section>
           ) : data ? <CountryDashboard data={data} busy={busy} error={error} onRefresh={() => void refresh()} /> : <p role="status">{error ?? 'Loading…'}</p>}
         </div>
       </main>

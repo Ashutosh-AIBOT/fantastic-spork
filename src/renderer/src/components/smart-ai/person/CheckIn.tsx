@@ -14,7 +14,7 @@ const FIELDS: FormField[] = [
 /** The daily check-in: how today went. Every check-in is kept in the history, so a later page or an AI agent can see how things really are going. */
 export function CheckIn({ personId, entries }: { personId: string; entries: PersonEntry[] }): React.JSX.Element {
   const list = entries.filter((e) => e.kind === 'checkin')
-  const row = (e: PersonEntry, k: string, name: string): React.ReactNode => (e.data[k] !== undefined ? <div><span style={{ color: '#8b8fa8' }}>{name}: </span>{String(e.data[k])}</div> : null)
+  const row = (e: PersonEntry, k: string, name: string): React.ReactNode => (e.data[k] !== undefined ? <div><span style={{ color: 'var(--text-muted)' }}>{name}: </span>{String(e.data[k])}</div> : null)
   return (
     <>
       <section style={card}><h3 style={{ margin: 0, fontSize: 17 }}>Today</h3><AddForm fields={FIELDS} button="Save today’s check-in" testId="checkin-form" onAdd={(d) => void usePersonStore.getState().add(personId, 'checkin', d)} /></section>

@@ -148,22 +148,22 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
   return (
     <section className="ws-content is-bare" data-testid={`cosmos-card-${level}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-        <header style={{ ...card, background: `linear-gradient(135deg, rgba(${meta.accent}, 0.16), rgba(15,23,42,0.9))`, border: `1px solid rgba(${meta.accent}, 0.36)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+        <header style={{ ...card, background: 'color-mix(in srgb, var(--accent) 10%, var(--surface-1))', border: `1px solid color-mix(in srgb, var(--accent) 36%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div>
             <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>
               {meta.icon} {titlePrefix}: {currentName}
             </h1>
-            <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
+            <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
               {level === 'system' && system?.stars?.length ? `Stars: ${system.stars.join(', ')} · ` : ''}
               {level === 'galaxy' && galaxy?.type ? `${galaxy.type} · ` : ''}
               {childItems.length} items inside {currentName}.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: `1px solid rgba(${meta.accent}, 0.5)`, background: `rgba(${meta.accent}, 0.22)`, color: '#f8fafc', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: `1px solid color-mix(in srgb, var(--accent) 50%, transparent)`, background: `color-mix(in srgb, var(--accent) 22%, transparent)`, color: 'var(--text)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
               🤖 Open {level === 'void' ? 'Void AI' : `${currentName} Xomni`}
             </button>
-            <button type="button" onClick={() => { hideVoid(); closeSpecial() }} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(15,23,42,0.65)', color: '#cbd5e1', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => { hideVoid(); closeSpecial() }} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid var(--border-strong)', background: 'var(--surface-2)', color: 'var(--text-secondary)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
               ↩️ Exit
             </button>
           </div>
@@ -174,9 +174,9 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
             <h3 style={{ margin: 0, fontSize: 15 }}>Custom Fields</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
               {fieldEntries.map(([k, v]) => (
-                <div key={k} style={{ padding: 10, borderRadius: 8, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                <div key={k} style={{ padding: 10, borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
                   <div style={{ fontSize: 11, color: muted, textTransform: 'uppercase' }}>{k}</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#f8fafc' }}>{v || '—'}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{v || '—'}</div>
                 </div>
               ))}
             </div>
@@ -186,7 +186,7 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
         {activeTab === 'health' || activeTab === 'dashboard' ? (
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>💗 {level === 'void' || level === 'void_instance' ? `${currentName} Health` : `${currentName} Health`}</h3>
-            <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13.5 }}>
               {level === 'system'
                 ? `Live status for ${currentName}: ${celestialsList.length} celestial body(s) tracked.`
                 : level === 'arm'
@@ -202,8 +202,8 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
                 ...(level === 'void' || level === 'void_instance' || level === 'galaxy' ? [{ label: 'Spiral Arms', value: String(armsList.length) }] : []),
                 ...(level !== 'system' ? [{ label: 'Star Systems', value: String(systemsList.length) }] : [{ label: 'Celestial Bodies', value: String(celestialsList.length) }])
               ].map((h) => (
-                <div key={h.label} style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fafc' }}>{h.value}</div>
+                <div key={h.label} style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text)' }}>{h.value}</div>
                   <div style={{ fontSize: 12, color: muted }}>{h.label}</div>
                 </div>
               ))}
@@ -212,11 +212,11 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
         ) : (activeTab === 'details' || activeTab === 'about') && about ? (
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>{about.title}</h3>
-            {about.summary.map((line, i) => <p key={i} style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>{line}</p>)}
+            {about.summary.map((line, i) => <p key={i} style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13.5 }}>{line}</p>)}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
               {about.highlights.map((h) => (
-                <div key={h.label} style={{ padding: 12, borderRadius: 10, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{ fontSize: 18, fontWeight: 800, color: '#f8fafc' }}>{h.value}</div>
+                <div key={h.label} style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text)' }}>{h.value}</div>
                   <div style={{ fontSize: 12, color: muted }}>{h.label}</div>
                 </div>
               ))}
@@ -227,13 +227,13 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
             <h3 style={{ margin: 0, fontSize: 17 }}>Inside {currentName} ({childItems.length})</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
               {childItems.map((item) => (
-                <div key={item.id} style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.78)', border: `1px solid rgba(${meta.accent}, 0.3)`, display: 'grid', gap: 8 }}>
-                  <strong style={{ fontSize: 16, color: '#f8fafc' }}>{item.icon ?? meta.icon} {item.name}</strong>
-                  {item.kind ? <div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>L6 · {item.kind}</div> : null}
-                  {item.note ? <div style={{ fontSize: 12, color: '#cbd5e1' }}>{item.note}</div> : null}
+                <div key={item.id} style={{ padding: 14, borderRadius: 12, background: 'var(--surface-2)', border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`, display: 'grid', gap: 8 }}>
+                  <strong style={{ fontSize: 16, color: 'var(--text)' }}>{item.icon ?? meta.icon} {item.name}</strong>
+                  {item.kind ? <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>L6 · {item.kind}</div> : null}
+                  {item.note ? <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{item.note}</div> : null}
                   {item.moons?.length ? <div style={{ fontSize: 11.5, color: muted }}>Moons: {item.moons.join(', ')}</div> : null}
                   {item.life ? (
-                    <div style={{ fontSize: 11.5, color: item.life.possible ? '#86efac' : muted }}>
+                    <div style={{ fontSize: 11.5, color: item.life.possible ? 'var(--success)' : muted }}>
                       {item.life.possible ? '✓ Life supported' : item.life.reason}
                     </div>
                   ) : null}
@@ -253,7 +253,7 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
                         openCosmos(item.next, 'overview')
                       }
                     }}
-                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid rgba(${meta.accent}, 0.45)`, background: `rgba(${meta.accent}, 0.18)`, color: '#f8fafc', fontSize: 12, fontWeight: 700, cursor: item.ready === false ? 'not-allowed' : 'pointer', opacity: item.ready === false ? 0.5 : 1 }}
+                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid color-mix(in srgb, var(--accent) 45%, transparent)`, background: `color-mix(in srgb, var(--accent) 18%, transparent)`, color: 'var(--text)', fontSize: 12, fontWeight: 700, cursor: item.ready === false ? 'not-allowed' : 'pointer', opacity: item.ready === false ? 0.5 : 1 }}
                   >
                     {item.ready === false ? 'Coming soon' : `Open ${item.next === 'planet' ? 'L6 Card' : `${item.name} Card`} →`}
                   </button>

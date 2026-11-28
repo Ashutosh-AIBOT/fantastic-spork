@@ -45,7 +45,7 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
         <div style={{ width: 'min(1200px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
           <div style={card}>
             <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>🪪 About {meta.name}</h1>
-            <p style={{ margin: 0, color: '#cbd5e1', fontSize: 13.5 }}>{meta.description}</p>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13.5 }}>{meta.description}</p>
             <p style={{ margin: 0, color: muted, fontSize: 12 }}>Level: L7 · Observatory Place · Identities: {dynamicIdentities.length}</p>
           </div>
         </div>
@@ -74,19 +74,19 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
   return (
     <section className="ws-content is-bare" data-testid={`place-card-page-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-        <header style={{ ...card, background: `linear-gradient(135deg, rgba(${meta.accent}, 0.16), rgba(15,23,42,0.9))`, border: `1px solid rgba(${meta.accent}, 0.35)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+        <header style={{ ...card, background: 'color-mix(in srgb, var(--accent) 10%, var(--surface-1))', border: `1px solid color-mix(in srgb, var(--accent) 35%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div>
             <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>{meta.icon} {meta.name}</h1>
-            <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>{meta.description}</p>
+            <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>{meta.description}</p>
           </div>
-          <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: `1px solid rgba(${meta.accent}, 0.5)`, background: `rgba(${meta.accent}, 0.22)`, color: '#f8fafc', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: `1px solid color-mix(in srgb, var(--accent) 50%, transparent)`, background: `color-mix(in srgb, var(--accent) 22%, transparent)`, color: 'var(--text)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
             🤖 Open {meta.name} Xomni
           </button>
         </header>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-          <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800 }}>{dynamicIdentities.length}</div></div>
-          <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Loaded Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{userCards.length}</div></div>
+          <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800 }}>{dynamicIdentities.length}</div></div>
+          <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Loaded Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{userCards.length}</div></div>
         </div>
 
         <section style={card}>
@@ -96,8 +96,8 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
               {dynamicIdentities.map((idItem) => (
-                <div key={idItem.id} style={{ padding: 14, borderRadius: 10, background: 'rgba(15,23,42,0.78)', border: `1px solid rgba(${meta.accent}, 0.3)`, display: 'grid', gap: 8 }}>
-                  <strong style={{ fontSize: 15, color: '#f8fafc' }}>👤 {idItem.name}</strong>
+                <div key={idItem.id} style={{ padding: 14, borderRadius: 10, background: 'var(--surface-2)', border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`, display: 'grid', gap: 8 }}>
+                  <strong style={{ fontSize: 15, color: 'var(--text)' }}>👤 {idItem.name}</strong>
                   <div style={{ fontSize: 11.5, color: muted }}>{idItem.id}</div>
                   <button
                     type="button"
@@ -105,7 +105,7 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
                       void usePeople.getState().setActive(idItem.id)
                       openIdentityCard('overview')
                     }}
-                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid rgba(${meta.accent}, 0.45)`, background: `rgba(${meta.accent}, 0.18)`, color: '#f8fafc', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                    style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: `1px solid color-mix(in srgb, var(--accent) 45%, transparent)`, background: `color-mix(in srgb, var(--accent) 18%, transparent)`, color: 'var(--text)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                   >
                     Open Identity Card →
                   </button>

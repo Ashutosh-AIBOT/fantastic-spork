@@ -20,7 +20,7 @@ export function nextSchedule(list: readonly UserSchedule[], now = new Date()): {
   return best
 }
 
-const chip: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 99, border: '1px solid rgba(255,255,255,.08)', background: 'rgba(255,255,255,.03)', fontSize: 12, color: '#cbd5e1', whiteSpace: 'nowrap' }
+const chip: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 99, border: '1px solid var(--border)', background: 'var(--surface-1)', fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }
 
 /**
  * P17 "Today" strip on every card's Dashboard: next schedule, open requests, errors today (this card and the cards
@@ -52,9 +52,9 @@ export function CardTodayStrip(): React.JSX.Element | null {
     <div data-testid="card-today-strip" aria-label="Today on this card" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '8px 22px 0', flex: '0 0 auto' }}>
       <span style={chip}>📅 Today · {ctx.label}</span>
       <span style={chip} data-testid="today-next">⏰ {next ? `${next.title} · ${next.at.toLocaleString([], localDay(next.at) === today ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' })}` : 'no schedules'}</span>
-      <span style={{ ...chip, ...(badges.pending ? { color: '#fca5a5', borderColor: 'rgba(239,68,68,.4)' } : {}) }} data-testid="today-pending">🛂 {badges.pending ? `${badges.pending} waiting for you` : 'nothing waiting'}</span>
-      <span style={{ ...chip, ...(badges.errorsToday ? { color: '#fca5a5', borderColor: 'rgba(239,68,68,.4)' } : {}) }} data-testid="today-errors">⚠ {badges.errorsToday ? `${badges.errorsToday} error(s) today` : 'no errors today'}</span>
-      {laptopCard && morning?.verdict ? <span style={{ ...chip, color: morning.verdict.allGood ? '#86efac' : '#fcd34d' }} data-testid="today-morning">🌅 {morning.verdict.headline}</span> : null}
+      <span style={{ ...chip, ...(badges.pending ? { color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 40%, transparent)' } : {}) }} data-testid="today-pending">🛂 {badges.pending ? `${badges.pending} waiting for you` : 'nothing waiting'}</span>
+      <span style={{ ...chip, ...(badges.errorsToday ? { color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 40%, transparent)' } : {}) }} data-testid="today-errors">⚠ {badges.errorsToday ? `${badges.errorsToday} error(s) today` : 'no errors today'}</span>
+      {laptopCard && morning?.verdict ? <span style={{ ...chip, color: morning.verdict.allGood ? 'var(--success)' : 'var(--warning)' }} data-testid="today-morning">🌅 {morning.verdict.headline}</span> : null}
     </div>
   )
 }

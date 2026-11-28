@@ -31,9 +31,9 @@ export function WorkspaceProfilePage({
         {pCards.length === 0 ? <p style={{ color: muted, margin: 0 }}>No project cards under this profile yet.</p> : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
             {pCards.map((c) => (
-              <div key={c.id} style={{ padding: 14, borderRadius: 10, background: 'rgba(15,23,42,0.75)', border: '1px solid rgba(255,255,255,0.1)', display: 'grid', gap: 8 }}>
-                <strong style={{ fontSize: 15, color: '#f8fafc' }}>📁 {c.name}</strong>
-                <button type="button" onClick={() => { closeSpecial(); selectProjectFromNavbar(c.id, c.profileId) }} style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: '1px solid rgba(59,130,246,0.45)', background: 'rgba(59,130,246,0.18)', color: '#f8fafc', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+              <div key={c.id} style={{ padding: 14, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)', display: 'grid', gap: 8 }}>
+                <strong style={{ fontSize: 15, color: 'var(--text)' }}>📁 {c.name}</strong>
+                <button type="button" onClick={() => { closeSpecial(); selectProjectFromNavbar(c.id, c.profileId) }} style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--info) 45%, transparent)', background: 'color-mix(in srgb, var(--info) 18%, transparent)', color: 'var(--text)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                   Open Card →
                 </button>
               </div>
