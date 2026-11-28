@@ -18,7 +18,7 @@ describe('generated folders are in step with their sources', () => {
     for (const [rel, content] of Object.entries(files)) { const p = join(__dirname, '../..', rel); if (!existsSync(p) || readFileSync(p, 'utf8') !== content) stale.push(rel) }
     expect(stale.slice(0, 5)).toEqual([])
     expect(Object.keys(files).length).toBeGreaterThan(1400)
-  })
+  }, 30000)
   it('slug makes safe, short folder names', () => {
     expect(slug('Space exploration and aerospace')).toBe('space-exploration-and-aerospace')
     expect(slug('Jürgen Schmidhuber')).toBe('jurgen-schmidhuber'); expect(slug('S. S. Rajamouli')).toBe('s-s-rajamouli'); expect(slug('A & B')).toBe('a-and-b'); expect(slug('???')).toBe('item')
@@ -77,7 +77,7 @@ describe('world leaders', () => {
 describe('the folder tree the Add Power page shows', () => {
   it('is the disk as it is now (run node scripts/gen-all-scrapping.mjs)', () => {
     expect(readFileSync(join(__dirname, '../..', TREE_FILE), 'utf8')).toBe(treeText())
-  })
+  }, 30000)
   it('starts with the nine folders of All-Scrapping in the order people use them', () => {
     expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'world-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
     expect(scanTree().c?.[0].c?.map((c) => c.n)).toEqual(['_template', 'automation-flows', 'full-control'])
@@ -118,5 +118,5 @@ describe('every website of every domain is on the disk', () => {
     for (const r of rels) { const ids = (JSON.parse(files[r]) as Array<{ id: string }>).map((s) => s.id); expect(new Set(ids).size, r).toBe(ids.length) }
     expect(sites.reduce((n, s) => n + s.links.length, 0)).toBe(68238)
     expect(existsSync(join(process.cwd(), rels[0]))).toBe(true); expect(readFileSync(join(process.cwd(), rels[0]), 'utf8')).toBe(files[rels[0]])
-  })
+  }, 30000)
 })

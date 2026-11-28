@@ -98,12 +98,12 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
   }
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden select-none u-bg u-text">
+    <div className="ph-view">
       {/* Top Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b u-sidebar u-bdc">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center u-accent-soft u-bd u-accent">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="ph-header">
+        <div className="ph-header-left">
+          <div className="ph-icon-box">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -113,48 +113,44 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
             </svg>
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold u-text" style={{ fontFamily: 'var(--font-title)' }}>
+            <div className="ph-title-row">
+              <h1 className="ph-title">
                 {hub?.name || 'Profile Hub Scope'}
               </h1>
               <span className="badge badge-info">
                 Supervisor AI Active
               </span>
             </div>
-            <p className="text-xs u-muted">
+            <p className="ph-subtitle">
               Profile: {profile?.customName || profile?.displayName || 'Active Profile'} • {linkedProjects.length} Linked Cards
             </p>
           </div>
         </div>
 
         {/* Center Tabs */}
-        <div className="flex items-center gap-1 p-1 rounded-xl border u-s1 u-bdc">
+        <div className="ph-tabs">
           <button
             type="button"
             onClick={() => setActiveTab('chat')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === 'chat' ? 'btn-primary' : 'btn-ghost'
-            }`}
+            className={`ph-tab${activeTab === 'chat' ? ' is-active' : ''}`}
           >
             Supervisor AI Chat
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('cards')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === 'cards' ? 'btn-primary' : 'btn-ghost'
-            }`}
+            className={`ph-tab${activeTab === 'cards' ? ' is-active' : ''}`}
           >
             Linked Cards ({linkedProjects.length})
           </button>
         </div>
 
         {/* Cross-Card Info Sharing Toggle */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl border u-s1 u-bdc">
-            <div className="text-right">
-              <p className="text-xs font-semibold u-text">Allow Cross-Card Info Sharing</p>
-              <p className="text-[10px] u-muted">
+        <div className="ph-header-right">
+          <div className="ph-sharing-box">
+            <div className="ph-sharing-text">
+              <p className="ph-sharing-title">Allow Cross-Card Info Sharing</p>
+              <p className="ph-sharing-sub">
                 {sharingEnabled ? 'Context Shared with AI' : 'Strict Isolated Partitions'}
               </p>
             </div>
@@ -175,7 +171,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
             title="Close Hub View"
             aria-label="Close Hub View"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -183,31 +179,30 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
       </div>
 
       {/* Main Split View: Linked Cards & AI Supervisor Chat */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="ph-split">
         {/* Left: Linked Cards Deck */}
-        <div className="w-80 shrink-0 border-r flex flex-col u-sidebar u-bdc">
-          <div className="p-3 border-b flex items-center justify-between u-bdc">
-            <span className="text-xs font-bold uppercase tracking-wider u-muted">
+        <div className="ph-deck">
+          <div className="ph-deck-head">
+            <span className="ph-deck-title">
               Linked Cards ({linkedProjects.length})
             </span>
           </div>
-          <div className="flex-1 overflow-y-auto p-3 space-y-2">
+          <div className="ph-deck-list">
             {linkedProjects.map((p) => (
               <div
                 key={p.id}
                 onClick={() => onSelectProject?.(p.id)}
-                className="p-3 rounded-xl border cursor-pointer transition-colors u-s1 u-bdc"
-               
+                className="ph-card"
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold truncate u-text">{p.name}</span>
+                <div className="ph-card-head">
+                  <span className="ph-card-name">{p.name}</span>
                   <span className="badge">
                     {p.cardType || 'freelance'}
                   </span>
                 </div>
-                <p className="text-[11px] truncate u-muted">Client: {p.clientName || 'General'}</p>
-                <div className="mt-2 flex items-center gap-1.5 text-[10px] font-medium u-ok">
-                  <span className="w-1.5 h-1.5 rounded-full u-bg-ok" />
+                <p className="ph-card-client">Client: {p.clientName || 'General'}</p>
+                <div className="ph-card-status">
+                  <span className="ph-dot-ok" />
                   Partition Ready
                 </div>
               </div>
@@ -216,33 +211,20 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
         </div>
 
         {/* Center/Right: Unified Supervisor AI Assistant */}
-        <div className="flex-1 flex flex-col u-bg">
+        <div className="ph-chat-pane">
           {/* Chat message stream */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-4">
+          <div className="ph-chat-stream">
             {chatMessages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex gap-3 max-w-2xl ${
-                  msg.role === 'user' ? 'ml-auto flex-row-reverse' : ''
-                }`}
+                className={`ph-msg-row${msg.role === 'user' ? ' is-user' : ''}`}
               >
-                <div
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
-                    msg.role === 'user' ? 'u-bg-accent u-on-accent' : 'u-accent-soft u-accent u-bd'
-                  }`}
-                >
+                <div className={`ph-avatar${msg.role === 'user' ? ' is-user' : ''}`}>
                   {msg.role === 'user' ? 'U' : 'AI'}
                 </div>
-                <div
-                  className={`p-3.5 rounded-2xl text-xs leading-relaxed ${
-                    msg.role === 'user' ? 'rounded-tr-none u-bg-accent u-on-accent' : 'rounded-tl-none border u-s1 u-text u-bdc'
-                  }`}
-                >
+                <div className={`ph-bubble${msg.role === 'user' ? ' is-user' : ''}`}>
                   <p>{msg.text}</p>
-                  <span
-                    className="block mt-1 text-[10px]"
-                    style={{ opacity: 0.75 }}
-                  >
+                  <span className="ph-msg-time">
                     {msg.time}
                   </span>
                 </div>
@@ -251,7 +233,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
           </div>
 
           {/* Quick Action Suggestion Chips */}
-          <div className="px-6 py-2 border-t flex items-center gap-2 overflow-x-auto text-xs u-bdc u-s1">
+          <div className="ph-chips-bar">
             <button type="button" onClick={() => setInputText('Query Auto Knowledge Scraper docs and draft client project update.')} className="chip">
               Draft update from Scraper docs 📄
             </button>
@@ -261,11 +243,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
           </div>
 
           {/* Chat Input */}
-          <form
-            onSubmit={handleSendMessage}
-            className="p-4 border-t flex items-center gap-2 u-bdc u-sidebar"
-           
-          >
+          <form onSubmit={handleSendMessage} className="ph-chat-form">
             <input
               type="text"
               placeholder={
@@ -275,12 +253,9 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
               }
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              className="input flex-1"
+              className="input ph-chat-input"
             />
-            <button
-              type="submit"
-              className="btn btn-primary"
-            >
+            <button type="submit" className="btn btn-primary">
               Send
             </button>
           </form>

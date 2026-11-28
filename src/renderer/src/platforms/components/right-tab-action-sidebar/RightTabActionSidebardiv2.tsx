@@ -5,7 +5,7 @@ import { AgentActionButtons } from './AgentActionButtons'
 import { DomainInfo } from '../../../components/browser/nav-mode'
 import { SuiteLocked } from '../../../components/SuiteLocked'
 export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { locked, suitePower, onOpenAddPower, currentUrl, activeTabTitle, platformControl, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, agentModel, agentWriteEnabled, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, activeView, triggerTabObservability, domain, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, infoBoxStyle } = c
+  const { locked, suitePower, onOpenAddPower, currentUrl, activeTabTitle, platformControl, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, agentModel, agentWriteEnabled, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, activeView, triggerTabObservability, domain, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel } = c
   return (
     <>
         <div
@@ -60,7 +60,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                 {/* Context Details Grid */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {/* Project Card */}
-                  <div style={infoBoxStyle}>
+                  <div className="rt-info-box">
                     <div className="u-muted" style={{ fontSize: 10, fontWeight: 600 }}>Associated Project Card</div>
                     <div className="u-accent" style={{ fontSize: 12.5, fontWeight: 650, marginTop: 2 }}>
                       📁 {projectName || 'Standalone Card'}
@@ -73,14 +73,14 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   </div>
                   {/* Company & Model Grid */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                    <div style={infoBoxStyle}>
+                    <div className="rt-info-box">
                       <div className="u-muted" style={{ fontSize: 10, fontWeight: 600 }}>Working Space Scope</div>
                       <div className="u-sec" style={{ fontSize: 12, fontWeight: 600, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         🏢 {companyName || 'Default Working Space'}
                       </div>
                     </div>
     
-                    <div style={infoBoxStyle}>
+                    <div className="rt-info-box">
                       <div className="u-muted" style={{ fontSize: 10, fontWeight: 600 }}>AI Model</div>
                       <div className="u-info" style={{ fontSize: 12, fontWeight: 600, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={agentModel || 'Nemotron 3.5'}>
                         🧠 {resolvedShortModel}
@@ -142,14 +142,14 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 2 }}>
                   {/* Row 1: Company Scope and Card / App Type */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                    <div style={infoBoxStyle}>
+                    <div className="rt-info-box">
                       <div className="u-muted" style={{ fontSize: 10, fontWeight: 600 }}>Working Space Scope</div>
                       <div className="u-sec" style={{ fontSize: 12, fontWeight: 600, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         🏢 {companyName || 'Default Working Space'}
                       </div>
                     </div>
     
-                    <div style={infoBoxStyle}>
+                    <div className="rt-info-box">
                       <div className="u-muted" style={{ fontSize: 10, fontWeight: 600 }}>Card / App Type</div>
                       <div className="u-sec" style={{ fontSize: 12, fontWeight: 600, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {platform ? <>{platformIcon} {platform.toUpperCase()}</> : `🌐 ${cardType || 'Web Tab'}`}
@@ -158,7 +158,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   </div>
     
                   {/* Row 2: Profile Identity */}
-                  <div style={infoBoxStyle}>
+                  <div className="rt-info-box">
                     <div className="u-muted" style={{ fontSize: 10, fontWeight: 600 }}>Profile Identity</div>
                     <div
                       className="u-sec" style={{ fontSize: 12, fontWeight: 600, marginTop: 2, display: 'flex', alignItems: 'center', gap: 6, wordBreak: 'break-all' }}
@@ -173,7 +173,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
     
                   <DomainInfo />
                   {/* Row 3: Project Card */}
-                  <div style={infoBoxStyle}>
+                  <div className="rt-info-box">
                     <div className="u-muted" style={{ fontSize: 10, fontWeight: 600 }}>Project Card</div>
                     <div className="u-sec" style={{ fontSize: 12, fontWeight: 600, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={projectName || 'Standalone Tab'}>
                       📁 {projectName || 'Standalone Tab'}
@@ -207,7 +207,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-dashboard-edit-btn"
                     onClick={onOpenDashboardEdit || onOpenDashboardSettings}
-                    style={actionBtnStyle('color-mix(in srgb, var(--warning) 16%, transparent)', 'color-mix(in srgb, var(--warning) 40%, transparent)')}
+                    className="rt-action-btn is-warn-strong"
                   >
                     <span style={{ fontSize: 20 }}>🎛️</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -229,13 +229,13 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     Available Actions
                   </div>
     
-                  <SuiteViewButtons suiteId={platformControl?.platform} views={platformControl?.views} actionBtnStyle={actionBtnStyle} />
+                  <SuiteViewButtons suiteId={platformControl?.platform} views={platformControl?.views} />
                   {platformControl && (
                     <button
                       type="button"
                       onClick={platformControl.onClick}
                       data-testid="right-sidebar-platform-control-btn"
-                      style={actionBtnStyle('color-mix(in srgb, var(--info) 16%, transparent)', 'color-mix(in srgb, var(--info) 40%, transparent)')}
+                      className="rt-action-btn is-info-strong"
                     >
                       <span style={{ fontSize: 20 }}>🎛️</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
@@ -254,7 +254,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-all-apis-btn"
                     onClick={() => triggerTabObservability('apis')}
-                    style={actionBtnStyle('color-mix(in srgb, var(--info) 8%, transparent)', 'color-mix(in srgb, var(--info) 25%, transparent)')}
+                    className="rt-action-btn is-info"
                   >
                     <span style={{ fontSize: 20 }}>🔌</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -272,7 +272,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-all-caches-btn"
                     onClick={() => triggerTabObservability('storage')}
-                    style={actionBtnStyle('color-mix(in srgb, var(--accent) 8%, transparent)', 'color-mix(in srgb, var(--accent) 25%, transparent)')}
+                    className="rt-action-btn is-accent"
                   >
                     <span style={{ fontSize: 20 }}>🍪</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -290,7 +290,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-tab-security-btn"
                     onClick={() => triggerTabObservability('security')}
-                    style={actionBtnStyle('color-mix(in srgb, var(--success) 8%, transparent)', 'color-mix(in srgb, var(--success) 25%, transparent)')}
+                    className="rt-action-btn is-ok"
                   >
                     <span style={{ fontSize: 20 }}>📡</span>
                     <div style={{ flex: 1, minWidth: 0 }}>

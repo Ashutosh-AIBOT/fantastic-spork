@@ -2,7 +2,7 @@ import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 
 export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { locked, onReauthenticate, isDashboard, activeView, footerBtnStyle } = c
+  const { locked, onReauthenticate, isDashboard, activeView } = c
   return (
     <>
         {activeView === 'tab' && !isDashboard && !locked && (
@@ -16,7 +16,6 @@ export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: Right
                 onClick={onReauthenticate}
                 className="right-sidebar-reauth-btn"
                 data-testid="right-sidebar-reauth-btn"
-                style={footerBtnStyle('color-mix(in srgb, var(--danger) 8%, transparent)', 'color-mix(in srgb, var(--danger) 25%, transparent)')}
               >
                 <span style={{ fontSize: 18 }}>🔄</span>
                 <div style={{ flex: 1, minWidth: 0 }}>

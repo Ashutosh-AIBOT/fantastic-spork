@@ -29,6 +29,23 @@
   opacity: 0.8;
   transition: transform var(--dur-fast) var(--ease);
 }
+.sidebar-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 8px 12px 6px;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-head-title {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
 .side-shell {
   display: flex;
   flex-direction: column;

@@ -116,8 +116,8 @@ export function SidebarContainer({ layout, auth, profiles, actions }: SidebarCon
       >
         {panelMode === 'projects' ? (
           <div className="flex flex-col w-full h-full overflow-hidden">
-            <div className="sidebar-head-bar flex items-center justify-between px-3 pt-2 pb-1.5 shrink-0">
-              <span className="sidebar-head-title text-xs font-semibold tracking-wide select-none">{sidebarTitle}</span>
+            <div className="sidebar-head-bar">
+              <span className="sidebar-head-title">{sidebarTitle}</span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"

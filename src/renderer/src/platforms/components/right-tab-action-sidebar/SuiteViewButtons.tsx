@@ -4,14 +4,14 @@ import { SUITE_RAIL } from '../../../layout/suite-extras'
 type View = { id: string; label: string; icon: string; hint?: string; onClick: () => void }
 
 /** The extra pages a suite offers (for example Naukri Jobs): one action button each, shown right after the tab information. */
-export function SuiteViewButtons({ suiteId, views, actionBtnStyle }: { suiteId?: string; views?: View[]; actionBtnStyle: (bg: string, border: string) => React.CSSProperties }): React.JSX.Element | null {
+export function SuiteViewButtons({ suiteId, views }: { suiteId?: string; views?: View[] }): React.JSX.Element | null {
   const Rail = suiteId ? SUITE_RAIL[suiteId] : undefined
   if (!views?.length && !Rail) return null
   return (
     <>
       {Rail ? <Rail /> : null}
       {(views ?? []).map((v) => (
-        <button key={v.id} type="button" onClick={v.onClick} data-testid={`right-sidebar-view-${v.id}`} style={actionBtnStyle('color-mix(in srgb, var(--success) 16%, transparent)', 'color-mix(in srgb, var(--success) 40%, transparent)')}>
+        <button key={v.id} type="button" onClick={v.onClick} data-testid={`right-sidebar-view-${v.id}`} className="rt-action-btn is-ok-strong">
           <span style={{ fontSize: 20 }}>{v.icon}</span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div className="u-ok" style={{ fontWeight: 650, fontSize: 13 }}>{v.label}</div>

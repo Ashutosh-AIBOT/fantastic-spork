@@ -1,4 +1,5 @@
 @import './16-hubs/observability-drawer.css';
+@import './16-hubs/profile-hub.css';
 
 /* Collection hubs window. Uses the same tokens as the powers page. */
 .hubs-panel { width: min(1000px, 96vw); height: min(80vh, 720px); display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }

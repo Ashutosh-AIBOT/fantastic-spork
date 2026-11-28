@@ -20,7 +20,6 @@ export interface RightSidebarCollapsedRailProps {
     initialTab?: 'apis' | 'storage' | 'security',
     scope?: 'tab' | 'project'
   ) => void
-  railBtnStyle: React.CSSProperties
 }
 
 export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps> = ({
@@ -37,8 +36,7 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
   onOpenProjectCardLogs,
   onOpenProjectObservability,
   onOpenAddPower,
-  onOpenTabObservability,
-  railBtnStyle
+  onOpenTabObservability
 }) => {
   return (
     <aside
@@ -56,7 +54,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
         }}
         title={`Current Tab: ${activeTabTitle || 'Platform Webview'} (Click to open Tab Tools)`}
         aria-label="Open Current Tab tools"
-        style={railBtnStyle}
       >
         <span>{platformIcon}</span>
       </button>
@@ -72,7 +69,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
         }}
         title={`Current Agent: ${resolvedAgentTitle} · ${projectName || 'Project'} (Click to view Agent Info)`}
         aria-label="Open Current Agent info"
-        style={railBtnStyle}
       >
         <XomniLogo size={20} />
       </button>
@@ -86,7 +82,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
           onClick={onOpenDashboardEdit || onOpenDashboardSettings}
           title="Dashboard Edit: Manage visible cards & rule overrides"
           aria-label="Open Dashboard Edit"
-          style={railBtnStyle}
         >
           <span><SlidersIcon size={16} /></span>
         </button>
@@ -106,7 +101,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
                 : 'Project Card Logs (15m)'
             }
             aria-label="Open Project Card Logs"
-            style={railBtnStyle}
           >
             <span><LogsIcon size={16} /></span>
           </button>
@@ -130,7 +124,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
                 : 'Project Observability & Security (Project Level)'
             }
             aria-label="Open Project Observability & Security"
-            style={railBtnStyle}
           >
             <span><ShieldIcon size={16} /></span>
           </button>
@@ -144,7 +137,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
             onClick={onOpenAddPower}
             title={projectName ? `Add Power: choose what ${projectName} may control` : 'Add Power'}
             aria-label="Add Power"
-            style={railBtnStyle}
           >
             <span><BoltIcon size={16} /></span>
           </button>
@@ -162,7 +154,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
                 : 'Project Card Settings'
             }
             aria-label="Open Project Card Settings"
-            style={railBtnStyle}
           >
             <span><GearIcon size={16} /></span>
           </button>

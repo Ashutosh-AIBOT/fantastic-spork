@@ -3,7 +3,7 @@ import React from 'react'
 import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 
 export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element | null {
-  const { locked, onOpenAddPower, onClose, activeTabTitle, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectObservability, onOpenTabObservability, activeView, triggerTabObservability, platformIcon, resolvedAgentTitle, headerBtnStyle } = c
+  const { locked, onOpenAddPower, onClose, activeTabTitle, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectObservability, onOpenTabObservability, activeView, triggerTabObservability, platformIcon, resolvedAgentTitle } = c
   return (
     <>
         <div
@@ -26,11 +26,10 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
               <button
                 type="button"
                 onClick={onOpenDashboardEdit || onOpenDashboardSettings}
-                className="right-sidebar-settings-btn right-sidebar-dashboard-edit-btn"
+                className="rt-header-btn right-sidebar-settings-btn right-sidebar-dashboard-edit-btn"
                 data-testid="right-sidebar-header-dashboard-edit-btn"
                 title="Dashboard Edit: Manage visible cards & rule overrides"
                 aria-label="Open Dashboard Edit"
-                style={headerBtnStyle}
               >
                 🎛️
               </button>
@@ -48,18 +47,17 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
                     onOpenTabObservability?.('security', 'tab')
                   }
                 }}
-                className="right-sidebar-observability-btn"
+                className="rt-header-btn right-sidebar-observability-btn"
                 data-testid="right-sidebar-observability-btn"
                 title={(!isDashboard && activeView === 'tab' && !locked) ? 'Current Tab Observability & Security' : 'Project Observability & Security'}
                 aria-label="Open Observability & Security"
-                style={headerBtnStyle}
               >
                 🛡️
               </button>
             )}
     
             {onOpenAddPower && (
-              <button type="button" onClick={onOpenAddPower} data-testid="right-sidebar-add-power-btn" title="Add Power: choose what this card may control" aria-label="Add Power" style={headerBtnStyle}>
+              <button type="button" onClick={onOpenAddPower} className="rt-header-btn" data-testid="right-sidebar-add-power-btn" title="Add Power: choose what this card may control" aria-label="Add Power">
                 ⚡
               </button>
             )}
@@ -67,7 +65,7 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
             <button
               type="button"
               onClick={onClose}
-              style={headerBtnStyle}
+              className="rt-header-btn"
               title="Collapse sidebar to rail"
               aria-label="Close sidebar"
             >

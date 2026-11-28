@@ -22,15 +22,6 @@
   will-change: width;
 }
 
-.sidebar-head-bar {
-  background: var(--sidebar);
-  border-bottom: 1px solid var(--border);
-}
-
-.sidebar-head-title {
-  color: var(--text-secondary);
-}
-
 .sidebar-rail.is-collapsed {
   width: 44px;
 }

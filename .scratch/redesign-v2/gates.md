@@ -80,3 +80,17 @@
   - `npm run verify:boundary`: passed.
   - `npx vitest run`: **553 / 553 test files passed (4,200 / 4,200 tests passed)**, including `tests/architecture`.
   - `node scripts/redesign-metrics.mjs`: `Inline style={{ count: 1808`, `Inline color-style lines: 0`, `Hex literals (total): 62 (CSS: 51, TSX/TS: 11)`, `Hex literals (non-token CSS): 0`, `rgb/hsl calls (total): 12 (CSS: 12, TSX/TS: 0)`, `CSS files / total lines: 91 files / 13700 lines`.
+
+
+## Post-Report Gap Closure (`feat/redesign-v2`)
+
+- **Fixes Applied**:
+  - **Full-Suite Timeout Stabilization (`tests/unit/all-scrapping.test.ts`)**: Added explicit `30000ms` Vitest timeouts to the heavy synchronous disk-scan tests (`every file the generator owns...`, `is the disk as it is now...`, and `each domain folder has a websites.json...`) without weakening any assertions.
+  - **Unbacked Utility Migration (`ProfileHubView.tsx`, `SidebarContainer.tsx`)**: Migrated `ProfileHubView.tsx` to semantic `.ph-*` classes in `src/renderer/src/styles/16-hubs/profile-hub.css` (imported via `16-hubs.css`), and consolidated `.sidebar-head-bar` / `.sidebar-head-title` padding, typography, and letter-spacing into `src/renderer/src/styles/02-components/sidebar.css`, removing `.pt-2`, `.pb-1.5`, and `.tracking-wide` from `SidebarContainer.tsx`.
+  - **Inline Style-Helper Removal & AST Guardrail (`design-tokens.test.ts`)**: Replaced `btnStyle`, `pillBtnStyle`, `actionBtnStyle`, `footerBtnStyle`, `railBtnStyle`, `infoBoxStyle`, and `headerBtnStyle` across `MalwareScannerPage.tsx`, `TabObservabilityHubModal.tsx`, `useRightTabActionSidebar.tsx`, `RightTabActionSidebar.tsx`, `RightSidebarCollapsedRail.tsx`, `RightTabActionSidebardiv1.tsx`, `RightTabActionSidebardiv2.tsx`, `RightTabActionSidebarRightSidebarStickyFooter3.tsx`, and `SuiteViewButtons.tsx` with tokenized CSS classes in `02-components/person.css`, `16-hubs/observability-drawer.css`, and `11-cosmic-browser/part-10.css`. Tightened `tests/architecture/file-size-baseline.json` (`TabObservabilityHubModal.tsx`: `399 -> 384`). Extended `findInlineColorProps` in `tests/architecture/design-tokens.test.ts` to inspect local `ArrowFunction`, `FunctionExpression`, `FunctionDeclaration`, `CallExpression`, `BinaryExpression`, and indirect local variable initializers.
+- **Verification**:
+  - `npm run typecheck`: passed (`tsconfig.node.json` + `tsconfig.web.json`).
+  - `npm run check:tokens`: passed (`157` CSS vars, light & dark WCAG contrast pass).
+  - `npm run verify:boundary`: passed.
+  - `npx vitest run`: **553 / 553 test files passed (4,201 / 4,201 tests passed)**, including `tests/architecture` and `tests/unit/all-scrapping.test.ts`.
+  - `node scripts/redesign-metrics.mjs`: `Inline style={{ count: 1806`, `Inline color-style lines: 0`, `Hex literals (total): 62 (CSS: 51, TSX/TS: 11)`, `Hex literals (non-token CSS): 0`, `rgb/hsl calls (total): 12 (CSS: 12, TSX/TS: 0)`, `CSS files / total lines: 93 files / 14051 lines`.

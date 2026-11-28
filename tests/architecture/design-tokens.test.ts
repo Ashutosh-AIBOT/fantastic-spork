@@ -51,11 +51,13 @@ function collectObjectColorProps(obj: ts.ObjectLiteralExpression, localMap: Map<
   return hits
 }
 
-function findInlineColorProps(abs: string): string[] {
-  const src = readText(abs)
+function findInlineColorPropsInSource(src: string, fileName = 'inline-check.tsx'): string[] {
   if (!src.includes('style=')) return []
-  const sf = ts.createSourceFile(abs, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const sf = ts.createSourceFile(fileName, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const localStyleObjects = new Map<string, string[]>()
+  const varInits = new Map<string, ts.Expression>()
+  const fnNodes = new Map<string, ts.ArrowFunction | ts.FunctionExpression | ts.FunctionDeclaration>()
+  const localStyleFunctions = new Map<string, string[]>()
 
   const indexLocals = (node: ts.Node): void => {
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
@@ -63,26 +65,88 @@ function findInlineColorProps(abs: string): string[] {
       if (init && ts.isObjectLiteralExpression(init)) {
         const props = collectObjectColorProps(init, localStyleObjects)
         if (props.length > 0) localStyleObjects.set(node.name.text, props)
+      } else if (init && (ts.isArrowFunction(init) || ts.isFunctionExpression(init))) {
+        fnNodes.set(node.name.text, init)
+      } else if (init) {
+        varInits.set(node.name.text, init)
       }
+    } else if (ts.isFunctionDeclaration(node) && node.name && node.body) {
+      fnNodes.set(node.name.text, node)
     }
     ts.forEachChild(node, indexLocals)
   }
   indexLocals(sf)
 
-  const hits: string[] = []
-  const inspectExpr = (expr: ts.Expression | undefined): void => {
+  const resolveExpr = (expr: ts.Expression | undefined, fnStack: Set<string>, varStack: Set<string>): string[] => {
     const u = unwrapExpr(expr)
-    if (!u) return
+    if (!u) return []
     if (ts.isObjectLiteralExpression(u)) {
-      hits.push(...collectObjectColorProps(u, localStyleObjects))
-    } else if (ts.isIdentifier(u) && localStyleObjects.has(u.text)) {
-      hits.push(...(localStyleObjects.get(u.text) ?? []))
-    } else if (ts.isConditionalExpression(u)) {
-      inspectExpr(u.whenTrue)
-      inspectExpr(u.whenFalse)
+      return collectObjectColorProps(u, localStyleObjects)
     }
+    if (ts.isIdentifier(u)) {
+      if (localStyleObjects.has(u.text)) return localStyleObjects.get(u.text) ?? []
+      if (varInits.has(u.text) && !varStack.has(u.text)) {
+        varStack.add(u.text)
+        const resolved = resolveExpr(varInits.get(u.text), fnStack, varStack)
+        varStack.delete(u.text)
+        if (resolved.length > 0) localStyleObjects.set(u.text, resolved)
+        return resolved
+      }
+      return []
+    }
+    if (ts.isConditionalExpression(u)) {
+      return [...resolveExpr(u.whenTrue, fnStack, varStack), ...resolveExpr(u.whenFalse, fnStack, varStack)]
+    }
+    if (ts.isBinaryExpression(u)) {
+      return [...resolveExpr(u.left, fnStack, varStack), ...resolveExpr(u.right, fnStack, varStack)]
+    }
+    if (ts.isCallExpression(u)) {
+      const callee = unwrapExpr(u.expression)
+      if (!callee) return []
+      if (ts.isIdentifier(callee)) return resolveFn(callee.text, fnStack, varStack)
+      if (ts.isPropertyAccessExpression(callee)) return resolveFn(callee.name.text, fnStack, varStack)
+      if (ts.isArrowFunction(callee) || ts.isFunctionExpression(callee)) {
+        return collectFnColorProps(callee, fnStack, varStack)
+      }
+    }
+    return []
   }
 
+  const collectFnColorProps = (
+    fn: ts.ArrowFunction | ts.FunctionExpression | ts.FunctionDeclaration,
+    fnStack: Set<string>,
+    varStack: Set<string>
+  ): string[] => {
+    if (ts.isArrowFunction(fn) && !ts.isBlock(fn.body)) {
+      return resolveExpr(fn.body, fnStack, varStack)
+    }
+    if (!fn.body) return []
+    const fnHits: string[] = []
+    const walkBody = (node: ts.Node): void => {
+      if (ts.isFunctionLike(node) && node !== fn) return
+      if (ts.isReturnStatement(node)) {
+        fnHits.push(...resolveExpr(node.expression, fnStack, varStack))
+        return
+      }
+      ts.forEachChild(node, walkBody)
+    }
+    walkBody(fn.body)
+    return fnHits
+  }
+
+  const resolveFn = (name: string, fnStack: Set<string>, varStack: Set<string>): string[] => {
+    if (localStyleFunctions.has(name)) return localStyleFunctions.get(name) ?? []
+    if (fnStack.has(name)) return []
+    const fn = fnNodes.get(name)
+    if (!fn) return []
+    fnStack.add(name)
+    const found = collectFnColorProps(fn, fnStack, varStack)
+    fnStack.delete(name)
+    localStyleFunctions.set(name, found)
+    return found
+  }
+
+  const hits: string[] = []
   const visit = (node: ts.Node): void => {
     if (
       ts.isJsxAttribute(node) &&
@@ -91,12 +155,16 @@ function findInlineColorProps(abs: string): string[] {
       node.initializer &&
       ts.isJsxExpression(node.initializer)
     ) {
-      inspectExpr(node.initializer.expression)
+      hits.push(...resolveExpr(node.initializer.expression, new Set(), new Set()))
     }
     ts.forEachChild(node, visit)
   }
   visit(sf)
   return [...new Set(hits)]
+}
+
+function findInlineColorProps(abs: string): string[] {
+  return findInlineColorPropsInSource(readText(abs), abs)
 }
 
 describe('design token guardrails (T-30)', () => {
@@ -131,13 +199,36 @@ describe('design token guardrails (T-30)', () => {
     expect(violations).toEqual([])
   })
 
-  it('bans inline style color/background/border/boxShadow props (including spreads and local objects) across renderer TSX', () => {
+  it('bans inline style color/background/border/boxShadow props (including spreads, local objects, and style-builder helpers) across renderer TSX', () => {
     const violations: string[] = []
     for (const abs of walk(RENDERER_SRC, (n) => n.endsWith('.tsx'))) {
       const hits = findInlineColorProps(abs)
       if (hits.length > 0) violations.push(`${posixRel(abs)}: ${hits.join(', ')}`)
     }
     expect(violations).toEqual([])
+  })
+
+  it('detects inline color props emitted via local arrow, function expression, and function declaration helpers', () => {
+    const arrowSample = `
+      const pill = (on: boolean) => ({ background: on ? 'var(--accent)' : 'transparent', color: 'var(--text)' })
+      export const A = () => <button style={pill(true)} />
+    `
+    const fnDeclSample = `
+      function box(c: string) { if (c) return { border: '1px solid var(--border)' }; return { padding: 4 } }
+      export const B = () => <div style={box('x')} />
+    `
+    const fnExprSample = `
+      const mk = function() { return { boxShadow: 'var(--shadow-sm)' } }
+      export const C = () => <span style={mk()} />
+    `
+    const varCallSample = `
+      const mk = () => ({ outline: '1px solid var(--accent)' })
+      export const D = () => { const s = mk(); return <div style={s} /> }
+    `
+    expect(findInlineColorPropsInSource(arrowSample)).toEqual(['background', 'color'])
+    expect(findInlineColorPropsInSource(fnDeclSample)).toEqual(['border'])
+    expect(findInlineColorPropsInSource(fnExprSample)).toEqual(['boxShadow'])
+    expect(findInlineColorPropsInSource(varCallSample)).toEqual(['outline'])
   })
 
   it('passes CSS custom-property resolution and light/dark WCAG contrast checks', () => {

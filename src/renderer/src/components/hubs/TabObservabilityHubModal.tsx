@@ -148,21 +148,6 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
     }
   ]
 
-  const pillBtnStyle = (isSelected: boolean): React.CSSProperties => ({
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 6,
-    padding: '4px 10px',
-    borderRadius: 6,
-    fontSize: 11.5,
-    fontWeight: isSelected ? 700 : 500,
-    background: isSelected ? 'color-mix(in srgb, var(--info) 22%, transparent)' : 'var(--surface-1)',
-    color: isSelected ? 'var(--info)' : 'var(--text-muted)',
-    border: isSelected ? '1px solid color-mix(in srgb, var(--info) 45%, transparent)' : '1px solid var(--border)',
-    cursor: 'pointer',
-    transition: 'all 0.15s ease'
-  })
-
   return (
     <div
       className="add-platform-backdrop u-s2"
@@ -269,7 +254,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               type="button"
               data-testid="source-pill-all"
               onClick={() => setSelectedSourcePlatform('all')}
-              style={pillBtnStyle(selectedSourcePlatform === 'all')}
+              className={`toh-source-pill${selectedSourcePlatform === 'all' ? ' is-selected' : ''}`}
             >
               <span>🌐</span>
               <span>All Project Sources</span>
@@ -282,7 +267,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                   type="button"
                   data-testid={`source-pill-${src.platform}`}
                   onClick={() => setSelectedSourcePlatform(src.platform)}
-                  style={pillBtnStyle(isSelected)}
+                  className={`toh-source-pill${isSelected ? ' is-selected' : ''}`}
                 >
                   <span>{src.icon}</span>
                   <span>{src.label}</span>

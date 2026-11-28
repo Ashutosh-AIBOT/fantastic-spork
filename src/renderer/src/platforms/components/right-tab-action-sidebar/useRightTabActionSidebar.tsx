@@ -97,69 +97,8 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const resolvedAgentTitle = agentName || (isDashboard ? 'Dashboard Analytical Copilot' : `${platformLabel} Agent`)
   const resolvedShortModel = formatShortModelName(agentModel || 'nvidia/nemotron-3.5')
 
-  const actionBtnStyle = (bg: string, border: string): React.CSSProperties => ({
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: 12,
-    padding: '12px 14px',
-    background: bg,
-    border: `1px solid ${border}`,
-    borderRadius: 8,
-    cursor: 'pointer',
-    textAlign: 'left',
-    color: 'var(--text)',
-    transition: 'all var(--dur-fast) var(--ease)'
-  })
-
-  const railBtnStyle: React.CSSProperties = {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    background: 'transparent',
-    border: '1px solid transparent',
-    color: 'var(--text-muted)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    cursor: 'pointer',
-    fontSize: 16
-  }
-
-  const infoBoxStyle: React.CSSProperties = {
-    background: 'var(--surface-2)',
-    border: '1px solid var(--border)',
-    borderRadius: 6,
-    padding: '8px 10px'
-  }
-
-  const headerBtnStyle: React.CSSProperties = {
-    background: 'transparent',
-    border: 'none',
-    color: 'var(--text-muted)',
-    cursor: 'pointer',
-    padding: '4px 6px',
-    borderRadius: 4,
-    fontSize: 14,
-    lineHeight: 1
-  }
-
-  const footerBtnStyle = (bg: string, border: string): React.CSSProperties => ({
-    display: 'flex',
-    alignItems: 'center',
-    gap: 10,
-    width: '100%',
-    padding: '9px 12px',
-    background: bg,
-    border: `1px solid ${border}`,
-    borderRadius: 8,
-    cursor: 'pointer',
-    textAlign: 'left',
-    color: 'var(--text)',
-    transition: 'all var(--dur-fast) var(--ease)'
-  })
-
   // Expanded Mode: Dual-Panel Drawer (Current Tab / Current Agent)
-  return { locked, suitePower, onOpenAddPower, isSplitMode: _isSplitMode, onToggleSplitView: _onToggleSplitView, open, onClose, onToggleOpen, currentUrl, activeTabTitle, platformControl: slotControl, onReauthenticate, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, initialWidth, onWidthChange, agentName, agentModel, agentWriteEnabled, _isSplitMode, _onToggleSplitView, defaultView, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenAgentPrompt: wrapSlot(suite, 'agentPrompt', onOpenAgentPrompt), onOpenAgentWorking: wrapSlot(suite, 'agentWorking', onOpenAgentWorking), onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setWidth, activeView, setActiveView, triggerTabObservability, isDragging, startX, startWidth, handlePointerDown, domain, resolvedPlatform, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel, actionBtnStyle, railBtnStyle, infoBoxStyle, headerBtnStyle, footerBtnStyle }
+  return { locked, suitePower, onOpenAddPower, isSplitMode: _isSplitMode, onToggleSplitView: _onToggleSplitView, open, onClose, onToggleOpen, currentUrl, activeTabTitle, platformControl: slotControl, onReauthenticate, companyName, profileName, projectName, projectClient, projectDescription, platform, connectionStatus, cardType, initialWidth, onWidthChange, agentName, agentModel, agentWriteEnabled, _isSplitMode, _onToggleSplitView, defaultView, isDashboard, onOpenDashboardSettings, onOpenDashboardEdit, onOpenProjectSettings, onOpenAgentPrompt: wrapSlot(suite, 'agentPrompt', onOpenAgentPrompt), onOpenAgentWorking: wrapSlot(suite, 'agentWorking', onOpenAgentWorking), onOpenProjectObservability, onOpenProjectCardLogs, onOpenTabObservability, width, setWidth, activeView, setActiveView, triggerTabObservability, isDragging, startX, startWidth, handlePointerDown, domain, resolvedPlatform, platformLabel, platformIcon, resolvedAgentTitle, resolvedShortModel }
 }
 
 export type RightTabActionSidebarCtx = ReturnType<typeof useRightTabActionSidebar>
