@@ -58,7 +58,7 @@ export function ProfileCardsHubPage({
             borderRadius: 8,
             border: '1px solid color-mix(in srgb, var(--accent) 45%, transparent)',
             background: 'color-mix(in srgb, var(--accent) 14%, transparent)',
-            color: 'var(--accent-label)',
+            color: 'var(--accent-text)',
             fontWeight: 700,
             cursor: 'pointer'
           }}

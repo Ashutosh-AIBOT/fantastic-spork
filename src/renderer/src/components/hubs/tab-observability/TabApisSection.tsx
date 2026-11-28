@@ -227,7 +227,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
       case 'DELETE':
         return { bg: 'color-mix(in srgb, var(--danger) 15%, transparent)', text: 'var(--danger)', border: 'color-mix(in srgb, var(--danger) 30%, transparent)' }
       case 'POLLING':
-        return { bg: 'color-mix(in srgb, var(--accent) 15%, transparent)', text: 'var(--accent-label)', border: 'color-mix(in srgb, var(--accent) 30%, transparent)' }
+        return { bg: 'color-mix(in srgb, var(--accent) 15%, transparent)', text: 'var(--accent-text)', border: 'color-mix(in srgb, var(--accent) 30%, transparent)' }
       default:
         return { bg: 'var(--hover)', text: 'var(--text-secondary)', border: 'var(--border-strong)' }
     }
@@ -483,7 +483,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ fontSize: 14 }}>🤖</span>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-label)' }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-text)' }}>
                     Autonomous Agent Ingestion & Trigger Role
                   </span>
                 </div>
@@ -630,7 +630,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                         ? 'color-mix(in srgb, var(--info) 30%, transparent)'
                         : 'var(--accent)',
                       border: '1px solid var(--accent)',
-                      color: 'var(--accent-text)',
+                      color: isExecuting ? 'var(--accent-text)' : 'var(--accent-label)',
                       cursor: isExecuting ? 'not-allowed' : 'pointer',
                       display: 'flex',
                       alignItems: 'center',

@@ -33,9 +33,13 @@
   - `npx vitest run` full suite: **552/553 files** pass (only `tests/unit/all-scrapping.test.ts` fails — pre-existing on `main` unrelated to UI redesign).
 - **Metrics (`node scripts/redesign-metrics.mjs`)**:
   - Non-token CSS hex literals: `473` (baseline) -> `0`.
-  - Total CSS + TSX/TS hex literals: `1,647` (baseline) -> `59` (tokens + brand SVG icons/engine assets only; `0` in non-icon `.tsx`).
+  - Total CSS + TSX/TS hex literals: `1,647` (baseline) -> `58` (tokens + brand SVG icons/engine assets only; `0` in non-icon `.tsx`).
   - Total `rgb`/`hsl` calls: `1,316` (baseline) -> `17` (tokens + icon/theme assets only; `0` in non-icon `.tsx`).
-  - CSS files / lines: `89` files / `13,899` lines.
+  - CSS files / lines: `89` files / `13,894` lines.
+- **Post-Redesign Gap, Wiring & Contrast Audit**:
+  - Updated `src/renderer/src/lib/workspace-theme.ts` & `src/renderer/src/layout/useAppNavigation.ts` from removed legacy vars (`--sidebar-width`, `--sidebar-tint`, `--accent-dim`, `--accent-on`, `--surface`) to canonical `tokens.css` variables (`--w-sidebar`, `--sidebar`, `--accent-pressed`, `--accent-label`, `--surface-1`) and persisted explicit theme choices via `setTheme`.
+  - Fixed `--accent-label` vs `--accent-text` light-theme contrast inversions across 14 CSS partials and 26 TSX components; removed dead compact-density nav rules in `src/renderer/src/styles/01-base/part-01.css`.
+  - Verified after final edits: `npm run typecheck`, `npm run check:tokens` (130 CSS vars, 0 missing; light/dark AA contrast pass), and `22` targeted test files (`198/198` tests including `tests/unit/theme.test.ts` and `tests/architecture`).
 - **Gated (awaiting owner approval)**:
   - `T-40`: Sidebar item ordering changes.
   - `T-41`: App logo / icon asset replacement.

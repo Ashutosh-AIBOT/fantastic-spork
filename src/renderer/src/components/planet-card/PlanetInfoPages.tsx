@@ -23,7 +23,7 @@ export function PlanetGrowthPage({ cards }: { cards: readonly DashboardProject[]
             return (
               <div key={t.id} style={{ padding: '10px 12px', borderRadius: 10, background: 'var(--surface-2)', border: `1px solid color-mix(in srgb, var(--accent) ${count > 0 ? 45 : 14}%, transparent)`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12.5 }}>
                 <span>{t.label}</span>
-                <strong style={{ color: count > 0 ? 'var(--accent-label)' : 'var(--text-muted)' }}>{count}</strong>
+                <strong style={{ color: count > 0 ? 'var(--accent-text)' : 'var(--text-muted)' }}>{count}</strong>
               </div>
             )
           })}

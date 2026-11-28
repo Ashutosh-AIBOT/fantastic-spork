@@ -350,7 +350,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                             item.type === 'cookie'
                               ? 'var(--info)'
                               : item.type === 'localStorage'
-                                ? 'var(--accent-label)'
+                                ? 'var(--accent-text)'
                                 : 'var(--warning)',
                           border: `1px solid ${
                             item.type === 'cookie'

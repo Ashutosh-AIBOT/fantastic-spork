@@ -94,7 +94,7 @@ export function CardTypePage({
                     padding: '3px 10px',
                     borderRadius: 99,
                     background: meta.ready ? `color-mix(in srgb, var(--accent) 20%, transparent)` : 'var(--hover)',
-                    color: meta.ready ? 'var(--accent-label)' : 'var(--text-muted)',
+                    color: meta.ready ? 'var(--accent-text)' : 'var(--text-muted)',
                     border: meta.ready ? `1px solid color-mix(in srgb, var(--accent) 40%, transparent)` : '1px solid var(--border)'
                   }}
                 >

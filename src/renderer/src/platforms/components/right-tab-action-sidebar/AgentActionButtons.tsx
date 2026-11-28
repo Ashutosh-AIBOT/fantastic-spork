@@ -14,7 +14,7 @@ export function AgentActionButtons({ c }: { c: RightTabActionSidebarCtx }): Reac
               ...agentBtnBaseStyle,
               background: isDashboard ? 'color-mix(in srgb, var(--warning) 15%, transparent)' : 'color-mix(in srgb, var(--accent) 15%, transparent)',
               border: `1px solid ${isDashboard ? 'color-mix(in srgb, var(--warning) 35%, transparent)' : 'color-mix(in srgb, var(--accent) 35%, transparent)'}`,
-              color: isDashboard ? 'var(--warning)' : 'var(--accent-label)'
+              color: isDashboard ? 'var(--warning)' : 'var(--accent-text)'
             }}
           >
             <span>{isDashboard ? '📊' : '📝'}</span>

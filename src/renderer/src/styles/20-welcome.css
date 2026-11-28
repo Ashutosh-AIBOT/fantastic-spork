@@ -51,7 +51,7 @@
 .welcome-error { margin: 0; color: var(--danger); font-size: 13px; }
 .welcome-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
 .welcome-primary, .welcome-secondary { padding: 10px 20px; border-radius: 9px; font-weight: 600; font-size: 13.5px; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
-.welcome-primary { background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-inset); }
+.welcome-primary { background: var(--accent); color: var(--accent-label); box-shadow: var(--shadow-inset); }
 .welcome-primary:hover:not(:disabled) { background: var(--accent-hover); }
 .welcome-primary:disabled { opacity: .4; cursor: not-allowed; }
 .welcome-secondary { background: transparent; color: var(--text-secondary); border-color: var(--border-strong); }

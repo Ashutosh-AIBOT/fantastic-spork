@@ -43,7 +43,7 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
             <div style={{ display: 'grid', gap: 8, justifyItems: 'center', textAlign: 'center' }}>
               <span aria-hidden style={{ fontSize: 44, lineHeight: 1 }}>{place?.icon ?? '🌍'}</span>
               <h2 style={{ margin: 0, fontSize: 24, fontWeight: 700 }}>Create your account</h2>
-              <small style={{ color: 'var(--accent-label)', letterSpacing: '.18em', textTransform: 'uppercase' }}>on {where}</small>
+              <small style={{ color: 'var(--accent-text)', letterSpacing: '.18em', textTransform: 'uppercase' }}>on {where}</small>
               <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.5 }}>{life.reason} Add your name to start living on {where}.</p>
             </div>
             <label style={label}>Your name
@@ -56,7 +56,7 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
               </select>
             </label>
             {error ? <p role="alert" style={{ margin: 0, color: 'var(--danger)', fontSize: 13 }}>{error}</p> : null}
-            <button type="submit" disabled={busy || name.trim().length === 0} data-testid="create-account-submit" style={{ padding: '13px 16px', borderRadius: 12, border: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent-text)', cursor: busy || name.trim().length === 0 ? 'not-allowed' : 'pointer', opacity: busy || name.trim().length === 0 ? 0.45 : 1, background: 'var(--accent)' }}>{busy ? 'Creating…' : 'Create account'}</button>
+            <button type="submit" disabled={busy || name.trim().length === 0} data-testid="create-account-submit" style={{ padding: '13px 16px', borderRadius: 12, border: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent-label)', cursor: busy || name.trim().length === 0 ? 'not-allowed' : 'pointer', opacity: busy || name.trim().length === 0 ? 0.45 : 1, background: 'var(--accent)' }}>{busy ? 'Creating…' : 'Create account'}</button>
           </form>
         ) : (
           <div style={card} data-testid="no-life-message">
@@ -64,7 +64,7 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
             <h2 style={{ margin: 0, fontSize: 22 }}>Life is not possible on {where} yet</h2>
             <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.5 }}>{life.reason}</p>
             <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.5 }}>You can create your account on Earth, the only world where life is possible for now. Once a settlement is established on {where} and life becomes possible, come back and create your account here.</p>
-            <button type="button" data-testid="go-to-earth" onClick={() => { goHome(); onClose() }} style={{ padding: '13px 16px', borderRadius: 12, border: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent-text)', cursor: 'pointer', background: 'var(--accent)' }}>Go to Earth</button>
+            <button type="button" data-testid="go-to-earth" onClick={() => { goHome(); onClose() }} style={{ padding: '13px 16px', borderRadius: 12, border: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent-label)', cursor: 'pointer', background: 'var(--accent)' }}>Go to Earth</button>
           </div>
         )}
       </div>

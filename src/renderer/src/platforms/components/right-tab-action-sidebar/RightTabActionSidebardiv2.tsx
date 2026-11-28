@@ -88,7 +88,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   {/* Project Card */}
                   <div style={infoBoxStyle}>
                     <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Associated Project Card</div>
-                    <div style={{ fontSize: 12.5, fontWeight: 650, color: 'var(--accent-label)', marginTop: 2 }}>
+                    <div style={{ fontSize: 12.5, fontWeight: 650, color: 'var(--accent-text)', marginTop: 2 }}>
                       📁 {projectName || 'Standalone Card'}
                     </div>
                     {projectClient && (
@@ -356,7 +356,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   >
                     <span style={{ fontSize: 20 }}>🍪</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--accent-label)' }}>
+                      <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--accent-text)' }}>
                         All Caches & Storage Values
                       </div>
                       <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>

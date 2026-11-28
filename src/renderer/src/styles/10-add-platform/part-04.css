@@ -88,7 +88,7 @@
 .nav-action-compact-btn.nav-btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent-text);
+  color: var(--accent-label);
   font-weight: 600;
 }
 
@@ -149,7 +149,7 @@
 .nav-action-btn.nav-action-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent-text);
+  color: var(--accent-label);
   font-weight: 600;
 }
 
@@ -245,7 +245,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--accent-label);
   font-size: 0.85rem;
 }
 

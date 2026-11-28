@@ -8,7 +8,7 @@
 .powers-group { display: flex; align-items: center; gap: 10px; text-align: left; padding: 11px 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text); font-size: 13px; cursor: pointer; }
 .powers-group-title { flex: 1; min-width: 0; }
 .powers-count { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--hover); color: var(--text-muted); font-size: 11px; font-weight: 600; }
-.powers-group.is-active .powers-count { background: var(--accent-soft); color: var(--accent-label); }
+.powers-group.is-active .powers-count { background: var(--accent-soft); color: var(--accent-text); }
 .powers-group:hover { background: var(--hover); }
 .powers-group.is-active { border-color: var(--accent); background: var(--surface-2); font-weight: 600; }
 .powers-group:focus-visible, .powers-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -76,7 +76,7 @@
 .powers-subsection h6 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--info); }
 .powers-leader { list-style: none; }
 .powers-people { margin: 6px 0 12px 46px; font-size: 12.5px; color: var(--text-muted); }
-.powers-people summary { cursor: pointer; color: var(--accent-label); }
+.powers-people summary { cursor: pointer; color: var(--accent-text); }
 .powers-people ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 18px; }
 .powers-people b { color: var(--text); font-weight: 600; }
 
@@ -93,7 +93,7 @@
 .powers-node-name .powers-group-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .powers-groups { max-height: calc(100vh - 330px); overflow: auto; }
 .powers-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-bottom: 10px; font-size: 12px; color: var(--text-muted); }
-.powers-crumbs button, .powers-open { border: 0; background: transparent; color: var(--accent-label); font: inherit; cursor: pointer; padding: 2px 4px; text-align: left; }
+.powers-crumbs button, .powers-open { border: 0; background: transparent; color: var(--accent-text); font: inherit; cursor: pointer; padding: 2px 4px; text-align: left; }
 .powers-open b { color: var(--text); }
 .powers-open:disabled { cursor: default; }
 .powers-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }

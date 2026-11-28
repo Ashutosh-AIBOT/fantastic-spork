@@ -50,7 +50,7 @@
   color: var(--text);
 }
 .cosmic-quote-icon-btn.is-on {
-  color: var(--accent-label);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 

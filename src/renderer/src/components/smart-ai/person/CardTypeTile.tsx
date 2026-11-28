@@ -50,7 +50,7 @@ export function CardTypeTile({
             padding: '3px 9px',
             borderRadius: 99,
             background: `color-mix(in srgb, var(--accent) 16%, transparent)`,
-            color: 'var(--accent-label)',
+            color: 'var(--accent-text)',
             border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`
           }}
         >

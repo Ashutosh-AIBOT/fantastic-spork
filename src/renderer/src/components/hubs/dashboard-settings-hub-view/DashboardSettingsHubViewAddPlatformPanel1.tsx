@@ -477,7 +477,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                                   width: '20px',
                                   height: '20px',
                                   borderRadius: '50%',
-                                  background: 'var(--accent-text)',
+                                  background: 'var(--accent-label)',
                                   boxShadow: 'var(--shadow-sm)',
                                   transform: !isCurrentHidden ? 'translateX(22px)' : 'translateX(0)',
                                   transition: 'transform 0.2s ease'

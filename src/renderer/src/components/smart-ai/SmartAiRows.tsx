@@ -112,7 +112,7 @@ export function SmartAiRows({
                       onClick={() => useCreateCardUi.getState().open('freelance')}
                       style={{
                         marginTop: 4,
-                        color: 'var(--accent-label)',
+                        color: 'var(--accent-text)',
                         border: '1px dashed color-mix(in srgb, var(--accent) 35%, transparent)',
                         background: 'color-mix(in srgb, var(--accent) 6%, transparent)'
                       }}
@@ -134,7 +134,7 @@ export function SmartAiRows({
                       <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>🗂️</span>
                       <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>All Profile Cards</span>
                       {hubCards.length > 0 ? (
-                        <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: 'color-mix(in srgb, var(--accent) 20%, transparent)', color: 'var(--accent-label)' }}>
+                        <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: 'color-mix(in srgb, var(--accent) 20%, transparent)', color: 'var(--accent-text)' }}>
                           {hubCards.length}
                         </span>
                       ) : null}

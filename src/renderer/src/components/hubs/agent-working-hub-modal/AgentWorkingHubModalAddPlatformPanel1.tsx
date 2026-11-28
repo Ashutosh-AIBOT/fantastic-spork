@@ -324,7 +324,7 @@ export function AgentWorkingHubModalAddPlatformPanel1({ c }: { c: AgentWorkingHu
                               </div>
                             </StageBox>
     
-                            <StageBox title={`Stage 2: Filtered Raw Ingestion per Channel (${log.ingestedMessages.length} sample items)`} titleColor="var(--accent-label)">
+                            <StageBox title={`Stage 2: Filtered Raw Ingestion per Channel (${log.ingestedMessages.length} sample items)`} titleColor="var(--accent-text)">
                               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                                 {log.ingestedMessages.map((msg, i) => (
                                   <div key={i} style={{ fontSize: 11.5, color: 'var(--text-muted)', padding: '4px 8px', background: 'var(--surface-2)', borderRadius: 4, display: 'flex', justifyContent: 'space-between' }}>
@@ -336,7 +336,7 @@ export function AgentWorkingHubModalAddPlatformPanel1({ c }: { c: AgentWorkingHu
                             </StageBox>
     
                             <StageBox title="Stage 3: Card-Specific Analysis Prompts Dispatched" titleColor="var(--warning)" badge={`Persona: ${log.personaLabel}`}>
-                              <pre style={{ margin: 0, fontSize: 11, color: 'var(--accent-label)', background: 'var(--bg)', padding: '8px 10px', borderRadius: 6, fontFamily: 'monospace', whiteSpace: 'pre-wrap', maxHeight: 120, overflowY: 'auto' }}>
+                              <pre style={{ margin: 0, fontSize: 11, color: 'var(--accent-text)', background: 'var(--bg)', padding: '8px 10px', borderRadius: 6, fontFamily: 'monospace', whiteSpace: 'pre-wrap', maxHeight: 120, overflowY: 'auto' }}>
                                 {log.dispatchedPrompt}
                               </pre>
                             </StageBox>
@@ -420,7 +420,7 @@ export function AgentWorkingHubModalAddPlatformPanel1({ c }: { c: AgentWorkingHu
                               <div style={{ fontSize: 12.5, color: 'var(--text)', lineHeight: 1.4 }}>&ldquo;{log.inboundText}&rdquo;</div>
                             </StageBox>
     
-                            <StageBox title={`Stage 2: Context Factors & Messages Ingested (${log.ingestedMessages.length} msgs)`} titleColor="var(--accent-label)">
+                            <StageBox title={`Stage 2: Context Factors & Messages Ingested (${log.ingestedMessages.length} msgs)`} titleColor="var(--accent-text)">
                               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
                                 {log.contextFactors.map((f, idx) => (
                                   <span key={idx} style={{ fontSize: 10.5, color: 'var(--text-secondary)', background: 'var(--surface-2)', padding: '2px 8px', borderRadius: 4, border: '1px solid var(--border)' }}>
@@ -439,7 +439,7 @@ export function AgentWorkingHubModalAddPlatformPanel1({ c }: { c: AgentWorkingHu
                             </StageBox>
     
                             <StageBox title="Stage 3: Combined Dispatched Prompt" titleColor="var(--warning)" badge={`Model: ${log.model} • Persona: ${log.personaLabel}`}>
-                              <pre style={{ margin: 0, fontSize: 11, color: 'var(--accent-label)', background: 'var(--bg)', padding: '8px 10px', borderRadius: 6, fontFamily: 'monospace', whiteSpace: 'pre-wrap', maxHeight: 120, overflowY: 'auto' }}>
+                              <pre style={{ margin: 0, fontSize: 11, color: 'var(--accent-text)', background: 'var(--bg)', padding: '8px 10px', borderRadius: 6, fontFamily: 'monospace', whiteSpace: 'pre-wrap', maxHeight: 120, overflowY: 'auto' }}>
                                 {log.combinedPrompt}
                               </pre>
                             </StageBox>

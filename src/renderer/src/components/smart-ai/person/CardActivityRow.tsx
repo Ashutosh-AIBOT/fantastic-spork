@@ -113,7 +113,7 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
         <span style={{ fontWeight: 600, color: isError ? 'var(--danger)' : 'var(--text)' }}>{e.kind}</span>
 
         {e.source?.method ? (
-          <span style={{ fontSize: 11, fontFamily: 'ui-monospace, monospace', color: 'var(--accent-label)' }}>
+          <span style={{ fontSize: 11, fontFamily: 'ui-monospace, monospace', color: 'var(--accent-text)' }}>
             {e.source.layer}.{e.source.method}
           </span>
         ) : null}

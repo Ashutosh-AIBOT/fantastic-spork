@@ -248,7 +248,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                       style={{
                         fontSize: 10.5,
                         fontWeight: 700,
-                        color: 'var(--accent-label)',
+                        color: 'var(--accent-text)',
                         background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
                         border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
                         padding: '2px 8px',
@@ -293,7 +293,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                         style={{
                           fontSize: 10.5,
                           fontWeight: 650,
-                          color: 'var(--accent-label)',
+                          color: 'var(--accent-text)',
                           background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
                           border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
                           padding: '2px 8px',

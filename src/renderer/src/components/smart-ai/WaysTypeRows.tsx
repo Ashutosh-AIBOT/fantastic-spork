@@ -29,7 +29,7 @@ export function WaysTypeRows({ projectId, selected, active, counts, onSelect }: 
         <button type="button" data-testid={`smart-cardtype-${t.id}`} className={`basic-project-tab-btn${selected && active === typeKey ? ' is-active' : ''}`} style={{ flex: 1, minWidth: 0 }} onClick={() => onSelect(projectId, typeKey)} title={t.description}>
           <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{icon}</span>
           <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{rest.join(' ') || t.label}</span>
-          {count > 0 ? <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: `color-mix(in srgb, var(--accent) 20%, transparent)`, color: 'var(--accent-label)' }}>{count}</span> : null}
+          {count > 0 ? <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: `color-mix(in srgb, var(--accent) 20%, transparent)`, color: 'var(--accent-text)' }}>{count}</span> : null}
         </button>
         <button type="button" data-testid={`smart-pin-${t.id}`} aria-label={isPinned ? `Unpin ${t.label}` : `Pin ${t.label}`} aria-pressed={isPinned} onClick={() => togglePin(t.id)}
           style={{ border: 0, background: 'transparent', cursor: 'pointer', fontSize: 11, opacity: isPinned ? 1 : 0.35, padding: '0 4px' }}>📌</button>

@@ -52,7 +52,7 @@ export function ComputerSecurityPage(): React.JSX.Element {
 
       {aiText ? (
         <section style={{ ...card, borderColor: 'color-mix(in srgb, var(--accent) 40%, transparent)', background: 'color-mix(in srgb, var(--accent) 8%, var(--surface-1))' }}>
-          <h3 style={{ margin: 0, fontSize: 16, color: 'var(--accent-label)' }}>🤖 NVIDIA NIM Security Audit</h3>
+          <h3 style={{ margin: 0, fontSize: 16, color: 'var(--accent-text)' }}>🤖 NVIDIA NIM Security Audit</h3>
           <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.55 }}>{aiText}</pre>
         </section>
       ) : null}
@@ -65,7 +65,7 @@ export function ComputerSecurityPage(): React.JSX.Element {
               { label: 'Localhost Ports', value: String(report.localOnlyCount), color: 'var(--text)' },
               { label: 'Firewall (UFW)', value: report.firewall.active ? 'Active' : 'Inactive / Unknown', color: report.firewall.active ? 'var(--success)' : 'var(--warning)' },
               { label: 'SSH Service', value: report.sshStatus, color: 'var(--text)' },
-              { label: 'Git Repos', value: String(report.repos.length), color: 'var(--accent-label)' }
+              { label: 'Git Repos', value: String(report.repos.length), color: 'var(--accent-text)' }
             ].map((s) => (
               <div key={s.label} style={{ ...card, padding: '12px 16px' }}>
                 <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{s.label}</div>

@@ -1,5 +1,5 @@
 import type { AppId, WorkspaceThemePayload } from '../../../shared/types'
-import { applyThemeAttribute } from './theme'
+import { setTheme } from './theme'
 
 const DARK_SIDEBAR = '#121419'
 const LIGHT_SIDEBAR = '#f0f2f5'
@@ -120,10 +120,10 @@ function sanitizeSlackAccent(hex: string | undefined, mode: 'light' | 'dark'): s
 
 export function applyDocumentTheme(preference: 'system' | 'light' | 'dark'): void {
   const root = document.documentElement
-  applyThemeAttribute(preference)
+  setTheme(preference)
   if (!root.dataset.themeApp || root.dataset.themeApp === 'default') {
     lastPaintKey = ''
-    root.style.removeProperty('--sidebar-tint')
+    root.style.removeProperty('--sidebar')
   }
 }
 
@@ -148,10 +148,9 @@ function paintChrome(options: {
   // Never tint with near-white samples (was washing the whole UI white).
   const safeSidebar = isNearWhite(sidebar) ? neutral : sidebar
   const tint = mixToward(safeSidebar, neutral, dark ? 0.55 : 0.7)
-  root.style.setProperty('--sidebar-tint', isNearWhite(tint) ? neutral : tint)
+  root.style.setProperty('--sidebar', isNearWhite(tint) ? neutral : tint)
   // Borders stay neutral: accent marks action, selection and state only.
   root.style.removeProperty('--border')
-  root.style.removeProperty('--border-soft')
 
   const safeAccent = isNearWhite(accent)
     ? appId === 'slack'
@@ -159,18 +158,17 @@ function paintChrome(options: {
       : DEFAULT_ACCENT
     : accent
   root.style.setProperty('--accent', safeAccent)
-  root.style.setProperty('--accent-dim', isNearWhite(accentDim) ? safeAccent : accentDim)
+  root.style.setProperty('--accent-pressed', isNearWhite(accentDim) ? safeAccent : accentDim)
   root.style.setProperty('--accent-soft', rgba(safeAccent, dark ? 0.18 : 0.12))
-  root.style.setProperty('--accent-on', '#ffffff')
+  root.style.setProperty('--accent-label', 'var(--paper-0)')
 
-  // Avoid repainting full --bg/--surface (expensive + was making Slack feel purple).
+  // Avoid repainting full --bg/--surface-1 (expensive + was making Slack feel purple).
   root.style.removeProperty('--bg')
-  root.style.removeProperty('--surface')
+  root.style.removeProperty('--surface-1')
   root.style.removeProperty('--surface-2')
 
   if (appId === 'default') {
     root.style.removeProperty('--border')
-    root.style.removeProperty('--border-soft')
   }
 
   root.dataset.themeApp = appId
@@ -225,15 +223,14 @@ export function resetWorkspaceTheme(): void {
   lastPaintKey = ''
   const root = document.documentElement
   root.style.removeProperty('--bg')
-  root.style.removeProperty('--surface')
+  root.style.removeProperty('--surface-1')
   root.style.removeProperty('--surface-2')
   root.style.removeProperty('--border')
-  root.style.removeProperty('--border-soft')
   root.style.removeProperty('--accent')
-  root.style.removeProperty('--accent-dim')
+  root.style.removeProperty('--accent-pressed')
   root.style.removeProperty('--accent-soft')
-  root.style.removeProperty('--accent-on')
-  root.style.removeProperty('--sidebar-tint')
+  root.style.removeProperty('--accent-label')
+  root.style.removeProperty('--sidebar')
   root.dataset.themeApp = 'default'
   delete root.dataset.themeChrome
 }
@@ -244,5 +241,5 @@ export function applySidebarDensity(density: 'comfortable' | 'compact'): void {
 
 export function applySidebarWidth(widthPx: number): void {
   const w = Math.min(1400, Math.max(220, Math.round(widthPx)))
-  document.documentElement.style.setProperty('--sidebar-width', `${w}px`)
+  document.documentElement.style.setProperty('--w-sidebar', `${w}px`)
 }

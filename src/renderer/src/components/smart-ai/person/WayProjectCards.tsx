@@ -75,7 +75,7 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
                       padding: '3px 8px',
                       borderRadius: 99,
                       background: `color-mix(in srgb, var(--accent) 16%, transparent)`,
-                      color: 'var(--accent-label)',
+                      color: 'var(--accent-text)',
                       border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`
                     }}
                   >

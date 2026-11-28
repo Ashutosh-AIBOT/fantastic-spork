@@ -1,16 +1,16 @@
 .chat-msg-avatar.client-avatar {
   background: var(--accent);
-  color: var(--accent-text);
+  color: var(--accent-label);
   box-shadow: var(--shadow-sm);
 }
 .chat-msg-avatar.ai-avatar {
   background: var(--success);
-  color: var(--accent-text);
+  color: var(--accent-label);
   box-shadow: var(--shadow-sm);
 }
 .chat-msg-avatar.user-avatar {
   background: var(--accent-hover);
-  color: var(--accent-text);
+  color: var(--accent-label);
 }
 .chat-bubble {
   padding: 10px 14px;

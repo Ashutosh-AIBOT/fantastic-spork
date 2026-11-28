@@ -444,7 +444,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
           <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>Polling Requests</div>
           <div
             data-testid="metric-polling-calls"
-            style={{ fontSize: 20, fontWeight: 700, color: 'var(--accent-label)', marginTop: 4 }}
+            style={{ fontSize: 20, fontWeight: 700, color: 'var(--accent-text)', marginTop: 4 }}
           >
             {metrics.pollingCalls}
           </div>
@@ -530,7 +530,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
             endpointFrequencies.map((ef, idx) => {
             const roleStyle =
               ef.role === 'POLLING'
-                ? { bg: 'color-mix(in srgb, var(--accent) 15%, transparent)', text: 'var(--accent-label)', border: 'color-mix(in srgb, var(--accent) 30%, transparent)', label: 'POLL' }
+                ? { bg: 'color-mix(in srgb, var(--accent) 15%, transparent)', text: 'var(--accent-text)', border: 'color-mix(in srgb, var(--accent) 30%, transparent)', label: 'POLL' }
                 : ef.role === 'AGENT_WRITE'
                   ? { bg: 'color-mix(in srgb, var(--info) 15%, transparent)', text: 'var(--info)', border: 'color-mix(in srgb, var(--info) 30%, transparent)', label: 'AGENT WRITE' }
                   : { bg: 'color-mix(in srgb, var(--success) 15%, transparent)', text: 'var(--success)', border: 'color-mix(in srgb, var(--success) 30%, transparent)', label: 'USER READ' }

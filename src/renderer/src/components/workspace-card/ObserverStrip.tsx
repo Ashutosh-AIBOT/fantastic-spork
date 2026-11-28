@@ -13,7 +13,7 @@ export function ObserverStrip(): React.JSX.Element {
   const stats: Array<[string, number]> = [['Profiles watched', w.profiles.length], ['Cards watched', w.cards.length], ['New messages', w.newMessages], ['Reading now', w.syncing]]
   return (
     <section data-testid="observer-strip" aria-label={`Observer of ${w.workspace}`} style={{ display: 'grid', gap: 8, padding: '12px 22px 4px', flex: '0 0 auto' }}>
-      <span style={{ fontSize: 12.5, color: 'var(--accent-label)' }}>🔭 Observer = Xomni of <b data-testid="observer-workspace" style={{ color: 'var(--text)' }}>{w.workspace}</b> · watches every profile and card here, changes nothing</span>
+      <span style={{ fontSize: 12.5, color: 'var(--accent-text)' }}>🔭 Observer = Xomni of <b data-testid="observer-workspace" style={{ color: 'var(--text)' }}>{w.workspace}</b> · watches every profile and card here, changes nothing</span>
       <div data-testid="observer-stats" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         {stats.map(([name, n]) => <span key={name} style={chip}><b style={{ fontSize: 20 }}>{n}</b><small style={{ color: 'var(--text-muted)' }}>{name}</small></span>)}
       </div>

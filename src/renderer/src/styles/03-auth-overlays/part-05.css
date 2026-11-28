@@ -114,7 +114,7 @@
 
 .logs-btn-primary {
   background: color-mix(in srgb, var(--accent) 20%, transparent);
-  color: var(--accent-label);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
@@ -131,7 +131,7 @@
 
 .logs-btn-secondary:hover {
   background: var(--hover);
-  color: var(--accent-text);
+  color: var(--text);
 }
 
 .logs-btn-danger {
@@ -142,7 +142,7 @@
 
 .logs-btn-danger:hover {
   background: color-mix(in srgb, var(--danger) 30%, transparent);
-  color: var(--accent-text);
+  color: var(--danger);
 }
 
 .logs-console-window {

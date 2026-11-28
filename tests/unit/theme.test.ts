@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getTheme, initTheme, resolveTheme, setTheme } from '../../src/renderer/src/lib/theme'
+import {
+  applyAppBrandTheme,
+  applyDocumentTheme,
+  applySidebarWidth,
+  resetWorkspaceTheme
+} from '../../src/renderer/src/lib/workspace-theme'
 
 function mockMatchMedia(prefersDark: boolean) {
   const listeners: Array<(e: MediaQueryListEvent) => void> = []
@@ -79,6 +85,51 @@ describe('theme module (T-12)', () => {
 
     cleanup()
     expect(media.listenerCount()).toBe(0)
+  })
+})
+
+describe('workspace-theme wiring', () => {
+  it('applyDocumentTheme persists explicit choice via setTheme and clears default sidebar tint', () => {
+    mockMatchMedia(false)
+    document.documentElement.style.setProperty('--sidebar', '#123456')
+    applyDocumentTheme('dark')
+    expect(localStorage.getItem('theme')).toBe('dark')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(document.documentElement.style.getPropertyValue('--sidebar')).toBe('')
+
+    applyDocumentTheme('system')
+    expect(localStorage.getItem('theme')).toBeNull()
+    expect(document.documentElement.dataset.theme).toBe('light')
+  })
+
+  it('applySidebarWidth clamps and writes canonical --w-sidebar token', () => {
+    applySidebarWidth(100)
+    expect(document.documentElement.style.getPropertyValue('--w-sidebar')).toBe('220px')
+
+    applySidebarWidth(312.6)
+    expect(document.documentElement.style.getPropertyValue('--w-sidebar')).toBe('313px')
+
+    applySidebarWidth(2000)
+    expect(document.documentElement.style.getPropertyValue('--w-sidebar')).toBe('1400px')
+  })
+
+  it('applyAppBrandTheme and resetWorkspaceTheme toggle canonical accent/sidebar tokens', () => {
+    mockMatchMedia(false)
+    setTheme('light')
+    applyAppBrandTheme('slack', 'light')
+    const root = document.documentElement
+    expect(root.dataset.themeApp).toBe('slack')
+    expect(root.style.getPropertyValue('--accent')).toBe('#7a6b8a')
+    expect(root.style.getPropertyValue('--accent-pressed')).toBe('#63586f')
+    expect(root.style.getPropertyValue('--accent-label')).toBe('var(--paper-0)')
+    expect(root.style.getPropertyValue('--sidebar')).not.toBe('')
+
+    resetWorkspaceTheme()
+    expect(root.dataset.themeApp).toBe('default')
+    expect(root.style.getPropertyValue('--accent')).toBe('')
+    expect(root.style.getPropertyValue('--accent-pressed')).toBe('')
+    expect(root.style.getPropertyValue('--accent-label')).toBe('')
+    expect(root.style.getPropertyValue('--sidebar')).toBe('')
   })
 })
 

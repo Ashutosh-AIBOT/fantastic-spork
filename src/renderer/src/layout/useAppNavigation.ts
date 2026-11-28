@@ -153,7 +153,7 @@ export function useAppNavigation({
         window.removeEventListener('pointermove', onMove)
         window.removeEventListener('pointerup', onUp)
         window.removeEventListener('pointercancel', onUp)
-        const raw = getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width')
+        const raw = getComputedStyle(document.documentElement).getPropertyValue('--w-sidebar')
         const width = Number.parseInt(raw, 10)
         const finalW = Number.isFinite(width) ? width : startW
         void window.api.app.setSettings({ sidebarWidth: finalW }).then((s) => {

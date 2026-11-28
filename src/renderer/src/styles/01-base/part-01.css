@@ -33,13 +33,8 @@ h1, h2, h3, h4, strong, b {
   color: var(--text);
 }
 
-:root[data-density='compact'] {
-  --nav-pad-y: 4px;
-  --nav-gap: 6px;
-}
-
 :root[data-density='compact'] .sidebar {
-  gap: 10px;
+  gap: 8px;
   padding: 10px;
 }
 

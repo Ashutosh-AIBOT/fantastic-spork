@@ -74,7 +74,7 @@ export function ComputerStoragePage(): React.JSX.Element {
       {cleanMsg ? <div style={{ ...card, borderColor: 'color-mix(in srgb, var(--success) 45%, transparent)', color: 'var(--success)', fontSize: 13 }}>{cleanMsg}</div> : null}
       {aiText ? (
         <section style={{ ...card, borderColor: 'color-mix(in srgb, var(--accent) 40%, transparent)', background: 'color-mix(in srgb, var(--accent) 8%, var(--surface-1))' }}>
-          <h3 style={{ margin: 0, fontSize: 16, color: 'var(--accent-label)' }}>🤖 NVIDIA NIM Storage Analysis</h3>
+          <h3 style={{ margin: 0, fontSize: 16, color: 'var(--accent-text)' }}>🤖 NVIDIA NIM Storage Analysis</h3>
           <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.55 }}>{aiText}</pre>
         </section>
       ) : null}

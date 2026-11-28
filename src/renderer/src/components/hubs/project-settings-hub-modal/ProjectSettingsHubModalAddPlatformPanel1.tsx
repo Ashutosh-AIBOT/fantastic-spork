@@ -252,7 +252,7 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                       </div>
                       <span
                         data-testid="active-interval-badge"
-                        style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-label)', background: 'color-mix(in srgb, var(--accent) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)', padding: '3px 9px', borderRadius: 6 }}
+                        style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)', background: 'color-mix(in srgb, var(--accent) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)', padding: '3px 9px', borderRadius: 6 }}
                       >
                         {scheduleInterval < 1 ? `${Math.round(scheduleInterval * 60)}s` : `${scheduleInterval}m`} active
                       </span>
@@ -334,7 +334,7 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                       >
                         <span style={{ fontSize: 20 }}>🌐</span>
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: 13, color: engineMode === 'browser' ? 'var(--accent-label)' : 'var(--text-secondary)' }}>Browser DOM Scraper</div>
+                          <div style={{ fontWeight: 700, fontSize: 13, color: engineMode === 'browser' ? 'var(--accent-text)' : 'var(--text-secondary)' }}>Browser DOM Scraper</div>
                           <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.3 }}>Full webview DOM automation. Emulates interactive user browsing.</div>
                         </div>
                       </button>
@@ -379,7 +379,7 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                             <span>{ch.isPrivate ? '🔒' : '#'}</span>
                             <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{ch.name}</span>
-                            {ch.isDm && <span style={{ fontSize: 9.5, padding: '1px 6px', borderRadius: 4, background: 'color-mix(in srgb, var(--accent) 15%, transparent)', color: 'var(--accent-label)' }}>Direct Message</span>}
+                            {ch.isDm && <span style={{ fontSize: 9.5, padding: '1px 6px', borderRadius: 4, background: 'color-mix(in srgb, var(--accent) 15%, transparent)', color: 'var(--accent-text)' }}>Direct Message</span>}
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             <span style={{ fontSize: 10, fontWeight: 650, padding: '2px 7px', borderRadius: 4, background: ch.agentRead ? 'color-mix(in srgb, var(--success) 12%, transparent)' : 'var(--surface-1)', color: ch.agentRead ? 'var(--success)' : 'var(--text-muted)' }}>Read Monitored</span>
@@ -444,13 +444,13 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   {onOpenDashboardRules && (
                     <div style={{ ...cardBoxStyle, alignItems: 'center', justifyContent: 'space-between', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)' }}>
                       <div>
-                        <div style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--accent-label)' }}>Advanced Dashboard Rules & Visibility Hub</div>
+                        <div style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--accent-text)' }}>Advanced Dashboard Rules & Visibility Hub</div>
                         <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>Customize activity feeds, attention alerts & decision vault rules</div>
                       </div>
                       <button
                         type="button"
                         onClick={onOpenDashboardRules}
-                        style={{ padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 650, cursor: 'pointer', background: 'color-mix(in srgb, var(--accent) 25%, transparent)', color: 'var(--accent-label)', border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' }}
+                        style={{ padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 650, cursor: 'pointer', background: 'color-mix(in srgb, var(--accent) 25%, transparent)', color: 'var(--accent-text)', border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' }}
                       >
                         🎛️ Open Dashboard Edit
                       </button>
@@ -496,7 +496,7 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   fontWeight: 700,
                   cursor: isSaving ? 'not-allowed' : 'pointer',
                   background: 'var(--accent)',
-                  color: 'var(--accent-text)',
+                  color: 'var(--accent-label)',
                   border: '1px solid var(--info)',
                   boxShadow: 'var(--shadow-sm)'
                 }}
