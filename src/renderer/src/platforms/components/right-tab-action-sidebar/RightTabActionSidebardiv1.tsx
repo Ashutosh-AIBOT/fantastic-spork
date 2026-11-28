@@ -12,8 +12,8 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '10px 14px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-            background: 'rgba(255, 255, 255, 0.02)',
+            borderBottom: '1px solid var(--border)',
+            background: 'var(--surface-1)',
             gap: 8
           }}
         >
@@ -25,7 +25,7 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
               gap: 8,
               fontSize: 13,
               fontWeight: 650,
-              color: '#f8fafc'
+              color: 'var(--text)'
             }}
           >
             <span style={{ fontSize: 15 }}>

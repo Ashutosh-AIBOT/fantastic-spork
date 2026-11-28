@@ -24,8 +24,8 @@ export const SCHEDULE_INTERVAL_OPTIONS: Array<{
 ]
 
 export const cardBoxStyle: React.CSSProperties = {
-  background: 'rgba(255, 255, 255, 0.02)',
-  border: '1px solid rgba(255, 255, 255, 0.06)',
+  background: 'var(--surface-1)',
+  border: '1px solid var(--border)',
   borderRadius: 10,
   padding: '16px 18px',
   display: 'flex'

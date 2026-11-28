@@ -10,8 +10,8 @@ export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: Right
             className="right-sidebar-sticky-footer"
             style={{
               padding: '12px 16px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              background: 'rgba(22, 23, 29, 0.95)',
+              borderTop: '1px solid var(--border)',
+              background: 'var(--surface-1)',
               backdropFilter: 'blur(8px)',
               display: 'flex',
               flexDirection: 'column',
@@ -25,14 +25,14 @@ export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: Right
                 onClick={onReauthenticate}
                 className="right-sidebar-reauth-btn"
                 data-testid="right-sidebar-reauth-btn"
-                style={footerBtnStyle('rgba(239, 68, 68, 0.08)', 'rgba(239, 68, 68, 0.25)')}
+                style={footerBtnStyle('color-mix(in srgb, var(--danger) 8%, transparent)', 'color-mix(in srgb, var(--danger) 25%, transparent)')}
               >
                 <span style={{ fontSize: 18 }}>🔄</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 650, fontSize: 12.5, color: '#f87171' }}>
+                  <div style={{ fontWeight: 650, fontSize: 12.5, color: 'var(--danger)' }}>
                     Re-authenticate Workspace
                   </div>
-                  <div style={{ fontSize: 10.5, color: '#94a3b8' }}>
+                  <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
                     Refresh session tokens, SSO login, or update credentials
                   </div>
                 </div>

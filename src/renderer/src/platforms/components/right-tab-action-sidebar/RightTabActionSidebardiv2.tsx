@@ -33,8 +33,8 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
               {/* Agent Identity Card */}
               <div
                 style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--border)',
                   borderRadius: 10,
                   padding: '14px',
                   display: 'flex',
@@ -44,15 +44,15 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
               >
                 {/* Header Row: Label & Status */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: 11, color: '#64748b', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>
                     Current Agent
                   </span>
                   <span
                     style={{
                       fontSize: 10,
-                      color: agentWriteEnabled ? '#4ade80' : '#94a3b8',
-                      background: agentWriteEnabled ? 'rgba(74, 222, 128, 0.1)' : 'rgba(255, 255, 255, 0.05)',
-                      border: `1px solid ${agentWriteEnabled ? 'rgba(74, 222, 128, 0.25)' : 'rgba(255, 255, 255, 0.1)'}`,
+                      color: agentWriteEnabled ? 'var(--success)' : 'var(--text-muted)',
+                      background: agentWriteEnabled ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'var(--border)',
+                      border: `1px solid ${agentWriteEnabled ? 'color-mix(in srgb, var(--success) 25%, transparent)' : 'var(--border)'}`,
                       padding: '2px 8px',
                       borderRadius: 12,
                       fontWeight: 600,
@@ -70,7 +70,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     style={{
                       fontSize: 15,
                       fontWeight: 700,
-                      color: '#f8fafc',
+                      color: 'var(--text)',
                       display: 'flex',
                       alignItems: 'center',
                       gap: 8
@@ -79,7 +79,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     <XomniLogo size={18} />
                     <span>{resolvedAgentTitle}</span>
                   </div>
-                  <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 4, lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 4, lineHeight: 1.4 }}>
                     Autonomous AI agent managing and synthesizing {platformLabel} channels, communications, and responses.
                   </div>
                 </div>
@@ -87,12 +87,12 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {/* Project Card */}
                   <div style={infoBoxStyle}>
-                    <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Associated Project Card</div>
-                    <div style={{ fontSize: 12.5, fontWeight: 650, color: '#c084fc', marginTop: 2 }}>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Associated Project Card</div>
+                    <div style={{ fontSize: 12.5, fontWeight: 650, color: 'var(--accent-label)', marginTop: 2 }}>
                       📁 {projectName || 'Standalone Card'}
                     </div>
                     {projectClient && (
-                      <div style={{ fontSize: 10.5, color: '#94a3b8', marginTop: 2 }}>
+                      <div style={{ fontSize: 10.5, color: 'var(--text-muted)', marginTop: 2 }}>
                         Client: {projectClient}
                       </div>
                     )}
@@ -100,15 +100,15 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   {/* Company & Model Grid */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     <div style={infoBoxStyle}>
-                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Working Space Scope</div>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Working Space Scope</div>
+                      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         🏢 {companyName || 'Default Working Space'}
                       </div>
                     </div>
     
                     <div style={infoBoxStyle}>
-                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>AI Model</div>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: '#93c5fd', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={agentModel || 'Nemotron 3.5'}>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>AI Model</div>
+                      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--info)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={agentModel || 'Nemotron 3.5'}>
                         🧠 {resolvedShortModel}
                       </div>
                     </div>
@@ -133,8 +133,8 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
               {/* Active Tab Comprehensive Info Card */}
               <div
                 style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--border)',
                   borderRadius: 10,
                   padding: '14px',
                   display: 'flex',
@@ -144,15 +144,15 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
               >
                 {/* Header Row: Label & Status */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: 11, color: '#64748b', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em' }}>
                     Active Tab
                   </span>
                   <span
                     style={{
                       fontSize: 10,
-                      color: '#4ade80',
-                      background: 'rgba(74, 222, 128, 0.1)',
-                      border: '1px solid rgba(74, 222, 128, 0.25)',
+                      color: 'var(--success)',
+                      background: 'color-mix(in srgb, var(--success) 10%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
                       padding: '2px 8px',
                       borderRadius: 12,
                       fontWeight: 600,
@@ -171,7 +171,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     style={{
                       fontSize: 14,
                       fontWeight: 650,
-                      color: '#f8fafc',
+                      color: 'var(--text)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap'
@@ -184,8 +184,8 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     <div
                       style={{
                         fontSize: 11,
-                        color: '#94a3b8',
-                        background: 'rgba(0, 0, 0, 0.35)',
+                        color: 'var(--text-muted)',
+                        background: 'var(--surface-2)',
                         padding: '5px 8px',
                         borderRadius: 6,
                         fontFamily: 'monospace',
@@ -206,15 +206,15 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   {/* Row 1: Company Scope and Card / App Type */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     <div style={infoBoxStyle}>
-                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Working Space Scope</div>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Working Space Scope</div>
+                      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         🏢 {companyName || 'Default Working Space'}
                       </div>
                     </div>
     
                     <div style={infoBoxStyle}>
-                      <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Card / App Type</div>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Card / App Type</div>
+                      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {platform ? <>{platformIcon} {platform.toUpperCase()}</> : `🌐 ${cardType || 'Web Tab'}`}
                       </div>
                     </div>
@@ -222,12 +222,12 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
     
                   {/* Row 2: Profile Identity */}
                   <div style={infoBoxStyle}>
-                    <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Profile Identity</div>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Profile Identity</div>
                     <div
                       style={{
                         fontSize: 12,
                         fontWeight: 600,
-                        color: '#cbd5e1',
+                        color: 'var(--text-secondary)',
                         marginTop: 2,
                         display: 'flex',
                         alignItems: 'center',
@@ -246,12 +246,12 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   <DomainInfo />
                   {/* Row 3: Project Card */}
                   <div style={infoBoxStyle}>
-                    <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>Project Card</div>
-                    <div style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={projectName || 'Standalone Tab'}>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Project Card</div>
+                    <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={projectName || 'Standalone Tab'}>
                       📁 {projectName || 'Standalone Tab'}
                     </div>
                     {projectClient && (
-                      <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>
                         Client: {projectClient}
                       </div>
                     )}
@@ -262,9 +262,9 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                   <div
                     style={{
                       fontSize: 11,
-                      color: '#94a3b8',
-                      background: 'rgba(255, 255, 255, 0.02)',
-                      border: '1px solid rgba(255, 255, 255, 0.05)',
+                      color: 'var(--text-muted)',
+                      background: 'var(--surface-1)',
+                      border: '1px solid var(--border)',
                       borderRadius: 6,
                       padding: '6px 10px',
                       lineHeight: 1.4
@@ -278,7 +278,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
               {/* Available Actions Section */}
               {isDashboard ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <div style={{ fontSize: 11, color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                     Dashboard Actions
                   </div>
     
@@ -287,14 +287,14 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-dashboard-edit-btn"
                     onClick={onOpenDashboardEdit || onOpenDashboardSettings}
-                    style={actionBtnStyle('linear-gradient(135deg, rgba(234, 179, 8, 0.15) 0%, rgba(161, 98, 7, 0.2) 100%)', 'rgba(234, 179, 8, 0.4)')}
+                    style={actionBtnStyle('color-mix(in srgb, var(--warning) 16%, transparent)', 'color-mix(in srgb, var(--warning) 40%, transparent)')}
                   >
                     <span style={{ fontSize: 20 }}>🎛️</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 650, fontSize: 13, color: '#fde047' }}>
+                      <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--warning)' }}>
                         Dashboard Edit: Cards & Rules
                       </div>
-                      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>
                         Manage visible cards, chat feeds, rule overrides, and alert settings
                       </div>
                     </div>
@@ -305,7 +305,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                 <SuiteLocked suiteName={suitePower?.suiteName ?? 'This'} onAddPower={onOpenAddPower} />
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <div style={{ fontSize: 11, color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                     Available Actions
                   </div>
     
@@ -315,14 +315,14 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                       type="button"
                       onClick={platformControl.onClick}
                       data-testid="right-sidebar-platform-control-btn"
-                      style={actionBtnStyle('linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(30, 58, 138, 0.2) 100%)', 'rgba(59, 130, 246, 0.4)')}
+                      style={actionBtnStyle('color-mix(in srgb, var(--info) 16%, transparent)', 'color-mix(in srgb, var(--info) 40%, transparent)')}
                     >
                       <span style={{ fontSize: 20 }}>🎛️</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 650, fontSize: 13, color: '#60a5fa' }}>
+                        <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--info)' }}>
                           {platformControl.label}
                         </div>
-                        <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
+                        <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>
                           {platformControl.hint ?? 'Manage channel matrix, scraping intervals, and live audit logs'}
                         </div>
                       </div>
@@ -334,14 +334,14 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-all-apis-btn"
                     onClick={() => triggerTabObservability('apis')}
-                    style={actionBtnStyle('rgba(59, 130, 246, 0.08)', 'rgba(59, 130, 246, 0.25)')}
+                    style={actionBtnStyle('color-mix(in srgb, var(--info) 8%, transparent)', 'color-mix(in srgb, var(--info) 25%, transparent)')}
                   >
                     <span style={{ fontSize: 20 }}>🔌</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 650, fontSize: 13, color: '#93c5fd' }}>
+                      <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--info)' }}>
                         All APIs & Endpoints
                       </div>
-                      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>
                         Inspect live endpoints, cURL syntax, headers & in-browser replay runner
                       </div>
                     </div>
@@ -352,14 +352,14 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-all-caches-btn"
                     onClick={() => triggerTabObservability('storage')}
-                    style={actionBtnStyle('rgba(168, 85, 247, 0.08)', 'rgba(168, 85, 247, 0.25)')}
+                    style={actionBtnStyle('color-mix(in srgb, var(--accent) 8%, transparent)', 'color-mix(in srgb, var(--accent) 25%, transparent)')}
                   >
                     <span style={{ fontSize: 20 }}>🍪</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 650, fontSize: 13, color: '#c084fc' }}>
+                      <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--accent-label)' }}>
                         All Caches & Storage Values
                       </div>
-                      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>
                         Live cookie flags, local storage tokens, and access frequency hit counters
                       </div>
                     </div>
@@ -370,14 +370,14 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     type="button"
                     data-testid="right-sidebar-tab-security-btn"
                     onClick={() => triggerTabObservability('security')}
-                    style={actionBtnStyle('rgba(34, 197, 94, 0.08)', 'rgba(34, 197, 94, 0.25)')}
+                    style={actionBtnStyle('color-mix(in srgb, var(--success) 8%, transparent)', 'color-mix(in srgb, var(--success) 25%, transparent)')}
                   >
                     <span style={{ fontSize: 20 }}>📡</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 650, fontSize: 13, color: '#4ade80' }}>
+                      <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--success)' }}>
                         Current Tab Observability & Security
                       </div>
-                      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2, lineHeight: 1.3 }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>
                         4-factor ban detection radar, polling pacing, and agent write velocity
                       </div>
                     </div>

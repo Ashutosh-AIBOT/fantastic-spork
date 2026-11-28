@@ -79,7 +79,7 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
                       <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span>📁</span>
                         <span style={{ fontWeight: 600 }}>{cardLabel(p) || 'Project'}</span>
-                        {p.clientName && !p.system && <span style={{ fontSize: '11px', color: '#94a3b8' }}>[{p.clientName}]</span>}
+                        {p.clientName && !p.system && <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>[{p.clientName}]</span>}
                       </span>
                       {isSelected && <span className="cosmic-navbar-check">✓</span>}
                     </button>

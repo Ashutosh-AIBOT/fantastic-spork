@@ -14,7 +14,7 @@ export const ProjectSettingsHubModal: React.FC<ProjectSettingsHubModalProps> = (
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0, 0, 0, 0.45)',
+        background: 'var(--scrim)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

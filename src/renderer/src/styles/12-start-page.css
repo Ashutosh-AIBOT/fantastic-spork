@@ -4,8 +4,8 @@
 .cosmic-start-page {
   justify-content: flex-start;
   background:
-    radial-gradient(ellipse 60% 38% at 50% 0%, rgba(168, 85, 247, 0.14), transparent 70%),
-    #121215;
+    radial-gradient(ellipse 60% 38% at 50% 0%, var(--accent-soft), transparent 70%),
+    var(--bg);
 }
 .cosmic-start-page > :first-child {
   margin-top: auto;
@@ -19,8 +19,8 @@
   outline: none;
 }
 .cosmic-start-quote-card:focus-visible {
-  border-color: rgba(168, 85, 247, 0.6);
-  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.35), 0 16px 42px rgba(0, 0, 0, 0.45);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-lg);
 }
 
 .cosmic-quote-controls {
@@ -36,22 +36,22 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
+  border: 1px solid var(--border);
+  background: var(--hover);
+  color: var(--text-secondary);
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 .cosmic-quote-icon-btn:hover {
-  background: rgba(168, 85, 247, 0.2);
-  border-color: rgba(168, 85, 247, 0.5);
-  color: #fff;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
 }
 .cosmic-quote-icon-btn.is-on {
-  color: #e9d5ff;
-  border-color: rgba(192, 132, 252, 0.45);
+  color: var(--accent-label);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 /* long quotes scroll INSIDE the card, so every quote can be read in full */
@@ -60,7 +60,7 @@
   overflow-y: auto;
   padding-right: 8px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(168, 85, 247, 0.5) transparent;
+  scrollbar-color: color-mix(in srgb, var(--accent) 50%, transparent) transparent;
 }
 .cosmic-quote-fade {
   animation: cosmic-quote-in 0.45s ease both;
@@ -69,7 +69,7 @@
   width: 6px;
 }
 .cosmic-start-quote-text::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.5);
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
   border-radius: 6px;
 }
 @keyframes cosmic-quote-in {
@@ -100,18 +100,18 @@
   padding: 0;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--border-strong);
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, width 0.2s ease;
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), background 150ms cubic-bezier(0.2, 0, 0, 1), width 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 .cosmic-quote-dot:hover {
-  background: rgba(192, 132, 252, 0.8);
+  background: var(--accent-hover);
   transform: scale(1.25);
 }
 .cosmic-quote-dot.is-active {
   width: 22px;
   border-radius: 8px;
-  background: #c084fc;
+  background: var(--accent);
 }
 
 @media (max-width: 560px) {

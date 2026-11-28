@@ -12,9 +12,9 @@ export function AgentActionButtons({ c }: { c: RightTabActionSidebarCtx }): Reac
             onClick={onOpenAgentPrompt}
             style={{
               ...agentBtnBaseStyle,
-              background: isDashboard ? 'rgba(234, 179, 8, 0.15)' : 'rgba(99, 102, 241, 0.15)',
-              border: `1px solid ${isDashboard ? 'rgba(234, 179, 8, 0.35)' : 'rgba(99, 102, 241, 0.35)'}`,
-              color: isDashboard ? '#fde047' : '#a5b4fc'
+              background: isDashboard ? 'color-mix(in srgb, var(--warning) 15%, transparent)' : 'color-mix(in srgb, var(--accent) 15%, transparent)',
+              border: `1px solid ${isDashboard ? 'color-mix(in srgb, var(--warning) 35%, transparent)' : 'color-mix(in srgb, var(--accent) 35%, transparent)'}`,
+              color: isDashboard ? 'var(--warning)' : 'var(--accent-label)'
             }}
           >
             <span>{isDashboard ? '📊' : '📝'}</span>
@@ -27,9 +27,9 @@ export function AgentActionButtons({ c }: { c: RightTabActionSidebarCtx }): Reac
             onClick={onOpenAgentWorking}
             style={{
               ...agentBtnBaseStyle,
-              background: 'rgba(234, 179, 8, 0.12)',
-              border: '1px solid rgba(234, 179, 8, 0.3)',
-              color: '#fde047'
+              background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
+              color: 'var(--warning)'
             }}
           >
             <span>🧾</span>

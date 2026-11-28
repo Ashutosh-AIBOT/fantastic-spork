@@ -16,7 +16,7 @@ export function WorkspaceInfo(): React.JSX.Element {
       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', opacity: 0.6, marginBottom: 8 }}>WHAT YOU GET INSIDE</div>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
         {GETS.map((g) => (
-          <li key={g.name} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '9px 11px', borderRadius: 10, background: 'rgba(255,255,255,0.05)' }}>
+          <li key={g.name} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '9px 11px', borderRadius: 10, background: 'var(--border)' }}>
             <span style={{ fontSize: 20 }} aria-hidden="true">{g.icon}</span>
             <span><b style={{ fontSize: 13 }}>{g.name}</b><small style={{ display: 'block', fontSize: 11.5, opacity: 0.75, marginTop: 2 }}>{g.text}</small></span>
           </li>

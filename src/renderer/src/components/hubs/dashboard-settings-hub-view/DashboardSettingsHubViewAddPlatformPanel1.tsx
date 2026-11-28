@@ -19,7 +19,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            color: '#f8fafc',
+            color: 'var(--text)',
             userSelect: 'none'
           }}
           onClick={(e) => e.stopPropagation()}
@@ -31,8 +31,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '16px 24px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-              background: 'var(--surface-2, #151822)'
+              borderBottom: '1px solid var(--border)',
+              background: 'var(--surface-2, var(--surface-1))'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -41,8 +41,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                   width: '40px',
                   height: '40px',
                   borderRadius: '10px',
-                  background: 'rgba(245, 158, 11, 0.15)',
-                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                  background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -55,7 +55,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <h2
                     id="dashboard-settings-title"
-                    style={{ margin: 0, fontSize: '17px', fontWeight: 600, color: '#f8fafc' }}
+                    style={{ margin: 0, fontSize: '17px', fontWeight: 600, color: 'var(--text)' }}
                   >
                     {currentProject?.name || currentProject?.teamName || 'Dashboard Settings'}
                   </h2>
@@ -64,9 +64,9 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                       style={{
                         fontSize: '11px',
                         fontWeight: 650,
-                        color: '#60a5fa',
-                        background: 'rgba(59, 130, 246, 0.15)',
-                        border: '1px solid rgba(59, 130, 246, 0.3)',
+                        color: 'var(--info)',
+                        background: 'color-mix(in srgb, var(--info) 15%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
                         padding: '2px 8px',
                         borderRadius: '4px'
                       }}
@@ -78,9 +78,9 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                     style={{
                       fontSize: '11px',
                       fontWeight: 650,
-                      color: '#4ade80',
-                      background: 'rgba(74, 222, 128, 0.12)',
-                      border: '1px solid rgba(74, 222, 128, 0.25)',
+                      color: 'var(--success)',
+                      background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
                       padding: '2px 8px',
                       borderRadius: '4px'
                     }}
@@ -88,7 +88,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                     Dashboard Settings
                   </span>
                 </div>
-                <p style={{ margin: '3px 0 0', fontSize: '12px', color: '#94a3b8' }}>
+                <p style={{ margin: '3px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
                   Configure visible cards, chat activity streams, and autonomous agents for this dashboard
                 </p>
               </div>
@@ -103,9 +103,9 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                     fontSize: '12px',
                     padding: '6px 14px',
                     borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#cbd5e1',
+                    background: 'var(--border)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--text-secondary)',
                     cursor: 'pointer',
                     fontWeight: 500,
                     transition: 'all 0.15s ease'
@@ -125,8 +125,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                   padding: '6px 14px',
                   borderRadius: '8px',
                   background: 'transparent',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  color: '#94a3b8',
+                  border: '1px solid var(--border)',
+                  color: 'var(--text-muted)',
                   cursor: 'pointer',
                   fontWeight: 500,
                   transition: 'all 0.15s ease'
@@ -143,8 +143,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
             <aside
               style={{
                 width: '260px',
-                borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-                background: 'var(--surface, #11131a)',
+                borderRight: '1px solid var(--border)',
+                background: 'var(--surface, var(--surface-1))',
                 padding: '16px 12px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -156,7 +156,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                 style={{
                   fontSize: '11px',
                   fontWeight: 650,
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
                   padding: '0 8px 6px'
@@ -179,9 +179,9 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                       justifyContent: 'space-between',
                       padding: '9px 12px',
                       borderRadius: '8px',
-                      background: isSelected ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
-                      color: isSelected ? '#60a5fa' : '#cbd5e1',
-                      border: isSelected ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid transparent',
+                      background: isSelected ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'transparent',
+                      color: isSelected ? 'var(--info)' : 'var(--text-secondary)',
+                      border: isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent',
                       cursor: 'pointer',
                       fontSize: '13px',
                       fontWeight: isSelected ? 600 : 400,
@@ -193,14 +193,14 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                       <span style={{ fontSize: '16px' }}>{cat.icon}</span>
                       <div>
                         <div style={{ lineHeight: 1.2 }}>{cat.label}</div>
-                        <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>{cat.sub}</div>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{cat.sub}</div>
                       </div>
                     </div>
                     <span
                       style={{
                         fontSize: '10px',
-                        color: isSelected ? '#60a5fa' : '#64748b',
-                        background: 'rgba(255, 255, 255, 0.05)',
+                        color: isSelected ? 'var(--info)' : 'var(--text-muted)',
+                        background: 'var(--border)',
                         padding: '2px 6px',
                         borderRadius: '4px'
                       }}
@@ -218,7 +218,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                 flex: 1,
                 overflowY: 'auto',
                 padding: '24px 32px',
-                background: 'var(--bg-page, #0b0d14)',
+                background: 'var(--bg-page, var(--bg))',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '20px'
@@ -231,7 +231,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                     alignItems: 'center',
                     justifyContent: 'center',
                     minHeight: '300px',
-                    color: '#64748b',
+                    color: 'var(--text-muted)',
                     fontSize: '14px'
                   }}
                 >
@@ -243,10 +243,10 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                   {activeCategory === 'cards' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                       <header>
-                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <span>📁</span> Dashboard Cards &amp; Modules
                         </h3>
-                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#94a3b8' }}>
+                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
                           Choose which analytical cards and modules render on this dashboard view.
                         </p>
                       </header>
@@ -308,10 +308,10 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                   {activeCategory === 'chats' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                       <header>
-                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <span>💬</span> Chat Activity Streams
                         </h3>
-                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#94a3b8' }}>
+                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
                           Control which connected platform chat feeds stream into this dashboard.
                         </p>
                       </header>
@@ -319,8 +319,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <SettingCardRow
                           icon="💬"
-                          iconBg="rgba(74, 21, 75, 0.25)"
-                          iconBorder="rgba(74, 21, 75, 0.5)"
+                          iconBg="color-mix(in srgb, var(--accent) 25%, transparent)"
+                          iconBorder="color-mix(in srgb, var(--accent) 50%, transparent)"
                           title="Slack Stream Ingestion"
                           description="Stream messages, threads, and alerts from connected Slack channels."
                           action={
@@ -333,8 +333,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                         />
                         <SettingCardRow
                           icon="👥"
-                          iconBg="rgba(70, 78, 184, 0.25)"
-                          iconBorder="rgba(70, 78, 184, 0.5)"
+                          iconBg="color-mix(in srgb, var(--accent) 25%, transparent)"
+                          iconBorder="color-mix(in srgb, var(--accent) 50%, transparent)"
                           title="Microsoft Teams Ingestion"
                           description="Stream team announcements, group chats, and direct messages."
                           action={
@@ -347,8 +347,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                         />
                         <SettingCardRow
                           icon="📱"
-                          iconBg="rgba(37, 211, 102, 0.25)"
-                          iconBorder="rgba(37, 211, 102, 0.5)"
+                          iconBg="color-mix(in srgb, var(--success) 25%, transparent)"
+                          iconBorder="color-mix(in srgb, var(--success) 50%, transparent)"
                           title="WhatsApp Web Ingestion"
                           description="Stream client WhatsApp group messages, media notifications, and chats."
                           action={
@@ -367,10 +367,10 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                   {activeCategory === 'agents' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                       <header>
-                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <span>🤖</span> Copilots &amp; Autonomous Agents
                         </h3>
-                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#94a3b8' }}>
+                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
                           Configure autonomous execution controls, digests, and drafting assistants.
                         </p>
                       </header>
@@ -397,9 +397,9 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                               style={{
                                 padding: '4px 10px',
                                 borderRadius: '6px',
-                                background: 'rgba(74, 222, 128, 0.12)',
-                                border: '1px solid rgba(74, 222, 128, 0.25)',
-                                color: '#4ade80',
+                                background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+                                border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
+                                color: 'var(--success)',
                                 fontSize: '12px',
                                 fontWeight: 600
                               }}
@@ -417,9 +417,9 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                               style={{
                                 padding: '4px 10px',
                                 borderRadius: '6px',
-                                background: 'rgba(59, 130, 246, 0.12)',
-                                border: '1px solid rgba(59, 130, 246, 0.25)',
-                                color: '#60a5fa',
+                                background: 'color-mix(in srgb, var(--info) 12%, transparent)',
+                                border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)',
+                                color: 'var(--info)',
                                 fontSize: '12px',
                                 fontWeight: 600
                               }}
@@ -436,10 +436,10 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                   {activeCategory === 'rules' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                       <header>
-                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <span>⚙️</span> Card Rules &amp; Visibility Overrides
                         </h3>
-                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#94a3b8' }}>
+                        <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
                           Manage visibility and overrides for this specific project card across all views.
                         </p>
                       </header>
@@ -462,7 +462,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                                 width: '48px',
                                 height: '26px',
                                 borderRadius: '13px',
-                                background: !isCurrentHidden ? '#16a34a' : '#334155',
+                                background: !isCurrentHidden ? 'var(--success)' : 'var(--surface-2)',
                                 border: 'none',
                                 cursor: 'pointer',
                                 padding: '3px',
@@ -477,8 +477,8 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                                   width: '20px',
                                   height: '20px',
                                   borderRadius: '50%',
-                                  background: '#ffffff',
-                                  boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                                  background: 'var(--accent-text)',
+                                  boxShadow: 'var(--shadow-sm)',
                                   transform: !isCurrentHidden ? 'translateX(22px)' : 'translateX(0)',
                                   transition: 'transform 0.2s ease'
                                 }}
@@ -497,9 +497,9 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                                 fontSize: '12px',
                                 padding: '7px 16px',
                                 borderRadius: '8px',
-                                background: 'rgba(255, 255, 255, 0.06)',
-                                border: '1px solid rgba(255, 255, 255, 0.12)',
-                                color: '#cbd5e1',
+                                background: 'var(--border)',
+                                border: '1px solid var(--border)',
+                                color: 'var(--text-secondary)',
                                 cursor: 'pointer',
                                 fontWeight: 500,
                                 flexShrink: 0,

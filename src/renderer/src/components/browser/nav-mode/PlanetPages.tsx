@@ -1,7 +1,7 @@
 import React from 'react'
 import { FACTS_SOURCE, type PlanetFacts } from '../../../../../shared/planet-facts'
 
-const row: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: 16, padding: '9px 0', borderBottom: '1px solid rgba(255,255,255,0.07)', fontSize: 13 }
+const row: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: 16, padding: '9px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }
 
 /** The page for anything that is not written yet. */
 export const ComingSoon = (): React.JSX.Element => <p className="slot-empty" role="status" style={{ fontSize: 15, padding: '28px 0', textAlign: 'center' }}>Coming soon</p>

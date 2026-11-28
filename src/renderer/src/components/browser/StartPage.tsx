@@ -66,7 +66,7 @@ export const StartPage: React.FC<StartPageProps> = ({ onNavigate }) => {
           height="16"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#8f8f9d"
+          stroke="var(--text-muted)"
           style={{ marginRight: '12px', flexShrink: 0 }}
         >
           <path
@@ -84,7 +84,7 @@ export const StartPage: React.FC<StartPageProps> = ({ onNavigate }) => {
           className="cosmic-omnibox-input"
           style={{
             fontSize: '14px',
-            color: '#ffffff',
+            color: 'var(--accent-text)',
             outline: 'none',
             boxShadow: 'none',
             border: 'none',
@@ -97,7 +97,7 @@ export const StartPage: React.FC<StartPageProps> = ({ onNavigate }) => {
             type="button"
             onClick={() => setQuery('')}
             className="cosmic-omnibox-clear"
-            style={{ color: '#8f8f9d' }}
+            style={{ color: 'var(--text-muted)' }}
           >
             Clear
           </button>

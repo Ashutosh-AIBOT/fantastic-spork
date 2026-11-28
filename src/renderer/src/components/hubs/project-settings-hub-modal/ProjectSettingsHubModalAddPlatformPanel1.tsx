@@ -19,11 +19,11 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            color: '#f8fafc',
-            background: '#0d0f17',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            color: 'var(--text)',
+            background: 'var(--bg)',
+            border: '1px solid var(--border)',
             borderRadius: 12,
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)'
+            boxShadow: 'var(--shadow-lg)'
           }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -34,8 +34,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '16px 22px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-              background: '#131620'
+              borderBottom: '1px solid var(--border)',
+              background: 'var(--surface-1)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -44,8 +44,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   width: 42,
                   height: 42,
                   borderRadius: 10,
-                  background: 'rgba(59, 130, 246, 0.15)',
-                  border: '1px solid rgba(59, 130, 246, 0.3)',
+                  background: 'color-mix(in srgb, var(--info) 15%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -57,18 +57,18 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <h2 id="project-settings-title" style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+                  <h2 id="project-settings-title" style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
                     {project.name}
                   </h2>
-                  <span style={{ fontSize: 10.5, fontWeight: 700, color: '#93c5fd', background: 'rgba(59, 130, 246, 0.15)', border: '1px solid rgba(59, 130, 246, 0.3)', padding: '2px 8px', borderRadius: 4 }}>
+                  <span style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--info)', background: 'color-mix(in srgb, var(--info) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)', padding: '2px 8px', borderRadius: 4 }}>
                     📁 Freelancer Project Card
                   </span>
-                  <span style={{ fontSize: 10, fontFamily: 'monospace', color: '#64748b', background: 'rgba(255, 255, 255, 0.04)', padding: '2px 6px', borderRadius: 4 }}>
+                  <span style={{ fontSize: 10, fontFamily: 'monospace', color: 'var(--text-muted)', background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 4 }}>
                     {project.id}
                   </span>
                 </div>
-                <div style={{ margin: '3px 0 0', fontSize: 12, color: '#94a3b8' }}>
-                  Client: <strong style={{ color: '#cbd5e1' }}>{project.clientName}</strong> · Scrape schedules, polling intervals, engine mode & channels
+                <div style={{ margin: '3px 0 0', fontSize: 12, color: 'var(--text-muted)' }}>
+                  Client: <strong style={{ color: 'var(--text-secondary)' }}>{project.clientName}</strong> · Scrape schedules, polling intervals, engine mode & channels
                 </div>
               </div>
             </div>
@@ -87,9 +87,9 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   fontSize: 11.5,
                   fontWeight: 700,
                   cursor: 'pointer',
-                  background: workflowStatus === 'active' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                  color: workflowStatus === 'active' ? '#4ade80' : '#f87171',
-                  border: `1px solid ${workflowStatus === 'active' ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`
+                  background: workflowStatus === 'active' ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'color-mix(in srgb, var(--danger) 15%, transparent)',
+                  color: workflowStatus === 'active' ? 'var(--success)' : 'var(--danger)',
+                  border: `1px solid ${workflowStatus === 'active' ? 'color-mix(in srgb, var(--success) 35%, transparent)' : 'color-mix(in srgb, var(--danger) 35%, transparent)'}`
                 }}
               >
                 <span>●</span>
@@ -108,8 +108,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   height: 32,
                   borderRadius: 6,
                   background: 'transparent',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  color: '#94a3b8',
+                  border: '1px solid var(--border)',
+                  color: 'var(--text-muted)',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -128,15 +128,15 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
               style={{
                 width: 230,
                 minWidth: 230,
-                borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-                background: '#11131a',
+                borderRight: '1px solid var(--border)',
+                background: 'var(--surface-1)',
                 padding: '16px 10px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 6
               }}
             >
-              <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', padding: '0 8px 6px' }}>
+              <div style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', padding: '0 8px 6px' }}>
                 Card Configuration
               </div>
     
@@ -160,9 +160,9 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                       gap: 10,
                       padding: '10px 12px',
                       borderRadius: 8,
-                      background: isSelected ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
-                      color: isSelected ? '#60a5fa' : '#cbd5e1',
-                      border: isSelected ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid transparent',
+                      background: isSelected ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'transparent',
+                      color: isSelected ? 'var(--info)' : 'var(--text-secondary)',
+                      border: isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent',
                       cursor: 'pointer',
                       fontSize: 12.5,
                       fontWeight: isSelected ? 650 : 500,
@@ -172,7 +172,7 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                     <span style={{ fontSize: 16 }}>{tab.icon}</span>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <span>{tab.label}</span>
-                      <span style={{ fontSize: 10, color: isSelected ? '#93c5fd' : '#64748b' }}>{tab.sub}</span>
+                      <span style={{ fontSize: 10, color: isSelected ? 'var(--info)' : 'var(--text-muted)' }}>{tab.sub}</span>
                     </div>
                   </button>
                 )
@@ -180,13 +180,13 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
             </aside>
     
             {/* Main Content */}
-            <main style={{ flex: 1, padding: 24, minWidth: 0, display: 'flex', flexDirection: 'column', overflowY: 'auto', background: '#0d0f17', gap: 18 }}>
+            <main style={{ flex: 1, padding: 24, minWidth: 0, display: 'flex', flexDirection: 'column', overflowY: 'auto', background: 'var(--bg)', gap: 18 }}>
               {activeTab === 'schedules' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                   {/* Platform Selector (if multiplatform) */}
                   {availablePlatforms.length > 1 && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '4px 0' }}>
-                      <span style={{ fontSize: 11.5, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                         Configure Platform:
                       </span>
                       <div style={{ display: 'flex', gap: 6 }}>
@@ -204,9 +204,9 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                                 fontSize: 11.5,
                                 fontWeight: 650,
                                 cursor: 'pointer',
-                                background: isPlatActive ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                                color: isPlatActive ? '#93c5fd' : '#94a3b8',
-                                border: isPlatActive ? '1px solid rgba(59, 130, 246, 0.5)' : '1px solid rgba(255, 255, 255, 0.08)',
+                                background: isPlatActive ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'var(--surface-1)',
+                                color: isPlatActive ? 'var(--info)' : 'var(--text-muted)',
+                                border: isPlatActive ? '1px solid color-mix(in srgb, var(--info) 50%, transparent)' : '1px solid var(--border)',
                                 textTransform: 'capitalize'
                               }}
                             >
@@ -221,8 +221,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   {/* 1. Schedule Toggle */}
                   <div style={{ ...cardBoxStyle, alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 650, color: '#f8fafc' }}>Auto-Scrape Schedule & Ingestion</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>Poll messages and unread events for this active freelancer card</div>
+                      <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Auto-Scrape Schedule & Ingestion</div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>Poll messages and unread events for this active freelancer card</div>
                     </div>
                     <button
                       type="button"
@@ -234,9 +234,9 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                         fontSize: 12,
                         fontWeight: 700,
                         cursor: 'pointer',
-                        background: scheduleEnabled ? 'rgba(34, 197, 94, 0.2)' : 'rgba(255, 255, 255, 0.06)',
-                        color: scheduleEnabled ? '#4ade80' : '#94a3b8',
-                        border: scheduleEnabled ? '1px solid rgba(34, 197, 94, 0.4)' : '1px solid rgba(255, 255, 255, 0.1)'
+                        background: scheduleEnabled ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--border)',
+                        color: scheduleEnabled ? 'var(--success)' : 'var(--text-muted)',
+                        border: scheduleEnabled ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)' : '1px solid var(--border)'
                       }}
                     >
                       {scheduleEnabled ? 'Schedule Enabled' : 'Schedule Paused'}
@@ -247,12 +247,12 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   <div style={{ ...cardBoxStyle, flexDirection: 'column', gap: 12 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div>
-                        <div style={{ fontSize: 13.5, fontWeight: 650, color: '#f8fafc' }}>Polling Interval (Pacing & Refresh Frequency)</div>
-                        <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>Configured heartbeat pacing for checking new inbound messages</div>
+                        <div style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--text)' }}>Polling Interval (Pacing & Refresh Frequency)</div>
+                        <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>Configured heartbeat pacing for checking new inbound messages</div>
                       </div>
                       <span
                         data-testid="active-interval-badge"
-                        style={{ fontSize: 11, fontWeight: 700, color: '#c084fc', background: 'rgba(168, 85, 247, 0.15)', border: '1px solid rgba(168, 85, 247, 0.3)', padding: '3px 9px', borderRadius: 6 }}
+                        style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-label)', background: 'color-mix(in srgb, var(--accent) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)', padding: '3px 9px', borderRadius: 6 }}
                       >
                         {scheduleInterval < 1 ? `${Math.round(scheduleInterval * 60)}s` : `${scheduleInterval}m`} active
                       </span>
@@ -275,12 +275,12 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                               padding: '12px 10px',
                               borderRadius: 8,
                               cursor: 'pointer',
-                              background: isSelected ? 'rgba(59, 130, 246, 0.2)' : 'rgba(255, 255, 255, 0.03)',
-                              border: isSelected ? '1px solid rgba(59, 130, 246, 0.5)' : '1px solid rgba(255, 255, 255, 0.06)'
+                              background: isSelected ? 'color-mix(in srgb, var(--info) 20%, transparent)' : 'var(--surface-1)',
+                              border: isSelected ? '1px solid color-mix(in srgb, var(--info) 50%, transparent)' : '1px solid var(--border)'
                             }}
                           >
-                            <span style={{ fontSize: 16, fontWeight: 700, color: isSelected ? '#93c5fd' : '#cbd5e1' }}>{opt.label}</span>
-                            <span style={{ fontSize: 10, color: isSelected ? '#bfdbfe' : '#64748b', marginTop: 3 }}>{opt.sublabel}</span>
+                            <span style={{ fontSize: 16, fontWeight: 700, color: isSelected ? 'var(--info)' : 'var(--text-secondary)' }}>{opt.label}</span>
+                            <span style={{ fontSize: 10, color: isSelected ? 'var(--info)' : 'var(--text-muted)', marginTop: 3 }}>{opt.sublabel}</span>
                           </button>
                         )
                       })}
@@ -290,8 +290,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   {/* 3. Engine Mode */}
                   <div style={{ ...cardBoxStyle, flexDirection: 'column', gap: 12 }}>
                     <div>
-                      <div style={{ fontSize: 13.5, fontWeight: 650, color: '#f8fafc' }}>Ingestion & Dispatch Engine Mode</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>Execution pipeline for background scraping and replies</div>
+                      <div style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--text)' }}>Ingestion & Dispatch Engine Mode</div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>Execution pipeline for background scraping and replies</div>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                       <button
@@ -306,14 +306,14 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                           borderRadius: 8,
                           cursor: 'pointer',
                           textAlign: 'left',
-                          background: engineMode === 'direct_api' ? 'rgba(37, 99, 235, 0.18)' : 'rgba(255, 255, 255, 0.03)',
-                          border: engineMode === 'direct_api' ? '1px solid rgba(59, 130, 246, 0.5)' : '1px solid rgba(255, 255, 255, 0.06)'
+                          background: engineMode === 'direct_api' ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'var(--surface-1)',
+                          border: engineMode === 'direct_api' ? '1px solid color-mix(in srgb, var(--info) 50%, transparent)' : '1px solid var(--border)'
                         }}
                       >
                         <span style={{ fontSize: 20 }}>⚡</span>
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: 13, color: engineMode === 'direct_api' ? '#93c5fd' : '#cbd5e1' }}>Direct API Mode (Fastest)</div>
-                          <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 3, lineHeight: 1.3 }}>~150ms zero-DOM token requests. High-efficiency network polling.</div>
+                          <div style={{ fontWeight: 700, fontSize: 13, color: engineMode === 'direct_api' ? 'var(--info)' : 'var(--text-secondary)' }}>Direct API Mode (Fastest)</div>
+                          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.3 }}>~150ms zero-DOM token requests. High-efficiency network polling.</div>
                         </div>
                       </button>
                       <button
@@ -328,14 +328,14 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                           borderRadius: 8,
                           cursor: 'pointer',
                           textAlign: 'left',
-                          background: engineMode === 'browser' ? 'rgba(168, 85, 247, 0.18)' : 'rgba(255, 255, 255, 0.03)',
-                          border: engineMode === 'browser' ? '1px solid rgba(168, 85, 247, 0.5)' : '1px solid rgba(255, 255, 255, 0.06)'
+                          background: engineMode === 'browser' ? 'color-mix(in srgb, var(--accent) 18%, transparent)' : 'var(--surface-1)',
+                          border: engineMode === 'browser' ? '1px solid color-mix(in srgb, var(--accent) 50%, transparent)' : '1px solid var(--border)'
                         }}
                       >
                         <span style={{ fontSize: 20 }}>🌐</span>
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: 13, color: engineMode === 'browser' ? '#c084fc' : '#cbd5e1' }}>Browser DOM Scraper</div>
-                          <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 3, lineHeight: 1.3 }}>Full webview DOM automation. Emulates interactive user browsing.</div>
+                          <div style={{ fontWeight: 700, fontSize: 13, color: engineMode === 'browser' ? 'var(--accent-label)' : 'var(--text-secondary)' }}>Browser DOM Scraper</div>
+                          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.3 }}>Full webview DOM automation. Emulates interactive user browsing.</div>
                         </div>
                       </button>
                     </div>
@@ -347,8 +347,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 650, color: '#f8fafc' }}>Monitored Channels ({channelsList.length})</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>Channels tracked for inbound asks and agent synthesis</div>
+                      <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Monitored Channels ({channelsList.length})</div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>Channels tracked for inbound asks and agent synthesis</div>
                     </div>
                     <button
                       type="button"
@@ -359,9 +359,9 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                         fontSize: 11,
                         fontWeight: 600,
                         cursor: 'pointer',
-                        background: allowDms === 'on' ? 'rgba(74, 222, 128, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                        color: allowDms === 'on' ? '#4ade80' : '#94a3b8',
-                        border: '1px solid rgba(255, 255, 255, 0.1)'
+                        background: allowDms === 'on' ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--border)',
+                        color: allowDms === 'on' ? 'var(--success)' : 'var(--text-muted)',
+                        border: '1px solid var(--border)'
                       }}
                     >
                       DMs: {allowDms.toUpperCase()}
@@ -369,21 +369,21 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   </div>
     
                   {channelsList.length === 0 ? (
-                    <div style={{ padding: 32, textAlign: 'center', color: '#64748b', fontSize: 12.5, background: 'rgba(255, 255, 255, 0.02)', borderRadius: 8, border: '1px dashed rgba(255, 255, 255, 0.08)' }}>
+                    <div style={{ padding: 32, textAlign: 'center', color: 'var(--text-muted)', fontSize: 12.5, background: 'var(--surface-1)', borderRadius: 8, border: '1px dashed var(--border)' }}>
                       No channels configured yet for this card. Log in to the workspace to discover channels.
                     </div>
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 340, overflowY: 'auto' }}>
                       {channelsList.map((ch, idx) => (
-                        <div key={ch.id || idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+                        <div key={ch.id || idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border)' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                             <span>{ch.isPrivate ? '🔒' : '#'}</span>
-                            <span style={{ fontSize: 13, fontWeight: 600, color: '#f8fafc' }}>{ch.name}</span>
-                            {ch.isDm && <span style={{ fontSize: 9.5, padding: '1px 6px', borderRadius: 4, background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc' }}>Direct Message</span>}
+                            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{ch.name}</span>
+                            {ch.isDm && <span style={{ fontSize: 9.5, padding: '1px 6px', borderRadius: 4, background: 'color-mix(in srgb, var(--accent) 15%, transparent)', color: 'var(--accent-label)' }}>Direct Message</span>}
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span style={{ fontSize: 10, fontWeight: 650, padding: '2px 7px', borderRadius: 4, background: ch.agentRead ? 'rgba(74, 222, 128, 0.12)' : 'rgba(255, 255, 255, 0.04)', color: ch.agentRead ? '#4ade80' : '#64748b' }}>Read Monitored</span>
-                            <span style={{ fontSize: 10, fontWeight: 650, padding: '2px 7px', borderRadius: 4, background: ch.agentWrite ? 'rgba(59, 130, 246, 0.15)' : 'rgba(255, 255, 255, 0.04)', color: ch.agentWrite ? '#60a5fa' : '#64748b' }}>Write Enabled</span>
+                            <span style={{ fontSize: 10, fontWeight: 650, padding: '2px 7px', borderRadius: 4, background: ch.agentRead ? 'color-mix(in srgb, var(--success) 12%, transparent)' : 'var(--surface-1)', color: ch.agentRead ? 'var(--success)' : 'var(--text-muted)' }}>Read Monitored</span>
+                            <span style={{ fontSize: 10, fontWeight: 650, padding: '2px 7px', borderRadius: 4, background: ch.agentWrite ? 'color-mix(in srgb, var(--info) 15%, transparent)' : 'var(--surface-1)', color: ch.agentWrite ? 'var(--info)' : 'var(--text-muted)' }}>Write Enabled</span>
                           </div>
                         </div>
                       ))}
@@ -396,8 +396,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <div style={{ ...cardBoxStyle, alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
-                      <div style={{ fontSize: 13.5, fontWeight: 650, color: '#f8fafc' }}>Card Visibility on Dashboard Overview</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>When hidden, this card is archived from the main dashboard cards grid</div>
+                      <div style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--text)' }}>Card Visibility on Dashboard Overview</div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>When hidden, this card is archived from the main dashboard cards grid</div>
                     </div>
                     <button
                       type="button"
@@ -409,9 +409,9 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                         fontSize: 12,
                         fontWeight: 700,
                         cursor: 'pointer',
-                        background: hideFromDashboard ? 'rgba(239, 68, 68, 0.2)' : 'rgba(34, 197, 94, 0.2)',
-                        color: hideFromDashboard ? '#f87171' : '#4ade80',
-                        border: hideFromDashboard ? '1px solid rgba(239, 68, 68, 0.4)' : '1px solid rgba(34, 197, 94, 0.4)'
+                        background: hideFromDashboard ? 'color-mix(in srgb, var(--danger) 20%, transparent)' : 'color-mix(in srgb, var(--success) 20%, transparent)',
+                        color: hideFromDashboard ? 'var(--danger)' : 'var(--success)',
+                        border: hideFromDashboard ? '1px solid color-mix(in srgb, var(--danger) 40%, transparent)' : '1px solid color-mix(in srgb, var(--success) 40%, transparent)'
                       }}
                     >
                       {hideFromDashboard ? 'Card Hidden' : 'Card Visible'}
@@ -420,8 +420,8 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
     
                   <div style={{ ...cardBoxStyle, alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
-                      <div style={{ fontSize: 13.5, fontWeight: 650, color: '#f8fafc' }}>Mute Desktop Notifications</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>Silence audio chimes and OS desktop banners for events on this card</div>
+                      <div style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--text)' }}>Mute Desktop Notifications</div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>Silence audio chimes and OS desktop banners for events on this card</div>
                     </div>
                     <button
                       type="button"
@@ -432,9 +432,9 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                         fontSize: 12,
                         fontWeight: 700,
                         cursor: 'pointer',
-                        background: muted ? 'rgba(245, 158, 11, 0.2)' : 'rgba(255, 255, 255, 0.06)',
-                        color: muted ? '#fbbf24' : '#94a3b8',
-                        border: '1px solid rgba(255, 255, 255, 0.1)'
+                        background: muted ? 'color-mix(in srgb, var(--warning) 20%, transparent)' : 'var(--border)',
+                        color: muted ? 'var(--warning)' : 'var(--text-muted)',
+                        border: '1px solid var(--border)'
                       }}
                     >
                       {muted ? 'Muted' : 'Unmuted'}
@@ -442,15 +442,15 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   </div>
     
                   {onOpenDashboardRules && (
-                    <div style={{ ...cardBoxStyle, alignItems: 'center', justifyContent: 'space-between', background: 'rgba(99, 102, 241, 0.08)', border: '1px solid rgba(99, 102, 241, 0.25)' }}>
+                    <div style={{ ...cardBoxStyle, alignItems: 'center', justifyContent: 'space-between', background: 'color-mix(in srgb, var(--accent) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)' }}>
                       <div>
-                        <div style={{ fontSize: 13.5, fontWeight: 650, color: '#a5b4fc' }}>Advanced Dashboard Rules & Visibility Hub</div>
-                        <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 2 }}>Customize activity feeds, attention alerts & decision vault rules</div>
+                        <div style={{ fontSize: 13.5, fontWeight: 650, color: 'var(--accent-label)' }}>Advanced Dashboard Rules & Visibility Hub</div>
+                        <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>Customize activity feeds, attention alerts & decision vault rules</div>
                       </div>
                       <button
                         type="button"
                         onClick={onOpenDashboardRules}
-                        style={{ padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 650, cursor: 'pointer', background: 'rgba(99, 102, 241, 0.25)', color: '#c7d2fe', border: '1px solid rgba(99, 102, 241, 0.4)' }}
+                        style={{ padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 650, cursor: 'pointer', background: 'color-mix(in srgb, var(--accent) 25%, transparent)', color: 'var(--accent-label)', border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' }}
                       >
                         🎛️ Open Dashboard Edit
                       </button>
@@ -468,11 +468,11 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '14px 22px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              background: '#11131a'
+              borderTop: '1px solid var(--border)',
+              background: 'var(--surface-1)'
             }}
           >
-            <div style={{ fontSize: 11.5, color: '#64748b' }}>
+            <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
               Instant update: Changes synchronize directly to active card state
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -480,7 +480,7 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                 type="button"
                 onClick={onClose}
                 disabled={isSaving}
-                style={{ padding: '7px 16px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer', background: 'rgba(255, 255, 255, 0.05)', color: '#cbd5e1', border: '1px solid rgba(255, 255, 255, 0.1)' }}
+                style={{ padding: '7px 16px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer', background: 'var(--surface-2)', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}
               >
                 Cancel
               </button>
@@ -495,10 +495,10 @@ export function ProjectSettingsHubModalAddPlatformPanel1({ c }: { c: ProjectSett
                   fontSize: 12,
                   fontWeight: 700,
                   cursor: isSaving ? 'not-allowed' : 'pointer',
-                  background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                  color: '#ffffff',
-                  border: '1px solid #3b82f6',
-                  boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)'
+                  background: 'var(--accent)',
+                  color: 'var(--accent-text)',
+                  border: '1px solid var(--info)',
+                  boxShadow: 'var(--shadow-sm)'
                 }}
               >
                 {isSaving ? 'Saving...' : 'Save Changes'}
