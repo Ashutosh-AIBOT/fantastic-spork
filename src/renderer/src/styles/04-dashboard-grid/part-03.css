@@ -5,7 +5,7 @@
 .dash-recent-toggle button {
   background: transparent;
   border: 1px solid var(--border);
-  color: var(--muted);
+  color: var(--text-muted);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 11px;
@@ -28,7 +28,7 @@
   flex-direction: column;
   gap: 5px;
   text-align: left;
-  background: var(--surface);
+  background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 11px 12px;
@@ -47,7 +47,7 @@
 }
 .dash-recent-workspace {
   font-size: 10.5px;
-  color: var(--muted);
+  color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 1px 7px;
@@ -76,10 +76,10 @@
   gap: 6px;
   flex-wrap: wrap;
   font-size: 10.5px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .dash-recent-badge {
-  color: var(--warn);
+  color: var(--warning);
   font-weight: 600;
 }
 .dash-recent-channel {
@@ -99,13 +99,13 @@
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--surface-1);
 }
 .dash-digest-label {
   font-size: 10.5px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .dash-digest-text {
   font-size: 0.92rem;
@@ -122,7 +122,7 @@
 .animate-spin { animation: spin 1s linear infinite; }
 .bg-accent { background-color: var(--accent); }
 .bg-accent/20 { background-color: color-mix(in srgb, var(--accent) 20%, transparent); }
-.bg-background-dark { background-color: var(--bg-page); }
+.bg-background-dark { background-color: var(--bg); }
 .bg-black\/45 { background-color: var(--scrim); }
 .bg-border-dark { background-color: color-mix(in srgb, var(--border) 14%, transparent); }
 .bg-green-500/10 { background-color: color-mix(in srgb, var(--success) 10%, transparent); }
@@ -133,9 +133,9 @@
 .bg-red-500/15 { background-color: color-mix(in srgb, var(--danger) 15%, transparent); }
 .bg-red-500/20 { background-color: color-mix(in srgb, var(--danger) 20%, transparent); }
 .bg-surface-2-dark { background-color: var(--surface-2); }
-.bg-surface-dark { background-color: var(--surface); }
+.bg-surface-dark { background-color: var(--surface-1); }
 .bg-transparent { background-color: transparent; }
-.bg-yellow-500/15 { background-color: color-mix(in srgb, var(--warn) 15%, transparent); }
+.bg-yellow-500/15 { background-color: color-mix(in srgb, var(--warning) 15%, transparent); }
 .block { display: block; }
 .border { border-width: 1px; }
 .border-2 { border-width: 2px; }
@@ -153,8 +153,8 @@
 .border-r { border-right-width: 1px; }
 .border-red-500/30 { border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
 .border-t { border-top-width: 1px; }
-.border-yellow-400 { border-color: var(--warn); }
-.border-yellow-500/30 { border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+.border-yellow-400 { border-color: var(--warning); }
+.border-yellow-500/30 { border-color: color-mix(in srgb, var(--warning) 30%, transparent); }
 .flex { display: flex; }
 .flex-1 { flex: 1 1 0%; }
 .flex-col { flex-direction: column; }

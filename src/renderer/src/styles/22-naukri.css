@@ -3,7 +3,7 @@
 .nk-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .nk-bar h3 { margin: 0; font-size: 16px; }
 .nk-bar p { margin: 2px 0 0; color: var(--text-muted); font-size: 12px; }
-.nk-page button, .nk-page select, .nk-page input:not([type=checkbox]), .nk-page textarea { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 10px; font: inherit; }
+.nk-page button, .nk-page select, .nk-page input:not([type=checkbox]), .nk-page textarea { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 10px; font: inherit; }
 .nk-page button { cursor: pointer; }
 .nk-page button:hover:not(:disabled) { background: var(--hover); }
 .nk-page button:disabled { opacity: 0.55; cursor: default; }
@@ -74,7 +74,7 @@
 .nk-ctl-title h2 { margin: 0; font-size: 18px; font-weight: 700; font-family: var(--font-title); color: var(--text); }
 .nk-ctl-title p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
 .nk-ctl-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-.nk-ctl-actions button, .nk-bar button { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 14px; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.nk-ctl-actions button, .nk-bar button { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 14px; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
 .nk-ctl-actions .nk-primary, .nk-bar .nk-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-label); }
 .nk-ctl-actions button:disabled, .nk-bar button:disabled { opacity: 0.55; cursor: default; }
 .nk-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--surface-2); color: var(--text-secondary); }
@@ -106,12 +106,12 @@
 .nk-toplist small { color: var(--text-muted); font-size: 12px; }
 
 /* Naukri agent chat */
-.nk-agent { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--bg-page); color: var(--text); font-size: 13px; }
-.nk-agent-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.nk-agent { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--bg); color: var(--text); font-size: 13px; }
+.nk-agent-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-1); }
 .nk-agent-head > span { font-size: 20px; }
 .nk-agent-head div { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .nk-agent-head small { color: var(--text-muted); font-size: 11px; }
-.nk-agent-head button, .nk-asks button, .nk-agent-form button, .nk-card-foot button { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.nk-agent-head button, .nk-asks button, .nk-agent-form button, .nk-card-foot button { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
 .nk-card-foot button.nk-done { background: color-mix(in srgb, var(--success) 18%, transparent); border-color: var(--success); color: var(--success); }
 .nk-agent-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .nk-agent-empty { margin: auto; text-align: center; color: var(--text-muted); }
@@ -120,8 +120,8 @@
 .nk-msg.is-user { align-self: flex-end; background: var(--accent); color: var(--accent-label); }
 .nk-msg.is-agent { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
 .nk-msg.is-busy { color: var(--text-muted); font-style: italic; }
-.nk-agent-form { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); background: var(--surface); }
-.nk-agent-form input { flex: 1; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 8px 10px; font: inherit; }
+.nk-agent-form { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); background: var(--surface-1); }
+.nk-agent-form input { flex: 1; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 8px 10px; font: inherit; }
 .nk-agent-form .nk-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-label); font-weight: 600; }
 .nk-rail { padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--success) 6%, transparent); }
 .nk-rail-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--success); }
@@ -129,14 +129,14 @@
 .nk-rail-grid div { display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
 .nk-rail-grid b { font-size: 18px; color: var(--text); }
 .nk-rail-grid span { font-size: 10px; color: var(--text-muted); }
-.nk-ctl-main .nk-tab form.nk-row input { flex: 1 1 180px; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 10px; font: inherit; }
-.nk-ctl-main .nk-tab .nk-row button { border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.nk-ctl-main .nk-tab form.nk-row input { flex: 1 1 180px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 10px; font: inherit; }
+.nk-ctl-main .nk-tab .nk-row button { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 .nk-ctl-main .nk-tab .nk-row .nk-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-label); }
 
 /* Supervised apply dialog (over the Jobs page). */
 .nk-dialog-backdrop { position: absolute; inset: 0; z-index: var(--z-modal); display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--scrim); }
 .nk-dialog { display: flex; flex-direction: column; gap: 10px; width: min(560px, 96%); max-height: 90%; overflow: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-1); box-shadow: var(--shadow-lg); }
 .nk-dialog h3 { margin: 0; font-size: 16px; }
-.nk-dialog button { align-self: flex-start; border: 1px solid var(--border-btn); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.nk-dialog button { align-self: flex-start; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
 .nk-dialog .nk-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-label); font-weight: 650; }
 .nk-dialog button:disabled { opacity: 0.5; cursor: default; }

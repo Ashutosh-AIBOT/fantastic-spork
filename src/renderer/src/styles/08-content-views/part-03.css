@@ -42,11 +42,11 @@
   overflow-wrap: break-word;
 }
 .ws-settings-token-line code {
-  font-family: var(--font);
+  font-family: var(--font-ui);
   font-size: 11.5px;
   color: var(--text);
-  background: var(--bg-panel);
-  border: 1px solid var(--border-panel);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 1px 6px;
 }
@@ -62,8 +62,8 @@
   gap: 12px;
   padding: 12px 16px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-input);
-  background: var(--surface);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
   cursor: pointer;
 }
 .ai-settings-toggle input {
@@ -112,7 +112,7 @@
   gap: 12px;
   padding: 10px 14px;
   border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  border-radius: var(--radius-input);
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
   font-size: 13px;
   color: var(--text-muted);
@@ -135,9 +135,9 @@
 .ai-settings-field select {
   width: 100%;
   height: 42px;
-  border-radius: var(--radius-input);
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-1);
   color: var(--text);
   padding: 0 12px;
   font-size: 14px;
@@ -195,7 +195,7 @@
   gap: 6px;
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  border-radius: var(--radius-input);
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 .ai-settings-effective b {
@@ -226,7 +226,7 @@
   align-items: center;
   padding: 3px 8px;
   border-radius: 6px;
-  background: var(--surface);
+  background: var(--surface-1);
   border: 1px solid var(--border);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;

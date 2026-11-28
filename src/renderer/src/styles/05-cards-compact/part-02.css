@@ -13,7 +13,7 @@
   border: none;
   border-radius: 7px;
   background: transparent;
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: 14px;
   cursor: pointer;
 }
@@ -80,7 +80,7 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   border-radius: 8px;
   background: transparent;
   color: var(--text-muted);
-  font-family: var(--font);
+  font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 500;
   text-align: left;
@@ -90,9 +90,9 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   transition: background 0.12s ease, color 0.12s ease;
 }
 .ws-nav-item:hover,
-.ws-nav-subitem:hover { background: var(--nav-hover); color: var(--text); }
+.ws-nav-subitem:hover { background: var(--surface-2); color: var(--text); }
 .ws-nav-item.is-active,
-.ws-nav-subitem.is-active { background: var(--nav-selected); color: var(--text); }
+.ws-nav-subitem.is-active { background: var(--accent-soft); color: var(--text); }
 .ws-nav-item.is-active .ws-nav-icon { color: var(--accent); }
 .ws-nav-item:focus-visible,
 .ws-nav-subitem:focus-visible,
@@ -124,7 +124,7 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .ws-nav-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ws-nav-chevron { transform: rotate(-90deg); transition: transform 0.15s ease; }
@@ -145,8 +145,8 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: var(--text-faint);
-  font-family: var(--font);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 600;
   text-align: left;
@@ -154,7 +154,7 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   white-space: nowrap;
   transition: background 0.12s ease, color 0.12s ease;
 }
-.ws-nav-section:hover { background: var(--nav-hover); color: var(--text-muted); }
+.ws-nav-section:hover { background: var(--surface-2); color: var(--text-muted); }
 .ws-nav-section.is-open { color: var(--text-muted); }
 .ws-nav-section.is-holding { color: var(--text); }
 
@@ -173,7 +173,7 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   border-radius: 8px;
   background: transparent;
   color: var(--text-muted);
-  font-family: var(--font);
+  font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 550;
   text-align: left;
@@ -181,7 +181,7 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   white-space: nowrap;
   transition: background 0.12s ease, color 0.12s ease;
 }
-.ws-nav-groupbtn:hover { background: var(--nav-hover); color: var(--text); }
+.ws-nav-groupbtn:hover { background: var(--surface-2); color: var(--text); }
 .ws-nav-groupbtn.is-open { color: var(--text); }
 .ws-nav-groupbtn.is-holding { color: var(--text); }
 .ws-nav-groupbtn.is-holding .ws-nav-icon { color: var(--accent); }
@@ -195,22 +195,22 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
   padding-left: 8px;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .ws-nav-item.is-empty,
-.ws-nav-subitem.is-empty { color: var(--text-faint); }
+.ws-nav-subitem.is-empty { color: var(--text-muted); }
 /* A real state word after a row label — 'synced' on a channel this card reads. */
 .ws-nav-tag {
   flex-shrink: 0;
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 /* One honest line inside a dropdown that has nothing to list yet. */
 .ws-nav-note {
   margin: 4px 8px 6px 26px;
   font-size: 11.5px;
   line-height: 1.45;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .ws-nav-note.is-error { color: var(--danger); }
 /* Inert rows use aria-disabled, not the disabled attribute: a disabled button
@@ -218,7 +218,7 @@ body.is-resizing-nav { cursor: col-resize; user-select: none; }
 .ws-nav-item[aria-disabled='true'],
 .ws-nav-subitem[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
 .ws-nav-item[aria-disabled='true']:hover,
-.ws-nav-subitem[aria-disabled='true']:hover { background: transparent; color: var(--text-faint); }
+.ws-nav-subitem[aria-disabled='true']:hover { background: transparent; color: var(--text-muted); }
 
 /* collapsed 56px icon rail: sections merge into one icon each, and every
    rail button carries its name as a tooltip */

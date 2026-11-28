@@ -2,16 +2,16 @@
 .aw-panel { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 12px; overflow: auto; color: var(--text); }
 .aw-head { display: flex; flex-direction: column; gap: 8px; }
 .aw-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
-.aw-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border-panel); border-radius: 10px; background: var(--surface-2); font-size: 12px; }
+.aw-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); font-size: 12px; }
 .aw-status-ready { border-color: var(--accent); }
-.aw-status-signed_out, .aw-status-unreachable { border-color: var(--warn); }
-.aw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: none; }
+.aw-status-signed_out, .aw-status-unreachable { border-color: var(--warning); }
+.aw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); flex: none; }
 .aw-status-ready .aw-dot, .aw-dot-on { background: var(--accent); }
-.aw-status-signed_out .aw-dot, .aw-status-unreachable .aw-dot { background: var(--warn); }
+.aw-status-signed_out .aw-dot, .aw-status-unreachable .aw-dot { background: var(--warning); }
 .aw-status-text { flex: 1; min-width: 160px; }
 .aw-hint, .aw-sub, .aw-empty { color: var(--text-muted); font-size: 12px; }
 .aw-error { color: var(--danger); font-size: 12px; margin: 4px 0; }
-.aw-btn { border: 1px solid var(--border-btn); background: transparent; color: var(--text); border-radius: var(--radius-pill); padding: 4px 12px; font-size: 12px; cursor: pointer; }
+.aw-btn { border: 1px solid var(--border-strong); background: transparent; color: var(--text); border-radius: var(--radius-pill); padding: 4px 12px; font-size: 12px; cursor: pointer; }
 .aw-btn:hover:not(:disabled) { background: var(--hover); }
 .aw-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .aw-btn-primary { border-color: var(--accent); color: var(--accent); }
@@ -21,9 +21,9 @@
 .aw-tab { display: flex; flex-direction: column; gap: 10px; }
 .aw-tab h4 { margin: 4px 0 0; font-size: 13px; }
 .aw-list, .aw-events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.aw-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.aw-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); }
 .aw-row > div { flex: 1; min-width: 0; }
-.aw-chip { border: 1px solid var(--border); border-radius: var(--radius-chip); padding: 1px 8px; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.aw-chip { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1px 8px; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
 .aw-run-failed { border-color: var(--danger); }
 .aw-run-finished { border-color: var(--accent); }
 .aw-form, .aw-toolbar { display: flex; flex-direction: column; gap: 6px; }

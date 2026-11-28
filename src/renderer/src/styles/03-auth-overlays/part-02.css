@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: 6px;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .admin-login-field input {
@@ -34,7 +34,7 @@
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--text-muted);
   cursor: pointer;
   user-select: none;
 }
@@ -83,7 +83,7 @@
 
 .lock-card p {
   margin: 0 0 20px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .sidebar-brand-row {
@@ -109,7 +109,7 @@
   padding: 4px 8px;
   min-width: 32px;
   line-height: 1;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .icon-btn:hover {
@@ -132,7 +132,7 @@
   padding: 10px 0;
   gap: 8px;
   border-right: 1px solid var(--border);
-  background: var(--sidebar-tint);
+  background: var(--sidebar);
   z-index: var(--z-sticky);
   opacity: 0;
   pointer-events: none;
@@ -157,7 +157,7 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface-2);
-  color: var(--muted);
+  color: var(--text-muted);
   cursor: pointer;
 }
 
@@ -208,13 +208,13 @@
 }
 
 .nav-mute {
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
   background: transparent;
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 6px;
   font-size: 0.65rem;
-  color: var(--muted);
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   flex-shrink: 0;

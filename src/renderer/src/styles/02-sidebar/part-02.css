@@ -31,7 +31,7 @@
 .platform-settings-soon-note {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-muted);
   line-height: 1.5;
   max-width: 340px;
 }
@@ -56,7 +56,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .slack-settings-status {
@@ -70,13 +70,13 @@
 .slack-settings-empty {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .slack-settings-note {
   margin: 0;
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -92,7 +92,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .slack-settings-workspace-list {
@@ -140,11 +140,11 @@
   justify-content: center;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--accent-on);
+  color: var(--accent-text);
   background: linear-gradient(
     145deg,
     color-mix(in srgb, var(--accent) 85%, var(--accent-label)),
-    var(--accent-dim)
+    var(--accent-pressed)
   );
 }
 
@@ -167,15 +167,15 @@
 
 .slack-settings-workspace-domain {
   font-size: 0.75rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .slack-settings-workspace-badge {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--muted);
-  background: color-mix(in srgb, var(--muted) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-muted) 25%, transparent);
   border-radius: 999px;
   padding: 1px 8px;
   flex-shrink: 0;
@@ -188,7 +188,7 @@
 }
 
 .slack-settings-workspace-badge.is-unmapped {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 /* Mapping section */
@@ -216,7 +216,7 @@
   font-size: 0.85rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--bg-page);
+  background: var(--bg);
   color: var(--text);
 }
 

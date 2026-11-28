@@ -1,5 +1,5 @@
 .proj-ring-track {
-  stroke: var(--border-panel);
+  stroke: var(--border);
 }
 
 .proj-ring-fill {
@@ -21,13 +21,13 @@
 }
 
 .proj-progress.is-unknown .proj-ring-num {
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .proj-progress-hint {
   max-width: 100%;
   overflow: hidden;
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: 9px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -59,14 +59,14 @@
 }
 
 .proj-meter.is-unknown .proj-meter-bar {
-  background: var(--border-panel);
+  background: var(--border);
 }
 
 .proj-pace {
   max-width: 100%;
   overflow: hidden;
   font-size: 10.5px;
-  color: var(--text-faint);
+  color: var(--text-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -74,7 +74,7 @@
 .proj-pace-verdict {
   max-width: 100%;
   overflow: hidden;
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -82,7 +82,7 @@
 }
 
 .proj-pace-verdict.is-behind {
-  color: var(--warn);
+  color: var(--warning);
 }
 
 .proj-pace-verdict.is-ahead {
@@ -101,7 +101,7 @@
   width: 4px;
   min-height: 2px;
   border-radius: 1px;
-  background: var(--text-faint);
+  background: var(--text-muted);
   opacity: 0.65;
 }
 
@@ -112,7 +112,7 @@
 
 .proj-flag.is-muted {
   background: var(--surface-2);
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .dash-sync-all {
@@ -161,10 +161,10 @@
   margin: 0;
   padding: 0 8px;
   overflow: hidden;
-  border: 1px solid var(--border-panel);
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-2);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: 10.5px;
   font-weight: 600;
   line-height: 18px;
@@ -204,7 +204,7 @@
   margin-top: 1px;
   padding-left: 8px;
   border-left: 2px solid var(--accent);
-  color: var(--text-soft);
+  color: var(--text);
 }
 
 .proj-row-next b {

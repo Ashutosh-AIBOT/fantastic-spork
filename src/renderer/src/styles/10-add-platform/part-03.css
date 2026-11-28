@@ -65,7 +65,7 @@
 .add-section-sub {
   margin: 0 0 16px 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .add-section-custom {
@@ -83,7 +83,7 @@
 .add-empty {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .add-workspace-card {
@@ -94,7 +94,7 @@
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--bg-page);
+  background: var(--bg);
 }
 
 .add-workspace-header {
@@ -138,15 +138,15 @@
 
 .add-workspace-domain {
   font-size: 0.75rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .add-workspace-badge {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--muted);
-  background: color-mix(in srgb, var(--muted) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-muted) 25%, transparent);
   border-radius: 999px;
   padding: 1px 8px;
   flex-shrink: 0;
@@ -159,7 +159,7 @@
 }
 
 .add-workspace-badge.is-unmapped {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .add-platform-list {
@@ -176,7 +176,7 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--bg-page);
+  background: var(--bg);
 }
 
 .add-platform-row.is-soon {
@@ -203,7 +203,7 @@
 
 .add-platform-desc {
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .add-platform-status {
@@ -224,25 +224,25 @@
 }
 
 .add-platform-status-dot.needs-login {
-  background: var(--muted);
+  background: var(--text-muted);
 }
 
 .add-platform-status-dot.soon {
-  background: var(--warn);
+  background: var(--warning);
 }
 
 .add-platform-status-label {
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .add-platform-soon-badge {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--warn);
-  background: color-mix(in srgb, var(--warn) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
   border-radius: 999px;
   padding: 1px 8px;
   flex-shrink: 0;

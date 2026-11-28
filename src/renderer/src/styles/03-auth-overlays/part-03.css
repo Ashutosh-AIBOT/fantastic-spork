@@ -27,7 +27,7 @@
   top: 8px;
   right: 12px;
   font-size: 0.68rem;
-  color: var(--muted);
+  color: var(--text-muted);
   pointer-events: none;
   z-index: 2;
 }
@@ -49,7 +49,7 @@
   width: min(420px, 100%);
   max-height: min(90vh, 640px);
   overflow: auto;
-  background: var(--surface);
+  background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px 18px 18px;
@@ -75,7 +75,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border);
   font-size: 0.88rem;
 }
 
@@ -106,7 +106,7 @@
 .settings-hint {
   margin: 12px 0 0;
   font-size: 0.72rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .onboarding-card ol {
@@ -151,7 +151,7 @@
 .app-toast-close {
   background: transparent;
   border: none;
-  color: var(--muted);
+  color: var(--text-muted);
   cursor: pointer;
   font-size: 1.15rem;
   line-height: 1;

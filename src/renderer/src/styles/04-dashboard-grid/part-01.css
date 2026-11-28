@@ -36,8 +36,8 @@
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
+  background: var(--surface-1);
+  color: var(--text-muted);
   font-size: 16px;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
@@ -54,7 +54,7 @@
   width: min(560px, 92vw);
   max-height: 86vh;
   overflow-y: auto;
-  background: var(--surface);
+  background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 0 22px 22px;
@@ -67,7 +67,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 0 10px;
-  background: var(--surface);
+  background: var(--surface-1);
 }
 .wizard-steps {
   display: flex;
@@ -83,7 +83,7 @@
   justify-content: center;
   font-size: 12px;
   border: 1px solid var(--border);
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .wizard-dot.is-active {
   border-color: var(--accent);
@@ -105,7 +105,7 @@
 }
 .wizard-sub,
 .wizard-sub {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 13px;
   margin: 0 0 12px;
 }
@@ -128,7 +128,7 @@
 .wizard-saved-token {
   margin: 0 0 10px;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .wizard-saved-token button {
   margin-left: 8px;
@@ -189,7 +189,7 @@
 .wizard-linklike {
   background: none;
   border: none;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 12px;
   cursor: pointer;
   text-decoration: underline;
@@ -207,7 +207,7 @@
 /* ===== v2.2 insight card pieces (additive) ===== */
 .dash-card-workspace {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 1px 8px;
@@ -224,11 +224,11 @@
   flex-wrap: wrap;
 }
 .insight-status-on-track { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); }
-.insight-status-at-risk { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.insight-status-at-risk { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); }
 .insight-status-blocked { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
 .insight-status-waiting-on-client { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
 .insight-needs-reply { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); font-weight: 600; }
-.dash-insight-updated { margin-left: auto; font-size: 11px; color: var(--muted); }
+.dash-insight-updated { margin-left: auto; font-size: 11px; color: var(--text-muted); }
 .dash-insight-situation {
   margin: 0;
   font-size: 13.5px;

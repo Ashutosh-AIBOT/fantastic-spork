@@ -1,6 +1,6 @@
 .dash-insight-next {
   margin: 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 12.5px;
 }
 .dash-insight-blockers {
@@ -18,10 +18,10 @@
   overflow-y: auto;
 }
 .dash-history-entry p { margin: 2px 0 0; font-size: 12.5px; }
-.dash-history-entry ul { margin: 2px 0 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
+.dash-history-entry ul { margin: 2px 0 0; padding-left: 16px; font-size: 12px; color: var(--text-muted); }
 .dash-history-when {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--text-muted);
   font-weight: 600;
 }
 
@@ -34,7 +34,7 @@
 }
 .dash-insight-evidence {
   margin: 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 11.5px;
   font-style: italic;
 }
@@ -59,7 +59,7 @@
 }
 .dash-insight-status-reason {
   font-size: 11.5px;
-  color: var(--muted);
+  color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -68,7 +68,7 @@
   color: var(--text);
 }
 .dash-insight-meta {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 11.5px;
 }
 .dash-insight-questions {
@@ -81,7 +81,7 @@
   justify-self: start;
   background: none;
   border: none;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 11.5px;
   cursor: pointer;
   padding: 0;
@@ -95,7 +95,7 @@
   border-radius: 8px;
   background: var(--surface-2);
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .dash-insight-detail-line {
   margin: 0;
@@ -127,7 +127,7 @@
 }
 .dash-card-ai-badge {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--text-muted);
   white-space: nowrap;
   margin-right: 4px;
 }
@@ -152,7 +152,7 @@
   font-size: 10.5px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
   opacity: 0.75;
 }
 .dash-zone-identity {
@@ -241,7 +241,7 @@
   margin: 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--text-muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

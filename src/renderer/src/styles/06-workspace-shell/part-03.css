@@ -59,7 +59,7 @@
   gap: 10px;
   margin-top: 10px;
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .dash-legend-client::before,
 .dash-legend-ours::before {
@@ -92,14 +92,14 @@
   border-radius: inherit;
   background: var(--accent);
 }
-.dash-track-fill.is-behind { background: var(--warn); }
+.dash-track-fill.is-behind { background: var(--warning); }
 .dash-pace {
   margin: 8px 0 0;
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
 }
-.dash-pace.is-behind { color: var(--warn); }
+.dash-pace.is-behind { color: var(--warning); }
 .dash-pace.is-ahead { color: var(--success); }
 
 .dash-spark { display: block; width: 100%; height: 40px; }
@@ -119,7 +119,7 @@
   display: flex;
   flex-direction: column;
 }
-.dash-msgs li { border-top: 1px solid var(--border-soft); }
+.dash-msgs li { border-top: 1px solid var(--border); }
 .dash-msgs li:first-child { border-top: 0; }
 .dash-msg {
   display: flex;
@@ -167,7 +167,7 @@
   align-items: center;
   gap: 7px;
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .dash-msg-name {
   font-size: 12px;
@@ -231,7 +231,7 @@
   gap: 10px;
   min-width: 0;
   padding: 8px 0;
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--border);
 }
 .dash-row:first-child { border-top: 0; padding-top: 0; }
 .dash-row:last-child { padding-bottom: 0; }

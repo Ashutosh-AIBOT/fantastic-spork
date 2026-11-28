@@ -63,7 +63,7 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--text-faint);
+  color: var(--text-muted);
   cursor: pointer;
 }
 
@@ -136,7 +136,7 @@
   font-weight: 650;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .proj-row-changed {
@@ -155,7 +155,7 @@
 .proj-meta-item,
 .proj-week-empty {
   font-size: 10.5px;
-  color: var(--text-faint);
+  color: var(--text-muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -171,8 +171,8 @@
 }
 
 .proj-court.is-yours {
-  background: color-mix(in srgb, var(--warn) 13%, transparent);
-  color: var(--warn);
+  background: color-mix(in srgb, var(--warning) 13%, transparent);
+  color: var(--warning);
 }
 
 .proj-mood {
@@ -192,7 +192,7 @@
 
 .proj-chip.is-muted {
   background: transparent;
-  border-color: var(--border-panel);
+  border-color: var(--border);
   cursor: default;
 }
 

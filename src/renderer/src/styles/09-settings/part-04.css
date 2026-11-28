@@ -6,8 +6,8 @@
 
 .dash-recent-status.is-at-risk,
 .dash-recent-status.is-waiting-on-client {
-  background: color-mix(in srgb, var(--warn) 13%, transparent);
-  color: var(--warn);
+  background: color-mix(in srgb, var(--warning) 13%, transparent);
+  color: var(--warning);
 }
 
 .dash-recent-status.is-on-track {
@@ -61,14 +61,14 @@
 
 .dash-recent-reason.is-at-risk,
 .dash-recent-reason.is-waiting-on-client {
-  background: color-mix(in srgb, var(--warn) 12%, transparent);
-  color: var(--warn);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
 }
 
 .dash-recent-age,
 .dash-recent-channel {
   font-size: 10px;
-  color: var(--text-faint);
+  color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -104,7 +104,7 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1;
   opacity: 0.45;

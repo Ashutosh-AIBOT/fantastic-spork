@@ -39,14 +39,14 @@ h1, h2, h3, h4, strong, b {
 }
 
 :root[data-density='compact'] .sidebar {
-  gap: var(--nav-gap);
+  gap: 10px;
   padding: 10px;
 }
 
 :root[data-density='compact'] .nav-profile-select,
 :root[data-density='compact'] .nav-app-select {
-  padding-top: var(--nav-pad-y);
-  padding-bottom: var(--nav-pad-y);
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 
 * {
@@ -60,10 +60,10 @@ body,
   height: 100%;
   width: 100%;
   overflow: hidden;
-  font-family: var(--font);
+  font-family: var(--font-ui);
   font-weight: 400;
   letter-spacing: -0.011em;
-  background: var(--bg-page);
+  background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

@@ -10,9 +10,9 @@
 }
 .sched-status.is-ok { color: var(--success); background: color-mix(in srgb, var(--success) 10%, transparent); }
 .sched-status.is-error { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
-.sched-status.is-skipped { color: var(--text-faint); }
+.sched-status.is-skipped { color: var(--text-muted); }
 .sched-run-kind { font-weight: 600; color: var(--text); }
-.sched-run-time { margin-left: auto; font-size: 11px; color: var(--text-faint); }
+.sched-run-time { margin-left: auto; font-size: 11px; color: var(--text-muted); }
 .sched-run-detail {
   margin: 5px 0 0;
   font-size: 12px;
@@ -26,7 +26,7 @@
   gap: 8px;
   margin-top: 6px;
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 @container (max-width: 720px) {
@@ -45,9 +45,9 @@
   flex-direction: column;
   min-height: 0;
   min-width: 0;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-panel);
-  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 .ws-panel-head {
@@ -55,14 +55,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--border-panel);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .ws-panel-head h4 {
   margin: 0;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .ws-guide-nav,
@@ -85,7 +85,7 @@
 .ws-chat-scroll,
 .ws-tab-panel-body {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-btn) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .ws-nav-list::-webkit-scrollbar,
@@ -106,7 +106,7 @@
 .ws-summary-side-scroll::-webkit-scrollbar-thumb,
 .ws-chat-scroll::-webkit-scrollbar-thumb,
 .ws-tab-panel-body::-webkit-scrollbar-thumb {
-  background: var(--border-btn);
+  background: var(--border-strong);
   border: 2px solid transparent;
   border-radius: 999px;
   background-clip: padding-box;
@@ -132,15 +132,15 @@
   padding: 10px 12px;
   margin-bottom: 8px;
   border-radius: 12px;
-  border: 1px solid var(--border-panel);
-  background: var(--bg-card);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
   color: var(--text);
   cursor: pointer;
 }
-.ws-guide-item:hover { border-color: var(--border-card-open); }
+.ws-guide-item:hover { border-color: var(--border-strong); }
 .ws-guide-item.is-active {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg-card));
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-1));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .ws-guide-num {
@@ -152,8 +152,8 @@
   justify-content: center;
   font-size: 12px;
   font-weight: 700;
-  background: var(--bg-chip);
-  color: var(--text-soft);
+  background: var(--surface-2);
+  color: var(--text);
 }
 .ws-guide-num.is-done {
   background: color-mix(in srgb, var(--success) 20%, transparent);
@@ -170,14 +170,14 @@
 }
 .ws-guide-chevron { color: var(--text-muted); font-size: 16px; }
 
-.ws-center { background: var(--bg-card); }
+.ws-center { background: var(--surface-1); }
 .ws-center-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--border-panel);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .ws-center-head h4 {
@@ -197,8 +197,8 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  border: 1px solid var(--border-btn);
-  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
   color: var(--text);
   cursor: pointer;
   font-size: 18px;
@@ -211,16 +211,16 @@
   padding: 10px 12px;
   border-radius: 12px;
   margin-bottom: 10px;
-  border: 1px solid var(--border-panel);
+  border: 1px solid var(--border);
 }
 .ws-bubble.is-client {
   margin-right: auto;
-  background: var(--bg-panel);
+  background: var(--surface-1);
 }
 .ws-bubble.is-orbit {
   margin-left: auto;
-  background: color-mix(in srgb, var(--accent) 12%, var(--bg-panel));
-  border-color: color-mix(in srgb, var(--accent) 30%, var(--border-panel));
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
 }
 .ws-bubble-meta {
   display: flex;
@@ -230,7 +230,7 @@
   color: var(--text-muted);
   margin-bottom: 4px;
 }
-.ws-bubble p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
+.ws-bubble p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text); }
 
 .ws-composer {
   flex-shrink: 0;
@@ -238,6 +238,6 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
-  border-top: 1px solid var(--border-panel);
-  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  background: var(--surface-1);
 }

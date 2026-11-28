@@ -48,7 +48,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--surface);
+  background: var(--surface-1);
   border-bottom: 1px solid var(--border);
   padding: 10px 24px;
   user-select: none;
@@ -85,7 +85,7 @@
 }
 
 .ws-settings-title .proj-sep {
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-size: 14px;
   user-select: none;
 }
@@ -144,7 +144,7 @@
   flex-direction: column;
   gap: 20px;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-panel) transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
 .ws-settings-content::-webkit-scrollbar {
@@ -156,7 +156,7 @@
 }
 
 .ws-settings-content::-webkit-scrollbar-thumb {
-  background: var(--border-panel);
+  background: var(--border);
   border-radius: 4px;
 }
 
@@ -179,7 +179,7 @@
   position: sticky;
   bottom: 0;
   z-index: 20;
-  background: var(--surface);
+  background: var(--surface-1);
   border-top: 1px solid var(--border);
   padding: 12px 24px;
   display: flex;
@@ -203,7 +203,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--warn);
+  background: var(--warning);
   display: inline-block;
 }
 
@@ -216,7 +216,7 @@
 .ws-settings-section {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-lg);
   padding: 20px 24px;
   width: 100%;
   box-sizing: border-box;

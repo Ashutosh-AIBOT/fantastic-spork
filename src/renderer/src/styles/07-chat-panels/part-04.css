@@ -24,7 +24,7 @@
 }
 
 .centre-highlight + .centre-highlight {
-  border-top: 1px solid var(--border-panel);
+  border-top: 1px solid var(--border);
 }
 
 .centre-highlights > .centre-highlight:first-child {
@@ -70,7 +70,7 @@
 
 .centre-urgency {
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .centre-quote {
@@ -93,13 +93,13 @@
   gap: 5px;
   margin-top: 10px;
   padding-left: 10px;
-  border-left: 2px solid color-mix(in srgb, var(--warn) 50%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--warning) 50%, transparent);
 }
 
 .centre-questions li {
   font-size: 13px;
   line-height: 1.5;
-  color: var(--text-soft);
+  color: var(--text);
 }
 
 .centre-empty {

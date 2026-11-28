@@ -4,10 +4,10 @@
 .text-2xl { font-size: 1.5rem; line-height: 2rem; }
 .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
 .text-accent { color: var(--accent); }
-.text-accent-on { color: var(--on-accent); }
+.text-accent-on { color: var(--accent-text); }
 .text-base { font-size: 1rem; line-height: 1.5rem; }
 .text-center { text-align: center; }
-.text-gray-400 { color: var(--text-faint); }
+.text-gray-400 { color: var(--text-muted); }
 .text-green-400 { color: var(--success); }
 .text-left { text-align: left; }
 .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
@@ -21,7 +21,7 @@
 .text-text-dark { color: var(--text); }
 .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
 .text-xs { font-size: 0.75rem; line-height: 1rem; }
-.text-yellow-400 { color: var(--warn); }
+.text-yellow-400 { color: var(--warning); }
 .tracking-wider { letter-spacing: 0.05em; }
 .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
 .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }

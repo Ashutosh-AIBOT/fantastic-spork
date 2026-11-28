@@ -2,8 +2,8 @@
   width: 100%;
   height: 42px;
   border-radius: 10px;
-  border: 1px solid var(--border-btn);
-  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
   color: var(--text);
   padding: 0 12px;
 }
@@ -21,7 +21,7 @@
   border: none;
   border-radius: 10px;
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-text);
   font-weight: 700;
   cursor: pointer;
 }
@@ -36,13 +36,13 @@
   padding: 11px 12px;
   margin-bottom: 6px;
   border-radius: 10px;
-  border: 1px solid var(--border-panel);
-  background: var(--bg-card);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
   color: var(--text);
   cursor: pointer;
   transition: background 0.12s ease, border-color 0.12s ease;
 }
-.ws-detail-card:hover { border-color: var(--border-card-open); background: var(--surface-2); }
+.ws-detail-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
 .ws-detail-card.is-active {
   border-color: var(--accent);
   background: var(--surface-2);
@@ -84,9 +84,9 @@
 .ws-detail-badge.tone-danger,
 .ws-detail-card.tone-danger .ws-detail-badge { background: color-mix(in srgb, var(--danger) 20%, transparent); color: var(--danger); }
 .ws-detail-badge.tone-info,
-.ws-detail-card.tone-info .ws-detail-badge { background: color-mix(in srgb, var(--link) 20%, transparent); color: var(--link); }
+.ws-detail-card.tone-info .ws-detail-badge { background: color-mix(in srgb, var(--info) 20%, transparent); color: var(--info); }
 .ws-detail-badge.tone-warn,
-.ws-detail-card.tone-warn .ws-detail-badge { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+.ws-detail-card.tone-warn .ws-detail-badge { background: color-mix(in srgb, var(--warning) 20%, transparent); color: var(--warning); }
 .ws-detail-badge.tone-success,
 .ws-detail-card.tone-success .ws-detail-badge { background: color-mix(in srgb, var(--success) 20%, transparent); color: var(--success); }
 .ws-detail-badge.tone-accent,
@@ -97,7 +97,7 @@
 /* A zero count is a fact, not an alert — keep it quiet. */
 .ws-detail-card .ws-detail-badge.is-zero {
   background: var(--surface-2);
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .ws-detail-stack { display: flex; flex-direction: column; gap: 14px; }
@@ -105,15 +105,15 @@
 .ws-label {
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .ws-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ws-card-item,
 .ws-list-row {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid var(--border-panel);
-  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
 }
 .ws-list-row {
   display: flex;
@@ -130,11 +130,11 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 650;
-  background: var(--bg-chip);
-  color: var(--text-soft);
+  background: var(--surface-2);
+  color: var(--text);
 }
 .ws-chip.is-success { background: color-mix(in srgb, var(--success) 20%, transparent); color: var(--success); }
-.ws-chip.is-warn { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+.ws-chip.is-warn { background: color-mix(in srgb, var(--warning) 20%, transparent); color: var(--warning); }
 .ws-chip.is-danger { background: color-mix(in srgb, var(--danger) 20%, transparent); color: var(--danger); }
 .ws-chip.is-accent { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
 .ws-empty { margin: 0; font-size: 13px; color: var(--text-muted); font-style: italic; }
@@ -153,7 +153,7 @@
   margin: 0;
   padding: 10px 12px;
   border-left: 3px solid var(--accent);
-  background: var(--bg-panel);
+  background: var(--surface-1);
   color: var(--text-muted);
   font-style: italic;
   border-radius: 0 10px 10px 0;
@@ -169,8 +169,8 @@
   gap: 4px;
   padding: 10px;
   border-radius: 10px;
-  border: 1px solid var(--border-panel);
-  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
   text-align: center;
 }
 .ws-stat strong { font-size: 16px; color: var(--text); }
@@ -203,7 +203,7 @@
   margin: 0;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .centre-situation {
@@ -219,7 +219,7 @@
   margin: 8px 0 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--text-soft);
+  color: var(--text);
 }
 
 .centre-recent-key {
@@ -239,5 +239,5 @@
   margin-bottom: 3px;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }

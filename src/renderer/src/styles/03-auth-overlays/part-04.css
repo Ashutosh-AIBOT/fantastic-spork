@@ -50,7 +50,7 @@
   border: none;
   border-radius: 8px;
   background: var(--accent);
-  color: var(--accent-on);
+  color: var(--accent-text);
   padding: 7px 12px;
   font-weight: 600;
   cursor: pointer;
@@ -59,7 +59,7 @@
 .dash-sync-all:hover,
 .dash-sync-btn:hover,
 .dash-primary:hover {
-  background: var(--accent-dim);
+  background: var(--accent-pressed);
 }
 .dash-sync-btn:disabled {
   opacity: 0.55;
@@ -146,7 +146,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-1);
   opacity: 0.9;
 }
 .dash-chip.mood-good {
@@ -176,7 +176,7 @@
 .dash-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-dim));
+  background: linear-gradient(90deg, var(--accent), var(--accent-pressed));
   transition: width 0.4s ease;
 }
 .dash-progress-label {
@@ -226,7 +226,7 @@
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-1);
   color: var(--text);
   font-size: 0.88rem;
 }

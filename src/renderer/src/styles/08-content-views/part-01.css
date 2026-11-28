@@ -31,8 +31,8 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  border: 1px solid var(--border-btn);
-  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
   color: var(--text-muted);
   font-size: 15px;
   line-height: 1;
@@ -67,9 +67,9 @@
   flex: 1;
   min-height: 0;
   min-width: 0;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-panel);
-  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 .ws-tab-panel-head {
@@ -78,14 +78,14 @@
   justify-content: space-between;
   gap: 10px;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--border-panel);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .ws-tab-panel-head h4 {
   margin: 0;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .ws-tab-panel-body {
   flex: 1;
@@ -150,13 +150,13 @@
   width: 100%;
   max-height: none;
   box-shadow: none;
-  border: 1px solid var(--border-panel);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 0 18px 18px;
-  background: var(--bg-card);
+  background: var(--surface-1);
 }
 .wizard-panel.is-inline .wizard-header {
-  background: var(--bg-card);
+  background: var(--surface-1);
 }
 
 .ws-settings {
@@ -190,7 +190,7 @@
   width: 220px;
   flex-shrink: 0;
   border-right: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-1);
   display: flex;
   flex-direction: column;
   transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
