@@ -3,3 +3,5 @@ export { callAction, DATA_NOTE, type Gateway, type CallResult, type AuditLine } 
 export { createConnectorManager, MIN_FREE_MB, IDLE_MS, type ManagerDeps, type Ensure } from './manager'
 export { githubGateway, type Fetch as GithubFetch } from './github'
 export { createTokenStore, type Cipher } from './token'
+export { createDispatcher, type DispatchDeps } from './dispatch'
+export { ensureGateway, stopGateway, gatewayRunning, imageReady, gatewayTokens, httpGateway, gatewayPolicy, runArgs, CONTAINER, type DockerDeps } from './gateway'

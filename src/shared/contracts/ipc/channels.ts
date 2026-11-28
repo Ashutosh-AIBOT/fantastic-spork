@@ -188,7 +188,7 @@ export const IpcChannels = {
   CollectionsAgentAsk: 'collections:agent-ask',
   CollectionsAgentInfo: 'collections:agent-info',
   CollectionsAgentTraces: 'collections:agent-traces',
-  CollectionsAgentTrace: 'collections:agent-trace', CollectionsResearchCancel: 'collections:research-cancel', CollectionsResearchProgress: 'collections:research-progress', CollectionsToolboxView: 'collections:toolbox-view', CollectionsToolboxSet: 'collections:toolbox-set', CollectionsToolboxRefresh: 'collections:toolbox-refresh', CollectionsToolboxSearch: 'collections:toolbox-search', CollectionsToolboxConnectors: 'collections:toolbox-connectors', CollectionsToolboxToken: 'collections:toolbox-token', CollectionsToolboxUpdate: 'collections:toolbox-update',
+  CollectionsAgentTrace: 'collections:agent-trace', CollectionsResearchCancel: 'collections:research-cancel', CollectionsResearchProgress: 'collections:research-progress', CollectionsToolboxView: 'collections:toolbox-view', CollectionsToolboxSet: 'collections:toolbox-set', CollectionsToolboxRefresh: 'collections:toolbox-refresh', CollectionsToolboxSearch: 'collections:toolbox-search', CollectionsToolboxConnectors: 'collections:toolbox-connectors', CollectionsToolboxToken: 'collections:toolbox-token', CollectionsToolboxUpdate: 'collections:toolbox-update', CollectionsToolboxGateway: 'collections:toolbox-gateway',
   LaptopStatus: 'laptop:status',
   LaptopStorage: 'laptop:storage',
   LaptopSecurity: 'laptop:security',

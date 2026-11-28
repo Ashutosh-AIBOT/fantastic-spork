@@ -58,3 +58,13 @@ describe('Source panel', () => {
     const btn = await screen.findByTestId('source-approve') as HTMLButtonElement; expect(btn.disabled).toBe(true); fireEvent.click(screen.getByTestId('source-license').querySelector('input')!); expect(btn.disabled).toBe(false)
   })
 })
+
+describe('Gateway box', () => {
+  it('shows the state and starts the gateway', async () => {
+    const gw = vi.fn(async (r: { action: string }) => ({ ok: true, value: { image: true, running: r.action === 'start' } }))
+    mockApi({ toolboxConnectors: async () => ({ ok: true, value: { installed: true, tokenSaved: true, gateway: { image: true, running: false }, actions: [] } }), toolboxGateway: gw })
+    render(<ToolboxConnectorsPage />)
+    expect((await screen.findByTestId('gateway-state')).textContent).toContain('ready'); fireEvent.click(screen.getByTestId('gateway-start'))
+    await waitFor(() => expect(screen.getByTestId('gateway-state').textContent).toContain('running')); expect(gw).toHaveBeenCalledWith({ action: 'start' })
+  })
+})

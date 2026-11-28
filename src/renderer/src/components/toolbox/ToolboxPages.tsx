@@ -53,6 +53,7 @@ export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' | 'connector' })
 /** The connectors page: GitHub (read-only pilot), what each action may do, and whether it can run yet. */
 export function ToolboxConnectorsPage(): React.JSX.Element {
   const ctx = useCurrentCard((s) => s.ctx); const [v, setV] = useState<ConnectorsView | null>(null); const [tok, setTok] = useState(''); const [msg, setMsg] = useState('')
+  const [gw, setGw] = useState(''); const gate = (action: 'status' | 'start' | 'stop' | 'build'): void => { setGw(action === 'status' ? '' : 'Working…'); void window.api.collections.toolboxGateway({ action }).then((r) => { if (r.ok) { setV((x) => (x ? { ...x, gateway: r.value } : x)); setGw(action === 'status' ? '' : 'Done.') } else setGw(r.error) }) }
   const saveToken = (clear = false): void => { void window.api.collections.toolboxToken(clear ? { clear: true } : { token: tok }).then((r) => { setMsg(r.ok ? (clear ? 'Token removed.' : 'Token saved (encrypted, this computer only).') : r.error); if (r.ok) { setTok(''); setV((x) => (x ? { ...x, tokenSaved: r.value.tokenSaved } : x)) } }) }
   useEffect(() => { void window.api?.collections?.toolboxConnectors?.().then((r) => { if (r?.ok) setV(r.value) }).catch(() => undefined) }, [])
   return (
@@ -72,6 +73,13 @@ export function ToolboxConnectorsPage(): React.JSX.Element {
             {v.tokenSaved ? <button type="button" className="pa-info-btn" data-testid="github-token-clear" onClick={() => saveToken(true)}>Remove token</button> : null}
             <span data-testid="github-token-msg" style={{ fontSize: 11, color: '#94a3b8' }}>{msg}</span>
           </form>
+          <div data-testid="gateway-box" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', fontSize: 12, padding: '6px 8px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8 }}>
+            <b>Other services (open-connector, local Docker):</b>
+            <span data-testid="gateway-state">{v.gateway?.running ? 'running on 127.0.0.1:3000' : v.gateway?.image ? 'ready, starts when a call needs it' : 'image not built yet'}</span>
+            {v.gateway?.image ? (v.gateway.running ? <button type="button" className="pa-info-btn" data-testid="gateway-stop" onClick={() => gate('stop')}>Stop</button> : <button type="button" className="pa-info-btn" data-testid="gateway-start" onClick={() => gate('start')}>Start now</button>) : <button type="button" className="pa-info-btn" data-testid="gateway-build" onClick={() => gate('build')}>Build from the approved download</button>}
+            <span data-testid="gateway-msg" style={{ color: '#94a3b8' }}>{gw}</span>
+            <span style={{ color: '#64748b', width: '100%' }}>Reads of any listed service run; anything that changes something is refused. Add a service's credentials in its own console at http://127.0.0.1:3000 (admin token: the gateway.tokens.json file in toolbox-sources/gateway-data).</span>
+          </div>
           <div style={{ display: 'grid', gap: 4 }}>
             {v.actions.map((a) => (
               <div key={`${a.provider}.${a.operation}`} style={{ display: 'flex', gap: 8, fontSize: 12, padding: '4px 8px', borderRadius: 6, background: 'rgba(255,255,255,0.03)' }}>

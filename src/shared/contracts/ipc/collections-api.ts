@@ -90,6 +90,8 @@ export interface CollectionsApi {
   toolboxToken: (req: { token?: string; clear?: boolean }) => Promise<CollectionsResult<{ tokenSaved: boolean }>>
   /** The three source repositories of the Toolbox: list their state, download and check the newest, approve (use it), or go back. */
   toolboxUpdate: (req: import('../../toolbox').SourceAction) => Promise<CollectionsResult<import('../../toolbox').SourceView[]>>
+  /** The local connector gateway (open-connector in Docker, 127.0.0.1 only): its state, or start / stop / build it from the approved download. */
+  toolboxGateway: (req: { action: 'status' | 'start' | 'stop' | 'build' }) => Promise<CollectionsResult<import('../../toolbox').GatewayView>>
   researchCancel: (jobId: string) => Promise<CollectionsResult<boolean>>
   /** Progress of research jobs: each step with its times, and the end state. Returns the unsubscribe function. */
   onResearchProgress: (callback: (e: { jobId: string; scope?: string; id?: string; state: string; partial?: boolean; step?: { n: number; action: string; startedAt: number; endedAt: number; ok: boolean; note: string } }) => void) => () => void
