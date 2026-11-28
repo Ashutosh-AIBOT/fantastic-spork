@@ -15,7 +15,7 @@ import { useSpecialCardUi } from '../lib/special-card-ui'
 import type { AppCtx } from './use-app'
 
 export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
-  const { profiles, activeProfileId, activeAppId, loadProfiles, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange, activeTabId } = c
+  const { profiles, activeProfileId, activeAppId, pinFromAvailable, unpinWorkspace, applyProfileUpdate, email, setEmail, localAuthPhase, statusLine, showObserverView, setShowObserverView, setSidebarDeleteTarget, setUnifiedSettingsOpen, setUnifiedSettingsTab, setPlatformSettings, setNewProfileModalOpen, setAccountsModalOpen, activeCustomLinkId, setControlModalSource, setShowProjectCardLogsModal, settings, setSettings, unreadCounts, setSplitSecondary, activeCompany, sidebarPanelMode, setSidebarPanelMode, showCompanyObservability, setShowCompanyObservability, setShowDashboardSettingsHub, setShowProjectSettingsModal, setShowAgentPromptHub, setShowAgentWorkingHub, setTabObservabilityOpen, setTabObservabilityTab, setObservabilityScope, activeHub, setActiveHub, setToast, activeProfile, whatsappSigningIn, authPhase, browserAuthBusy, snapshot, basicActiveTab, splitMode, rightControlSidebarOpen, setRightControlSidebarOpen, showCosmicCard, showDashboard, activeCardProject, resolvedActiveCardProject, setSidebarCollapsed, handleAddGoogle, handleSidebarResizeStart, handleSelectProfile, handleSelectCustomLink, handleSidebarSelectApp, handleCancelChrome, handleOpenWorkspace, topbarMode, setTopbarMode, isNewTab, isDashboardActive, activeAgentPlatform, activePlatformSource, activeConnectionStatus, activeAgentName, activeViewUrl, resolvedActiveTabTitle, handleOmniboxNavigate, companyProfiles, projectsList, activePlatformControl, showEmbed, splitOn, handleAuthDockBounds, handleBoundsChange, activeTabId } = c
   // A full-control suite is shown only when this card has added its power (Add Power).
   const powerProject = activeCardProject ?? resolvedActiveCardProject
   const suiteId = activePlatformControl?.platform === 'website-control' ? undefined : activePlatformControl?.platform // the website control is not a power: it is always there on a website tab
@@ -37,48 +37,59 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
       <div className="app-body flex flex-1 w-full min-h-0 overflow-hidden relative" data-view={home ? 'home' : 'work'}>
         {(!home || Boolean(specialKind)) && !hubMode && (
         <SidebarContainer
-          settings={settings}
-          setSettings={setSettings}
-          sidebarPanelMode={sidebarPanelMode}
-          setSidebarPanelMode={setSidebarPanelMode}
-          setSidebarCollapsed={setSidebarCollapsed}
-          companyProfiles={companyProfiles}
-          profiles={profiles}
-          activeProfileId={activeProfileId}
-          activeAppId={activeAppId}
-          unreadCounts={unreadCounts}
-          statusLine={statusLine}
-          email={email}
-          browserAuthBusy={browserAuthBusy}
-          localAuthPhase={localAuthPhase}
-          handleCancelChrome={handleCancelChrome}
-          setEmail={setEmail}
-          handleAddGoogle={handleAddGoogle}
-          handleSelectProfile={handleSelectProfile}
-          handleSidebarSelectApp={handleSidebarSelectApp}
-          handleOpenWorkspace={handleOpenWorkspace}
-          pinFromAvailable={pinFromAvailable}
-          unpinWorkspace={unpinWorkspace}
-          applyProfileUpdate={applyProfileUpdate}
-          setSplitSecondary={setSplitSecondary}
-          loadProfiles={loadProfiles}
-          setUnifiedSettingsTab={setUnifiedSettingsTab}
-          setUnifiedSettingsOpen={setUnifiedSettingsOpen}
-          setPlatformSettings={setPlatformSettings}
-          setNewProfileModalOpen={setNewProfileModalOpen}
-          setSidebarDeleteTarget={setSidebarDeleteTarget}
-          setShowObserverView={setShowObserverView}
-          activeCustomLinkId={activeCustomLinkId}
-          handleSelectCustomLink={handleSelectCustomLink}
-          setAccountsModalOpen={setAccountsModalOpen}
-          setToast={setToast}
-          activeCardProject={activeCardProject}
-          setControlModalSource={setControlModalSource}
-          setTopbarMode={setTopbarMode}
-          setShowCompanyObservability={setShowCompanyObservability}
-          setActiveHub={setActiveHub}
-          handleSidebarResizeStart={handleSidebarResizeStart}
-          snapshot={snapshot}
+          layout={{
+            settings,
+            setSettings,
+            panelMode: sidebarPanelMode,
+            setPanelMode: setSidebarPanelMode,
+            setCollapsed: setSidebarCollapsed,
+            onResizeStart: handleSidebarResizeStart
+          }}
+          auth={{
+            email,
+            setEmail,
+            statusLine,
+            browserAuthBusy,
+            localAuthPhase,
+            onAddGoogle: handleAddGoogle,
+            onCancelGoogle: handleCancelChrome
+          }}
+          profiles={{
+            companyProfiles,
+            profiles,
+            activeProfileId,
+            activeAppId,
+            activeCustomLinkId,
+            unreadCounts,
+            onSelectProfile: handleSelectProfile,
+            onSelectApp: handleSidebarSelectApp,
+            onOpenWorkspace: handleOpenWorkspace,
+            onSelectCustomLink: handleSelectCustomLink,
+            onPinFromAvailable: pinFromAvailable,
+            onUnpinWorkspace: unpinWorkspace,
+            onApplyProfileUpdate: applyProfileUpdate
+          }}
+          actions={{
+            activeCardProject,
+            snapshot,
+            onSetSplitSecondary: setSplitSecondary,
+            onOpenSettings: (tab) => { setUnifiedSettingsTab(tab); setUnifiedSettingsOpen(true) },
+            onSetPlatformSettings: setPlatformSettings,
+            onOpenNewProfile: () => setNewProfileModalOpen(true),
+            onDeleteTarget: setSidebarDeleteTarget,
+            onOpenAccounts: () => setAccountsModalOpen(true),
+            onSetToast: setToast,
+            onSetControlModalSource: setControlModalSource,
+            onOpenXomniFull: () => {
+              if (!activeCardProject) return
+              setTopbarMode('card')
+              setShowCompanyObservability(false)
+              setActiveHub(null)
+              void window.api?.profiles?.setEmbedVisible?.(false)
+              void window.api?.profiles?.clearCardSlackEmbed?.()
+              useDashboardStore.getState().setBasicNavigation(activeCardProject.id, 'xomni')
+            }
+          }}
         />
         )}
       
