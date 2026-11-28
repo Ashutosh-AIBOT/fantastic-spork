@@ -1,0 +1,7 @@
+{
+  "name": "iSpot.tv",
+  "url": "https://boards.greenhouse.io/ispottv",
+  "kind": "ats",
+  "ref": "greenhouse:ispottv",
+  "use": "Open roles at iSpot.tv (7 when checked), straight from its own career page"
+}

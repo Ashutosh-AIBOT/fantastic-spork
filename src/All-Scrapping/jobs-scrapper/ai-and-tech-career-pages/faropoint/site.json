@@ -1,0 +1,7 @@
+{
+  "name": "Faropoint",
+  "url": "https://boards.greenhouse.io/faropoint",
+  "kind": "ats",
+  "ref": "greenhouse:faropoint",
+  "use": "Open roles at Faropoint (14 when checked), straight from its own career page"
+}

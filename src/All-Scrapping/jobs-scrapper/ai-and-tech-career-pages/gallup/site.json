@@ -1,0 +1,7 @@
+{
+  "name": "Gallup",
+  "url": "https://boards.greenhouse.io/gallup",
+  "kind": "ats",
+  "ref": "greenhouse:gallup",
+  "use": "Open roles at Gallup (27 when checked), straight from its own career page"
+}

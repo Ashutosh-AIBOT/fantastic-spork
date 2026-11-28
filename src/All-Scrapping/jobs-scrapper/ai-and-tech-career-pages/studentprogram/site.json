@@ -1,0 +1,7 @@
+{
+  "name": "Studentprogram",
+  "url": "https://boards.greenhouse.io/studentprogram",
+  "kind": "ats",
+  "ref": "greenhouse:studentprogram",
+  "use": "Open roles at Studentprogram (26 when checked), straight from its own career page"
+}

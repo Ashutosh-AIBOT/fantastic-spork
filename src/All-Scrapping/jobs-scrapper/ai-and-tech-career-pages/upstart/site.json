@@ -1,0 +1,7 @@
+{
+  "name": "Upstart",
+  "url": "https://boards.greenhouse.io/upstart",
+  "kind": "ats",
+  "ref": "greenhouse:upstart",
+  "use": "Open roles at Upstart (74 when checked), straight from its own career page"
+}

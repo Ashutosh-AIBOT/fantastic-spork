@@ -1,0 +1,7 @@
+{
+  "name": "Opensesame",
+  "url": "https://boards.greenhouse.io/opensesame",
+  "kind": "ats",
+  "ref": "greenhouse:opensesame",
+  "use": "Open roles at Opensesame (25 when checked), straight from its own career page"
+}

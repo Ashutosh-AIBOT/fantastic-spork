@@ -1,0 +1,7 @@
+{
+  "name": "Workshop",
+  "url": "https://boards.greenhouse.io/workshop",
+  "kind": "ats",
+  "ref": "greenhouse:workshop",
+  "use": "Open roles at Workshop (5 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "2U",
+  "url": "https://boards.greenhouse.io/2u",
+  "kind": "ats",
+  "ref": "greenhouse:2u",
+  "use": "Open roles at 2U (1 when checked), straight from its own career page"
+}

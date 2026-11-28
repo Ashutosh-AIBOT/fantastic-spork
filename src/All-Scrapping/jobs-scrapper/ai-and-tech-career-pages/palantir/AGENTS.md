@@ -1,6 +1,6 @@
 # Palantir
 
-**Purpose:** Palantir: Open roles at Palantir (10 when checked), straight from its own career page.
+**Purpose:** Palantir: Open roles at Palantir (305 when checked), straight from its own career page.
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

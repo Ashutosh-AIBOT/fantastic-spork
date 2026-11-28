@@ -57,7 +57,7 @@ export function NewestBoard({ items, names, now = Date.now(), level = null }: { 
           const key = `${i.host}:${i.url}:${idx}`
           const expanded = openKey === key
           return (
-            <div key={key} className="newest-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 4 }}>
+            <div key={key} className="newest-row" data-testid="newest-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 4 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', flex: 1 }}>
                   <a href={i.applyUrl ?? i.url} target="_blank" rel="noreferrer">{i.title}</a>

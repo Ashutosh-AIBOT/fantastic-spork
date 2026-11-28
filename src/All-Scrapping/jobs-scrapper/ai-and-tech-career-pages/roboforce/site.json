@@ -1,0 +1,7 @@
+{
+  "name": "RoboForce",
+  "url": "https://boards.greenhouse.io/roboforce",
+  "kind": "ats",
+  "ref": "greenhouse:roboforce",
+  "use": "Open roles at RoboForce (19 when checked), straight from its own career page"
+}

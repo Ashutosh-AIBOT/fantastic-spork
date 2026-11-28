@@ -1,0 +1,7 @@
+{
+  "name": "Metron",
+  "url": "https://boards.greenhouse.io/metron",
+  "kind": "ats",
+  "ref": "greenhouse:metron",
+  "use": "Open roles at Metron (21 when checked), straight from its own career page"
+}

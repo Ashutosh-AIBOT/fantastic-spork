@@ -1,0 +1,7 @@
+{
+  "name": "Groupon",
+  "url": "https://boards.greenhouse.io/groupon",
+  "kind": "ats",
+  "ref": "greenhouse:groupon",
+  "use": "Open roles at Groupon (27 when checked), straight from its own career page"
+}

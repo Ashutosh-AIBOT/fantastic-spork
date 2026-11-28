@@ -1,0 +1,7 @@
+{
+  "name": "StubHub",
+  "url": "https://boards.greenhouse.io/stubhubinc",
+  "kind": "ats",
+  "ref": "greenhouse:stubhubinc",
+  "use": "Open roles at StubHub (55 when checked), straight from its own career page"
+}

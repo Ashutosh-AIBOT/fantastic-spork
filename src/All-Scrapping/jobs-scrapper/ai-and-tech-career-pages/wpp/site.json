@@ -1,0 +1,7 @@
+{
+  "name": "WPP",
+  "url": "https://boards.greenhouse.io/wpp",
+  "kind": "ats",
+  "ref": "greenhouse:wpp",
+  "use": "Open roles at WPP (203 when checked), straight from its own career page"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BYD",
+  "url": "https://boards.greenhouse.io/byd",
+  "kind": "ats",
+  "ref": "greenhouse:byd",
+  "use": "Open roles at BYD (22 when checked), straight from its own career page"
+}

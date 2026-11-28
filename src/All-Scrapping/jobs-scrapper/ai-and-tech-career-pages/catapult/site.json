@@ -1,0 +1,7 @@
+{
+  "name": "Catapult",
+  "url": "https://boards.greenhouse.io/catapultsports",
+  "kind": "ats",
+  "ref": "greenhouse:catapultsports",
+  "use": "Open roles at Catapult (18 when checked), straight from its own career page"
+}

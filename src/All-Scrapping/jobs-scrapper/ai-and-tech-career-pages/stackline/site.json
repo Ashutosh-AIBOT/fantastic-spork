@@ -1,0 +1,7 @@
+{
+  "name": "Stackline",
+  "url": "https://boards.greenhouse.io/stackline",
+  "kind": "ats",
+  "ref": "greenhouse:stackline",
+  "use": "Open roles at Stackline (14 when checked), straight from its own career page"
+}

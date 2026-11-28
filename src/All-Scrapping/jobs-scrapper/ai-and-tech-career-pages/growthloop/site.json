@@ -1,0 +1,7 @@
+{
+  "name": "GrowthLoop",
+  "url": "https://boards.greenhouse.io/growthloop",
+  "kind": "ats",
+  "ref": "greenhouse:growthloop",
+  "use": "Open roles at GrowthLoop (7 when checked), straight from its own career page"
+}

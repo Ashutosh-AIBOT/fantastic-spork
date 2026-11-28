@@ -1,0 +1,7 @@
+{
+  "name": "FlightHub",
+  "url": "https://boards.greenhouse.io/flighthub",
+  "kind": "ats",
+  "ref": "greenhouse:flighthub",
+  "use": "Open roles at FlightHub (2 when checked), straight from its own career page"
+}

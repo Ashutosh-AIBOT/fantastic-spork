@@ -1,0 +1,7 @@
+{
+  "name": "dv01",
+  "url": "https://boards.greenhouse.io/dv01",
+  "kind": "ats",
+  "ref": "greenhouse:dv01",
+  "use": "Open roles at dv01 (7 when checked), straight from its own career page"
+}

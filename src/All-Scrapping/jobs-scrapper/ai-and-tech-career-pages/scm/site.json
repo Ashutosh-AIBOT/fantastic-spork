@@ -1,0 +1,7 @@
+{
+  "name": "Scm",
+  "url": "https://boards.greenhouse.io/scm",
+  "kind": "ats",
+  "ref": "greenhouse:scm",
+  "use": "Open roles at Scm (29 when checked), straight from its own career page"
+}

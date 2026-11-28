@@ -1,0 +1,7 @@
+{
+  "name": "CryptoJobsList",
+  "url": "https://cryptojobslist.com/",
+  "kind": "feed",
+  "ref": "https://cryptojobslist.com/rss",
+  "use": "Web3, backend, and security engineering jobs (RSS feed)"
+}

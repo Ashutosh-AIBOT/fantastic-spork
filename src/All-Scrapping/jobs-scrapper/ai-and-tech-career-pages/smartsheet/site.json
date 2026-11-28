@@ -1,0 +1,7 @@
+{
+  "name": "Smartsheet",
+  "url": "https://boards.greenhouse.io/smartsheet",
+  "kind": "ats",
+  "ref": "greenhouse:smartsheet",
+  "use": "Open roles at Smartsheet (79 when checked), straight from its own career page"
+}

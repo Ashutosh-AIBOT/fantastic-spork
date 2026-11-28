@@ -1,0 +1,7 @@
+{
+  "name": "BlackSky",
+  "url": "https://boards.greenhouse.io/blacksky",
+  "kind": "ats",
+  "ref": "greenhouse:blacksky",
+  "use": "Open roles at BlackSky (39 when checked), straight from its own career page"
+}
