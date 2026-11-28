@@ -21,12 +21,17 @@
   appearance: none;
 }
 
-.admin-login-field input:focus,
-.admin-login-field input:focus-visible,
+.admin-login-field input:focus:not(:focus-visible),
 .admin-login-field input:active {
   outline: none;
   box-shadow: none;
   border-color: var(--accent);
+}
+.admin-login-field input:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 .admin-login-remember {
@@ -45,10 +50,13 @@
   accent-color: var(--accent);
 }
 
-.admin-login-card .btn:focus,
-.admin-login-card .btn:focus-visible {
+.admin-login-card .btn:focus:not(:focus-visible) {
   outline: none;
   box-shadow: none;
+}
+.admin-login-card .btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .admin-login-error {

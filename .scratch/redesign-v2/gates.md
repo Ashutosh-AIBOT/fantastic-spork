@@ -39,7 +39,11 @@
 - **Post-Redesign Gap, Wiring & Contrast Audit**:
   - Updated `src/renderer/src/lib/workspace-theme.ts` & `src/renderer/src/layout/useAppNavigation.ts` from removed legacy vars (`--sidebar-width`, `--sidebar-tint`, `--accent-dim`, `--accent-on`, `--surface`) to canonical `tokens.css` variables (`--w-sidebar`, `--sidebar`, `--accent-pressed`, `--accent-label`, `--surface-1`) and persisted explicit theme choices via `setTheme`.
   - Fixed `--accent-label` vs `--accent-text` light-theme contrast inversions across 14 CSS partials and 26 TSX components; removed dead compact-density nav rules in `src/renderer/src/styles/01-base/part-01.css`.
-  - Verified after final edits: `npm run typecheck`, `npm run check:tokens` (130 CSS vars, 0 missing; light/dark AA contrast pass), and `22` targeted test files (`198/198` tests including `tests/unit/theme.test.ts` and `tests/architecture`).
+  - **Full Suite Verification (latest)**:
+    - `npm run typecheck` (`tsconfig.node.json` + `tsconfig.web.json`): passed.
+    - `npm run check:tokens`: passed (130 CSS vars, 0 missing; light/dark AA contrast pass).
+    - `npx vitest run`: **552/553 test files passed (4,195/4,196 tests)** (sole failure is pre-existing `tests/unit/all-scrapping.test.ts` from `main` `leads-scrapper`).
+    - Includes follow-up fixes for `:focus-visible` outlines (`01-base/part-01.css`, `03-auth-overlays/part-02.css`, `21-cosmos-info.css`, `11-cosmic-browser/part-05.css`), terracotta clay default accent/neutral sidebars in `workspace-theme.ts`, and `RightTabActionSidebardiv2.tsx` badge surface token.
 - **Gated (awaiting owner approval)**:
   - `T-40`: Sidebar item ordering changes.
   - `T-41`: App logo / icon asset replacement.

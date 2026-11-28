@@ -51,7 +51,7 @@ export function RightTabActionSidebardiv2({ c }: { c: RightTabActionSidebarCtx }
                     style={{
                       fontSize: 10,
                       color: agentWriteEnabled ? 'var(--success)' : 'var(--text-muted)',
-                      background: agentWriteEnabled ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'var(--border)',
+                      background: agentWriteEnabled ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'var(--surface-2)',
                       border: `1px solid ${agentWriteEnabled ? 'color-mix(in srgb, var(--success) 25%, transparent)' : 'var(--border)'}`,
                       padding: '2px 8px',
                       borderRadius: 12,

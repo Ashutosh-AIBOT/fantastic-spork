@@ -94,12 +94,19 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  outline: none;
   cursor: pointer;
   max-width: 130px;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
+}
+.cosmic-company-select:focus:not(:focus-visible) {
+  outline: none;
+}
+.cosmic-company-select:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 .cosmic-company-select option {
   background: var(--surface-1);
@@ -129,9 +136,16 @@
   background: var(--field);
   color: var(--text);
   border: 1px solid var(--border);
-  outline: none;
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease);
+}
+.cosmic-level1-select:focus:not(:focus-visible) {
+  outline: none;
+}
+.cosmic-level1-select:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-color: var(--accent-text);
 }
 .cosmic-level1-select:hover {
   border-color: var(--border-strong);

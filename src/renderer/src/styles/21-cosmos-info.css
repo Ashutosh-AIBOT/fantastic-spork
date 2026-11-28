@@ -83,7 +83,7 @@
 
 /* The Void button: only the round picture, no box, no outline, no label. */
 .void-orb { appearance: none; border: 0; outline: 0; background: transparent; box-shadow: none; padding: 0; margin: 0; width: 30px; height: 30px; justify-content: center; display: inline-flex; align-items: center; cursor: pointer; border-radius: 50%; }
-.void-orb:focus-visible { outline: 0; }
+.void-orb:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .void-orb img { display: block; }
 .cosmic-navbar-selector-container.void-slot { min-width: 0 !important; width: 30px !important; flex: none !important; }
 

@@ -1,9 +1,9 @@
 import type { AppId, WorkspaceThemePayload } from '../../../shared/types'
 import { setTheme } from './theme'
 
-const DARK_SIDEBAR = '#121419'
-const LIGHT_SIDEBAR = '#f0f2f5'
-const DEFAULT_ACCENT = '#a99bff'
+const DARK_SIDEBAR = '#1f1e1d'
+const LIGHT_SIDEBAR = '#f5f4ed'
+const DEFAULT_ACCENT = '#b5502f'
 
 type BrandTheme = {
   accent: string
@@ -62,7 +62,7 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
 
 function rgba(hex: string, alpha: number): string {
   const rgb = hexToRgb(hex)
-  if (!rgb) return `rgba(169, 155, 255, ${alpha})`
+  if (!rgb) return `rgba(181, 80, 47, ${alpha})`
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`
 }
 
