@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import type { DashboardProject, ProfileHub } from '../../../../shared/dashboard-contract'
 import type { Profile } from '../../../../shared/types'
 
@@ -36,6 +36,8 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
     }
   ])
   const [inputText, setInputText] = useState('')
+  const msgSeqRef = useRef(2)
+  const nextMsgId = (): string => `${Date.now()}-${msgSeqRef.current++}`
 
   const linkedProjects = projects.filter(
     (p) => (hub?.cardIds || []).includes(p.id) || p.profileId === profile?.id
@@ -50,7 +52,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
     setChatMessages((prev) => [
       ...prev,
       {
-        id: Date.now().toString(),
+        id: nextMsgId(),
         role: 'assistant',
         text: next
           ? '🔒 Cross-card info sharing is now ACTIVE. I can now query ingested scraper documentation to assist your freelance cards.'
@@ -66,7 +68,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
     if (!trimmed) return
 
     const userMsg = {
-      id: Date.now().toString(),
+      id: nextMsgId(),
       role: 'user' as const,
       text: trimmed,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -88,7 +90,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
       setChatMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: nextMsgId(),
           role: 'assistant',
           text: reply,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
