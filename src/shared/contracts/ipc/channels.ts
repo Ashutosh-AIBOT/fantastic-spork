@@ -188,7 +188,7 @@ export const IpcChannels = {
   CollectionsAgentAsk: 'collections:agent-ask',
   CollectionsAgentInfo: 'collections:agent-info',
   CollectionsAgentTraces: 'collections:agent-traces',
-  CollectionsAgentTrace: 'collections:agent-trace',
+  CollectionsAgentTrace: 'collections:agent-trace', CollectionsResearchCancel: 'collections:research-cancel', CollectionsResearchProgress: 'collections:research-progress',
   LaptopStatus: 'laptop:status',
   LaptopStorage: 'laptop:storage',
   LaptopSecurity: 'laptop:security',

@@ -18,6 +18,8 @@ export const collectionsApi: CollectionsApi = {
   scrapingFeed: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingFeed, req),
   scrapingAsk: (req) => ipcRenderer.invoke(IpcChannels.CollectionsScrapingAsk, req),
   agentAsk: (req) => ipcRenderer.invoke(IpcChannels.CollectionsAgentAsk, req),
+  researchCancel: (jobId) => ipcRenderer.invoke(IpcChannels.CollectionsResearchCancel, jobId),
+  onResearchProgress: (callback) => { const l = (_e: Electron.IpcRendererEvent, e: Parameters<typeof callback>[0]): void => callback(e); ipcRenderer.on(IpcChannels.CollectionsResearchProgress, l); return () => ipcRenderer.removeListener(IpcChannels.CollectionsResearchProgress, l) },
   agentInfo: (req) => ipcRenderer.invoke(IpcChannels.CollectionsAgentInfo, req),
   agentTraces: (req) => ipcRenderer.invoke(IpcChannels.CollectionsAgentTraces, req),
   agentTrace: (n) => ipcRenderer.invoke(IpcChannels.CollectionsAgentTrace, n),

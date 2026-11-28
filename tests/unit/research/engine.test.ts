@@ -109,14 +109,14 @@ describe('research loop', () => {
 describe('research engine', () => {
   it('runs one job at a time, the second waits queued; a repeated question comes from the cache', async () => {
     const db = new DatabaseSync(':memory:'); let release: () => void = () => undefined; const gate = new Promise<void>((r) => { release = r })
-    const e = createResearch(db, base({ model: async () => { await gate; return '{"action":"finish","answer":"Fact [1].","cites":[1]}' }, searchRag: async () => 'x' }))
+    const e = createResearch(db, () => base({ model: async () => { await gate; return '{"action":"finish","answer":"Fact [1].","cites":[1]}' }, searchRag: async () => 'x' }))
     const a = e.start('one', 'deep', 60); const b = e.start('two', 'deep', 60)
     await Promise.resolve(); expect(e.jobs.get(a.id)!.state).toBe('running'); expect(e.jobs.get(b.id)!.state).toBe('queued')
     release(); const ra = await e.wait(a.id); const rb = await e.wait(b.id); expect(ra.state).toBe('done'); expect(rb.state).toBe('done')
     const again = e.start('ONE?', 'deep', 60); expect(again.state).toBe('done'); expect(again.answer).toBe(ra.answer)
   })
   it('cancel stops a running job', async () => {
-    const e = createResearch(new DatabaseSync(':memory:'), base({ model: (_m, s) => new Promise((_r, rej) => s.addEventListener('abort', () => rej(new Error('aborted')))) }))
+    const e = createResearch(new DatabaseSync(':memory:'), () => base({ model: (_m, s) => new Promise((_r, rej) => s.addEventListener('abort', () => rej(new Error('aborted')))) }))
     const j = e.start('slow', 'deep', 60); await Promise.resolve(); expect(e.cancel(j.id)).toBe(true); expect((await e.wait(j.id)).state).toBe('cancelled')
   })
 })

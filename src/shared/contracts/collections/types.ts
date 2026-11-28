@@ -1,7 +1,7 @@
 import type { SuiteGroup } from '../../collections'
 import type { PowerState } from '../../powers'
 import type { TraceEvent, TraceOutcome } from '../../trace'
-import type { AnswerMode, ToolHint } from '../../answer-modes'
+import type { AiMode, AnswerMode, ToolHint } from '../../answer-modes'
 import type { TimelineEntry } from '../../research'
 
 export type CollectionsResult<T> = { ok: true; value: T } | { ok: false; error: string }
@@ -117,3 +117,7 @@ export interface AgentInfo { scope: AgentScope; id: string; name: string; code?:
 
 /** One link of a website, as listed in the sources. */
 export interface ScrapingLink { name: string; url: string; use: string; section: string; india: boolean }
+
+/** What Toolkit, Deep and Timeline return to the agent hub (Fast never uses it). */
+export interface ModeResult { answer: string; ai: boolean; research?: string; timeline?: AgentAnswer['timeline']; partial?: AgentAnswer['partial']; children?: AgentStep[] }
+export interface ModeRunner { answer: (req: { scope: AgentScope; id: string; question: string; mode: AnswerMode; budgetSec?: number; toolHint?: AgentAskRequest['toolHint']; aiMode: AiMode }) => Promise<ModeResult> }

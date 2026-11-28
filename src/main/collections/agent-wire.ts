@@ -6,6 +6,7 @@ import { AgentMemory } from './agent-memory'
 import { createAgentHub, type HubChat } from './agent-hub'
 import { appKnowledge, createKnowledge } from '../knowledge'
 import { appAiPool } from '../ai-pool'
+import { wireResearch } from '../research/wire'
 import type { CollectionsIpcDeps } from './ipc'
 import { laptopAnswer, XOMNI_MISSION } from '../laptop'
 import { loadBoard } from '../../All-Scrapping/shared-leader-readers'
@@ -39,11 +40,19 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     return { ok: true, value: 'Ask me about this laptop (CPU, memory, disk, temperature, services) or about the agents on it.' }
   }
   const memory = new AgentMemory(join(deps.userData ?? '.', 'agents', 'agents.sqlite'))
-  const hub = createAgentHub({ memory, aiMode: () => appAiPool()?.mode() ?? 'cloud',
+  const k = deps.userData ? createKnowledge(deps.userData) : null
+  const evidenceOf = async (scope: AgentScope, id: string, q: string): Promise<string> => (await appKnowledge()?.evidence({ scope, id }, q, 10))?.text ?? ''
+  const modes = k && deps.aiProvider ? wireResearch({
+    db: k.store.db, evidence: evidenceOf,
+    chat: async (m, maxTokens) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens, temperature: 0.2 })).content : null },
+    // research results stay out of every card's sites: they are kept under their own source and read at The Void level only
+    save: (o, q) => { try { k.store.ingest('research', [{ title: (o.url ? o.text.split('\n')[0] : `${o.kind}: ${q}`).slice(0, 200), url: o.url ?? `research://${o.kind}/${o.id}`, publishedAt: o.sourceDate ? new Date(o.sourceDate).toISOString() : null, snippet: o.text.slice(0, 600), sourceId: 'research', siteId: 'research', hash: `${o.kind}:${o.url ?? q}:${o.id}`.slice(0, 200), fetchedAt: new Date(o.fetchedAt).toISOString(), tag: 'research' }]) } catch { /* not saved */ } }
+  }) : undefined
+  const hub = createAgentHub({ memory, modes, aiMode: () => appAiPool()?.mode() ?? 'cloud',
     cards: async () => (await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; name: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)).map((p) => ({ id: p.id, name: p.name, profileId: p.profileId, companyId: p.companyId })),
     profileNames: () => names('profiles'), workspaceNames: () => names('workspaces'),
     askCard: (projectId, message) => smartCard(projectId, message, () => askCard({ projectId, message })), chat, sites: extra.sites, websites: extra.websites ? (id) => extra.websites!(id).map(nameOf) : undefined, about: profileAbout, keyLevel: deps.aiKeyLevel,
-    evidence: async (scope, id, q) => (await appKnowledge()?.evidence({ scope, id }, q, 10))?.text ?? ''
+    evidence: evidenceOf
   })
   // Plan v4 scope: a level reads only the websites of the cards under it (a card its own; The Void / the planet everything).
   if (deps.userData) createKnowledge(deps.userData).setAsk(async (node, question) => {

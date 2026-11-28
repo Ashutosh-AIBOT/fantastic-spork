@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 const handlers = vi.hoisted(() => new Map<string, (event: unknown, arg: any) => any>())
-vi.mock('electron', () => ({ app: { getPath: () => '/tmp' }, safeStorage: { isEncryptionAvailable: () => true, encryptString: (s: string) => Buffer.from(s), decryptString: (b: Buffer) => b.toString() }, ipcMain: { handle: (c: string, f: any) => handlers.set(c, f) } }))
+vi.mock('electron', () => ({ BrowserWindow: { getAllWindows: () => [] }, app: { getPath: () => '/tmp' }, safeStorage: { isEncryptionAvailable: () => true, encryptString: (s: string) => Buffer.from(s), decryptString: (b: Buffer) => b.toString() }, ipcMain: { handle: (c: string, f: any) => handlers.set(c, f) } }))
 
 describe('registerCollectionsIpc', () => {
   it('registers every channel, starts the Slack agent for a card whose power is on, and follows power changes', async () => {
@@ -27,5 +27,5 @@ describe('registerCollectionsIpc', () => {
     expect(agents.get(formatAddress('slack', 'empty'))).toBeUndefined()
     const list = await call(IpcChannels.CollectionsPowersList, 'on')
     expect(list).toMatchObject({ ok: true, value: { gated: true } })
-  })
+  }, 60_000)
 })

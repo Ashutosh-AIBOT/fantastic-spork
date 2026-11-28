@@ -1,5 +1,5 @@
 import { modeAllowed, type AiMode } from '../../shared/answer-modes'
-import type { AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentStep, AgentTraceRow, CollectionsResult } from '../../shared/contracts/collections'
+import type { ModeRunner, AgentAnswer, AgentAskRequest, AgentInfo, AgentScope, AgentStep, AgentTraceRow, CollectionsResult } from '../../shared/contracts/collections'
 import { logAgentChatActivity } from '../card-activity'
 import { census, type CensusWorkspace } from './agent-census'
 import { laptopAnswer, XOMNI_MISSION } from '../laptop'
@@ -26,6 +26,8 @@ export interface HubDeps {
   keyLevel?: (projectId: string) => Promise<'tab' | 'card' | 'global' | 'none'>
   /** Plan v4 §H fast path: dated, cited facts from the knowledge store under this level (its whole subtree), or ''. */
   evidence?: (scope: AgentScope, id: string, question: string) => Promise<string>
+  /** Toolkit, Deep and Timeline answers (the research engine); Fast never reaches it. */
+  modes?: ModeRunner
   /** The AI mode of the app (cloud / hybrid / local); Deep and Timeline need the cloud model. */
   aiMode?: () => AiMode
   now?: () => number
@@ -108,6 +110,13 @@ export function createAgentHub(deps: HubDeps) {
     if (scope === 'workspace') return [ws(id)]
     const w = [...x.byWorkspace.entries()].find(([, ps]) => ps.includes(id))?.[0]; return w ? [ws(w, id)] : []
   }
+  /** Counts and the laptop's health are answered by their own tools first, in every mode: no AI, no agents asked, no research. */
+  async function deterministic(scope: AgentScope, id: string, q: string, x: Ctx, own: string, name: string, t0: number): Promise<AgentStep | null> {
+    const counted = census(q, modelFor(scope, id, x))
+    if (counted) return { scope, id, name, asked: q, knows: own, code: codeOf(scope, id), answer: counted.text, ok: true, ms: now() - t0, tool: { name: 'census', call: counted.call }, children: [] }
+    const laptop = scope === 'planet' ? await laptopAnswer(q) : null // the laptop's health is read live by its own tool (Planet Xomni only)
+    return laptop ? { scope, id, name, asked: q, knows: own, code: codeOf(scope, id), answer: laptop.text, ok: true, ms: now() - t0, tool: { name: 'laptop-health', call: laptop.call }, children: [] } : null
+  }
   /** One agent's answer: its own knowledge, the agents under it that the question is about, one written answer. */
   async function run(scope: AgentScope, id: string, q: string, x: Ctx, budget: { cards: number } = { cards: CARD_BUDGET }): Promise<AgentStep> {
     const t0 = now(); const name = nameOf(scope, id, x); const own = scope === 'card' ? mem.get(scope, id) || facts(scope, id, x) : facts(scope, id, x) // an agent's own counts are worked out now, never read from an old copy
@@ -117,10 +126,7 @@ export function createAgentHub(deps: HubDeps) {
       budget.cards--
       try { const r = await deps.askCard(id, q); return { scope, id, name, code: codeOf(scope, id), asked: q, knows: own, answer: r.ok ? r.value : r.error, ok: r.ok, ms: now() - t0 } } catch (e) { return { scope, id, name, code: codeOf(scope, id), asked: q, knows: own, answer: e instanceof Error ? e.message : String(e), ok: false, ms: now() - t0 } }
     }
-    const counted = census(q, modelFor(scope, id, x)) // a plain count is answered by the counting tool: no AI, no agents asked
-    if (counted) return { scope, id, name, asked: q, knows: own, code: codeOf(scope, id), answer: counted.text, ok: true, ms: now() - t0, tool: { name: 'census', call: counted.call }, children: [] }
-    const laptop = scope === 'planet' ? await laptopAnswer(q) : null // the laptop's health is read live by its own tool (Planet Xomni only)
-    if (laptop) return { scope, id, name, asked: q, knows: own, code: codeOf(scope, id), answer: laptop.text, ok: true, ms: now() - t0, tool: { name: 'laptop-health', call: laptop.call }, children: [] }
+    const det = await deterministic(scope, id, q, x, own, name, t0); if (det) return det
     const kids = childrenOf(scope, id, x); const failures = FAILURES.test(q); const direct = STRUCTURE.test(q) && !failures
     const strong = (rs: Array<{ scope: string; id: string; score: number }>): typeof rs => rs.filter((r) => r.score >= (rs[0]?.score ?? 0) * 0.25) // a weak match next to a strong one is not asked
     const ranked = direct ? [] : strong(mem.rank(kids, q, [...nameWords(name), ...nameWords(own.split('.')[0] ?? '')])); const score = new Map(ranked.map((r) => [`${r.scope}|${r.id}`, r.score]))
@@ -152,6 +158,15 @@ export function createAgentHub(deps: HubDeps) {
         // Counts and the laptop's health are answered by their own tools first, in every mode (see run()); only the other modes add steps after that.
         const x = await context(); const id = req.scope === 'planet' ? 'earth' : req.id
         if (req.scope === 'card' && !x.cards.some((c) => c.id === id)) return fail('This card no longer exists.')
+        if (mode !== 'fast' && deps.modes) {
+          const det = req.scope === 'card' ? null : await deterministic(req.scope, id, question, x, mem.get(req.scope, id) || facts(req.scope, id, x), nameOf(req.scope, id, x), now())
+          if (!det) {
+            const t0 = now(); const m = await deps.modes.answer({ scope: req.scope, id, question, mode, budgetSec: req.budgetSec, toolHint: req.toolHint, aiMode: deps.aiMode?.() ?? 'cloud' })
+            const step: AgentStep = { scope: req.scope, id, name: nameOf(req.scope, id, x), code: codeOf(req.scope, id), asked: question, knows: '', answer: m.answer, ok: true, ms: now() - t0, ai: m.ai, children: m.children ?? [] }
+            const v: AgentAnswer = { answer: m.answer, steps: [step], ai: m.ai, question, mode, research: m.research, timeline: m.timeline, partial: m.partial, weak: false }
+            v.traceId = mem.saveTrace(req.scope, id, question, m.answer, v); mem.prune(); return { ok: true, value: v }
+          }
+        }
         const step = await run(req.scope, id, question, x)
         if (req.scope === 'card' && !step.ok) return fail(step.answer)
         const value: AgentAnswer = { answer: step.answer, steps: [step], ai: Boolean(step.ai), question, mode, weak: step.tool ? false : Boolean(step.weak) }

@@ -77,6 +77,10 @@ export interface CollectionsApi {
   scrapingAsk: (req: ScrapingAskRequest) => Promise<CollectionsResult<string>>
   /** Ask the agent of a card, a profile (all its cards) or a workspace (all its profiles); it asks the agents below it and answers with their replies. */
   agentAsk: (req: AgentAskRequest) => Promise<CollectionsResult<AgentAnswer>>
+  /** Stops a Deep or Timeline research job (the job id comes with its progress events). */
+  researchCancel: (jobId: string) => Promise<CollectionsResult<boolean>>
+  /** Progress of research jobs: each step with its times, and the end state. Returns the unsubscribe function. */
+  onResearchProgress: (callback: (e: { jobId: string; scope?: string; id?: string; state: string; partial?: boolean; step?: { n: number; action: string; startedAt: number; endedAt: number; ok: boolean; note: string } }) => void) => () => void
   /** Who a card, profile or workspace agent talks to, and which key each card uses. */
   agentInfo: (req: { scope: AgentScope; id: string }) => Promise<CollectionsResult<AgentInfo>>
   /** The questions this agent was asked, newest first, and one saved answer with everything behind it. */

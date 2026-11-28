@@ -1,5 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
-import { ftsQuery } from '../knowledge'
+
+/** A safe FTS5 query: each word quoted and prefix-matched, OR-ed; no operator from the text ever reaches FTS (same rule as the knowledge store). */
+const ftsQuery = (text: string): string | null => { const w = [...new Set(text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((x) => x.length > 1))].slice(0, 12); return w.length ? w.map((x) => `"${x}"*`).join(' OR ') : null }
 
 export interface Indexed { id: string; name: string; description: string; category: string }
 export interface SearchOpts<T> { category?: string; limit?: number; filter?: (e: T) => boolean }
