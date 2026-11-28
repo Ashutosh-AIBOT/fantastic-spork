@@ -193,7 +193,7 @@ export function SmartAiRows({
           </React.Fragment>
         )
       })}
-      <ToolboxDropdown cardKey={projectId} active={selected ? active?.replace(PAGE_KEY, '') : null} onOpen={(t) => { void window.api?.profiles?.setEmbedVisible?.(false); void window.api?.profiles?.clearCardSlackEmbed?.(); onSelect(projectId, `${PAGE_KEY}${t}`) }} />
+      <ToolboxDropdown cardKey={projectId} />
     </div>
   )
 }

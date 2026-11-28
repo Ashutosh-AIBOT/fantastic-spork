@@ -109,7 +109,7 @@ describe('Profile Home separation & Void Plans System-Controlled', () => {
     })
     render(<SmartAiRows projectId="profile-home-prof-1" selected active="dashboard" onSelect={vi.fn()} />)
     const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid'))
-    expect(groups.slice(0, 4)).toEqual(['smart-group-start', 'smart-group-smart-ai', 'smart-group-our-scope-project-cards-l12', 'smart-group-life'])
+    expect(groups.slice(0, 5)).toEqual(['smart-group-start', 'smart-group-smart-ai', 'smart-group-toolbox', 'smart-group-our-scope-project-cards-l12', 'smart-group-life'])
     expect(screen.getByTestId('smart-group-our-scope-project-cards-l12').textContent).toContain('Our Scope · Project Cards (L12) (1)')
     expect(screen.getByTestId('smart-group-individual-profile-cards')).toBeTruthy()
     expect(screen.queryByTestId('smart-group-ways-to-earn')).toBeNull()

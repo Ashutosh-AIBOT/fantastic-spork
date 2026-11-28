@@ -11,6 +11,13 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'openclaw', group: 'Smart AI', title: 'OpenClaw', icon: '🦞', kind: 'tab' },
   { id: 'card-mcp', group: 'Smart AI', title: 'MCP & access', icon: '🔌', kind: 'page' }
 ]
+/** The Toolbox dropdown of every card: what Xomni of this card may use (free APIs, MCP servers, connectors), each page with its own on/off switch. */
+export const TOOLBOX_GROUP = '🧰 Toolbox'
+const TOOLBOX_ROWS: readonly SmartRow[] = [
+  { id: 'card-toolbox-apis', group: TOOLBOX_GROUP, title: 'Free APIs', icon: '🔌', kind: 'page' },
+  { id: 'card-toolbox-mcp', group: TOOLBOX_GROUP, title: 'MCP servers', icon: '🧩', kind: 'page' },
+  { id: 'card-toolbox-connectors', group: TOOLBOX_GROUP, title: 'Connectors', icon: '🐙', kind: 'page' }
+]
 /** P13 rows every card has: Permissions and Schedules & checks in Start (after About), Logs as the last group. */
 const COMMON_START: readonly SmartRow[] = [
   { id: 'card-permissions', group: 'Start', title: 'Permissions', icon: '🛂', kind: 'page' },
@@ -30,6 +37,7 @@ export const SMART_ROWS: readonly SmartRow[] = [
   ...PAGE_ROWS.filter((r) => r.group === 'Start'),
   ...COMMON_START,
   ...SMART_AI_ROWS,
+  ...TOOLBOX_ROWS,
   ...HUB_ROWS,
   ...PAGE_ROWS.filter((r) => r.group === 'Life' || r.group === 'Individual Profile cards'),
   ...PAGE_ROWS.filter((r) => r.group !== 'Start' && r.group !== 'Life' && r.group !== 'Individual Profile cards'),
