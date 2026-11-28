@@ -7,7 +7,7 @@ import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-act
 
 const view = (on: boolean) => ({ enabled: true, apis: 2, mcps: 1, tools: ['findApi', 'findMcp', 'connector', 'web', 'deep'].map((key) => ({ key, on, inherited: true })) })
 afterEach(cleanup)
-const mockApi = (extra: Record<string, unknown> = {}) => { (window as unknown as { api: unknown }).api = { collections: { toolboxView: async () => ({ ok: true, value: view(true) }), toolboxSet: vi.fn(async () => ({ ok: true, value: view(false) })), toolboxRefresh: vi.fn(async () => ({ ok: true, value: { apis: 2, mcps: 1, errors: [] } })), ...extra } } }
+const mockApi = (extra: Record<string, unknown> = {}) => { (window as unknown as { api: unknown }).api = { collections: { toolboxView: async () => ({ ok: true, value: view(true) }), toolboxSet: vi.fn(async () => ({ ok: true, value: view(false) })), toolboxRefresh: vi.fn(async () => ({ ok: true, value: { apis: 2, mcps: 1, errors: [] } })), toolboxUpdate: async () => ({ ok: true, value: [] }), toolboxSearch: async () => ({ ok: true, value: { indexedAt: 0, results: [] } }), ...extra } } }
 
 describe('Toolbox pages', () => {
   it('the three pages are common tabs of every card', () => { for (const t of ['card-toolbox-apis', 'card-toolbox-mcp', 'card-toolbox-connectors']) expect(isCommonTab(t)).toBe(true); expect(COMMON_TABS.tbApis).toBe('card-toolbox-apis') })
@@ -36,5 +36,25 @@ describe('GitHub token form', () => {
     fireEvent.change(input, { target: { value: 'ghp_abcdefgh' } }); fireEvent.click(screen.getByTestId('github-token-save'))
     await waitFor(() => expect(screen.getByTestId('github-token-msg').textContent).toContain('saved')); expect(tokenFn).toHaveBeenCalledWith({ token: 'ghp_abcdefgh' }); expect(input.value).toBe('')
     fireEvent.click(await screen.findByTestId('github-token-clear')); await waitFor(() => expect(screen.getByTestId('github-token-msg').textContent).toContain('removed'))
+  })
+})
+
+import { SourcePanel } from '../../src/renderer/src/components/toolbox'
+describe('Source panel', () => {
+  const src = (over: Record<string, unknown> = {}) => ({ name: 'public-apis', sha: 'abcdef123456', checkedAt: 1, status: 'checked', inUseSha: undefined, risk: 'medium', summary: 'ok to use', needsLicenseConfirm: false, ok: true, items: [{ id: 'obfuscation', status: 'pass', detail: 'clean' }], ...over })
+  it('downloads and checks, shows the checks, and only approves a passing version', async () => {
+    const calls: Array<{ action: string }> = []
+    mockApi({ toolboxUpdate: async (r: { action: string }) => { calls.push(r); return { ok: true, value: [r.action === 'list' ? src({ checkedAt: 0, sha: '' }) : src()] } } })
+    render(<SourcePanel name="public-apis" />)
+    await waitFor(() => expect(screen.getByTestId('source-inuse').textContent).toContain('none yet')); expect(screen.queryByTestId('source-approve')).toBeNull()
+    fireEvent.click(screen.getByTestId('source-check')); await waitFor(() => expect(screen.getByTestId('source-risk').textContent).toContain('abcdef12'))
+    fireEvent.click(screen.getByText('Show checks')); expect(screen.getByTestId('source-checks').textContent).toContain('obfuscation')
+    fireEvent.click(screen.getByTestId('source-approve')); await waitFor(() => expect(calls.at(-1)!.action).toBe('approve'))
+  })
+  it('a failed check cannot be approved; a changed licence needs the tick', async () => {
+    mockApi({ toolboxUpdate: async () => ({ ok: true, value: [src({ ok: false, risk: 'high' })] }) })
+    const a = render(<SourcePanel name="public-apis" />); expect((await screen.findByTestId('source-approve') as HTMLButtonElement).disabled).toBe(true); a.unmount()
+    mockApi({ toolboxUpdate: async () => ({ ok: true, value: [src({ needsLicenseConfirm: true })] }) }); render(<SourcePanel name="public-apis" />)
+    const btn = await screen.findByTestId('source-approve') as HTMLButtonElement; expect(btn.disabled).toBe(true); fireEvent.click(screen.getByTestId('source-license').querySelector('input')!); expect(btn.disabled).toBe(false)
   })
 })

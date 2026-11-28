@@ -107,3 +107,17 @@ describe('real-world list shapes', () => {
     expect(parseMcpServers(md).map((e) => e.name)).toEqual(['a/b'])
   })
 })
+
+import { parseConnectorDefinition } from '../../../src/main/toolbox'
+describe('connector catalog (read as text)', () => {
+  it('reads service, name, categories, sign-in kinds and action counts; also the `service,` shorthand', () => {
+    const def = 'const service = "github";\nexport const provider = {\n  service,\n  displayName: "GitHub",\n  categories: ["Developer Tools"],\n  authTypes: ["oauth2", "api_key"],\n  homepageUrl: "https://github.com",\n}'
+    const act = 'export const a = [\n action({\n    name: "get_user",\n    operationType: "read",\n  }),\n action({\n    name: "create_issue",\n    operationType: "write",\n  }),\n]'
+    expect(parseConnectorDefinition(def, act)).toMatchObject({ id: 'github', name: 'GitHub', category: 'Developer Tools', auth: ['oauth2', 'api_key'], link: 'https://github.com', actions: 2, reads: 1 })
+    expect(parseConnectorDefinition('nothing here')).toBeNull()
+  })
+  it('a loaded connector list is searchable and survives a restart', () => {
+    const d = dir(); const a = createToolbox(d); a.loadConnectors([{ id: 'github', name: 'GitHub', description: 'GitHub (oauth2)', category: 'Developer Tools', categories: [], auth: [], link: '', actions: 2, reads: 1 }], 9)
+    expect(createToolbox(d).findConnector({ query: 'github' }).results[0]!.id).toBe('github')
+  })
+})

@@ -84,10 +84,12 @@ export interface CollectionsApi {
   toolboxSet: (req: { cardKey: string; key: import('../../toolbox').ToolKey; on: boolean }) => Promise<CollectionsResult<import('../../toolbox').ToolboxView>>
   /** Downloads the free-API and MCP-server lists again. */
   toolboxRefresh: () => Promise<CollectionsResult<{ apis: number; mcps: number; errors: string[] }>>
-  toolboxSearch: (req: { kind: 'api' | 'mcp'; query: string; category?: string; limit?: number }) => Promise<CollectionsResult<import('../../toolbox').ToolboxSearchResult>>
+  toolboxSearch: (req: { kind: 'api' | 'mcp' | 'connector'; query: string; category?: string; limit?: number }) => Promise<CollectionsResult<import('../../toolbox').ToolboxSearchResult>>
   toolboxConnectors: () => Promise<CollectionsResult<import('../../toolbox').ConnectorsView>>
   /** Saves (encrypted, this computer only) or removes the GitHub token; the token is never sent back to the window. */
   toolboxToken: (req: { token?: string; clear?: boolean }) => Promise<CollectionsResult<{ tokenSaved: boolean }>>
+  /** The three source repositories of the Toolbox: list their state, download and check the newest, approve (use it), or go back. */
+  toolboxUpdate: (req: import('../../toolbox').SourceAction) => Promise<CollectionsResult<import('../../toolbox').SourceView[]>>
   researchCancel: (jobId: string) => Promise<CollectionsResult<boolean>>
   /** Progress of research jobs: each step with its times, and the end state. Returns the unsubscribe function. */
   onResearchProgress: (callback: (e: { jobId: string; scope?: string; id?: string; state: string; partial?: boolean; step?: { n: number; action: string; startedAt: number; endedAt: number; ok: boolean; note: string } }) => void) => () => void

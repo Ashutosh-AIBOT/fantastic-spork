@@ -3,13 +3,15 @@ import { join } from 'node:path'
 import { atomicWriteFileSync } from '../storage/atomic-write'
 import { createIndex } from './index-store'
 import { parseMcpServers, type McpEntry } from './catalogs/mcp-servers'
+import { parseConnectorDefinition, type ConnectorEntry } from './catalogs/connectors'
 import { parsePublicApis, type ApiEntry } from './catalogs/public-apis'
 import { readSettings, toolOn, writeSettings, TOOL_KEYS, type ToolKey, type ToolboxSettings } from './settings'
 
 import type { ToolboxView } from '../../shared/toolbox'
 export type { ToolboxView }
 
-export type { ApiEntry, McpEntry, ToolboxSettings, ToolKey }
+export { parseConnectorDefinition }
+export type { ConnectorEntry, ApiEntry, McpEntry, ToolboxSettings, ToolKey }
 export { refreshCatalogs } from './refresh'
 export { registerToolboxIpc } from './ipc'
 export { parsePublicApis, parseMcpServers, createIndex, readSettings, writeSettings }
@@ -31,6 +33,9 @@ export interface Toolbox {
   findMcp: (q: { query: string; category?: string; limit?: number }) => { indexedAt: number; results: Array<McpEntry & { score: number }> }
   /** Replaces a catalog from the README text (the update pipeline calls this after its checks). */
   /** How many entries a README would give, without saving. */
+  findConnector: (q: { query: string; category?: string; limit?: number }) => { indexedAt: number; results: Array<ConnectorEntry & { score: number }> }
+  /** Replaces the list of connector services (read as text from the checked open-connector download). */
+  loadConnectors: (entries: ConnectorEntry[], at?: number) => number
   parse: (kind: 'public-apis' | 'mcp-servers', markdown: string) => number
   load: (kind: 'public-apis' | 'mcp-servers', markdown: string, at?: number) => number
 }
@@ -41,14 +46,17 @@ export function createToolbox(dir: string, now: () => number = Date.now): Toolbo
   const readSnap = <T,>(n: string): Snapshot<T> => { try { return JSON.parse(readFileSync(file(n), 'utf8')) as Snapshot<T> } catch { return { indexedAt: 0, entries: [] } } }
   let apis = readSnap<ApiEntry>('public-apis.json'); let mcps = readSnap<McpEntry>('mcp-servers.json')
   let apiIndex = createIndex(apis.entries); let mcpIndex = createIndex(mcps.entries)
+  let cons = readSnap<ConnectorEntry>('connectors.json'); let conIndex = createIndex(cons.entries)
   const io = { read: (): string | null => (existsSync(file('settings.json')) ? readFileSync(file('settings.json'), 'utf8') : null), write: (t: string): void => { mkdirSync(dir, { recursive: true }); atomicWriteFileSync(file('settings.json'), t) } }
   return {
     settings: () => readSettings(io), setSettings: (s) => writeSettings(io, s),
     allowed: (key, cardKey) => toolOn(readSettings(io), key, cardKey),
     setCardTool(cardKey, key, on) { const s = readSettings(io); return writeSettings(io, { ...s, cards: { ...s.cards, [cardKey]: { ...s.cards?.[cardKey], [key]: on } } }) },
-    view: (cardKey) => { const s = readSettings(io); return { enabled: s.enabled, apis: apis.entries.length, mcps: mcps.entries.length, tools: TOOL_KEYS.map((key) => ({ key, on: toolOn(s, key, cardKey), inherited: typeof (cardKey ? s.cards?.[cardKey]?.[key] : undefined) !== 'boolean' })) } },
+    view: (cardKey) => { const s = readSettings(io); return { enabled: s.enabled, apis: apis.entries.length, mcps: mcps.entries.length, connectors: cons.entries.length, tools: TOOL_KEYS.map((key) => ({ key, on: toolOn(s, key, cardKey), inherited: typeof (cardKey ? s.cards?.[cardKey]?.[key] : undefined) !== 'boolean' })) } },
     findApi: (q) => ({ indexedAt: apis.indexedAt, results: apiIndex.search(q.query, { category: q.category, limit: q.limit, filter: q.auth ? (e) => e.auth === q.auth : undefined }) }),
     findMcp: (q) => ({ indexedAt: mcps.indexedAt, results: mcpIndex.search(q.query, { category: q.category, limit: q.limit }) }),
+    findConnector: (q) => ({ indexedAt: cons.indexedAt, results: conIndex.search(q.query, { category: q.category, limit: q.limit }) }),
+    loadConnectors(entries, at = now()) { mkdirSync(dir, { recursive: true }); cons = { indexedAt: at, entries }; atomicWriteFileSync(file('connectors.json'), JSON.stringify(cons)); conIndex = createIndex(entries); return entries.length },
     parse: (kind, markdown) => (kind === 'public-apis' ? parsePublicApis(markdown) : parseMcpServers(markdown)).length,
     load(kind, markdown, at = now()) {
       mkdirSync(dir, { recursive: true })
