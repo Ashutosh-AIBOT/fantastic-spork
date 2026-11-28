@@ -27,7 +27,7 @@ function packageJsons(dir: string, depth = 0): string[] {
 export async function runChecks(dir: string, prev: Version | null, d: ChecksDeps): Promise<CheckReport> {
   const items: CheckItem[] = []; const add = (id: CheckItem['id'], status: CheckItem['status'], detail: string): void => { items.push({ id, status, detail }) }
   const now = hashOf(dir); const before = prev ? hashOf(prev.dir) : null; const licenseChanged = Boolean(prev) && now !== before
-  add('license', !now ? 'warn' : licenseChanged ? 'fail' : 'pass', !now ? 'No licence file found.' : licenseChanged ? 'The licence text changed since the version in use: read it before approving.' : 'Licence unchanged.')
+  add('license', !now || licenseChanged ? 'warn' : 'pass', !now ? 'No licence file found.' : licenseChanged ? 'The licence text changed since the version in use: read it and confirm before approving.' : 'Licence unchanged.')
   const a = lockOf(dir); const b = prev ? lockOf(prev.dir) : null
   const diff: LockDiff = { added: [], removed: [], changed: [] }
   if (a) { for (const [k, v] of a) { if (!b || !b.has(k)) diff.added.push(k); else if (b.get(k) !== v) diff.changed.push(k) } if (b) for (const k of b.keys()) if (!a.has(k)) diff.removed.push(k) }

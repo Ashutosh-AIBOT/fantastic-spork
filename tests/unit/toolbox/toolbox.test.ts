@@ -134,3 +134,11 @@ describe('browse (pages, totals, categories, filters)', () => {
     expect(tb.browse('api', { query: 'weather' }).categories.some((c) => c.name === 'Weather')).toBe(true)
   })
 })
+
+describe('unique ids', () => {
+  it('two entries with the same name in one category get different ids (the page lists every one)', () => {
+    const api = '### A\n| API | Description | Auth | HTTPS | CORS |\n|---|---|---|---|---|\n| [Same](https://a.com) | d | No | Yes | Yes |\n| [Same](https://b.com) | d | No | Yes | Yes |'
+    const ids = parsePublicApis(api).map((e) => e.id); expect(new Set(ids).size).toBe(2)
+    const mcp = '### T\n- [x/y](https://a.com/1) 🐍 - one\n- [x/y](https://a.com/2) 🐍 - two'; expect(new Set(parseMcpServers(mcp).map((e) => e.id)).size).toBe(2)
+  })
+})

@@ -11,7 +11,7 @@ const BADGE = /\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g
  * The badge image is dropped; the icons come from the README legend. Descriptions are plain text, never followed.
  */
 export function parseMcpServers(markdown: string): McpEntry[] {
-  const out: McpEntry[] = []; const seen = new Set<string>(); let category = ''
+  const out: McpEntry[] = []; const seen = new Set<string>(); const ids = new Set<string>(); let category = ''
   for (const line of markdown.split('\n')) {
     const h = /^#{2,4}\s+(.+?)\s*$/.exec(line)
     if (h) { category = h[1]!.replace(/<a[^>]*><\/a>/g, '').replace(/^[^\p{L}\p{N}]+/u, '').trim(); continue }
@@ -21,7 +21,8 @@ export function parseMcpServers(markdown: string): McpEntry[] {
     const has = (k: string): boolean => icons.includes(k)
     if (!text && !icons.trim()) continue // a tutorial or article link, not a server
     if (seen.has(b[2]!)) continue; seen.add(b[2]!)
-    out.push({ id: `${slug(category)}/${slug(b[1]!)}`, name: b[1]!.trim(), link: b[2]!, description: text, category,
+    let id = `${slug(category)}/${slug(b[1]!)}`; for (let n = 2; ids.has(id); n++) id = `${slug(category)}/${slug(b[1]!)}-${n}`; ids.add(id)
+    out.push({ id, name: b[1]!.trim(), link: b[2]!, description: text, category,
       languages: Object.keys(LANG).filter(has).map((k) => LANG[k]!), scope: Object.keys(SCOPE).filter(has).map((k) => SCOPE[k]!), os: Object.keys(OS).filter(has).map((k) => OS[k]!), official: has('🎖️') })
   }
   return out

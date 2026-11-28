@@ -29,3 +29,27 @@ describe('updater: pull, check, approve', () => {
   })
   it('only the three known repositories can be pulled', async () => { await expect(setup(big(80)).u.check('evil' as never)).rejects.toThrow() })
 })
+
+describe('safety gates on approval', () => {
+  function versions() {
+    const cur = { readme: big(80), license: 'MIT', sha: 'aaa111aaa2223333' }
+    const base = mkdtempSync(join(tmpdir(), 'ur2-')); const tb = createToolbox(join(base, 'tb'))
+    const git = async (args: string[]): Promise<string> => { if (args.includes('clone')) { const t = args.at(-1)!; mkdirSync(t, { recursive: true }); writeFileSync(join(t, 'README.md'), cur.readme); writeFileSync(join(t, 'LICENSE'), cur.license); return '' } return `${cur.sha}\n` }
+    const u = createUpdater({ quarantineDir: join(base, 'q'), liveDir: join(base, 'live'), dataDir: join(base, 'tb'), git, scan: async () => ({ obfuscation: false, ioc: false, summary: '' }), toolbox: () => tb })
+    return { cur, u, tb }
+  }
+  it('a changed licence is refused until the owner confirms it, then the new list is used', async () => {
+    const { cur, u, tb } = versions(); await u.check('public-apis'); expect(u.approve('public-apis').ok).toBe(true)
+    cur.sha = 'bbb111bbb2223333'; cur.license = 'A DIFFERENT LICENCE'; cur.readme = big(90)
+    const s = await u.check('public-apis'); expect(s.review.needsLicenseConfirm).toBe(true)
+    expect(u.approve('public-apis')).toMatchObject({ ok: false, error: expect.stringContaining('licence') }); expect(tb.view().apis).toBe(80)
+    expect(u.approve('public-apis', { confirmLicense: true }).ok).toBe(true); expect(tb.view().apis).toBe(90)
+  })
+  it('a list that shrinks to far fewer entries fails the check and the list in use stays; Go back restores the earlier one', async () => {
+    const { cur, u, tb } = versions(); await u.check('public-apis'); u.approve('public-apis')
+    cur.sha = 'ccc111ccc2223333'; cur.readme = big(60); await u.check('public-apis'); expect(u.approve('public-apis').ok).toBe(true); expect(tb.view().apis).toBe(60)
+    cur.sha = 'ddd111ddd2223333'; cur.readme = big(10); const bad = await u.check('public-apis'); expect(bad.report.ok).toBe(false)
+    expect(u.approve('public-apis')).toMatchObject({ ok: false }); expect(tb.view().apis).toBe(60)
+    expect(u.rollback('public-apis')).toMatchObject({ ok: true }); expect(tb.view().apis).toBe(80)
+  })
+})
