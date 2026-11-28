@@ -57,7 +57,7 @@ export function ProtectedItemsPage(): React.JSX.Element {
         <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🔒 Protected Items</h1>
         <p style={{ margin: '4px 0 0', color: muted }}>Nothing here — nothing inside it, and no folder that contains it — can be deleted by any cleanup, by you or by an agent. Cleanups move other things to the trash below first.</p>
       </header>
-      {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
+      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
       <section style={card}>
         <strong>Protect something</strong>
         <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) auto' }}>
@@ -88,7 +88,7 @@ export function ProtectedItemsPage(): React.JSX.Element {
             <span style={{ overflowWrap: 'anywhere' }}><code>{e.originalPath}</code> <span style={{ color: muted }}>· {e.reason} · by {e.by} · until {when(e.purgeAfter)}</span></span>
             <span style={{ display: 'flex', gap: 6 }}>
               <button type="button" style={ghost} data-testid={`restore-${e.id}`} onClick={() => void run(api?.trashRestore?.(e.id))}>Restore</button>
-              <button type="button" style={{ ...ghost, color: '#fca5a5' }} data-testid={`purge-${e.id}`} onClick={() => void purge(e)}>Delete for good</button>
+              <button type="button" style={{ ...ghost, color: 'var(--danger)' }} data-testid={`purge-${e.id}`} onClick={() => void purge(e)}>Delete for good</button>
             </span>
           </div>
         ))}

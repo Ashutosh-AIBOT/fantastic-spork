@@ -16,11 +16,11 @@ export function WorkshopRepoRow({
   onSync: (repoName: string) => void
 }): React.JSX.Element {
   const badgeColor =
-    repo.lastStatus === 'synced' ? '#86efac'
-      : repo.lastStatus === 'conflict' || repo.lastStatus === 'blocked' ? '#fca5a5'
-        : '#93c5fd'
+    repo.lastStatus === 'synced' ? 'var(--success)'
+      : repo.lastStatus === 'conflict' || repo.lastStatus === 'blocked' ? 'var(--danger)'
+        : 'var(--info)'
   return (
-    <div data-testid={`workshop-repo-${repo.name}`} style={{ padding: 10, borderRadius: 8, background: 'rgba(15,23,42,0.65)', border: '1px solid rgba(255,255,255,0.08)', display: 'grid', gap: 6, fontSize: 12.5 }}>
+    <div data-testid={`workshop-repo-${repo.name}`} style={{ padding: 10, borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border)', display: 'grid', gap: 6, fontSize: 12.5 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
         <strong>{repo.name} <span style={{ color: badgeColor }}>[{repo.lastStatus.toUpperCase()}]</span></strong>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -30,7 +30,7 @@ export function WorkshopRepoRow({
             value={repo.mode}
             disabled={busy}
             onChange={(e) => onModeChange(repo.name, e.target.value as WorkshopSyncMode)}
-            style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.14)', background: 'rgba(15,23,42,0.85)', color: '#f8fafc', fontSize: 11.5 }}
+            style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'var(--field)', color: 'var(--text)', fontSize: 11.5 }}
           >
             <option value="yami-fork">yami-fork</option>
             <option value="upstream-track">upstream-track</option>
@@ -40,7 +40,7 @@ export function WorkshopRepoRow({
             data-testid={`workshop-sync-${repo.name}`}
             disabled={busy}
             onClick={() => onSync(repo.name)}
-            style={{ padding: '5px 10px', borderRadius: 6, border: '1px solid rgba(139,92,246,0.5)', background: 'rgba(139,92,246,0.18)', color: '#ddd6fe', fontSize: 11.5, fontWeight: 700, cursor: 'pointer' }}
+            style={{ padding: '5px 10px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--accent) 45%, transparent)', background: 'var(--accent-soft)', color: 'var(--text)', fontSize: 11.5, fontWeight: 700, cursor: 'pointer' }}
           >
             {busy ? 'Syncing…' : 'Sync'}
           </button>
@@ -50,7 +50,7 @@ export function WorkshopRepoRow({
         origin: {repo.originUrl || 'none'} {repo.upstreamUrl ? `· upstream: ${repo.upstreamUrl}` : '· upstream: missing'}
       </div>
       {repo.conflictReport ? (
-        <pre data-testid={`workshop-conflict-${repo.name}`} style={{ margin: 0, padding: 8, borderRadius: 6, background: 'rgba(127,29,29,0.25)', border: '1px solid rgba(239,68,68,0.4)', color: '#fecaca', fontSize: 11, overflow: 'auto' }}>
+        <pre data-testid={`workshop-conflict-${repo.name}`} style={{ margin: 0, padding: 8, borderRadius: 6, background: 'color-mix(in srgb, var(--danger) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)', color: 'var(--danger)', fontSize: 11, overflow: 'auto' }}>
           {repo.conflictReport}
         </pre>
       ) : null}

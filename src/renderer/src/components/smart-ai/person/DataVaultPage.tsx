@@ -67,13 +67,13 @@ export function DataVaultPage(): React.JSX.Element {
         </button>
       </header>
 
-      {err ? <div data-testid="vault-error" style={{ ...card, borderColor: 'rgba(248,113,113,0.5)', color: '#FCA5A5' }}>{err}</div> : null}
-      {msg ? <div data-testid="vault-message" style={{ ...card, borderColor: 'rgba(74,222,128,0.45)', color: '#86EFAC' }}>{msg}</div> : null}
+      {err ? <div data-testid="vault-error" style={{ ...card, borderColor: 'color-mix(in srgb, var(--danger) 45%, transparent)', color: 'var(--danger)' }}>{err}</div> : null}
+      {msg ? <div data-testid="vault-message" style={{ ...card, borderColor: 'color-mix(in srgb, var(--success) 45%, transparent)', color: 'var(--success)' }}>{msg}</div> : null}
 
       {recoveryCode ? (
-        <section data-testid="vault-recovery-once" style={{ ...card, borderColor: 'rgba(250,204,21,0.6)', display: 'grid', gap: 10 }}>
+        <section data-testid="vault-recovery-once" style={{ ...card, borderColor: 'color-mix(in srgb, var(--warning) 50%, transparent)', display: 'grid', gap: 10 }}>
           <strong>⚠️ Save your recovery code now (shown once)</strong>
-          <code data-testid="vault-recovery-code" style={{ padding: 10, background: 'rgba(0,0,0,0.4)', borderRadius: 8, wordBreak: 'break-all' }}>{recoveryCode}</code>
+          <code data-testid="vault-recovery-code" style={{ padding: 10, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 8, wordBreak: 'break-all' }}>{recoveryCode}</code>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <input type="checkbox" checked={wroteItDown} onChange={(e) => setWroteItDown(e.target.checked)} data-testid="vault-wrote-down-check" />
             I wrote it down in a safe place
@@ -141,7 +141,7 @@ export function DataVaultPage(): React.JSX.Element {
           <h2 style={{ margin: 0, fontSize: 16 }}>Snapshots per Backend</h2>
           {Object.entries(status.snapshotsByBackend).map(([backend, snaps]) => (
             <div key={backend} style={{ display: 'grid', gap: 6 }}>
-              <strong>{backend} {status.backendErrors?.[backend] ? <span style={{ color: '#FCA5A5' }}>({status.backendErrors[backend]})</span> : null}</strong>
+              <strong>{backend} {status.backendErrors?.[backend] ? <span style={{ color: 'var(--danger)' }}>({status.backendErrors[backend]})</span> : null}</strong>
               {snaps.length === 0 ? <span style={{ color: muted }}>No snapshots yet.</span> : snaps.map((s) => (
                 <div key={`${backend}:${s.id}`} style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                   <code>{s.id}</code>
