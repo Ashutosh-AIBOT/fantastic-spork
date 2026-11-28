@@ -10,11 +10,11 @@ export function readCollapsed(cardId: string): Record<string, boolean> {
   try { const v = JSON.parse(localStorage.getItem(KEY(cardId)) ?? '{}') as unknown; return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, boolean>) : {} } catch { return {} }
 }
 
-export function useCollapsedGroups(cardId: string): [Record<string, boolean>, (group: string) => void] {
+export function useCollapsedGroups(cardId: string): [Record<string, boolean>, (group: string, defaultCollapsed?: boolean) => void] {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => readCollapsed(cardId))
   useEffect(() => { setCollapsed(readCollapsed(cardId)) }, [cardId])
-  const toggle = (group: string): void => setCollapsed((prev) => {
-    const next = { ...prev, [group]: !prev[group] }
+  const toggle = (group: string, defaultCollapsed = false): void => setCollapsed((prev) => {
+    const next = { ...prev, [group]: !(prev[group] ?? defaultCollapsed) }
     try { localStorage.setItem(KEY(cardId), JSON.stringify(next)) } catch { /* convenience only */ }
     return next
   })

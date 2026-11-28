@@ -23,16 +23,16 @@ export function WaysTypeRows({ projectId, selected, active, counts, onSelect }: 
     const count = counts.get(t.id) ?? 0
     const [icon, ...rest] = t.label.split(' ')
     return (
-      <div key={t.id} style={{ display: 'flex', alignItems: 'center' }}
+      <div key={t.id} className="side-row-wrap"
         draggable={isPinned} onDragStart={() => setDragging(t.id)} onDragEnd={() => setDragging(null)}
         onDragOver={(e) => { if (isPinned && dragging) e.preventDefault() }} onDrop={() => { if (dragging) move(dragging, t.id); setDragging(null) }}>
-        <button type="button" data-testid={`smart-cardtype-${t.id}`} className={`basic-project-tab-btn${selected && active === typeKey ? ' is-active' : ''}`} style={{ flex: 1, minWidth: 0 }} onClick={() => onSelect(projectId, typeKey)} title={t.description}>
-          <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{icon}</span>
-          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{rest.join(' ') || t.label}</span>
-          {count > 0 ? <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: `color-mix(in srgb, var(--accent) 20%, transparent)`, color: 'var(--accent-text)' }}>{count}</span> : null}
+        <button type="button" data-testid={`smart-cardtype-${t.id}`} className={`basic-project-tab-btn side-row-flex${selected && active === typeKey ? ' is-active' : ''}`} onClick={() => onSelect(projectId, typeKey)} title={t.description}>
+          <span className="side-item-icon" aria-hidden>{icon}</span>
+          <span className="side-item-label">{rest.join(' ') || t.label}</span>
+          {count > 0 ? <span className="side-count-pill">{count}</span> : null}
         </button>
         <button type="button" data-testid={`smart-pin-${t.id}`} aria-label={isPinned ? `Unpin ${t.label}` : `Pin ${t.label}`} aria-pressed={isPinned} onClick={() => togglePin(t.id)}
-          style={{ border: 0, background: 'transparent', cursor: 'pointer', fontSize: 11, opacity: isPinned ? 1 : 0.35, padding: '0 4px' }}>📌</button>
+          className={`side-pin-btn${isPinned ? ' is-pinned' : ''}`}>📌</button>
       </div>
     )
   }
@@ -43,8 +43,8 @@ export function WaysTypeRows({ projectId, selected, active, counts, onSelect }: 
       {groups.used.map((t) => row(t, false))}
       {groups.more.length ? (
         <button type="button" data-testid="smart-cardtype-more" className="basic-project-tab-btn" onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen}>
-          <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{moreOpen ? '▾' : '▸'}</span>
-          <span style={{ flex: 1, color: 'var(--text-muted)' }}>More ({groups.more.length})</span>
+          <span className="side-item-icon" aria-hidden>{moreOpen ? '▾' : '▸'}</span>
+          <span className="side-item-label-muted">More ({groups.more.length})</span>
         </button>
       ) : null}
       {moreOpen ? groups.more.map((t) => row(t, false)) : null}

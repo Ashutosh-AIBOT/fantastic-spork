@@ -26,9 +26,10 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 describe('Protected Items page', () => {
-  it('is in the Cleanup & Sync dropdown of Profile Home', () => {
+  it('is in the Maintenance dropdown of Profile Home', () => {
     const picked: string[] = []
     render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
+    fireEvent.click(screen.getByTestId('smart-group-maintenance'))
     fireEvent.click(screen.getByTestId('smart-row-protected-items'))
     expect(picked).toEqual(['c:page:protected-items'])
   })

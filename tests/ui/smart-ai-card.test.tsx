@@ -25,17 +25,22 @@ describe('Smart AI card', () => {
   it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
     const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
-    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '🔌Free APIs', '🧩MCP servers', '🐙Connectors', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔑Keys & access', '📜Card logs'])
-    for (const g of ['my-computer', 'security-center', 'cleanup-and-sync', 'command-center']) expect(screen.queryByTestId(`smart-group-${g}`)).toBeNull()
+    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔌Free APIs', '🧩MCP servers', '🐙Connectors'])
+    fireEvent.click(screen.getByTestId('smart-group-settings'))
+    expect(screen.getByTestId('smart-row-card-keys').textContent).toBe('🔑Keys & access')
+    expect(screen.getByTestId('smart-row-card-logs').textContent).toBe('📜Card logs')
+    for (const g of ['my-computer', 'safety', 'maintenance']) expect(screen.queryByTestId(`smart-group-${g}`)).toBeNull()
     for (const id of ['dashboard', 'about', 'xomni', 'hermes']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
     expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes'])
   })
-  it('Profile Home groups its laptop sections into 4 dropdowns by kind of job, keeping the old page keys', async () => {
+  it('Profile Home groups sections into the T-40 9-group order with Maintenance and Settings collapsed initially', async () => {
     const picked: string[] = []
     render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
-    const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid')).slice(-6)
-    // The 4 laptop dropdowns come right before Keys & access (P16) and Logs, which is always the last group (P13).
-    expect(groups).toEqual(['smart-group-my-computer', 'smart-group-security-center', 'smart-group-cleanup-and-sync', 'smart-group-command-center', 'smart-group-keys-access', 'smart-group-logs'])
+    const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid'))
+    expect(groups).toEqual(['smart-group-home', 'smart-group-smart-ai', 'smart-group-cards', 'smart-group-life', 'smart-group-toolbox', 'smart-group-my-computer', 'smart-group-safety', 'smart-group-maintenance', 'smart-group-settings'])
+    expect(screen.getByTestId('smart-group-maintenance').getAttribute('aria-expanded')).toBe('false')
+    expect(screen.getByTestId('smart-group-settings').getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(screen.getByTestId('smart-group-maintenance'))
     for (const id of ['computer-overview', 'system-health', 'computer-storage', 'computer-toolkit', 'malware-scanner', 'computer-security', 'docker-sandbox', 'backup-cleanup', 'workshop-sync', 'protected-items']) {
       fireEvent.click(screen.getByTestId(`smart-row-${id}`))
     }

@@ -30,14 +30,14 @@ beforeEach(() => {
 })
 afterEach(cleanup)
 
-describe('Command Center on the Profile Home card', () => {
-  it('shows the Command Center dropdown only on Profile Home, with Approvals and Agent Access', () => {
+describe('Safety controls on the Profile Home card', () => {
+  it('shows the Safety dropdown only on Profile Home, with Approvals and Agent Access', () => {
     const picked: string[] = []
     const { unmount } = render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={() => undefined} />)
-    expect(screen.queryByTestId('smart-group-command-center')).toBeNull()
+    expect(screen.queryByTestId('smart-group-safety')).toBeNull()
     unmount()
     render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
-    expect(screen.getByTestId('smart-group-command-center')).toBeTruthy()
+    expect(screen.getByTestId('smart-group-safety')).toBeTruthy()
     fireEvent.click(screen.getByTestId('smart-row-agent-approvals'))
     fireEvent.click(screen.getByTestId('smart-row-agent-access'))
     expect(picked).toEqual(['c:page:agent-approvals', 'c:page:agent-access'])

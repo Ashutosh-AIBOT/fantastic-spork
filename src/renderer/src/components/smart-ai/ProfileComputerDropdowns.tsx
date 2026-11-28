@@ -1,22 +1,21 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { isProfileHomeId } from '../../../../shared/profile-home'
+import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
 import { COMPUTER_GROUPS, type ComputerRow } from './computer-rows'
 
-/** The four laptop dropdowns of the Profile Home card (My Computer, Security Center, Cleanup & Sync, Command Center); nothing on any other card. */
+/** The Profile Home laptop dropdowns (My Computer, Safety, Maintenance); nothing on any other card. */
 export function ProfileComputerDropdowns({
   projectId,
   selected,
   active,
-  groupBtnStyle,
   onSelect
 }: {
   projectId: string
   selected: boolean
   active: string | null | undefined
-  groupBtnStyle: React.CSSProperties
   onSelect: (projectId: string, tab: string) => void
 }): React.JSX.Element | null {
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+  const [collapsed, toggleGroup] = useCollapsedGroups(projectId)
   if (!isProfileHomeId(projectId)) return null
 
   const open = (item: ComputerRow): void => {
@@ -32,21 +31,22 @@ export function ProfileComputerDropdowns({
   return (
     <>
       {COMPUTER_GROUPS.map((g) => {
-        const isOpen = !collapsed[g.slug]
+        const isCollapsed = collapsed[g.slug] ?? Boolean(g.defaultCollapsed)
+        const isOpen = !isCollapsed
         return (
-          <div key={g.slug} style={{ display: 'grid', gap: 2, marginTop: 2 }}>
+          <div key={g.slug} className="side-group-block">
             <button
               type="button"
+              className="side-group"
               data-testid={`smart-group-${g.slug}`}
               aria-expanded={isOpen}
-              onClick={() => setCollapsed((p) => ({ ...p, [g.slug]: !p[g.slug] }))}
-              style={groupBtnStyle}
+              onClick={() => toggleGroup(g.slug, Boolean(g.defaultCollapsed))}
             >
               <span>{g.label}</span>
-              <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>{isOpen ? '▾' : '▸'}</span>
+              <span aria-hidden className="side-chevron">{isOpen ? '▾' : '▸'}</span>
             </button>
             {isOpen ? (
-              <div style={{ display: 'grid', gap: 1, paddingLeft: 2 }}>
+              <div className="side-items">
                 {g.items.map((item) => (
                   <button
                     key={item.id}
@@ -55,8 +55,8 @@ export function ProfileComputerDropdowns({
                     className={`basic-project-tab-btn${selected && active === item.key ? ' is-active' : ''}`}
                     onClick={() => open(item)}
                   >
-                    <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{item.icon}</span>
-                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</span>
+                    <span className="side-item-icon" aria-hidden>{item.icon}</span>
+                    <span className="side-item-label">{item.title}</span>
                   </button>
                 ))}
               </div>

@@ -24,36 +24,35 @@ export function ToolboxDropdown({ cardKey, onOpen, active }: { cardKey: string; 
   const flip = (key: ToolKey, on: boolean): void => { void window.api.collections.toolboxSet({ cardKey, key, on }).then((r) => { if (r.ok) setView(r.value) }) }
   const onCount = view ? ROWS.filter((r) => view.tools.find((t) => t.key === r.key)?.on).length : 0
   return (
-    <div data-testid="toolbox-dropdown" style={{ display: 'grid', gap: 2, marginTop: 4 }}>
-      <button type="button" data-testid="toolbox-toggle" aria-expanded={open} onClick={toggleOpen}
-        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', height: 30, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text-muted)', letterSpacing: '.12em', textTransform: 'uppercase', padding: '0 8px', fontSize: 10, fontWeight: 700, cursor: 'pointer', textAlign: 'left' }}>
-        <span>🧰 Toolbox{view ? ` · ${onCount}/${ROWS.length} on` : ''}</span><span aria-hidden>{open ? '▾' : '▸'}</span>
+    <div data-testid="toolbox-dropdown" className="toolbox-footer">
+      <button type="button" data-testid="toolbox-toggle" aria-expanded={open} onClick={toggleOpen} className="side-group">
+        <span>🧰 Toolbox{view ? ` · ${onCount}/${ROWS.length} on` : ''}</span><span aria-hidden className="side-chevron">{open ? '▾' : '▸'}</span>
       </button>
       {open && view ? (
-        <div style={{ display: 'grid', gap: 3, paddingLeft: 2 }}>
-          {!view.enabled ? <div data-testid="toolbox-master-off" style={{ fontSize: 11, color: 'var(--warning)', padding: '2px 6px' }}>The whole Toolbox is switched off in Settings → Agent Toolbox.</div> : null}
+        <div className="toolbox-list">
+          {!view.enabled ? <div data-testid="toolbox-master-off" className="toolbox-warn">The whole Toolbox is switched off in Settings → Agent Toolbox.</div> : null}
           {ROWS.map((r) => {
             const t = view.tools.find((x) => x.key === r.key); const on = Boolean(t?.on)
             return (
-              <div key={r.key} data-testid={`toolbox-row-${r.key}`} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 6px', borderRadius: 6, background: on ? 'var(--accent-soft)' : 'var(--surface-1)', border: '1px solid var(--border)' }}>
-                <span aria-hidden style={{ fontSize: 14 }}>{r.icon}</span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: 'block', fontSize: 12, fontWeight: 600, color: on ? 'var(--text)' : 'var(--text-secondary)' }}>{r.title}</span>
-                  <span style={{ display: 'block', fontSize: 10, color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.hint(view)}</span>
+              <div key={r.key} data-testid={`toolbox-row-${r.key}`} className={`toolbox-row${on ? ' is-on' : ''}`}>
+                <span aria-hidden className="toolbox-row-icon">{r.icon}</span>
+                <span className="toolbox-row-text">
+                  <span className="toolbox-row-title">{r.title}</span>
+                  <span className="toolbox-row-hint">{r.hint(view)}</span>
                 </span>
                 <button type="button" role="switch" aria-checked={on} aria-label={`${r.title} ${on ? 'on' : 'off'}`} data-testid={`toolbox-switch-${r.key}`} disabled={!view.enabled} onClick={() => flip(r.key, !on)}
-                  style={{ width: 34, height: 18, borderRadius: 99, border: 'none', padding: 2, cursor: view.enabled ? 'pointer' : 'not-allowed', background: on ? 'var(--accent)' : 'var(--text-muted)', display: 'flex', justifyContent: on ? 'flex-end' : 'flex-start', transition: 'background var(--dur-fast) var(--ease)' }}>
-                  <span style={{ width: 14, height: 14, borderRadius: '50%', background: 'var(--accent-label)' }} />
+                  className={`toolbox-switch${on ? ' is-on' : ''}`}>
+                  <span className="toolbox-switch-knob" />
                 </button>
               </div>
             )
           })}
           {onOpen ? PAGES.map((p) => (
-            <button key={p.tab} type="button" data-testid={`toolbox-page-${p.tab}`} className={`basic-project-tab-btn${active === p.tab ? ' is-active' : ''}`} onClick={() => onOpen(p.tab)}><span aria-hidden>{p.icon}</span><span style={{ flex: 1, textAlign: 'left' }}>{p.title}</span></button>
+            <button key={p.tab} type="button" data-testid={`toolbox-page-${p.tab}`} className={`basic-project-tab-btn${active === p.tab ? ' is-active' : ''}`} onClick={() => onOpen(p.tab)}><span aria-hidden>{p.icon}</span><span className="side-item-label-muted">{p.title}</span></button>
           )) : null}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 6px' }}>
-            <button type="button" data-testid="toolbox-refresh" disabled={busy} onClick={refresh} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 99, border: '1px solid var(--border)', background: 'transparent', color: 'var(--accent-text)', cursor: 'pointer' }}>{busy ? 'Updating…' : view.apis + view.mcps === 0 ? 'Download the lists' : 'Update the lists'}</button>
-            <span data-testid="toolbox-note" style={{ fontSize: 10, color: 'var(--text-muted)' }}>{note}</span>
+          <div className="toolbox-actions">
+            <button type="button" data-testid="toolbox-refresh" disabled={busy} onClick={refresh} className="toolbox-refresh-btn">{busy ? 'Updating…' : view.apis + view.mcps === 0 ? 'Download the lists' : 'Update the lists'}</button>
+            <span data-testid="toolbox-note" className="toolbox-note">{note}</span>
           </div>
         </div>
       ) : null}

@@ -6,7 +6,8 @@ import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { cardLabel } from '../../../../shared/card-label'
 import { isProfileHomeId } from '../../../../shared/profile-home'
 import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
-import { SMART_ROWS, PAGE_KEY, SCOPE_GROUP, slugOfCard } from './smart-pages'
+import { SETTINGS_EXTRA_ROWS } from './computer-rows'
+import { CARDS_GROUP, PAGE_KEY, SETTINGS_GROUP, SMART_ROWS, slugOfCard } from './smart-pages'
 import { previewChild } from './card-common/ChildCardPage'
 import { useCardBadges } from './card-common/card-common'
 import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
@@ -17,25 +18,7 @@ import { ToolboxDropdown } from '../toolbox'
 const EMPTY_ITEMS: never[] = []
 const groupSlug = (g: string): string => g.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
-const groupBtnStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  width: '100%',
-  background: 'var(--surface-1)',
-  border: '1px solid var(--border)',
-  borderRadius: 6,
-  color: 'var(--text-muted)',
-  letterSpacing: '.12em',
-  textTransform: 'uppercase',
-  padding: '5px 8px',
-  fontSize: 10,
-  fontWeight: 700,
-  cursor: 'pointer',
-  textAlign: 'left'
-}
-
-/** The rows of a Smart AI card in the card sidebar, with collapsible sections and all 31 card types directly under Ways to earn. */
+/** The rows of a Smart AI / Profile Home card in the sidebar using the approved T-40 9-group order. */
 export function SmartAiRows({
   projectId,
   selected,
@@ -68,76 +51,90 @@ export function SmartAiRows({
   const keyOf = (r: (typeof SMART_ROWS)[number]): string =>
     r.kind === 'xomni' ? 'xomni' : r.kind === 'tab' ? `c:preset:${r.id}` : r.id === 'dashboard' ? 'dashboard' : `${PAGE_KEY}${r.id}`
 
+  const renderRow = (r: (typeof SMART_ROWS)[number]): React.JSX.Element => {
+    const key = keyOf(r)
+    const on =
+      selected &&
+      (key === 'dashboard'
+        ? !active || active === 'dashboard'
+        : key === 'xomni'
+          ? active === 'xomni' || active === 'ai'
+          : active === key)
+    return (
+      <button
+        key={r.id}
+        type="button"
+        data-testid={`smart-row-${r.id}`}
+        className={`basic-project-tab-btn${on ? ' is-active' : ''}`}
+        onClick={() => {
+          if (r.kind === 'tab') {
+            void window.api?.profiles?.setEmbedVisible?.(true)
+          } else {
+            void window.api?.profiles?.setEmbedVisible?.(false)
+            void window.api?.profiles?.clearCardSlackEmbed?.()
+          }
+          onSelect(projectId, key)
+        }}
+      >
+        <span className="side-item-icon" aria-hidden>{r.icon}</span>
+        <span className="side-item-label">{r.title}</span>
+        {badgeOf(r.id) > 0 ? <span data-testid={`smart-row-${r.id}-badge`} className="side-danger-pill">{badgeOf(r.id)}</span> : null}
+      </button>
+    )
+  }
 
   return (
-    <div data-testid="smart-ai-rows" style={{ display: 'grid', gap: 4 }}>
-      <input aria-label="Search this card" data-testid="smart-ai-search" placeholder="Search this card…" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setQuery('') }}
-        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface-1)', color: 'var(--text)' }} />
+    <div data-testid="smart-ai-rows" className="side-stack">
+      <input
+        aria-label="Search this card"
+        data-testid="smart-ai-search"
+        placeholder="Search this card…"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => { if (e.key === 'Escape') setQuery('') }}
+        className="side-search"
+      />
       {query.trim() ? <SmartRowsSearch query={query} hits={[
         ...SMART_ROWS.map((r) => ({ id: r.id, icon: r.icon, title: r.title, where: r.group, pick: () => { void window.api?.profiles?.setEmbedVisible?.(r.kind === 'tab'); onSelect(projectId, keyOf(r)) } })),
         ...(isProfileHomeId(projectId) ? computerHits(projectId, onSelect) : []),
         ...hubCards.map((hc) => ({ id: `card-${hc.id}`, icon: '📁', title: cardLabel(hc) || hc.name, where: 'Profile card', pick: () => selectProjectFromNavbar(hc.id, hc.profileId) }))
       ]} /> : groups.map((g) => {
-        const computerBeforeLogs = g === 'Keys & access' && isProfileHomeId(projectId) ? (
-          <ProfileComputerDropdowns key="computer" projectId={projectId} selected={selected} active={active} groupBtnStyle={groupBtnStyle} onSelect={onSelect} />
+        const isSettings = g === SETTINGS_GROUP
+        const isCards = g === CARDS_GROUP
+        const computerBeforeSettings = isSettings && isProfileHomeId(projectId) ? (
+          <ProfileComputerDropdowns key="computer" projectId={projectId} selected={selected} active={active} onSelect={onSelect} />
         ) : null
-        const isOpen = !collapsed[g]
-        const isWaysGroup = g === 'Individual Profile cards'
-        const isHubGroup = g === SCOPE_GROUP
+        const defaultCollapsed = isSettings
+        const isOpen = !(collapsed[g] ?? defaultCollapsed)
         return (
           <React.Fragment key={g}>
-          {computerBeforeLogs}
-          <div style={{ display: 'grid', gap: 2, marginTop: 2 }}>
+          {computerBeforeSettings}
+          <div className="side-group-block">
             <button
               type="button"
+              className="side-group"
               data-testid={`smart-group-${groupSlug(g)}`}
               aria-expanded={isOpen}
-              onClick={() => toggleGroup(g)}
-              style={groupBtnStyle}
+              onClick={() => toggleGroup(g, defaultCollapsed)}
             >
-              <span>{isHubGroup ? `${g} (${hubCards.length})` : g}</span>
-              <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>{isOpen ? '▾' : '▸'}</span>
+              <span>{isCards && hubCards.length > 0 ? `${g} (${hubCards.length})` : g}</span>
+              <span aria-hidden className="side-chevron">{isOpen ? '▾' : '▸'}</span>
             </button>
 
             {isOpen ? (
-              <div style={{ display: 'grid', gap: 1, paddingLeft: 2 }}>
-                {isWaysGroup ? (
+              <div className="side-items">
+                {isCards ? (
                   <>
                     <WaysTypeRows projectId={projectId} selected={selected} active={active} counts={counts} onSelect={onSelect} />
-
-                    <button
-                      type="button"
-                      data-testid="smart-add-cards-btn"
-                      className="basic-project-tab-btn"
-                      onClick={() => useCreateCardUi.getState().open('freelance')}
-                      style={{
-                        marginTop: 4,
-                        color: 'var(--accent-text)',
-                        border: '1px dashed color-mix(in srgb, var(--accent) 35%, transparent)',
-                        background: 'color-mix(in srgb, var(--accent) 6%, transparent)'
-                      }}
-                    >
-                      <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>➕</span>
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>
-                        Add cards
-                      </span>
-                    </button>
-                  </>
-                ) : isHubGroup ? (
-                  <>
                     <button
                       type="button"
                       data-testid="smart-row-profile-cards-hub"
                       className={`basic-project-tab-btn${selected && active === `${PAGE_KEY}profile-cards-hub` ? ' is-active' : ''}`}
                       onClick={() => onSelect(projectId, `${PAGE_KEY}profile-cards-hub`)}
                     >
-                      <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>🗂️</span>
-                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>All Profile Cards</span>
-                      {hubCards.length > 0 ? (
-                        <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99, background: 'color-mix(in srgb, var(--accent) 20%, transparent)', color: 'var(--accent-text)' }}>
-                          {hubCards.length}
-                        </span>
-                      ) : null}
+                      <span className="side-item-icon" aria-hidden>🗂️</span>
+                      <span className="side-item-label">All Profile Cards</span>
+                      {hubCards.length > 0 ? <span className="side-count-pill">{hubCards.length}</span> : null}
                     </button>
                     {hubCards.map((hc) => (
                       <button
@@ -147,45 +144,41 @@ export function SmartAiRows({
                         className="basic-project-tab-btn"
                         onClick={previewChild((t) => onSelect(projectId, `${PAGE_KEY}${t}`), { cardId: hc.id, level: 'L12', name: cardLabel(hc) || hc.name, icon: '📁', subtitle: 'project card', open: () => selectProjectFromNavbar(hc.id, hc.profileId) })}
                       >
-                        <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>📁</span>
-                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {cardLabel(hc) || hc.name}
-                        </span>
+                        <span className="side-item-icon" aria-hidden>📁</span>
+                        <span className="side-item-label">{cardLabel(hc) || hc.name}</span>
                       </button>
                     ))}
+                    {SMART_ROWS.filter((r) => r.group === CARDS_GROUP && r.id !== 'profile-cards-hub').map(renderRow)}
+                    <button
+                      type="button"
+                      data-testid="smart-add-cards-btn"
+                      className="basic-project-tab-btn side-add-cards"
+                      onClick={() => useCreateCardUi.getState().open('freelance')}
+                    >
+                      <span className="side-item-icon" aria-hidden>➕</span>
+                      <span className="side-item-label side-item-label-strong">Add cards</span>
+                    </button>
                   </>
                 ) : (
-                  SMART_ROWS.filter((r) => r.group === g).map((r) => {
-                    const key = keyOf(r)
-                    const on =
-                      selected &&
-                      (key === 'dashboard'
-                        ? !active || active === 'dashboard'
-                        : key === 'xomni'
-                          ? active === 'xomni' || active === 'ai'
-                          : active === key)
-                    return (
+                  <>
+                    {SMART_ROWS.filter((r) => r.group === g).map(renderRow)}
+                    {isSettings && isProfileHomeId(projectId) ? SETTINGS_EXTRA_ROWS.map((item) => (
                       <button
-                        key={r.id}
+                        key={item.id}
                         type="button"
-                        data-testid={`smart-row-${r.id}`}
-                        className={`basic-project-tab-btn${on ? ' is-active' : ''}`}
+                        data-testid={`smart-row-${item.id}`}
+                        className={`basic-project-tab-btn${selected && active === item.key ? ' is-active' : ''}`}
                         onClick={() => {
-                          if (r.kind === 'tab') {
-                            void window.api?.profiles?.setEmbedVisible?.(true)
-                          } else {
-                            void window.api?.profiles?.setEmbedVisible?.(false)
-                            void window.api?.profiles?.clearCardSlackEmbed?.()
-                          }
-                          onSelect(projectId, key)
+                          void window.api?.profiles?.setEmbedVisible?.(false)
+                          void window.api?.profiles?.clearCardSlackEmbed?.()
+                          onSelect(projectId, item.key)
                         }}
                       >
-                        <span style={{ fontSize: 13, lineHeight: 1 }} aria-hidden>{r.icon}</span>
-                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</span>
-                        {badgeOf(r.id) > 0 ? <span data-testid={`smart-row-${r.id}-badge`} style={{ fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'color-mix(in srgb, var(--danger) 22%, transparent)', color: 'var(--danger)' }}>{badgeOf(r.id)}</span> : null}
+                        <span className="side-item-icon" aria-hidden>{item.icon}</span>
+                        <span className="side-item-label">{item.title}</span>
                       </button>
-                    )
-                  })
+                    )) : null}
+                  </>
                 )}
               </div>
             ) : null}
