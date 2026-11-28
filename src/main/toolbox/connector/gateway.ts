@@ -29,8 +29,10 @@ const state = async (d: DockerDeps): Promise<'running' | 'stopped' | 'missing'> 
 }
 export async function imageReady(d: DockerDeps): Promise<boolean> { try { await d.docker(['image', 'inspect', d.image]); return true } catch { return false } }
 
-/** Starts the local connector gateway when a call needs it and waits until it answers; returns its address. */
-export async function ensureGateway(d: DockerDeps): Promise<{ ok: true; url: string } | { ok: false; error: 'no_docker' | 'not_installed' | 'start_failed' }> {
+let starting: Promise<Awaited<ReturnType<typeof startGateway>>> | null = null
+/** Starts the local connector gateway when a call needs it and waits until it answers; calls that arrive meanwhile share the one start. */
+export function ensureGateway(d: DockerDeps): ReturnType<typeof startGateway> { return (starting ??= startGateway(d).finally(() => { starting = null })) }
+async function startGateway(d: DockerDeps): Promise<{ ok: true; url: string } | { ok: false; error: 'no_docker' | 'not_installed' | 'start_failed' }> {
   if (!(await imageReady(d).catch(() => false))) return { ok: false, error: (await d.docker(['version']).then(() => true, () => false)) ? 'not_installed' : 'no_docker' }
   const s = await state(d); const url = `http://127.0.0.1:${GATEWAY_PORT}`
   try {

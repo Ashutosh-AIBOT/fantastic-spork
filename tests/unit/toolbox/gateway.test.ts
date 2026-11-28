@@ -39,6 +39,10 @@ describe('local connector gateway', () => {
     expect(await ensureGateway({ docker: fakeDocker('noimage').docker, dataDir: dir(), image: 'i' })).toEqual({ ok: false, error: 'not_installed' })
     expect(await ensureGateway({ docker: fakeDocker('nodocker').docker, dataDir: dir(), image: 'i' })).toEqual({ ok: false, error: 'no_docker' })
   })
+  it('two calls arriving together start the container once', async () => {
+    const f = fakeDocker('missing'); const d = { docker: f.docker, dataDir: dir(), image: 'i', fetch: okFetch([]), sleep: async () => undefined }
+    const [a, b] = await Promise.all([ensureGateway(d), ensureGateway(d)]); expect(a.ok && b.ok).toBe(true); expect(f.calls.filter((c) => c[0] === 'run')).toHaveLength(1)
+  })
   it('dispatcher: GitHub goes to the built-in gateway; a read of another service runs; a write or unknown action is refused; off means off', async () => {
     const fx = okFetch([{ service: 'hackernews', name: 'get_top_stories', operationType: 'read' }, { service: 'hackernews', name: 'post_comment', operationType: 'write' }])
     const mk = (settings = on) => createDispatcher({ docker: { docker: fakeDocker('running').docker, dataDir: dir(), image: 'i', sleep: async () => undefined, fetch: fx }, settings: () => settings, github: async () => ({ ok: true, data: 'gh' }), fetch: okFetch([{ service: 'hackernews', name: 'get_top_stories', operationType: 'read' }, { service: 'hackernews', name: 'post_comment', operationType: 'write' }]) })

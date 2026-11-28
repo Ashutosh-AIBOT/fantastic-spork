@@ -11,6 +11,8 @@ Fast = stored knowledge; Toolkit = + free-API / MCP-server finders + connector; 
 
 **Verified live:** the real public-apis list parses to 2,483 APIs (51 categories), awesome-mcp-servers to about 5,000 servers; `read_page` read example.com and Wikipedia and refused 169.254.169.254.
 
+**Gateway:** open-connector (1,736 services, 22,388 actions) is built from the checked download as the Docker image `cosmic-open-connector:current` and runs only on 127.0.0.1:3000 (1 GB, 1 CPU, no capabilities, read-only root, as your user), started when a call needs it. Reads run; writes are refused. Data and tokens: `~/Desktop/Cosmic-Work/10-opensource/toolbox-sources/gateway-data`. Credentials for a service are added in its console at http://127.0.0.1:3000.
+
 **Not done:** Hermes↔Xomni ACP bridge; a run against the real NVIDIA model (needs your key and the app running).
 
 Tests: `tests/unit/{research,toolbox,card-control}`, `tests/ui/{answer-mode-bar,toolbox-dropdown}.test.tsx`.
