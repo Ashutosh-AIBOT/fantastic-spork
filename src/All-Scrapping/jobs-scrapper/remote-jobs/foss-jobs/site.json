@@ -1,0 +1,7 @@
+{
+  "name": "FOSS Jobs",
+  "url": "https://www.fossjobs.net/",
+  "kind": "feed",
+  "ref": "https://www.fossjobs.net/rss/all/",
+  "use": "Free and open-source software jobs (RSS feed)"
+}

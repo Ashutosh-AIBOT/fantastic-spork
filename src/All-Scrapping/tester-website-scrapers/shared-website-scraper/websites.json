@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 99633,
-    "uniqueUrls": 23209,
-    "hosts": 27401
+    "sourceRows": 99647,
+    "uniqueUrls": 23210,
+    "hosts": 27403
   },
   "sites": [
     {
@@ -113494,10 +113494,10 @@
       "id": "jb-authentic-jobs",
       "name": "Authentic Jobs",
       "host": "authenticjobs.com",
-      "url": "https://authenticjobs.com",
+      "url": "https://authenticjobs.com/",
       "kind": "source",
-      "domain": 3007,
-      "status": "tool"
+      "domain": 3014,
+      "status": "pending"
     },
     {
       "id": "jb-authenticinsurance",
@@ -117622,6 +117622,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-foss-jobs",
+      "name": "FOSS Jobs",
+      "host": "fossjobs.net",
+      "url": "https://www.fossjobs.net/",
+      "kind": "source",
+      "domain": 3014,
+      "status": "pending"
+    },
+    {
       "id": "jb-found",
       "name": "Found",
       "host": "jobs.ashbyhq.com",
@@ -120647,12 +120656,12 @@
     },
     {
       "id": "jb-larajobs",
-      "name": "Larajobs",
+      "name": "LaraJobs",
       "host": "larajobs.com",
-      "url": "https://larajobs.com",
+      "url": "https://larajobs.com/",
       "kind": "source",
-      "domain": 3007,
-      "status": "tool"
+      "domain": 3014,
+      "status": "pending"
     },
     {
       "id": "jb-lastpass",
@@ -129364,6 +129373,15 @@
       "url": "https://boards.greenhouse.io/woolpert",
       "kind": "source",
       "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-wordpress-jobs",
+      "name": "WordPress Jobs",
+      "host": "jobs.wordpress.net",
+      "url": "https://jobs.wordpress.net/",
+      "kind": "source",
+      "domain": 3014,
       "status": "pending"
     },
     {

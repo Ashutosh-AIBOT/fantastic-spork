@@ -53,6 +53,10 @@ NoDesk | https://nodesk.co/remote-jobs/ | feed | https://nodesk.co/remote-jobs/i
 Jobspresso | https://jobspresso.co/ | feed | https://jobspresso.co/feed/ | Remote tech and marketing jobs (RSS feed)
 Python.org Jobs | https://www.python.org/jobs/ | feed | https://www.python.org/jobs/feed/rss/ | Python jobs (RSS feed)
 Lobsters Jobs | https://lobste.rs/t/job | feed | https://lobste.rs/t/job.rss | Jobs posted to Lobsters (RSS feed)
+LaraJobs | https://larajobs.com/ | feed | https://larajobs.com/feed | Laravel and PHP remote/tech jobs (RSS feed)
+Authentic Jobs | https://authenticjobs.com/ | feed | https://authenticjobs.com/feed/ | Design, product, and web engineering jobs (RSS feed)
+WordPress Jobs | https://jobs.wordpress.net/ | feed | https://jobs.wordpress.net/feed/ | WordPress engineering and design jobs (RSS feed)
+FOSS Jobs | https://www.fossjobs.net/ | feed | https://www.fossjobs.net/rss/all/ | Free and open-source software jobs (RSS feed)
 Remote.co | https://remote.co/remote-jobs/ | link | blocked | Link only: the site does not answer automated requests
 FlexJobs | https://www.flexjobs.com/ | link | login | Link only: listings need a paid account
 JustRemote | https://justremote.co/ | link | blocked | Link only: no public feed

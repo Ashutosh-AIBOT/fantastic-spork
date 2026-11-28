@@ -56,6 +56,6 @@ describe('health log and stats ladder summary', () => {
     expect(entries.find((e) => e.kind === 'ladder')).toMatchObject({ from: 'reading', to: 'retrying', reason: 'HTTP 500' })
 
     const st = await stats.get('s1')
-    expect(st?.ladder).toEqual({ kind: 'retrying', reason: 'HTTP 500' })
+    expect(st?.ladder).toEqual({ kind: 'retrying', round: 1, reason: 'HTTP 500' })
   })
 })

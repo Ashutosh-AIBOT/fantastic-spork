@@ -106082,9 +106082,6 @@
     "jb-remote-woman": {
       "reason": "Link only: no public feed"
     },
-    "jb-authentic-jobs": {
-      "reason": "Link only: no public feed"
-    },
     "jb-working-in-startups": {
       "reason": "Link only: no public feed"
     },
@@ -106125,9 +106122,6 @@
       "reason": "Link only: no public feed"
     },
     "jb-vue-jobs": {
-      "reason": "Link only: no public feed"
-    },
-    "jb-larajobs": {
       "reason": "Link only: no public feed"
     },
     "jb-scala-jobs-scala-times": {
@@ -106351,6 +106345,42 @@
         "windowEndHour": 24
       },
       "feedUrl": "https://lobste.rs/t/job.rss"
+    },
+    "jb-larajobs": {
+      "note": "Laravel and PHP remote/tech jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://larajobs.com/feed"
+    },
+    "jb-authentic-jobs": {
+      "note": "Design, product, and web engineering jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://authenticjobs.com/feed/"
+    },
+    "jb-wordpress-jobs": {
+      "note": "WordPress engineering and design jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://jobs.wordpress.net/feed/"
+    },
+    "jb-foss-jobs": {
+      "note": "Free and open-source software jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://www.fossjobs.net/rss/all/"
     },
     "jb-remote-co": {
       "reason": "Link only: the site does not answer automated requests"

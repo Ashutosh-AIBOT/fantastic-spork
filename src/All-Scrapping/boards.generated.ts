@@ -2,8 +2,8 @@
 export interface BoardPower { id: string; name: string; group: 'jobs' | 'leads' | 'world'; count: number }
 export const BOARD_POWERS: BoardPower[] = [
   {"id":"jobs-ai-and-tech-career-pages","name":"AI and Tech Career Pages","group":"jobs","count":1510},
-  {"id":"jobs-job-portals","name":"Job Portals","group":"jobs","count":123},
-  {"id":"jobs-remote-jobs","name":"Remote Jobs","group":"jobs","count":25},
+  {"id":"jobs-job-portals","name":"Job Portals","group":"jobs","count":121},
+  {"id":"jobs-remote-jobs","name":"Remote Jobs","group":"jobs","count":29},
   {"id":"jobs-sarkari-jobs","name":"Sarkari Jobs (Government)","group":"jobs","count":294},
   {"id":"leads-freelance-marketplaces","name":"Freelance Marketplaces","group":"leads","count":134},
   {"id":"leads-community-requests","name":"Community Requests","group":"leads","count":30},

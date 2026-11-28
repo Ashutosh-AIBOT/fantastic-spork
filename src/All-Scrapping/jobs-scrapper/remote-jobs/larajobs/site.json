@@ -1,0 +1,7 @@
+{
+  "name": "LaraJobs",
+  "url": "https://larajobs.com/",
+  "kind": "feed",
+  "ref": "https://larajobs.com/feed",
+  "use": "Laravel and PHP remote/tech jobs (RSS feed)"
+}
