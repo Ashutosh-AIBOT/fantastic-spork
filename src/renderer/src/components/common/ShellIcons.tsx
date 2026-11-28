@@ -59,3 +59,4 @@ export const SparkIcon = (p: IconProps): React.JSX.Element => (
 export const MessageCircleIcon = (p: IconProps): React.JSX.Element => (
   <Svg {...p}><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.7A8.5 8.5 0 1 1 21 12z" /></Svg>
 )
+

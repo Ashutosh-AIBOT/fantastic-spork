@@ -7,8 +7,8 @@ const css = readFileSync(join(process.cwd(), 'src/renderer/src/styles/17-nav-mod
 describe('the three sizes of the top bar dropdowns', () => {
   it('colours the pin by size: grey for icons, orange for fitted, green for full', () => {
     for (const m of ['compact', 'fit', 'full']) expect(css).toContain(`.navbar-pin-btn[data-mode="${m}"]`)
-    expect(css).toMatch(/data-mode="fit"\][^{]*\{[^}]*242, 139, 80/)
-    expect(css).toMatch(/data-mode="full"\][^{]*\{[^}]*129, 201, 149/)
+    expect(css).toMatch(/data-mode="fit"\][^{]*\{[^}]*var\(--warning\)/)
+    expect(css).toMatch(/data-mode="full"\][^{]*\{[^}]*var\(--success\)/)
   })
   it('full size keeps whole names (a wide label limit and bigger text) and fitted is tighter', () => {
     expect(css).toMatch(/is-nav-full:not\(\.is-compact\) \.cosmic-navbar-selector-label\s*\{\s*max-width:\s*200px/)

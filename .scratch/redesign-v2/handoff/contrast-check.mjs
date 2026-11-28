@@ -71,3 +71,4 @@ for (const [name, vars] of Object.entries(themes)) {
 }
 if (failed) { console.error(`${failed} contrast failure(s)`); process.exit(1); }
 console.log('All contrast pairs pass in light and dark.');
+

@@ -48,3 +48,4 @@
 .badge-warning { background: color-mix(in srgb, var(--warning) 14%, var(--surface-1)); color: var(--warning); }
 .badge-info { background: color-mix(in srgb, var(--info) 14%, var(--surface-1)); color: var(--info); }
 .badge-danger { background: color-mix(in srgb, var(--danger) 14%, var(--surface-1)); color: var(--danger); }
+

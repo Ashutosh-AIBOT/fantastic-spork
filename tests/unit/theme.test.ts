@@ -81,3 +81,4 @@ describe('theme module (T-12)', () => {
     expect(media.listenerCount()).toBe(0)
   })
 })
+

@@ -156,7 +156,9 @@ body.is-resizing-sidebar webview {
   position: sticky;
   bottom: 0;
   background: inherit;
-  border-top: 1px solid var(--border);
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--border);
 }
 
 .sidebar-brand {

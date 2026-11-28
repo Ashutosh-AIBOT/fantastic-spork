@@ -56,3 +56,4 @@ export function initTheme(): () => void {
   mq.addEventListener?.('change', onChange)
   return () => mq.removeEventListener?.('change', onChange)
 }
+

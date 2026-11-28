@@ -141,3 +141,4 @@ if (process.argv.includes('--json')) {
   console.log(`rgb/hsl calls (total):         ${summary.colorFunctionsTotal} (CSS: ${summary.colorFunctionsCss}, TSX/TS: ${summary.colorFunctionsTsx})`)
   console.log(`CSS files / total lines:       ${summary.cssFileCount} files / ${summary.cssTotalLines} lines`)
 }
+

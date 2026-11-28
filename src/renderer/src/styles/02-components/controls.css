@@ -48,3 +48,4 @@
 .toggle:checked { background: var(--accent); }
 .toggle:checked::after { transform: translateX(16px); background: var(--accent-label); }
 .toggle:disabled { opacity: 0.5; }
+
