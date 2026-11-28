@@ -7,56 +7,55 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
   return (
     <>
         <div
-          className="add-platform-panel accounts-hub-panel u-text"
+          className="add-platform-panel accounts-hub-panel u-text s-8ccc9ef8"
           role="dialog"
           aria-modal="true"
           aria-labelledby="dashboard-settings-title"
-          style={{ width: 'min(1180px, 96vw)', height: 'min(86vh, 760px)', maxHeight: 'min(86vh, 760px)', padding: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', userSelect: 'none' }}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Top Header */}
           <header
-            className="u-bb u-dyn-bg" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', '--dyn-bg': 'var(--surface-2, var(--surface-1))' }}
+            className="u-bb u-dyn-bg s-4440212b"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div className="s-442e685e">
               <div
-                className="u-wash-warn u-bd-warn-soft" style={{ width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px' }}
+                className="u-wash-warn u-bd-warn-soft s-889523f9"
               >
                 <span>📁</span>
               </div>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div className="s-f265ed37">
                   <h2
                     id="dashboard-settings-title"
-                    className="u-text" style={{ margin: 0, fontSize: '17px', fontWeight: 600 }}
+                    className="u-text s-77c79271"
                   >
                     {currentProject?.name || currentProject?.teamName || 'Dashboard Settings'}
                   </h2>
                   {currentProject?.clientName && (
                     <span
-                      className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: '11px', fontWeight: 650, padding: '2px 8px', borderRadius: '4px' }}
+                      className="u-info u-wash-info u-bd-info-soft s-be76b0f9"
                     >
                       {currentProject.clientName}
                     </span>
                   )}
                   <span
-                    className="u-ok u-wash-ok u-bd-ok-soft" style={{ fontSize: '11px', fontWeight: 650, padding: '2px 8px', borderRadius: '4px' }}
+                    className="u-ok u-wash-ok u-bd-ok-soft s-be76b0f9"
                   >
                     Dashboard Settings
                   </span>
                 </div>
-                <p className="u-muted" style={{ margin: '3px 0 0', fontSize: '12px' }}>
+                <p className="u-muted s-c9824e02">
                   Configure visible cards, chat activity streams, and autonomous agents for this dashboard
                 </p>
               </div>
             </div>
     
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="s-f265ed37">
               {currentProject?.dashboardRules && (
                 <button
                   type="button"
                   onClick={() => onResetProjectRules?.(currentProject.id)}
-                  className="u-bg-border u-bd u-sec" style={{ fontSize: '12px', padding: '6px 14px', borderRadius: '8px', cursor: 'pointer', fontWeight: 500, transition: 'all 0.15s ease' }}
+                  className="u-bg-border u-bd u-sec s-15ac8a9a"
                   title="Reset dashboard overrides to global defaults"
                 >
                   Reset to Defaults
@@ -67,7 +66,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                 onClick={onClose}
                 aria-label="Close Dashboard Settings"
                 title="Close Dashboard Settings"
-                className="u-clear u-bd u-muted" style={{ fontSize: '13px', padding: '6px 14px', borderRadius: '8px', cursor: 'pointer', fontWeight: 500, transition: 'all 0.15s ease' }}
+                className="u-clear u-bd u-muted s-c964cdc9"
               >
                 ✕ Close
               </button>
@@ -75,13 +74,13 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
           </header>
     
           {/* Modal Body */}
-          <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+          <div className="s-21d43fdd">
             {/* Inner Sidebar */}
             <aside
-              className="u-br u-s1" style={{ width: '260px', padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '6px', overflowY: 'auto' }}
+              className="u-br u-s1 s-4310027d"
             >
               <div
-                className="u-muted" style={{ fontSize: '11px', fontWeight: 650, textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 6px' }}
+                className="u-muted s-6f71203e"
               >
                 Settings Categories
               </div>
@@ -96,11 +95,11 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                     onClick={() => setActiveCategory(cat.id)}
                     className={['u-dyn-bd', (isSelected ? 'u-wash-info' : 'u-clear'), (isSelected ? 'u-info' : 'u-sec')].filter(Boolean).join(' ')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px 12px', borderRadius: '8px', '--dyn-bd': isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent', cursor: 'pointer', fontSize: '13px', fontWeight: isSelected ? 600 : 400, textAlign: 'left', transition: 'all 0.15s ease' }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span style={{ fontSize: '16px' }}>{cat.icon}</span>
+                    <div className="s-f265ed37">
+                      <span className="s-7da4e821">{cat.icon}</span>
                       <div>
-                        <div style={{ lineHeight: 1.2 }}>{cat.label}</div>
-                        <div className="u-muted" style={{ fontSize: '11px', marginTop: '2px' }}>{cat.sub}</div>
+                        <div className="s-2b51aca6">{cat.label}</div>
+                        <div className="u-muted s-94ab4a5e">{cat.sub}</div>
                       </div>
                     </div>
                     <span
@@ -115,11 +114,11 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
     
             {/* Right Panel */}
             <main
-              className="u-bg" style={{ flex: 1, overflowY: 'auto', padding: '24px 32px', display: 'flex', flexDirection: 'column', gap: '20px' }}
+              className="u-bg s-d5b26fee"
             >
               {!currentProject ? (
                 <div
-                  className="u-muted" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '300px', fontSize: '14px' }}
+                  className="u-muted s-2e40afa8"
                 >
                   No active project dashboard selected.
                 </div>
@@ -127,17 +126,17 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                 <>
                   {/* CATEGORY 1: CARDS */}
                   {activeCategory === 'cards' && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div className="s-89dbb6c2">
                       <header>
-                        <h3 className="u-text" style={{ margin: 0, fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 className="u-text s-b88fd976">
                           <span>📁</span> Dashboard Cards &amp; Modules
                         </h3>
-                        <p className="u-muted" style={{ margin: '4px 0 0', fontSize: '12px' }}>
+                        <p className="u-muted s-e18c7910">
                           Choose which analytical cards and modules render on this dashboard view.
                         </p>
                       </header>
     
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div className="s-a4aea48c">
                         <SettingCardRow
                           icon="📜"
                           title="Activity Stream & Timeline Feed"
@@ -192,17 +191,17 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
     
                   {/* CATEGORY 2: CHATS & STREAMS */}
                   {activeCategory === 'chats' && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div className="s-89dbb6c2">
                       <header>
-                        <h3 className="u-text" style={{ margin: 0, fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 className="u-text s-b88fd976">
                           <span>💬</span> Chat Activity Streams
                         </h3>
-                        <p className="u-muted" style={{ margin: '4px 0 0', fontSize: '12px' }}>
+                        <p className="u-muted s-e18c7910">
                           Control which connected platform chat feeds stream into this dashboard.
                         </p>
                       </header>
     
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div className="s-a4aea48c">
                         <SettingCardRow
                           icon="💬"
                           iconBg="color-mix(in srgb, var(--accent) 25%, transparent)"
@@ -251,17 +250,17 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
     
                   {/* CATEGORY 3: COPILOTS & AGENTS */}
                   {activeCategory === 'agents' && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div className="s-89dbb6c2">
                       <header>
-                        <h3 className="u-text" style={{ margin: 0, fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 className="u-text s-b88fd976">
                           <span>🤖</span> Copilots &amp; Autonomous Agents
                         </h3>
-                        <p className="u-muted" style={{ margin: '4px 0 0', fontSize: '12px' }}>
+                        <p className="u-muted s-e18c7910">
                           Configure autonomous execution controls, digests, and drafting assistants.
                         </p>
                       </header>
     
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div className="s-a4aea48c">
                         <SettingCardRow
                           icon="🤖"
                           title="Autonomous Agent Cockpit"
@@ -280,7 +279,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                           description="Synthesize daily communication threads into actionable executive summaries."
                           action={
                             <div
-                              className="u-wash-ok u-bd-ok-soft u-ok" style={{ padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 600 }}
+                              className="u-wash-ok u-bd-ok-soft u-ok s-76275edb"
                             >
                               Active Copilot
                             </div>
@@ -292,7 +291,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                           description="Proactively generate contextual response suggestions for inbound client inquiries."
                           action={
                             <div
-                              className="u-wash-info u-bd-info-soft u-info" style={{ padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 600 }}
+                              className="u-wash-info u-bd-info-soft u-info s-76275edb"
                             >
                               Enabled
                             </div>
@@ -304,17 +303,17 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
     
                   {/* CATEGORY 4: GENERAL RULES */}
                   {activeCategory === 'rules' && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div className="s-89dbb6c2">
                       <header>
-                        <h3 className="u-text" style={{ margin: 0, fontSize: '16px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h3 className="u-text s-b88fd976">
                           <span>⚙️</span> Card Rules &amp; Visibility Overrides
                         </h3>
-                        <p className="u-muted" style={{ margin: '4px 0 0', fontSize: '12px' }}>
+                        <p className="u-muted s-e18c7910">
                           Manage visibility and overrides for this specific project card across all views.
                         </p>
                       </header>
     
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div className="s-a4aea48c">
                         <SettingCardRow
                           title="Card Visibility in Dashboard Grid"
                           description={
@@ -343,7 +342,7 @@ export function DashboardSettingsHubViewAddPlatformPanel1({ c }: { c: DashboardS
                             <button
                               type="button"
                               onClick={() => onResetProjectRules?.(currentProject.id)}
-                              className="u-bg-border u-bd u-sec" style={{ fontSize: '12px', padding: '7px 16px', borderRadius: '8px', cursor: 'pointer', fontWeight: 500, flexShrink: 0, transition: 'all 0.15s ease' }}
+                              className="u-bg-border u-bd u-sec s-90b0c555"
                             >
                               Reset Card to Global
                             </button>

@@ -10,8 +10,7 @@ export const DashboardSettingsHubView: React.FC<DashboardSettingsHubViewProps> =
   if (!open) return null
   return (
     <div
-      className="add-platform-backdrop"
-      style={{ zIndex: 1200 }}
+      className="add-platform-backdrop s-4da7a79c"
       data-testid="dashboard-settings-hub-view"
       onClick={(e) => {
         if (e.target === e.currentTarget) {

@@ -21,8 +21,8 @@ export function AiModeBar({ refreshKey = 0 }: { refreshKey?: number }): React.JS
   if (!v) return null
   const pick = (mode: AiMode): void => { void api().aiPoolSetMode({ mode }).then(() => load()) }
   return (
-    <div data-testid="ai-mode-bar" style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', fontSize: 11, margin: '0 0 6px' }}>
-      <span className="u-muted" style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>AI:</span>
+    <div data-testid="ai-mode-bar" className="s-2e85d5c0">
+      <span className="u-muted s-ca099d97">AI:</span>
       {AI_MODES.map((m) => {
         const off = m.id === 'local' && !v.local
         const on = v.mode === m.id

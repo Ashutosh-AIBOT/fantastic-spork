@@ -7,8 +7,7 @@ export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: Right
     <>
         {activeView === 'tab' && !isDashboard && !locked && (
           <div
-            className="right-sidebar-sticky-footer u-bt u-s1"
-            style={{ padding: '12px 16px', backdropFilter: 'blur(8px)', display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}
+            className="right-sidebar-sticky-footer u-bt u-s1 s-b5c08d7b"
           >
             {onReauthenticate && (
               <button
@@ -17,12 +16,12 @@ export function RightTabActionSidebarRightSidebarStickyFooter3({ c }: { c: Right
                 className="right-sidebar-reauth-btn"
                 data-testid="right-sidebar-reauth-btn"
               >
-                <span style={{ fontSize: 18 }}>🔄</span>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div className="u-bad" style={{ fontWeight: 650, fontSize: 12.5 }}>
+                <span className="s-ebd2c730">🔄</span>
+                <div className="s-8b4ab7f0">
+                  <div className="u-bad s-3cf765e1">
                     Re-authenticate Workspace
                   </div>
-                  <div className="u-muted" style={{ fontSize: 10.5 }}>
+                  <div className="u-muted s-38bd35bc">
                     Refresh session tokens, SSO login, or update credentials
                   </div>
                 </div>

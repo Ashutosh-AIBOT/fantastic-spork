@@ -27,16 +27,16 @@ function AddForm({ onAdd }: { onAdd: (title: string, cadence: Cadence, note: str
     if (!e) { setTitle(''); setNote('') }
   }
   return (
-    <div data-testid="schedule-add" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-      <input aria-label="Schedule name" placeholder="What to do or check" value={title} onChange={(e) => setTitle(e.target.value)} className="u-input" style={{ width: 220 }} />
-      <select aria-label="How often" value={type} onChange={(e) => setType(e.target.value as Cadence['type'])} className="u-input" style={{ width: 'auto' }}>
+    <div data-testid="schedule-add" className="s-5f35d868">
+      <input aria-label="Schedule name" placeholder="What to do or check" value={title} onChange={(e) => setTitle(e.target.value)} className="u-input s-30080b58" />
+      <select aria-label="How often" value={type} onChange={(e) => setType(e.target.value as Cadence['type'])} className="u-input s-7e375a99">
         <option value="daily">Every day</option><option value="weekly">Every week</option><option value="once">Once</option>
       </select>
-      {type === 'weekly' ? <select aria-label="Day" value={day} onChange={(e) => setDay(Number(e.target.value))} className="u-input" style={{ width: 'auto' }}>{DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}</select> : null}
-      {type === 'once' ? <input aria-label="Date and time" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} className="u-input" style={{ width: 'auto' }} /> : <input aria-label="Time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="u-input" style={{ width: 'auto' }} />}
-      <input aria-label="Note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} className="u-input" style={{ width: 200 }} />
+      {type === 'weekly' ? <select aria-label="Day" value={day} onChange={(e) => setDay(Number(e.target.value))} className="u-input s-7e375a99">{DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}</select> : null}
+      {type === 'once' ? <input aria-label="Date and time" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} className="u-input s-7e375a99" /> : <input aria-label="Time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="u-input s-7e375a99" />}
+      <input aria-label="Note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} className="u-input s-0fff9bdb" />
       <button type="button" className="u-primary" onClick={() => void submit()}>Add</button>
-      {err ? <span role="alert" className="u-bad" style={{ fontSize: 12 }}>{err}</span> : null}
+      {err ? <span role="alert" className="u-bad s-11fcdc57">{err}</span> : null}
     </div>
   )
 }
@@ -70,17 +70,17 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
   const shownJobs = systemJobsFor(ctx, jobs)
 
   return (
-    <div data-testid="card-schedules-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
+    <div data-testid="card-schedules-page" className="s-9d12884b">
       <header className="page-header">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" /></svg>
         </span>
-        <div style={{ flex: '1 1 0', minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Schedules &amp; checks · {ctx.label}</h1>
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Your own reminders and checks for this card, and the jobs the app runs by itself that touch it.</p>
+        <div className="s-6c9f0cb1">
+          <h1 className="s-febf4dca">Schedules &amp; checks · {ctx.label}</h1>
+          <p className="u-muted s-dbbc2377">Your own reminders and checks for this card, and the jobs the app runs by itself that touch it.</p>
         </div>
       </header>
-      <div role="tablist" style={{ display: 'flex', gap: 6 }}>
+      <div role="tablist" className="s-fabd50d3">
         {(['user', 'system'] as const).map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} data-testid={`schedules-tab-${t}`} className={['u-ghost', (tab === t ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} onClick={() => setTab(t)}>
             {t === 'user' ? `For you (${mine.length})` : `System (${shownJobs.length})`}
@@ -91,14 +91,14 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
       {tab === 'user' ? (
         <section className="u-card">
           <AddForm onAdd={add} />
-          <label className="u-muted" style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12 }}>
+          <label className="u-muted s-4a01eff0">
             <input type="checkbox" checked={children} disabled={!path?.length} onChange={(e) => setChildren(e.target.checked)} /> Include the cards inside it
           </label>
           {mine.length === 0 ? <span className="u-muted">No schedules on this card yet.</span> : null}
           {mine.map((s) => (
             <div key={s.id} data-testid={`user-schedule-${s.id}`} className="u-bd" style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '8px 10px', borderRadius: 8, opacity: s.enabled ? 1 : 0.6 }}>
               <span><strong>{s.title}</strong> <span className="u-muted">· {cadenceText(s.cadence)}{s.cardId !== ctx.cardId ? ` · on ${s.cardPath?.at(-1)?.name ?? s.cardId}` : ''}{s.note ? ` · ${s.note}` : ''}</span></span>
-              <span className="u-muted" style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12 }}>
+              <span className="u-muted s-4a01eff0">
                 last: {when(s.lastFiredAt)}
                 {s.cardId === ctx.cardId ? <>
                   <button type="button" className="u-ghost" onClick={() => void setEnabled(s, !s.enabled)}>{s.enabled ? 'Pause' : 'Resume'}</button>
@@ -111,9 +111,9 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
       ) : (
         <section className="u-card" data-testid="system-jobs">
           {shownJobs.map((j) => (
-            <div key={j.id} data-testid={`system-job-${j.id}`} className="u-bd" style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 8 }}>
-              <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}><strong>{j.title}</strong><Outcome o={j.lastOutcome} /></span>
-              <span className="u-muted" style={{ fontSize: 12 }}>{j.cadenceText} · next: {when(j.nextRun)} · last: {when(j.lastRun)}{j.detail ? ` · ${j.detail}` : ''}</span>
+            <div key={j.id} data-testid={`system-job-${j.id}`} className="u-bd s-0d1595ca">
+              <span className="s-939b906c"><strong>{j.title}</strong><Outcome o={j.lastOutcome} /></span>
+              <span className="u-muted s-11fcdc57">{j.cadenceText} · next: {when(j.nextRun)} · last: {when(j.lastRun)}{j.detail ? ` · ${j.detail}` : ''}</span>
             </div>
           ))}
         </section>

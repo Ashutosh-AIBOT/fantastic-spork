@@ -57,7 +57,6 @@
     var(--surface-2)
   );
   background-size: 200% 100%;
-  animation: cb-shimmer 1.2s linear infinite;
 }
 @keyframes cb-shimmer {
   from { background-position: 200% 0; }

@@ -40,7 +40,7 @@ function PersonDetailPage({ personId, page, go }: { personId: string; page: stri
   const def = pageOf(page)
   if (!def) return <p className="u-muted">This page does not exist.</p>
   return (
-    <div data-testid="person-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
+    <div data-testid="person-page" className="s-549cf686">
       <PageHeader icon={personPageIcon(def.type) ?? <CompassIcon size={20} />} title={def.title} subtitle={def.blurb} titleTestId="page-title" />
       {def.type === 'dashboard' ? <Dashboard personId={personId} values={p.values} entries={p.entries} go={go} />
         : def.type === 'more' ? <><WayProjectCards personId={personId} wayId={def.id} /><More personId={personId} values={p.values} /></>

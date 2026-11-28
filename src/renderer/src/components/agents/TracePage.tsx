@@ -11,12 +11,12 @@ function Node({ step, root }: { step: AgentStep; root?: boolean }): React.JSX.El
   return (
     <div data-testid="trace-node">
       <article className="pa-node">
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="s-248fae78">
           <span className="pa-lvl">{LEVEL[step.scope]}</span><b>{step.name}</b>
           <span className="pa-meta"><span>{step.ok ? 'answered' : 'no answer'}</span><span>{Math.max(0.1, Math.round(step.ms / 100) / 10)} s</span>{step.score ? <span>matched {step.score}</span> : null}{step.ai ? <span>written with the AI</span> : null}{step.tool ? <span data-testid="tool-used">counted by the tool {step.tool.call} · no AI used</span> : null}</span>
         </div>
-        {!root && step.asked ? <div><div className="pa-label">Question it got</div><div className="pa-knows u-dyn-fg" style={{ '--dyn-fg': 'var(--pa-text)' }}>{step.asked}</div></div> : null}
-        {step.knows ? <details><summary className="u-dyn-fg" style={{ cursor: 'pointer', '--dyn-fg': 'var(--pa-accent)', fontSize: 12.5 }}>What this agent knows about itself</summary><div className="pa-knows" style={{ marginTop: 6 }}>{step.knows}</div></details> : null}
+        {!root && step.asked ? <div><div className="pa-label">Question it got</div><div className="pa-knows u-dyn-fg s-6e61c637">{step.asked}</div></div> : null}
+        {step.knows ? <details><summary className="u-dyn-fg s-e039a85c">What this agent knows about itself</summary><div className="pa-knows s-a5595d11">{step.knows}</div></details> : null}
         <div><div className="pa-label">{step.children?.length ? 'Its answer, written from its own knowledge and the replies below' : 'Its answer'}</div><FormattedAnswer text={step.answer} /></div>
       </article>
       {step.children?.length ? <div className="pa-kids">{step.children.map((c) => <Node key={`${c.scope}-${c.id}`} step={c} />)}</div> : null}
@@ -38,10 +38,10 @@ export function TracePage(): React.JSX.Element | null {
           <div className="pa-grow"><div className="pa-crumb">Information</div><h2>How this answer was made</h2></div>
           <button type="button" className="pa-x" onClick={close}>Close</button>
         </header>
-        <section className="pa-box"><div className="pa-label">Question</div><div style={{ fontSize: 15, fontWeight: 600 }}>{answer.question}</div>
-          <div className="pa-meta" style={{ marginTop: 8 }}><span>{total} agent{total === 1 ? '' : 's'} took part</span>{root ? <span>{Math.max(0.1, Math.round(root.ms / 100) / 10)} s in all</span> : null}<span>{answer.ai ? 'Final answer written with the AI' : 'Final answer joined from the replies'}</span></div></section>
+        <section className="pa-box"><div className="pa-label">Question</div><div className="s-e820a64f">{answer.question}</div>
+          <div className="pa-meta s-0d69e4b1"><span>{total} agent{total === 1 ? '' : 's'} took part</span>{root ? <span>{Math.max(0.1, Math.round(root.ms / 100) / 10)} s in all</span> : null}<span>{answer.ai ? 'Final answer written with the AI' : 'Final answer joined from the replies'}</span></div></section>
         <section className="pa-box"><div className="pa-label">Answer you got</div><FormattedAnswer text={answer.answer} /></section>
-        <section aria-label="Agents asked"><h3 className="u-dyn-fg" style={{ margin: '4px 0 10px', fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', '--dyn-fg': 'var(--pa-muted)' }}>The agents asked, from the top down</h3>{root ? <Node step={root} root /> : null}</section>
+        <section aria-label="Agents asked"><h3 className="u-dyn-fg s-de56acdf">The agents asked, from the top down</h3>{root ? <Node step={root} root /> : null}</section>
       </div>
     </div>
   )

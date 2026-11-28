@@ -42,18 +42,18 @@ export function RunwayTargetModal({
 
   return (
     <div
-      className="u-scrim" style={{ position: 'fixed', inset: 0, backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-modal)', padding: 16 }}
+      className="u-scrim s-8a432300"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
       <div
-        className="u-s1 u-bd u-sh-lg" style={{ width: 'min(500px, 100%)', borderRadius: 16, padding: 24, display: 'grid', gap: 16 }}
+        className="u-s1 u-bd u-sh-lg s-0dcf5069"
         role="dialog"
         aria-labelledby="runway-modal-title"
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 id="runway-modal-title" className="u-text" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 18 }}>
+        <div className="s-f120801a">
+          <h3 id="runway-modal-title" className="u-text s-a555510d">
             🛡️ Stage 1: Family Safety Runway Target
           </h3>
           <button type="button" onClick={onClose} className="u-ghost">
@@ -61,7 +61,7 @@ export function RunwayTargetModal({
           </button>
         </div>
 
-        <form onSubmit={(e) => void handleSave(e)} style={{ display: 'grid', gap: 14 }}>
+        <form onSubmit={(e) => void handleSave(e)} className="s-bf6ad35a">
           <div>
             <label className="u-label">Monthly Runway Target ($ USD)</label>
             <input
@@ -70,7 +70,7 @@ export function RunwayTargetModal({
               step={100}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value) || 0)}
-              className="u-input u-ok" style={{ marginTop: 4, fontSize: 16, fontWeight: 700 }}
+              className="u-input u-ok s-833ea3d5"
               required
             />
           </div>
@@ -83,10 +83,10 @@ export function RunwayTargetModal({
               max={60}
               value={months}
               onChange={(e) => setMonths(Number(e.target.value) || 1)}
-              className="u-input" style={{ marginTop: 4 }}
+              className="u-input s-6b1f0d97"
               required
             />
-            <small className="u-muted" style={{ fontSize: 11 }}>
+            <small className="u-muted s-a1145300">
               Target emergency fund: ${(amount * months).toLocaleString()}
             </small>
           </div>
@@ -97,7 +97,7 @@ export function RunwayTargetModal({
               type="text"
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
-              className="u-input" style={{ marginTop: 4 }}
+              className="u-input s-6b1f0d97"
               required
             />
           </div>
@@ -107,7 +107,7 @@ export function RunwayTargetModal({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="u-input" style={{ marginTop: 4 }}
+              className="u-input s-6b1f0d97"
             >
               <option value="Not started">Not started</option>
               <option value="In progress">In progress</option>
@@ -116,7 +116,7 @@ export function RunwayTargetModal({
             </select>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 10 }}>
+          <div className="s-372a886a">
             <button type="button" onClick={onClose} className="u-ghost">
               Cancel
             </button>

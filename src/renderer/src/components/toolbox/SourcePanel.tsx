@@ -15,8 +15,8 @@ export function SourcePanel({ name, onChanged }: { name: RepoName; onChanged?: (
   useEffect(() => { call({ action: 'list' }) }, [call])
   const inUse = v?.inUseSha ? v.inUseSha.slice(0, 8) : 'none yet'
   return (
-    <div data-testid={`source-${name}`} className="u-bd u-s1" style={{ borderRadius: 8, padding: '8px 10px', fontSize: 12, display: 'grid', gap: 6 }}>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+    <div data-testid={`source-${name}`} className="u-bd u-s1 s-0487cb60">
+      <div className="s-5f35d868">
         <b>Source: github.com/{name === 'public-apis' ? 'public-apis' : name === 'awesome-mcp-servers' ? 'punkpeye' : 'oomol-lab'}/{NAMES[name]}</b>
         <span data-testid="source-inuse" className="u-muted">in use: {inUse}</span>
         {v?.checkedAt ? <span className="u-dyn-fg" style={{ '--dyn-fg': RISK[v.risk] }} data-testid="source-risk">newest {v.sha.slice(0, 8)} · risk {v.risk}</span> : <span className="u-muted">not checked yet</span>}
@@ -28,8 +28,8 @@ export function SourcePanel({ name, onChanged }: { name: RepoName; onChanged?: (
       {v?.needsLicenseConfirm ? <label data-testid="source-license"><input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} /> The licence changed and I read it.</label> : null}
       {msg ? <div data-testid="source-msg" className="u-bad">{msg}</div> : null}
       {v?.checkedAt ? <div className="u-muted">{v.summary}</div> : null}
-      {open && v ? <div data-testid="source-checks" style={{ display: 'grid', gap: 2 }}>{v.items.map((i) => <div key={i.id} className="u-dyn-fg" style={{ '--dyn-fg': i.status === 'fail' ? 'var(--danger)' : i.status === 'warn' ? 'var(--warning)' : 'var(--success)' }}>{MARK[i.status]} {i.id}: <span className="u-muted">{i.detail}</span></div>)}</div> : null}
-      <div className="u-muted" style={{ fontSize: 11 }}>Nothing is installed or run: the download is only read as text, scanned, then used as a list after you approve.</div>
+      {open && v ? <div data-testid="source-checks" className="s-5b15028e">{v.items.map((i) => <div key={i.id} className="u-dyn-fg" style={{ '--dyn-fg': i.status === 'fail' ? 'var(--danger)' : i.status === 'warn' ? 'var(--warning)' : 'var(--success)' }}>{MARK[i.status]} {i.id}: <span className="u-muted">{i.detail}</span></div>)}</div> : null}
+      <div className="u-muted s-a1145300">Nothing is installed or run: the download is only read as text, scanned, then used as a list after you approve.</div>
     </div>
   )
 }

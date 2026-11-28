@@ -58,7 +58,7 @@
 .nk-stats span { color: var(--text-muted); font-size: 11px; }
 .nk-live { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--info) 14%, transparent); color: var(--info); font-size: 12px; overflow: hidden; }
 .nk-live i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--info); transition: width 0.4s; }
-.nk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--info); animation: nk-pulse 1.2s infinite; }
+.nk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--info);}
 @keyframes nk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 .nk-card.is-fresh { border-color: var(--success); box-shadow: 0 0 0 1px color-mix(in srgb, var(--success) 35%, transparent); animation: nk-in 0.6s ease-out; }
 @keyframes nk-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }

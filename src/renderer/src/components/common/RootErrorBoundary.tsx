@@ -33,13 +33,13 @@ export class RootErrorBoundary extends Component<Props, State> {
       return (
         <div
           role="alert"
-          className="u-bg u-text" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', width: '100vw', fontFamily: 'var(--font-ui)', padding: 24, textAlign: 'center' }}
+          className="u-bg u-text s-0d8751d3"
         >
-          <div style={{ fontSize: 36, marginBottom: 12 }}>🛡️</div>
-          <h2 className="u-text" style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px 0', fontFamily: 'var(--font-title)' }}>
+          <div className="s-4ed2cce1">🛡️</div>
+          <h2 className="u-text s-9cfbf3d4">
             {this.props.fallbackTitle ?? 'Screen view recovered safely'}
           </h2>
-          <p className="u-muted" style={{ fontSize: 13, maxWidth: 440, margin: '0 0 16px 0', lineHeight: 1.5 }}>
+          <p className="u-muted s-91b9de5a">
             A view state transition encountered a render mismatch. The app prevented a blank screen.
           </p>
           <button

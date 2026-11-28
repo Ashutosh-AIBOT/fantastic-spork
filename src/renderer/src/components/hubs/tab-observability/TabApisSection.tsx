@@ -236,19 +236,13 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
   return (
     <div
       data-testid="tab-apis-section"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        gap: 14,
-        overflow: 'hidden'
-      }}
+      className="s-7cb88ba2"
     >
       {/* Controls Bar: Method Filter Pills + Search Box */}
       <div
-        className="u-s1 u-bd" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '10px 14px', borderRadius: 8 }}
+        className="u-s1 u-bd s-f0398a85"
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        <div className="s-2bf69bb6">
           {(['ALL', 'READ', 'WRITE', 'UPDATE', 'DELETE', 'POLLING'] as ApiMethodCategory[]).map((cat) => {
             const active = selectedCategory === cat
             return (
@@ -271,33 +265,26 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           data-testid="apis-search-input"
-          className="u-s2 u-bd u-text" style={{ borderRadius: 6, padding: '5px 12px', fontSize: 12, width: 220 }}
+          className="u-s2 u-bd u-text s-e39c986f"
         />
       </div>
 
       {/* Main 2-Column Inspector Layout */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '320px 1fr',
-          gap: 14,
-          flex: 1,
-          minHeight: 0,
-          overflow: 'hidden'
-        }}
+        className="s-bde1532a"
       >
         {/* Left Column: Endpoints List */}
         <div
-          className="u-s1 u-bd" style={{ borderRadius: 8, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 4, padding: 8 }}
+          className="u-s1 u-bd s-a08a750e"
         >
           <div
-            className="u-muted" style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', padding: '4px 8px 6px' }}
+            className="u-muted s-1df88ab1"
           >
             Available Endpoints ({filteredEndpoints.length})
           </div>
 
           {filteredEndpoints.length === 0 ? (
-            <div className="u-muted" style={{ padding: 16, textAlign: 'center', fontSize: 12 }}>
+            <div className="u-muted s-daaba434">
               No endpoints matching search
             </div>
           ) : (
@@ -315,13 +302,13 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                   }}
                   className={['u-dyn-bd', (active ? 'u-wash-info' : 'u-clear')].filter(Boolean).join(' ')} style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '8px 10px', borderRadius: 6, '--dyn-bd': active ? '1px solid color-mix(in srgb, var(--info) 40%, transparent)' : '1px solid transparent', cursor: 'pointer', textAlign: 'left', transition: 'all 0.12s ease' }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div className="s-5c527fc2">
                     <span
                       className="u-dyn-bg u-dyn-fg u-dyn-bd" style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 4, '--dyn-bg': badge.bg, '--dyn-fg': badge.text, '--dyn-bd': `1px solid ${badge.border}` }}
                     >
                       {ep.method} · {ep.category}
                     </span>
-                    <span className="u-muted" style={{ fontSize: 10 }}>
+                    <span className="u-muted s-4355508a">
                       {ep.callCount} calls
                     </span>
                   </div>
@@ -331,7 +318,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                     {ep.name}
                   </div>
                   <div
-                    className="u-muted" style={{ fontSize: 10.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: 'monospace' }}
+                    className="u-muted s-58aeb0db"
                   >
                     {ep.url}
                   </div>
@@ -343,13 +330,13 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
 
         {/* Right Column: Endpoint Deep Inspector, cURL & Test Runner */}
         <div
-          className="u-s1 u-bd" style={{ borderRadius: 8, padding: 16, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}
+          className="u-s1 u-bd s-572aff86"
         >
           {selectedEndpoint ? (
             <>
               {/* Endpoint Header */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div className="s-d08feb79">
+                <div className="s-f265ed37">
                   {(() => {
                     const badge = categoryBadgeColor(selectedEndpoint.category)
                     return (
@@ -369,39 +356,39 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                       </span>
                     )
                   })()}
-                  <span className="u-text" style={{ fontSize: 15, fontWeight: 700 }}>
+                  <span className="u-text s-9451727f">
                     {selectedEndpoint.name}
                   </span>
                 </div>
                 <div
-                  className="u-info u-s2" style={{ fontSize: 12, fontFamily: 'monospace', padding: '6px 10px', borderRadius: 6, wordBreak: 'break-all' }}
+                  className="u-info u-s2 s-33872d3b"
                 >
                   {selectedEndpoint.url}
                 </div>
-                <div className="u-sec" style={{ fontSize: 12.5, lineHeight: 1.4 }}>
+                <div className="u-sec s-1edba466">
                   {selectedEndpoint.description}
                 </div>
               </div>
 
               {/* Agent Autonomous Trigger & Ingestion Info */}
               <div
-                className="u-wash-accent u-bd-accent-soft" style={{ borderRadius: 8, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6 }}
+                className="u-wash-accent u-bd-accent-soft s-f7e29cd6"
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontSize: 14 }}>🤖</span>
-                  <span className="u-accent" style={{ fontSize: 12, fontWeight: 700 }}>
+                <div className="s-9e79b66b">
+                  <span className="s-05854e51">🤖</span>
+                  <span className="u-accent s-2fff0c24">
                     Autonomous Agent Ingestion & Trigger Role
                   </span>
                 </div>
-                <div className="u-sec" style={{ fontSize: 12, lineHeight: 1.4 }}>
+                <div className="u-sec s-175b8a04">
                   {selectedEndpoint.agentUsage}
                 </div>
               </div>
 
               {/* Live cURL Generator Box */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span className="u-muted" style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase' }}>
+              <div className="s-620e22a4">
+                <div className="s-5c527fc2">
+                  <span className="u-muted s-5d57dd56">
                     Live Authenticated cURL (Ready to copy / replay)
                   </span>
                   <button
@@ -417,7 +404,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
 
                 <pre
                   data-testid="curl-command-preview"
-                  className="u-bg u-bd u-text" style={{ borderRadius: 8, padding: 12, fontSize: 11.5, fontFamily: 'monospace', margin: 0, overflowX: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}
+                  className="u-bg u-bd u-text s-6f655ada"
                 >
                   {generatedCurl}
                 </pre>
@@ -425,9 +412,9 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
 
               {/* Editable Request Payload (for POST/PUT/PATCH/DELETE) */}
               {['POST', 'PUT', 'PATCH'].includes(selectedEndpoint.method) && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span className="u-muted" style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase' }}>
+                <div className="s-d08feb79">
+                  <div className="s-5c527fc2">
+                    <span className="u-muted s-5d57dd56">
                       Request Payload (Custom message or parameter values)
                     </span>
                     {selectedEndpoint.sampleBody && (
@@ -439,7 +426,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                             [selectedEndpoint.id]: selectedEndpoint.sampleBody || ''
                           }))
                         }
-                        className="u-clear u-bd-0 u-info" style={{ fontSize: 10.5, cursor: 'pointer' }}
+                        className="u-clear u-bd-0 u-info s-51db6f0c"
                       >
                         Reset to sample
                       </button>
@@ -455,21 +442,21 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                         [selectedEndpoint.id]: e.target.value
                       }))
                     }
-                    className="u-bg u-bd u-text" style={{ borderRadius: 6, padding: 10, fontSize: 11.5, fontFamily: 'monospace', resize: 'vertical' }}
+                    className="u-bg u-bd u-text s-d826d81c"
                   />
                 </div>
               )}
 
               {/* Test Runner & Execution Panel */}
               <div
-                className="u-s1 u-bd" style={{ borderRadius: 8, padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}
+                className="u-s1 u-bd s-d03b1f58"
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div className="s-5c527fc2">
                   <div>
-                    <div className="u-text" style={{ fontSize: 13, fontWeight: 650 }}>
+                    <div className="u-text s-fc34ba0b">
                       In-Browser Partition Runner
                     </div>
-                    <div className="u-muted" style={{ fontSize: 11 }}>
+                    <div className="u-muted s-a1145300">
                       Execute real test call inside active tab session credentials
                     </div>
                   </div>
@@ -491,8 +478,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                     data-testid="api-execution-result"
                     className="u-bg u-dyn-bd" style={{ '--dyn-bd': `1px solid ${executionResult.ok ? 'color-mix(in srgb, var(--success) 30%, transparent)' : 'color-mix(in srgb, var(--danger) 30%, transparent)'}`, borderRadius: 6, padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div className="s-5c527fc2">
+                      <div className="s-ca8dfae5">
                         <span
                           className={[(executionResult.ok ? 'u-wash-ok' : 'u-wash-bad'), (executionResult.ok ? 'u-ok' : 'u-bad')].filter(Boolean).join(' ')} style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}
                         >
@@ -500,7 +487,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                             ? `HTTP ${executionResult.statusCode}`
                             : executionResult.error || 'Network Error'}
                         </span>
-                        <span className="u-muted" style={{ fontSize: 11 }}>
+                        <span className="u-muted s-a1145300">
                           Latency: {executionResult.durationMs}ms
                         </span>
                       </div>
@@ -516,7 +503,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               </div>
             </>
           ) : (
-            <div className="u-muted" style={{ padding: 40, textAlign: 'center' }}>
+            <div className="u-muted s-8eb341d2">
               Select an endpoint to inspect live cURL and execute test calls.
             </div>
           )}

@@ -56,7 +56,7 @@ export function PlanetCardContent({ overridePlanetId, overrideTab }: PlanetCardC
   }
 
   return (
-    <section className="ws-content is-bare" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
+    <section className="ws-content is-bare s-2372ee4c">
       {activeTab === 'growth' ? (
         <PlanetGrowthPage cards={userCards} />
       ) : activeTab === 'about' ? (

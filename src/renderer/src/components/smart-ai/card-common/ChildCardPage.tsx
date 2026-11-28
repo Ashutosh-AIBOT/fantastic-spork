@@ -41,22 +41,22 @@ export function ChildCardPage(): React.JSX.Element {
     void window.api?.collections?.activityRead?.({ cardId: child.cardId, limit: 50 }).then((r) => { if (live && r?.ok) setEvents(r.value) }).catch(() => undefined)
     return () => { live = false }
   }, [child])
-  if (!child) return <div className="u-muted" style={{ padding: 22 }}>Pick a card from this card&apos;s scope.</div>
+  if (!child) return <div className="u-muted s-7f6d90da">Pick a card from this card&apos;s scope.</div>
   const scope = SCOPE_TABLE[child.level]
   const health = childHealth(events)
   return (
-    <div data-testid="child-card-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <section className="u-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ fontSize: 30 }} aria-hidden>{child.icon}</span>
-          <span style={{ display: 'grid' }}>
-            <strong style={{ fontSize: 20 }}>{child.name}</strong>
-            <span className="u-muted" style={{ fontSize: 12.5 }}>{child.level} · {scope.card}{scope.children ? ` · holds ${scope.children.toLowerCase()}` : ''}{child.subtitle ? ` · ${child.subtitle}` : ''}</span>
+    <div data-testid="child-card-page" className="s-9d12884b">
+      <section className="u-card s-005926a6">
+        <span className="s-b264e9d1">
+          <span className="s-6a4d3445" aria-hidden>{child.icon}</span>
+          <span className="s-9a39caad">
+            <strong className="s-b39dc149">{child.name}</strong>
+            <span className="u-muted s-9a27cea0">{child.level} · {scope.card}{scope.children ? ` · holds ${scope.children.toLowerCase()}` : ''}{child.subtitle ? ` · ${child.subtitle}` : ''}</span>
           </span>
         </span>
         <button type="button" className="u-primary" data-testid="child-open-card" onClick={child.open}>Open this card ↗</button>
       </section>
-      <section className="u-card" style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 13 }} data-testid="child-health">
+      <section className="u-card s-62132d13" data-testid="child-health">
         <span className="u-dyn-fg" style={{ '--dyn-fg': HEALTH_TEXT[health.state][1], fontWeight: 700 }}>● {HEALTH_TEXT[health.state][0]}</span>
         <span className="u-muted">last activity: {health.lastAt ? new Date(health.lastAt).toLocaleString() : '—'}{health.idleDays ? ` (${health.idleDays} day(s) ago)` : ''}</span>
         <span className={[(health.errors ? 'u-bad' : 'u-muted')].filter(Boolean).join(' ')}>{health.errors} error(s) in its recent log</span>

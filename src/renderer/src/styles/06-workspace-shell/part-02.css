@@ -58,7 +58,6 @@
 }
 .dash-fresh-dot.is-live {
   background: var(--warning);
-  animation: dash-pulse 1.6s ease-in-out infinite;
 }
 @keyframes dash-pulse {
   0%, 100% { opacity: 1; }

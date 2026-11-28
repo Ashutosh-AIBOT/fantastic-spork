@@ -8,7 +8,7 @@ const fmt = (t: number | null | undefined): string => (t ? new Date(t).toLocaleS
 function Cites({ s }: { s: SummaryView }): React.JSX.Element | null {
   const list = (s.cites as Array<{ n?: number; title?: string; url?: string; source?: string }>).filter((c) => typeof c === 'object' && c.url)
   if (!list.length) return null
-  return <ol className="u-muted" style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 12 }}>{list.map((c) => <li key={`${c.n}-${c.url}`} value={c.n}><a href={c.url} target="_blank" rel="noreferrer" className="u-info">{c.title}</a> · {c.source}</li>)}</ol>
+  return <ol className="u-muted s-0dcd3ea2">{list.map((c) => <li key={`${c.n}-${c.url}`} value={c.n}><a href={c.url} target="_blank" rel="noreferrer" className="u-info">{c.title}</a> · {c.source}</li>)}</ol>
 }
 
 /**
@@ -40,62 +40,62 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
   useEffect(() => { void load() }, [load])
   useEffect(() => { void api().knowledgeStats().then((r) => { if (r.ok) setStats(r.value) }) }, [])
 
-  if (!node) return <section data-testid="knowledge-page" className="u-muted" style={{ padding: 22 }}>This card has no knowledge level.</section>
+  if (!node) return <section data-testid="knowledge-page" className="u-muted s-7f6d90da">This card has no knowledge level.</section>
   const find = async (): Promise<void> => { const r = await api().knowledgeSearch({ node, text: q, limit: 20 }); if (r.ok) setHits(r.value); else setErr(r.error) }
 
   return (
-    <section data-testid="knowledge-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <div className="u-card u-s2" style={{ padding: 14, borderRadius: 12, gap: 10 }}>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <strong style={{ fontSize: 18 }}>📚 Knowledge · {node.name ?? key}</strong>
-          {stats && <span data-testid="knowledge-stats" className="u-muted" style={{ fontSize: 12 }}>{stats.items} items · {stats.stories} stories · {stats.sources} sites · {stats.versions} versions · since {fmt(stats.firstSeenAt)}</span>}
+    <section data-testid="knowledge-page" className="s-9d12884b">
+      <div className="u-card u-s2 s-58d8641a">
+        <div className="s-ccacbc5a">
+          <strong className="s-ebd2c730">📚 Knowledge · {node.name ?? key}</strong>
+          {stats && <span data-testid="knowledge-stats" className="u-muted s-11fcdc57">{stats.items} items · {stats.stories} stories · {stats.sources} sites · {stats.versions} versions · since {fmt(stats.firstSeenAt)}</span>}
         </div>
-        <div role="tablist" aria-label="Summary kind" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        <div role="tablist" aria-label="Summary kind" className="s-454c221e">
           {SUMMARY_KINDS.map((k) => <button key={k.id} type="button" role="tab" aria-selected={kind === k.id} data-testid={`summary-${k.id}`} title={k.hint} className={`btn ${kind === k.id ? 'primary' : 'secondary'}`} onClick={() => setKind(k.id)}>{kind === k.id ? '✓ ' : ''}{k.label}</button>)}
-          <select aria-label="Period" value={period} onChange={(e) => setPeriod(e.target.value as SummaryPeriod)} style={{ marginLeft: 'auto' }}>
+          <select aria-label="Period" value={period} onChange={(e) => setPeriod(e.target.value as SummaryPeriod)} className="s-7fd7ef73">
             <option value="day">Today</option><option value="week">This week</option><option value="month">This month</option>
           </select>
           {kind !== 'numbers' && <button type="button" className="btn ghost" disabled={busy} onClick={() => void load(true)}>{busy ? 'Writing…' : 'Summarise again'}</button>}
           <button type="button" className="btn ghost" title="Write this month's collected items as JSON to Cosmic-Work/20-collected" onClick={() => void api().knowledgeExport({ node }).then((r) => setErr(r.ok ? `Exported to ${r.value}` : r.error))}>Export month</button>
         </div>
-        <div data-testid="summary-text" style={{ whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.5 }}>
+        <div data-testid="summary-text" className="s-3b297778">
           {busy && !sum ? 'Loading…' : sum ? sum.text : kind === 'numbers' ? 'No data yet.' : 'No summary yet — it needs an AI (Settings → AI). Numbers always work.'}
         </div>
-        {sum && <span data-testid="summary-meta" className="u-muted" style={{ fontSize: 12 }}>{sum.period} {sum.start} · built {fmt(sum.builtAt)} by {sum.by === 'ai' ? 'the AI' : 'counting'}{sum.stale ? ' · newer data has arrived' : ' · up to date'}</span>}
+        {sum && <span data-testid="summary-meta" className="u-muted s-11fcdc57">{sum.period} {sum.start} · built {fmt(sum.builtAt)} by {sum.by === 'ai' ? 'the AI' : 'counting'}{sum.stale ? ' · newer data has arrived' : ' · up to date'}</span>}
         {sum && <Cites s={sum} />}
-        {err && <span role="alert" className="u-bad" style={{ fontSize: 13 }}>{err}</span>}
+        {err && <span role="alert" className="u-bad s-a5418807">{err}</span>}
       </div>
 
       {hist.length > 1 && (
-        <details className="u-card u-s2" style={{ padding: 14, borderRadius: 12, display: 'block' }}>
-          <summary style={{ cursor: 'pointer', fontSize: 13 }}>History of this summary ({hist.length})</summary>
-          <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 12, display: 'grid', gap: 6 }}>
+        <details className="u-card u-s2 s-72d1f1ff">
+          <summary className="s-bea6632c">History of this summary ({hist.length})</summary>
+          <ul className="s-dc954015">
             {hist.map((h) => <li key={h.id}><span className="u-muted">{h.period} {h.start} · {fmt(h.builtAt)}:</span> {h.text.slice(0, 280)}</li>)}
           </ul>
         </details>
       )}
 
-      <div className="u-card u-s2" style={{ padding: 14, borderRadius: 12, gap: 8 }}>
-        <form onSubmit={(e) => { e.preventDefault(); void find() }} style={{ display: 'flex', gap: 6 }}>
-          <input aria-label="Search this card's knowledge" placeholder="Search everything under this card…" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1 }} />
+      <div className="u-card u-s2 s-2fe416ed">
+        <form onSubmit={(e) => { e.preventDefault(); void find() }} className="s-fabd50d3">
+          <input aria-label="Search this card's knowledge" placeholder="Search everything under this card…" value={q} onChange={(e) => setQ(e.target.value)} className="s-634a28be" />
           <button type="submit" className="btn secondary">Search</button>
         </form>
         {hits && (hits.length ? (
-          <ul data-testid="knowledge-hits" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 }}>
+          <ul data-testid="knowledge-hits" className="s-5039b351">
             {hits.map((h) => (
-              <li key={h.id} style={{ fontSize: 13 }}>
-                <a href={h.url} target="_blank" rel="noreferrer" className="u-info" style={{ fontWeight: 600 }}>{h.title}</a>
-                <div className="u-muted" style={{ fontSize: 12 }}>{h.source} · {h.publishedConf === 'site' ? 'published' : 'first seen'} {fmt(h.publishedAt ?? h.firstSeenAt)} · seen {fmt(h.firstSeenAt)}{h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}{h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance {Math.round(h.importance)}{h.archived ? ' · archived (Restore in Settings → Archive)' : ''}</div>
-                {h.snippet && <div style={{ fontSize: 12.5 }}>{h.snippet.slice(0, 220)}</div>}
-                {h.why && <div className="u-muted" style={{ fontSize: 11 }}>why: {h.why}</div>}
-                <div style={{ display: 'flex', gap: 6, marginTop: 2 }}>
+              <li key={h.id} className="s-a5418807">
+                <a href={h.url} target="_blank" rel="noreferrer" className="u-info s-21a1be8a">{h.title}</a>
+                <div className="u-muted s-11fcdc57">{h.source} · {h.publishedConf === 'site' ? 'published' : 'first seen'} {fmt(h.publishedAt ?? h.firstSeenAt)} · seen {fmt(h.firstSeenAt)}{h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}{h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance {Math.round(h.importance)}{h.archived ? ' · archived (Restore in Settings → Archive)' : ''}</div>
+                {h.snippet && <div className="s-9a27cea0">{h.snippet.slice(0, 220)}</div>}
+                {h.why && <div className="u-muted s-a1145300">why: {h.why}</div>}
+                <div className="s-4678e6ff">
                   <button type="button" className="btn ghost" onClick={() => void api().knowledgeFeedback({ itemId: h.id, signal: 'useful' })}>👍 useful</button>
                   <button type="button" className="btn ghost" onClick={() => { void api().knowledgeFeedback({ itemId: h.id, signal: 'noise' }); setHits(hits.filter((x) => x.id !== h.id)) }}>🗑 noise</button>
                 </div>
               </li>
             ))}
           </ul>
-        ) : <span className="u-muted" style={{ fontSize: 13 }}>Nothing found under this card.</span>)}
+        ) : <span className="u-muted s-a5418807">Nothing found under this card.</span>)}
       </div>
     </section>
   )

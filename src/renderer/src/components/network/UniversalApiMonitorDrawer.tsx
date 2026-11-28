@@ -129,13 +129,13 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
       {activeTab === 'apis' && (
         <div className="uam-filter-bar">
           <input type="text" placeholder="Filter URLs or paths..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="uam-search" />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <div className="s-a95f0262">
             <span className="u-muted">Method:</span>
             {['ALL', 'GET', 'POST', 'PUT', 'DELETE'].map((m) => (
               <button key={m} type="button" onClick={() => setSelectedMethod(m)} className={`uam-method-btn${selectedMethod === m ? ' is-active' : ''}`}>{m}</button>
             ))}
           </div>
-          <label className="u-sec" style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', marginLeft: 'auto', userSelect: 'none' }}>
+          <label className="u-sec s-daac155f">
             <input type="checkbox" checked={onlyPolling} onChange={(e) => setOnlyPolling(e.target.checked)} className="u-ac" />
             <span>Only Polling (Auto-Repeat)</span>
           </label>
@@ -147,10 +147,10 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
           {requests.length === 0 ? (
             <div className="uam-empty">
               <p>No network traffic captured yet for this partition.</p>
-              <p style={{ fontSize: 11, marginTop: 4 }}>Browse any page or log in — all HTTP requests will stream here passively.</p>
+              <p className="s-ec2a5bf8">Browse any page or log in — all HTTP requests will stream here passively.</p>
             </div>
           ) : (
-            <table className="co-table" style={{ fontFamily: 'var(--font-mono)' }}>
+            <table className="co-table s-67130d49">
               <thead>
                 <tr>
                   <th>Method</th>
@@ -158,7 +158,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
                   <th>Host & Endpoint</th>
                   <th>Duration</th>
                   <th>Tags</th>
-                  <th style={{ textAlign: 'right' }}>Time</th>
+                  <th className="s-30489cbd">Time</th>
                 </tr>
               </thead>
               <tbody>
@@ -170,13 +170,13 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
                         <span className={req.statusCode < 400 ? 'u-ok' : req.statusCode < 500 ? 'u-warn' : 'u-bad'}>{req.statusCode}</span>
                       ) : <span className="u-muted">-</span>}
                     </td>
-                    <td style={{ maxWidth: 420, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={req.url}>
+                    <td className="s-727dd7a1" title={req.url}>
                       <span className="u-muted">{req.hostname}</span>
                       <span className="u-text">{req.pathname}</span>
                     </td>
                     <td className="u-muted">{req.durationMs !== undefined ? `${req.durationMs}ms` : '-'}</td>
                     <td>{req.isPolling && <span className="uam-pill is-info">🔄 Polling ({req.pollIntervalSeconds}s)</span>}</td>
-                    <td className="u-muted" style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{new Date(req.timestamp).toLocaleTimeString()}</td>
+                    <td className="u-muted s-87a993dc">{new Date(req.timestamp).toLocaleTimeString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -186,14 +186,14 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
       )}
 
       {activeTab === 'logs' && (
-        <div className="uam-body" style={{ padding: 16, display: 'grid', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+        <div className="uam-body s-5e8e775b">
           {requests.map((req) => (
-            <div key={req.id} className="uam-log-card" style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-              <span className="u-muted" style={{ fontSize: 11 }}>{new Date(req.timestamp).toLocaleTimeString()}</span>
+            <div key={req.id} className="uam-log-card s-e29e15cb">
+              <span className="u-muted s-a1145300">{new Date(req.timestamp).toLocaleTimeString()}</span>
               <span className={getMethodBadgeClass(req.method)}>{req.method}</span>
-              <div style={{ flex: 1, overflow: 'hidden' }}>
-                <p className="u-text" style={{ margin: 0, wordBreak: 'break-all' }}>{req.url}</p>
-                <div className="u-muted" style={{ display: 'flex', gap: 14, fontSize: 11, marginTop: 4 }}>
+              <div className="s-0732074f">
+                <p className="u-text s-6903cb2b">{req.url}</p>
+                <div className="u-muted s-3382815e">
                   <span>Status: {req.statusCode || 'N/A'}</span>
                   <span>Latency: {req.durationMs ? `${req.durationMs}ms` : 'instant'}</span>
                   {req.isPolling && <span className="u-accent">Recurring poll active</span>}
@@ -205,14 +205,14 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
       )}
 
       {activeTab === 'auth' && (
-        <div className="uam-body" style={{ padding: 20, display: 'grid', gap: 14 }}>
-          <p className="u-muted" style={{ margin: 0, fontSize: 12 }}>
+        <div className="uam-body s-a8783481">
+          <p className="u-muted s-d9037144">
             Auth headers and tokens automatically captured from background requests without DOM modification.
           </p>
-          <div style={{ display: 'grid', gap: 10 }}>
+          <div className="s-5f73fd35">
             <div className="uam-auth-card">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Authorization: Bearer Token</span>
+              <div className="s-5c527fc2">
+                <span className="u-sec s-74c37d27">Authorization: Bearer Token</span>
                 {tokens?.bearerToken && (
                   <button type="button" onClick={() => handleCopy(tokens.bearerToken!, 'bearer')} className="co-link-btn">
                     {copiedKey === 'bearer' ? '✓ Copied' : 'Copy'}
@@ -223,8 +223,8 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
             </div>
             {tokens?.slackClientToken && (
               <div className="uam-auth-card">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Slack Client Token (xoxc-)</span>
+                <div className="s-5c527fc2">
+                  <span className="u-sec s-74c37d27">Slack Client Token (xoxc-)</span>
                   <button type="button" onClick={() => handleCopy(tokens.slackClientToken!, 'xoxc')} className="co-link-btn">
                     {copiedKey === 'xoxc' ? '✓ Copied' : 'Copy'}
                   </button>
@@ -234,8 +234,8 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
             )}
             {tokens?.slackCookie && (
               <div className="uam-auth-card">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Slack Session Cookie (xoxd-)</span>
+                <div className="s-5c527fc2">
+                  <span className="u-sec s-74c37d27">Slack Session Cookie (xoxd-)</span>
                   <button type="button" onClick={() => handleCopy(tokens.slackCookie!, 'xoxd')} className="co-link-btn">
                     {copiedKey === 'xoxd' ? '✓ Copied' : 'Copy'}
                   </button>
@@ -245,8 +245,8 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
             )}
             {tokens?.sessionCookie && (
               <div className="uam-auth-card">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Session Cookie</span>
+                <div className="s-5c527fc2">
+                  <span className="u-sec s-74c37d27">Session Cookie</span>
                   <button type="button" onClick={() => handleCopy(tokens.sessionCookie!, 'session')} className="co-link-btn">
                     {copiedKey === 'session' ? '✓ Copied' : 'Copy'}
                   </button>
@@ -256,8 +256,8 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
             )}
             {tokens?.apiKey && (
               <div className="uam-auth-card">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>API Key</span>
+                <div className="s-5c527fc2">
+                  <span className="u-sec s-74c37d27">API Key</span>
                   <button type="button" onClick={() => handleCopy(tokens.apiKey!, 'apiKey')} className="co-link-btn">
                     {copiedKey === 'apiKey' ? '✓ Copied' : 'Copy'}
                   </button>

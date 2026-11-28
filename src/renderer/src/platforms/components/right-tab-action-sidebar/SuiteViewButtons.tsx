@@ -12,10 +12,10 @@ export function SuiteViewButtons({ suiteId, views }: { suiteId?: string; views?:
       {Rail ? <Rail /> : null}
       {(views ?? []).map((v) => (
         <button key={v.id} type="button" onClick={v.onClick} data-testid={`right-sidebar-view-${v.id}`} className="rt-action-btn is-ok-strong">
-          <span style={{ fontSize: 20 }}>{v.icon}</span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="u-ok" style={{ fontWeight: 650, fontSize: 13 }}>{v.label}</div>
-            {v.hint ? <div className="u-muted" style={{ fontSize: 11, marginTop: 2, lineHeight: 1.3 }}>{v.hint}</div> : null}
+          <span className="s-b39dc149">{v.icon}</span>
+          <div className="s-8b4ab7f0">
+            <div className="u-ok s-e02ab8de">{v.label}</div>
+            {v.hint ? <div className="u-muted s-fdd6e934">{v.hint}</div> : null}
           </div>
         </button>
       ))}

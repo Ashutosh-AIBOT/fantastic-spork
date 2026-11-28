@@ -306,27 +306,21 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
   return (
     <div
       data-testid="tab-security-radar-section"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        gap: 16,
-        overflowY: 'auto'
-      }}
+      className="s-b4911feb"
     >
       {/* Top Banner: Overall Tab Risk Score */}
       <div
         className="u-s2 u-dyn-bd" style={{ '--dyn-bd': `1px solid ${overallStyle.border}`, borderRadius: 10, padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div className="s-442e685e">
           <div
             className="u-dyn-bg u-dyn-bd" style={{ width: 52, height: 52, borderRadius: 12, '--dyn-bg': overallStyle.bg, '--dyn-bd': `1px solid ${overallStyle.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, flexShrink: 0 }}
           >
             🛡️
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span className="u-text" style={{ fontSize: 16, fontWeight: 700 }}>
+            <div className="s-ca8dfae5">
+              <span className="u-text s-7b7ba750">
                 Tab Observability & Ban Detection Radar
               </span>
               <span
@@ -346,7 +340,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                 </span>
               </span>
             </div>
-            <div className="u-muted" style={{ fontSize: 12, marginTop: 4 }}>
+            <div className="u-muted s-21917d1e">
               {partitionKeys && partitionKeys.length > 1 ? (
                 <>Multiplatform Project Aggregation: <strong className="u-sec">{tabTitle || domain}</strong> ({partitionKeys.length} active partitions)</>
               ) : (
@@ -364,7 +358,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
           <div className="u-dyn-fg" style={{ fontSize: 22, fontWeight: 800, '--dyn-fg': overallStyle.text }}>
             {metrics.riskScore} / 100
           </div>
-          <div className="u-muted" style={{ fontSize: 10, textTransform: 'uppercase', fontWeight: 700 }}>
+          <div className="u-muted s-7f789a0c">
             Session Health Index
           </div>
         </div>
@@ -372,84 +366,80 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
 
       {/* Grid: Call Volume Breakdown */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: 12
-        }}
+        className="s-57ed66ae"
       >
         <div
-          className="u-s1 u-bd" style={{ borderRadius: 8, padding: '12px 14px' }}
+          className="u-s1 u-bd s-ff9d1d68"
         >
-          <div className="u-muted" style={{ fontSize: 11, fontWeight: 600 }}>Total HTTP Calls</div>
+          <div className="u-muted s-6e9601b1">Total HTTP Calls</div>
           <div
             data-testid="metric-total-calls"
-            className="u-text" style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}
+            className="u-text s-29bc494c"
           >
             {metrics.totalCalls}
           </div>
-          <div className="u-muted" style={{ fontSize: 10, marginTop: 2 }}>Scoped to this webview</div>
+          <div className="u-muted s-1759175a">Scoped to this webview</div>
         </div>
 
         <div
-          className="u-s1 u-bd" style={{ borderRadius: 8, padding: '12px 14px' }}
+          className="u-s1 u-bd s-ff9d1d68"
         >
-          <div className="u-muted" style={{ fontSize: 11, fontWeight: 600 }}>Polling Requests</div>
+          <div className="u-muted s-6e9601b1">Polling Requests</div>
           <div
             data-testid="metric-polling-calls"
-            className="u-accent" style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}
+            className="u-accent s-29bc494c"
           >
             {metrics.pollingCalls}
           </div>
-          <div className="u-muted" style={{ fontSize: 10, marginTop: 2 }}>{metrics.averagePollingIntervalSec}s avg pacing</div>
+          <div className="u-muted s-1759175a">{metrics.averagePollingIntervalSec}s avg pacing</div>
         </div>
 
         <div
-          className="u-s1 u-bd" style={{ borderRadius: 8, padding: '12px 14px' }}
+          className="u-s1 u-bd s-ff9d1d68"
         >
-          <div className="u-muted" style={{ fontSize: 11, fontWeight: 600 }}>Agent Auto-Writes</div>
+          <div className="u-muted s-6e9601b1">Agent Auto-Writes</div>
           <div
             data-testid="metric-agent-writes"
-            className="u-info" style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}
+            className="u-info s-29bc494c"
           >
             {metrics.agentWriteCalls}
           </div>
-          <div className="u-muted" style={{ fontSize: 10, marginTop: 2 }}>{metrics.writesPerMinute} / min velocity</div>
+          <div className="u-muted s-1759175a">{metrics.writesPerMinute} / min velocity</div>
         </div>
 
         <div
-          className="u-s1 u-bd" style={{ borderRadius: 8, padding: '12px 14px' }}
+          className="u-s1 u-bd s-ff9d1d68"
         >
-          <div className="u-muted" style={{ fontSize: 11, fontWeight: 600 }}>User Interactive Reads</div>
+          <div className="u-muted s-6e9601b1">User Interactive Reads</div>
           <div
             data-testid="metric-user-reads"
-            className="u-ok" style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}
+            className="u-ok s-29bc494c"
           >
             {metrics.userReadCalls}
           </div>
-          <div className="u-muted" style={{ fontSize: 10, marginTop: 2 }}>Manual navigation & DOM</div>
+          <div className="u-muted s-1759175a">Manual navigation & DOM</div>
         </div>
       </div>
 
       {/* Tab Endpoint & Key Call Frequencies Table */}
       <div
         data-testid="endpoint-frequencies-table"
-        className="u-s1 u-bd" style={{ borderRadius: 8, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}
+        className="u-s1 u-bd s-7b6b3154"
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div className="u-muted" style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase' }}>
+        <div className="s-5c527fc2">
+          <div className="u-muted s-0487e39e">
             Top Scoped Endpoints & Call Frequency
           </div>
-          <div className="u-muted" style={{ fontSize: 11 }}>
+          <div className="u-muted s-a1145300">
             Frequency Breakdown by API Endpoint & Key
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div className="s-d08feb79">
           {endpointFrequencies.length === 0 ? (
             <div
               data-testid="endpoint-frequencies-empty"
-              className="u-muted u-s1 u-bd-dashed" style={{ padding: '20px 16px', textAlign: 'center', fontSize: 12, borderRadius: 6 }}
+              className="u-muted u-s1 u-bd-dashed s-7aa871cc"
             >
               No network traffic intercepted yet for this partition. Log into the platform or trigger an action to start recording.
             </div>
@@ -466,24 +456,24 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
               <div
                 key={ef.endpoint + idx}
                 data-testid={`endpoint-freq-row-${idx}`}
-                className="u-s1 u-bd" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', borderRadius: 6 }}
+                className="u-s1 u-bd s-1e5b69d8"
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
+                <div className="s-fbecca8e">
                   <span
                     className="u-dyn-bg u-dyn-fg u-dyn-bd" style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 4, '--dyn-bg': roleStyle.bg, '--dyn-fg': roleStyle.text, '--dyn-bd': `1px solid ${roleStyle.border}`, flexShrink: 0 }}
                   >
                     {ef.method} · {roleStyle.label}
                   </span>
                   <span
-                    className="u-sec" style={{ fontSize: 12, fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    className="u-sec s-afcee5a3"
                   >
                     {ef.endpoint}
                   </span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                <div className="s-5bc60967">
                   <span
-                    className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 11.5, fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}
+                    className="u-info u-wash-info u-bd-info-soft s-1527437e"
                   >
                     {ef.count} calls
                   </span>
@@ -496,17 +486,13 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
 
       {/* 4-Factor Ban & Bot Detection Risk Analysis */}
       <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 10
-        }}
+        className="s-90543b1c"
       >
-        <div className="u-muted" style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase' }}>
+        <div className="u-muted s-0487e39e">
           4-Factor Ban & Bot Detection Risk Evaluation
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="s-620e22a4">
           {metrics.riskFactors.map((factor: RiskFactorItem, idx: number) => {
             const fStyle = statusPillStyle(factor.status)
             return (
@@ -515,9 +501,9 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                 data-testid={`risk-factor-row-${idx}`}
                 className="u-s1 u-dyn-bd" style={{ '--dyn-bd': `1px solid ${fStyle.border}`, borderRadius: 8, padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}
               >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span className="u-text" style={{ fontSize: 13, fontWeight: 650 }}>
+                <div className="s-6dce859a">
+                  <div className="s-ca8dfae5">
+                    <span className="u-text s-fc34ba0b">
                       {factor.name}
                     </span>
                     <span
@@ -526,7 +512,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                       {factor.status.toUpperCase()}
                     </span>
                   </div>
-                  <div className="u-muted" style={{ fontSize: 12, lineHeight: 1.4 }}>
+                  <div className="u-muted s-175b8a04">
                     {factor.detail}
                   </div>
                 </div>
@@ -544,26 +530,26 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
 
       {/* Safety & Human Pacing Checklist */}
       <div
-        className="u-wash-ok u-bd-ok-soft" style={{ borderRadius: 8, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}
+        className="u-wash-ok u-bd-ok-soft s-95672b75"
       >
-        <div className="u-ok" style={{ fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
+        <div className="u-ok s-7d3394a8">
           <span>🛡️</span>
           <span>Active Anti-Ban Protections in this Browser Partition</span>
         </div>
-        <div className="u-sec" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 11.5 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <div className="u-sec s-88f3adc7">
+          <div className="s-9e79b66b">
             <span className="u-ok">✓</span>
             <span>Gaussian Jitter: ±3.5s variance on periodic calls</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div className="s-9e79b66b">
             <span className="u-ok">✓</span>
             <span>Authed TLS & JA3 Footprint: Matches native Chrome 124</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div className="s-9e79b66b">
             <span className="u-ok">✓</span>
             <span>Write Cooldown: Minimum 8s delay between auto-replies</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div className="s-9e79b66b">
             <span className="u-ok">✓</span>
             <span>Zero Cross-Tab Leakage: Strictly isolated session cookies</span>
           </div>

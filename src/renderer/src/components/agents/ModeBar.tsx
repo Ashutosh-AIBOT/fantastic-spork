@@ -5,8 +5,8 @@ const label = (sec: number): string => (sec >= 3600 ? `${sec / 3600} h` : sec >=
 /** The answer mode chips under the message box: Fast · Toolkit · Deep · Timeline, with the time budget when one is set. Deep and Timeline are off in the Local AI mode. */
 export function ModeBar({ mode, budgetSec, aiMode, onChange }: { mode: AnswerMode; budgetSec: number | null; aiMode: AiMode; onChange: (m: AnswerMode) => void }): React.JSX.Element {
   return (
-    <div data-testid="answer-mode-bar" style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', fontSize: 11, margin: '0 0 6px' }}>
-      <span className="u-muted" style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>Answer:</span>
+    <div data-testid="answer-mode-bar" className="s-2e85d5c0">
+      <span className="u-muted s-ca099d97">Answer:</span>
       {MODES.map((m) => {
         const ok = modeAllowed(m.id, aiMode); const on = mode === m.id
         const text = on && budgetSec && m.defaultBudgetSec ? `${m.label} · ${label(budgetSec)}` : m.label

@@ -16,7 +16,7 @@ export function RecentChats({ scope, id, version, onOpen }: { scope: AgentScope;
   return (
     <div className="cx-recents" data-testid="recent-chats">
       <input className="cx-search" aria-label="Search chats" placeholder="Search chats" value={q} onChange={(e) => setQ(e.target.value)} />
-      {rows.length === 0 ? <p className="pa-empty" style={{ padding: '6px 10px' }}>Your questions are saved here, with how each was answered.</p> : null}
+      {rows.length === 0 ? <p className="pa-empty s-96d3f5f8">Your questions are saved here, with how each was answered.</p> : null}
       {groups.map(([g, list]) => <div key={g}><div className="cx-grp">{g}</div>{list.map((r) => <button key={r.n} type="button" className="cx-chat" data-testid="past-question" title={r.question} onClick={() => onOpen(r.n)}>{r.question}</button>)}</div>)}
     </div>
   )

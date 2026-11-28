@@ -136,7 +136,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         <ProfileCardContent activeProfile={activeProfile} />
       ) : cosmicSelectedCardId && !isProfileHome && (isCommonTab(basicActiveTab) || basicActiveTab === 'about') ? (
         // An L12 Project card's START / SMART AI / Keys / Logs pages: the same pages as every card.
-        <section className="ws-content is-bare" style={{ flex: '1 1 0%', minHeight: 0, display: 'flex' }}>{basicActiveTab === 'about' ? <ProjectAboutPage project={projectsList.find((p) => p.id === cosmicSelectedCardId)} /> : <CardCommonPage tab={basicActiveTab!} />}</section>
+        <section className="ws-content is-bare s-9f5515c8">{basicActiveTab === 'about' ? <ProjectAboutPage project={projectsList.find((p) => p.id === cosmicSelectedCardId)} /> : <CardCommonPage tab={basicActiveTab!} />}</section>
       ) : isProfileHome && cosmicSelectedCardId && !basicActiveTab?.startsWith('c:preset:') && !basicActiveTab?.startsWith('c:link:') ? (
         <SmartAiContent
           project={

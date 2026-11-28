@@ -24,34 +24,34 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
   const connect = (agent: string): string => `node ${SCRIPT} ${personId} --agent ${agent}`
 
   return (
-    <div data-testid="agent-access-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
+    <div data-testid="agent-access-page" className="s-38adf837">
       <header className="page-header">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3" /></svg>
         </span>
-        <div style={{ flex: '1 1 0', minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Agent Access</h1>
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>{tools.length} tools agents can use on this card over MCP. Every call is written to this card’s log.</p>
+        <div className="s-6c9f0cb1">
+          <h1 className="s-febf4dca">Agent Access</h1>
+          <p className="u-muted s-dbbc2377">{tools.length} tools agents can use on this card over MCP. Every call is written to this card’s log.</p>
         </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <section className="u-card">
         <strong>Connect an agent</strong>
-        <span className="u-muted" style={{ fontSize: 13 }}>Run from the Cosmic-Browser folder while the app is open. The token in ~/.cosmic-mcp.token is read automatically; never paste it anywhere.</span>
+        <span className="u-muted s-a5418807">Run from the Cosmic-Browser folder while the app is open. The token in ~/.cosmic-mcp.token is read automatically; never paste it anywhere.</span>
         {['hermes', 'openclaw', 'claude-code'].map((a) => (
-          <code key={a} data-testid={`connect-${a}`} className="u-s2" style={{ padding: '8px 10px', borderRadius: 8, fontSize: 12, overflowWrap: 'anywhere' }}>{connect(a)}</code>
+          <code key={a} data-testid={`connect-${a}`} className="u-s2 s-4161418f">{connect(a)}</code>
         ))}
       </section>
       {TIERS.map((tier) => {
         const list = tools.filter((t) => tierOf(t) === tier.id)
         return (
           <section key={tier.id} className="u-card" data-testid={`tier-${tier.id}`}>
-            <div><strong>{tier.title} ({list.length})</strong><div className="u-muted" style={{ fontSize: 12.5 }}>{tier.blurb}</div></div>
-            <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+            <div><strong>{tier.title} ({list.length})</strong><div className="u-muted s-9a27cea0">{tier.blurb}</div></div>
+            <div className="s-876fed98">
               {list.map((t) => (
-                <div key={t.name} title={t.description} className="u-bd" style={{ padding: '8px 10px', borderRadius: 8, fontSize: 12.5, minWidth: 0 }}>
-                  <div style={{ fontWeight: 700 }}>{t.title}</div>
-                  <code className="u-muted" style={{ fontSize: 11.5 }}>{t.name}</code>
+                <div key={t.name} title={t.description} className="u-bd s-43a1b4d2">
+                  <div className="s-5db75d4d">{t.title}</div>
+                  <code className="u-muted s-957b2af2">{t.name}</code>
                 </div>
               ))}
             </div>

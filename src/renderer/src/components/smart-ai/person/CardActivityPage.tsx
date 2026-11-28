@@ -99,16 +99,16 @@ export function CardActivityPage(): React.JSX.Element {
   }, [events, errorsOnly, search])
 
   return (
-    <div data-testid="card-activity-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header className="page-header" style={{ flexWrap: 'wrap', gap: 10 }}>
+    <div data-testid="card-activity-page" className="s-38adf837">
+      <header className="page-header s-e5a4cd24">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4" /></svg>
         </span>
-        <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Card Activity</h1>
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls, errors. Kept 30 days.</p>
+        <div className="s-6a57d7ea">
+          <h1 className="s-febf4dca">Card Activity</h1>
+          <p className="u-muted s-dbbc2377">Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls, errors. Kept 30 days.</p>
         </div>
-        <div className="actions" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <div className="actions s-2dab17aa">
           <button
             type="button"
             data-testid="follow-toggle"
@@ -124,25 +124,25 @@ export function CardActivityPage(): React.JSX.Element {
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: mode === 'one' ? 'minmax(220px, 300px) minmax(0, 1fr)' : 'minmax(0, 1fr)' }}>
         {mode === 'one' ? (
-          <section className="u-card" style={{ alignContent: 'start' }} data-testid="activity-cards">
+          <section className="u-card s-fba1b146" data-testid="activity-cards">
             <strong>Cards ({cards.length})</strong>
             {cards.map((c) => (
               <button key={c.cardId} type="button" data-testid={`activity-card-${c.cardId}`} onClick={() => setSel(c.cardId)} className={['u-ghost', (c.cardId === sel ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} style={{ textAlign: 'left' }}>
-                <div style={{ overflowWrap: 'anywhere' }}>{c.cardId}</div>
-                <div className="u-muted" style={{ fontSize: 11 }}>{c.events} events · {c.days.length} day(s)</div>
+                <div className="s-4409709d">{c.cardId}</div>
+                <div className="u-muted s-a1145300">{c.events} events · {c.days.length} day(s)</div>
               </button>
             ))}
           </section>
         ) : null}
-        <section className="u-card" style={{ alignContent: 'start', gap: 10 }}>
+        <section className="u-card s-315ae800">
           {mode === 'combined' ? (
             <CardActivityCombinedBar cards={cards} selectedCards={selectedCards} levels={levels} from={from} to={to} onToggleCard={(id) => toggle(setSelectedCards, id)} onToggleLevel={(lv) => toggle(setLevels, lv)} onFrom={setFrom} onTo={setTo} onExport={(f) => void handleExport(f)} />
           ) : null}
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div className="s-5f35d868">
             {mode === 'one' ? (
               <>
-                <strong style={{ marginRight: 8 }}>{current?.cardId ?? 'No card yet'}</strong>
-                <select aria-label="Day" value={day} onChange={(e) => setDay(e.target.value)} className="u-input" style={{ width: 'auto', padding: '4px 8px', fontSize: 12 }}>
+                <strong className="s-077c0798">{current?.cardId ?? 'No card yet'}</strong>
+                <select aria-label="Day" value={day} onChange={(e) => setDay(e.target.value)} className="u-input s-cf411ab5">
                   <option value="">All days</option>
                   {current?.days.slice().reverse().map((d) => <option key={d} value={d}>{d}</option>)}
                 </select>
@@ -162,13 +162,13 @@ export function CardActivityPage(): React.JSX.Element {
               placeholder="Search method, card, detail..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="u-input" style={{ width: 220, padding: '4px 8px', fontSize: 12 }}
+              className="u-input s-a5250f9c"
             />
             {ALL_ACTIVITY_KINDS.map(([k, label]) => (
               <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} className={['u-ghost', (kinds.includes(k) ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} style={{ padding: '3px 8px', fontSize: 11 }}>{label}</button>
             ))}
           </div>
-          <div data-testid="activity-events" style={{ display: 'grid', gap: 4 }}>
+          <div data-testid="activity-events" className="s-5095f43b">
             <PagedRows items={filteredEvents} pageSize={100} pageSizes={[25, 50, 100]} from="first" renderPage={(pageEvents) => <CardActivityList events={pageEvents} />} />
           </div>
         </section>

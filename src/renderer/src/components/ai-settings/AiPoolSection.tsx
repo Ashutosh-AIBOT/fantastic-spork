@@ -61,35 +61,35 @@ export function AiPoolSection(): React.JSX.Element {
   const setMode = (mode: AiMode): void => { void act(() => api().aiPoolSetMode({ mode })) }
 
   return (
-    <section data-testid="ai-pool" className="u-bt" style={{ display: 'grid', gap: 10, margin: '14px 0', paddingTop: 12 }}>
+    <section data-testid="ai-pool" className="u-bt s-25dbd1a5">
       <strong>AI</strong>
-      <div role="radiogroup" aria-label="AI mode" style={{ display: 'flex', gap: 6 }}>
+      <div role="radiogroup" aria-label="AI mode" className="s-fabd50d3">
         {AI_MODES.map((m) => (
           <button key={m.id} type="button" role="radio" aria-checked={view?.mode === m.id} title={m.hint} className={`btn ${view?.mode === m.id ? 'primary' : 'secondary'}`} onClick={() => setMode(m.id)}>
             {view?.mode === m.id ? '✓ ' : ''}{m.label}
           </button>
         ))}
       </div>
-      <span data-testid="ai-mode-hint" className="settings-hint" style={{ margin: 0 }}>
+      <span data-testid="ai-mode-hint" className="settings-hint s-2a0ca835">
         {AI_MODES.find((m) => m.id === (view?.mode ?? 'cloud'))?.hint}
         {view && view.mode !== 'cloud' && (view.local ? ` · local model: ${view.local}` : ' · the local model is not installed yet (Local model below)')}
       </span>
 
-      <strong style={{ fontSize: 13 }}>NVIDIA keys</strong>
-      {view && <span data-testid="ai-pool-capacity" className="settings-hint" style={{ margin: 0 }}>{capacityLine(view)}</span>}
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
+      <strong className="s-a5418807">NVIDIA keys</strong>
+      {view && <span data-testid="ai-pool-capacity" className="settings-hint s-2a0ca835">{capacityLine(view)}</span>}
+      <ul className="s-ed2d2649">
         {view?.keys.map((k) => {
           const st = view.stats.keys.find((s) => s.id === k.id)
           return (
-            <li key={k.id} data-testid={`ai-pool-key-${k.id}`} style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 13 }}>
-              <span style={{ minWidth: 150 }}>{k.label} <span style={{ opacity: 0.6 }}>{k.fingerprint}</span></span>
-              {!k.enabled ? <span style={{ opacity: 0.6 }}>off</span> : st && (
+            <li key={k.id} data-testid={`ai-pool-key-${k.id}`} className="s-84e93cf4">
+              <span className="s-2c5b5069">{k.label} <span className="s-31127fe2">{k.fingerprint}</span></span>
+              {!k.enabled ? <span className="s-31127fe2">off</span> : st && (
                 <span className="u-dyn-fg" style={{ '--dyn-fg': STATE_COLOR[st.state] }} title={st.lastError ?? ''}>● {STATE_LABEL[st.state]} {untilLabel(st.until, now)} · {st.usedToday} today</span>
               )}
-              <label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                <input aria-label={`${k.label} requests per minute`} type="number" min={1} max={10000} defaultValue={k.rpm} style={{ width: 64 }} onBlur={(e) => { const n = Number(e.target.value); if (n && n !== k.rpm) void act(() => api().aiPoolUpdate({ id: k.id, rpm: n })) }} />/min
+              <label className="s-32e633dc">
+                <input aria-label={`${k.label} requests per minute`} type="number" min={1} max={10000} defaultValue={k.rpm} className="s-09bcefcf" onBlur={(e) => { const n = Number(e.target.value); if (n && n !== k.rpm) void act(() => api().aiPoolUpdate({ id: k.id, rpm: n })) }} />/min
               </label>
-              <label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+              <label className="s-32e633dc">
                 <input type="checkbox" aria-label={`Use ${k.label}`} checked={k.enabled} onChange={(e) => void act(() => api().aiPoolUpdate({ id: k.id, enabled: e.target.checked }))} /> use
               </label>
               <button type="button" className="btn ghost" onClick={() => void api().aiPoolTest({ id: k.id }).then((r) => { if (r.ok) { setNote(r.value.ok ? `${k.label}: works (${r.value.models} models).` : `${k.label}: ${r.value.error}`); void load() } else setError(r.error) })}>Test</button>
@@ -100,23 +100,23 @@ export function AiPoolSection(): React.JSX.Element {
         {view && view.keys.length === 0 && <li className="settings-hint">No NVIDIA key yet. Add one below (build.nvidia.com → API key).</li>}
       </ul>
 
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-        <input aria-label="Key name" placeholder="Name (e.g. Account 2)" value={label} onChange={(e) => setLabel(e.target.value)} style={{ width: 150 }} />
-        <input aria-label="NVIDIA key" type="password" autoComplete="off" placeholder="nvapi-…" value={value} onChange={(e) => setValue(e.target.value)} style={{ width: 220 }} />
-        <input aria-label="Requests per minute" type="number" min={1} max={10000} value={rpm} onChange={(e) => setRpm(Number(e.target.value) || 40)} style={{ width: 64 }} />
+      <div className="s-996d16f8">
+        <input aria-label="Key name" placeholder="Name (e.g. Account 2)" value={label} onChange={(e) => setLabel(e.target.value)} className="s-0a9e77da" />
+        <input aria-label="NVIDIA key" type="password" autoComplete="off" placeholder="nvapi-…" value={value} onChange={(e) => setValue(e.target.value)} className="s-30080b58" />
+        <input aria-label="Requests per minute" type="number" min={1} max={10000} value={rpm} onChange={(e) => setRpm(Number(e.target.value) || 40)} className="s-09bcefcf" />
         <button type="button" className="btn secondary" disabled={!value.trim()} onClick={() => void add()}>Add key</button>
       </div>
       {warn && (
-        <div role="alert" data-testid="ai-pool-warning" className="u-bd-warn" style={{ fontSize: 13, padding: 8, borderRadius: 6 }}>
+        <div role="alert" data-testid="ai-pool-warning" className="u-bd-warn s-c1297837">
           Keys from several NVIDIA accounts: NVIDIA's terms may not allow splitting use over many accounts to raise limits, and a key can be blocked. A blocked key is simply skipped. Your choice.
-          <div style={{ marginTop: 6, display: 'flex', gap: 6 }}>
+          <div className="s-29e5e315">
             <button type="button" className="btn secondary" onClick={() => { void api().aiPoolAcknowledge().then(() => { setWarn(false); void load().then(() => add()) }) }}>I understand, add it</button>
             <button type="button" className="btn ghost" onClick={() => setWarn(false)}>Cancel</button>
           </div>
         </div>
       )}
-      {note && <span className="settings-hint" style={{ margin: 0 }}>{note}</span>}
-      {error && <span role="alert" className="u-bad" style={{ fontSize: 13 }}>{error}</span>}
+      {note && <span className="settings-hint s-2a0ca835">{note}</span>}
+      {error && <span role="alert" className="u-bad s-a5418807">{error}</span>}
     </section>
   )
 }

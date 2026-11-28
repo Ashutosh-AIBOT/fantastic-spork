@@ -18,9 +18,9 @@ function CardList({ cards, selected, onSelect, first, search }: { cards: AgentCa
     <nav className="pa-side" aria-label="Cards">
       <h3>Profile</h3>
       <button type="button" className={`pa-nav${selected === null ? ' on' : ''}`} onClick={() => onSelect(null)} data-testid="nav-profile"><span>{first}</span></button>
-      <h3 style={{ marginTop: 14 }}>Cards ({cards.length})</h3>
+      <h3 className="s-dffc4db2">Cards ({cards.length})</h3>
       {search && cards.length > 8 ? <input className="pa-search" aria-label="Find a card" placeholder="Find a card" value={q} onChange={(e) => setQ(e.target.value)} /> : null}
-      <div style={{ display: 'grid', gap: 2, maxHeight: 420, overflow: 'auto' }}>
+      <div className="s-bc301348">
         {shown.map((c) => <button key={c.id} type="button" data-testid="dash-card" className={`pa-nav${selected === c.id ? ' on' : ''}`} onClick={() => onSelect(selected === c.id ? null : c.id)}><span><span className={`pa-dot ${c.key}`} />{c.section}</span><small>{c.sites || ''}</small></button>)}
       </div>
     </nav>
@@ -67,8 +67,8 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
         title={<span data-testid="profile-agent-title">{info?.workspace ? `${info.workspace} › ` : ''}{info?.name ?? '…'}{chosen ? <small>{chosen.section}</small> : <small>all {cards.length} cards</small>}</span>}
         actions={<>{switcher}<button type="button" className="pa-x cx-only-narrow" onClick={() => setRightOpen((v) => !v)}>{rightOpen ? 'Hide sources' : 'Sources'}</button><button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button></>}
         right={<AnswerSources answer={answerNow} />}>
-        {error ? <p role="alert" className="u-dyn-fg" style={{ '--dyn-fg': 'var(--pa-bad)' }}>{error}</p> : null}
-        <section aria-label={chosen ? 'Card agent' : 'Profile agent'} style={{ display: 'contents' }}>
+        {error ? <p role="alert" className="u-dyn-fg s-f91da3b8">{error}</p> : null}
+        <section aria-label={chosen ? 'Card agent' : 'Profile agent'} className="s-ddf581b9">
           <ScopeAgentChat key={`${scope}|${id}|${session}`} session={String(session)} seed={seed} scope={scope} id={id} title={chosen ? `Agent of ${chosen.name}` : `Agent of ${info?.name ?? 'this profile'}`}
             hint={chosen ? `${chosen.sites} websites · ${KEY_WORD[chosen.key].toLowerCase()}` : `Controls the ${cards.length || ''} cards of this profile: tell it what to do and it hands the work to the card agents.`}
             suggestions={chosen ? ['What is new today?', 'Which sites are failing?', 'Read now'] : ['What is new today?', 'Which sources are failing?', 'Summarise every card']}
@@ -87,7 +87,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
             {switcher}
             <button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button>
           </header>
-          {error ? <p role="alert" className="u-dyn-fg" style={{ '--dyn-fg': 'var(--pa-bad)', margin: 0 }}>{error}</p> : null}
+          {error ? <p role="alert" className="u-dyn-fg s-ed8fadcb">{error}</p> : null}
 
           {!dashboard ? (
             <div className="pa-layout">
@@ -97,7 +97,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
                   <>
                     <section className="pa-box" aria-label="About this profile" data-testid="profile-info">
                       <h3>About this profile</h3>
-                      <p className="pa-sub" style={{ marginBottom: 0 }}>{info?.about || (info ? `${info.name} in ${info.workspace || 'this workspace'}.` : 'Loading…')}</p>
+                      <p className="pa-sub s-50435ff2">{info?.about || (info ? `${info.name} in ${info.workspace || 'this workspace'}.` : 'Loading…')}</p>
                     </section>
                     <div className="pa-facts" data-testid="profile-stats">
                       <div className="pa-fact"><b>{cards.length}</b><small>Cards</small></div>
@@ -110,12 +110,12 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
                       <p className="pa-sub">A card's own NVIDIA NIM key is used first; the global key answers for a card that has none.{stats.none > 0 ? ` ${stats.none} card${stats.none === 1 ? ' has' : 's have'} no key at all.` : ''}</p>
                       <table className="pa-table"><thead><tr><th>Card</th><th>Websites</th><th>Key</th><th /></tr></thead>
                         <tbody>{cards.map((c) => (
-                          <tr key={c.id} data-testid="info-card"><td><button type="button" className="pa-btn u-bd-0 u-dyn-fg" style={{ padding: 0, '--dyn-fg': 'var(--pa-text)', fontWeight: 600 }} onClick={() => setCard(c.id)}>{c.section}</button></td><td>{c.sites || '–'}</td><td><CardKeyField card={c} onChanged={load} /></td><td style={{ textAlign: 'right' }}><button type="button" className="pa-btn" onClick={() => open('dashboard', page.profileId, c.id)}>Talk to it</button></td></tr>))}</tbody></table>
+                          <tr key={c.id} data-testid="info-card"><td><button type="button" className="pa-btn u-bd-0 u-dyn-fg s-ecc65b49" onClick={() => setCard(c.id)}>{c.section}</button></td><td>{c.sites || '–'}</td><td><CardKeyField card={c} onChanged={load} /></td><td className="s-30489cbd"><button type="button" className="pa-btn" onClick={() => open('dashboard', page.profileId, c.id)}>Talk to it</button></td></tr>))}</tbody></table>
                     </section>
                   </>
                 ) : (
                   <>
-                    <section className="pa-box" aria-label="Card"><h3>{chosen.section}</h3><p className="pa-sub" style={{ marginBottom: 12 }}>{chosen.name}. {chosen.sites ? `It follows ${chosen.sites} websites.` : 'No websites are counted for this card.'}</p><CardKeyField card={chosen} onChanged={load} /></section>
+                    <section className="pa-box" aria-label="Card"><h3>{chosen.section}</h3><p className="pa-sub s-5beb8fbe">{chosen.name}. {chosen.sites ? `It follows ${chosen.sites} websites.` : 'No websites are counted for this card.'}</p><CardKeyField card={chosen} onChanged={load} /></section>
                     <section className="pa-box" aria-label="Websites"><h3>Websites it follows{chosen.websites.length < chosen.sites ? ` (first ${chosen.websites.length})` : ''}</h3>{chosen.websites.length ? <ul className="pa-sites">{chosen.websites.map((w) => <li key={w}>{w}</li>)}</ul> : <p className="pa-empty">No websites are listed for this card.</p>}</section>
                     <div><button type="button" className="pa-btn primary" onClick={() => open('dashboard', page.profileId, chosen.id)}>Talk to this card's agent</button></div>
                   </>

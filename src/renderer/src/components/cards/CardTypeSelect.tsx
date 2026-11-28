@@ -8,8 +8,8 @@ export function CardTypeSelect({ value, onChange }: { value: ProjectCardType; on
   const ready = CARD_TYPES.filter((t) => t.ready && !t.system)
   const later = CARD_TYPES.filter((t) => !t.ready)
   return (
-    <div style={{ display: 'grid', gap: 6 }}>
-      <label htmlFor="card-type-select" style={{ fontSize: 13, fontWeight: 600 }}>Card type</label>
+    <div className="s-9dde1686">
+      <label htmlFor="card-type-select" className="s-b34b0c75">Card type</label>
       <select id="card-type-select" data-testid="card-type-select" value={value} onChange={(e) => onChange(e.target.value as ProjectCardType)} className="select">
         <optgroup label="Ready to create">
           {ready.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
@@ -18,7 +18,7 @@ export function CardTypeSelect({ value, onChange }: { value: ProjectCardType; on
           {later.map((t) => <option key={t.id} value={t.id} disabled>{t.label} · Coming soon</option>)}
         </optgroup>
       </select>
-      {current ? <p data-testid="card-type-description" className="u-muted" style={{ margin: 0, fontSize: 12 }}>{current.description}</p> : null}
+      {current ? <p data-testid="card-type-description" className="u-muted s-d9037144">{current.description}</p> : null}
     </div>
   )
 }

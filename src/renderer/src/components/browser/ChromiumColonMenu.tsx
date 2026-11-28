@@ -54,7 +54,7 @@ export const ChromiumColonMenu: React.FC<ChromiumColonMenuProps> = ({
 
 
   return (
-    <div style={{ position: 'relative', display: 'inline-block' }} ref={menuRef}>
+    <div className="s-318e55a4" ref={menuRef}>
       {/* 3-Colon (⋮) Menu Button */}
       <button
         type="button"
@@ -86,7 +86,7 @@ export const ChromiumColonMenu: React.FC<ChromiumColonMenuProps> = ({
                 }}
               >
                 <span className="cosmic-colon-icon">🔭</span>
-                <span style={{ flex: 1, fontWeight: 550 }}>Application Observability</span>
+                <span className="s-f033fdb0">Application Observability</span>
                 <span className="cosmic-colon-shortcut">Whole App</span>
               </button>
             </div>
@@ -98,7 +98,7 @@ export const ChromiumColonMenu: React.FC<ChromiumColonMenuProps> = ({
           <div className="cosmic-colon-section">
             <div className="cosmic-colon-item is-zoom-row">
               <span className="cosmic-colon-icon">🔍</span>
-              <span style={{ flex: 1 }}>Zoom</span>
+              <span className="s-634a28be">Zoom</span>
               <div className="cosmic-colon-zoom-controls">
                 <button
                   type="button"

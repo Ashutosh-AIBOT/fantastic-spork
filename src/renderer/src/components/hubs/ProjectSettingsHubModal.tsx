@@ -10,8 +10,7 @@ export const ProjectSettingsHubModal: React.FC<ProjectSettingsHubModalProps> = (
   if (!open) return null
   return (
     <div
-      className="add-platform-backdrop u-scrim"
-      style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1300 }}
+      className="add-platform-backdrop u-scrim s-2d558878"
       data-testid="project-settings-hub-modal"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()

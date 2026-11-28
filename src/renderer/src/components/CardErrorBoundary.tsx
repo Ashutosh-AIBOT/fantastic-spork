@@ -52,19 +52,13 @@ export class CardErrorBoundary extends React.Component<Props, State> {
     const message = maskSecretText(this.state.error.message || 'Unknown error')
     return (
       <div
-        className="state-card state-card-align-start"
+        className="state-card state-card-align-start s-ac9d0ede"
         data-state="error"
         data-testid="card-error-boundary"
         role="alert"
-        style={{
-          margin: 24,
-          padding: 18,
-          gap: 10,
-          maxWidth: 640
-        }}
       >
-        <strong className="u-bad" style={{ fontSize: 15 }}>This card hit an error</strong>
-        <span className="u-text" style={{ fontSize: 13, fontFamily: 'var(--font-mono)', overflowWrap: 'anywhere' }}>{message}</span>
+        <strong className="u-bad s-a428bafc">This card hit an error</strong>
+        <span className="u-text s-b4a97a86">{message}</span>
         <div>
           <button
             type="button"

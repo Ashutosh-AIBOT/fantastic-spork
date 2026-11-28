@@ -34,9 +34,9 @@ async function readOverview(): Promise<Overview> {
 function Tile({ label, value, sub, onClick, testId }: { label: string; value: string; sub?: string; onClick?: () => void; testId: string }): React.JSX.Element {
   return (
     <button type="button" data-testid={testId} onClick={onClick} disabled={!onClick} className="u-card u-inherit" style={{ gap: 4, textAlign: 'left', cursor: onClick ? 'pointer' : 'default', font: 'inherit' }}>
-      <span className="u-muted" style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase' }}>{label}</span>
-      <strong style={{ fontSize: 22 }}>{value}</strong>
-      {sub ? <span className="u-muted" style={{ fontSize: 12.5 }}>{sub}</span> : null}
+      <span className="u-muted s-277a6295">{label}</span>
+      <strong className="s-cce0441f">{value}</strong>
+      {sub ? <span className="u-muted s-9a27cea0">{sub}</span> : null}
     </button>
   )
 }
@@ -58,17 +58,17 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
   const m = o.morning
   const threats = m ? m.miniScan.counts.critical + m.miniScan.counts.high : null
   return (
-    <div data-testid="computer-overview-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
+    <div data-testid="computer-overview-page" className="s-38adf837">
       <header className="page-header">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>
         </span>
         <div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Overview</h1>
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>{h ? [o.host ? `${o.host.name} (${o.host.arch})` : null, h.host, `up ${Math.floor(h.uptimeSec / 3600)} h`, `${h.cores} cores`, o.host?.primaryPkgManager ? `installs with ${o.host.primaryPkgManager}` : null].filter(Boolean).join(' · ') : 'Reading this laptop…'}</p>
+          <h1 className="s-febf4dca">Overview</h1>
+          <p className="u-muted s-dbbc2377">{h ? [o.host ? `${o.host.name} (${o.host.arch})` : null, h.host, `up ${Math.floor(h.uptimeSec / 3600)} h`, `${h.cores} cores`, o.host?.primaryPkgManager ? `installs with ${o.host.primaryPkgManager}` : null].filter(Boolean).join(' · ') : 'Reading this laptop…'}</p>
         </div>
       </header>
-      <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
+      <div className="s-57054266">
         <Tile testId="ov-cpu" label="CPU" value={h?.cpuPct == null ? '…' : `${h.cpuPct}%`} sub={h ? `load ${h.load[0].toFixed(2)}` : undefined} />
         <Tile testId="ov-mem" label="Memory" value={mem == null ? '…' : `${mem}%`} sub={h ? `${gb(h.memUsed)} of ${gb(h.memTotal)}` : undefined} />
         <Tile testId="ov-disk" label="Fullest disk" value={fullest ? `${fullest.pct}%` : '…'} sub={fullest ? `${fullest.mount} · ${gb(fullest.size - fullest.used)} free` : undefined} onClick={() => go('computer-storage')} />
@@ -85,7 +85,7 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
       {m?.requiresUserApproval ? (
         <section className="u-card u-bdc-warn" data-testid="ov-morning-approval">
           <strong>The morning check needs a decision</strong>
-          <span className="u-muted" style={{ fontSize: 13 }}>Cleanup proposals, findings or sync conflicts are waiting.</span>
+          <span className="u-muted s-a5418807">Cleanup proposals, findings or sync conflicts are waiting.</span>
           <span><button type="button" className="u-ghost" onClick={() => go('workshop-sync')}>Open Workshop Sync</button></span>
         </section>
       ) : null}

@@ -50,7 +50,7 @@ export function CardTodayStrip(): React.JSX.Element | null {
   // Only what needs attention: an empty "no schedules / nothing waiting / no errors" row is noise, so it is not drawn.
   if (!next && !badges.pending && !badges.errorsToday && !showMorning) return null
   return (
-    <div data-testid="card-today-strip" aria-label="Today on this card" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '8px 22px 0', flex: '0 0 auto' }}>
+    <div data-testid="card-today-strip" aria-label="Today on this card" className="s-24ca3f50">
       {next ? <span className="u-today-chip" data-testid="today-next">⏰ {`${next.title} · ${next.at.toLocaleString([], localDay(next.at) === today ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' })}`}</span> : null}
       {badges.pending ? <span className="u-today-chip u-bad u-bdc-bad" data-testid="today-pending">🛂 {badges.pending} waiting for you</span> : null}
       {badges.errorsToday ? <span className="u-today-chip u-bad u-bdc-bad" data-testid="today-errors">⚠ {badges.errorsToday} error(s) today</span> : null}

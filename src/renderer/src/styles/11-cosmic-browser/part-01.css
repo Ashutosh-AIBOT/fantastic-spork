@@ -218,7 +218,6 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  backdrop-filter: blur(12px);
   -webkit-app-region: no-drag;
 }
 

@@ -13,9 +13,9 @@ const num = (s: string | undefined): number => {
 }
 
 const Stat = ({ name, value, hint }: { name: string; value: React.ReactNode; hint?: string }): React.JSX.Element => (
-  <div className="u-card" style={{ padding: '16px 18px', gap: 4 }}>
-    <b className="u-text" style={{ fontSize: 26, fontVariantNumeric: 'tabular-nums' }}>{value}</b>
-    <span className="u-sec" style={{ fontSize: 13 }}>{name}</span>
+  <div className="u-card s-11a7a23a">
+    <b className="u-text s-d9b30d30">{value}</b>
+    <span className="u-sec s-a5418807">{name}</span>
     {hint ? <small className="u-muted">{hint}</small> : null}
   </div>
 )
@@ -72,21 +72,16 @@ export function Dashboard({
   return (
     <>
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.7fr) minmax(320px, 1fr)',
-          gap: 20,
-          alignItems: 'start'
-        }}
+        className="s-a0442a3c"
         data-testid="command-center-grid"
       >
         {/* Left Column: Mission, Stages, Numbers, Ways to Earn (~63%) */}
-        <div style={{ display: 'grid', gap: 18, minWidth: 0 }}>
+        <div className="s-593d63b5">
           <GoalAndStagesSection goal={goal} stages={stages} onSetStages={() => go('targets')} />
 
           {/* Metrics Bento Row */}
           <div
-            style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}
+            className="s-7e0703c6"
             data-testid="dash-stats"
           >
             <Stat name="Monthly income" value={`$${income.toLocaleString('en')}`} />
@@ -98,17 +93,17 @@ export function Dashboard({
 
           {/* Ways to Earn Bento Grid */}
           <section className="u-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: 17 }}>Ways to earn</h3>
-              <small className="u-ok" style={{ fontWeight: 600 }}>${income.toLocaleString('en')} / mo recorded</small>
+            <div className="s-f120801a">
+              <h3 className="s-a270944d">Ways to earn</h3>
+              <small className="u-ok s-21a1be8a">${income.toLocaleString('en')} / mo recorded</small>
             </div>
-            <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+            <div className="s-279d17bb">
               {rows.slice(0, WAYS.length).map((r) => (
                 <button
                   key={r.title}
                   type="button"
                   onClick={() => go(r.id)}
-                  className="u-bd u-s2 u-text" style={{ textAlign: 'left', padding: '12px 14px', borderRadius: 12, cursor: 'pointer' }}
+                  className="u-bd u-s2 u-text s-b2981861"
                 >
                   <div>
                     {r.icon} <b>{r.title}</b>
@@ -122,7 +117,7 @@ export function Dashboard({
               <button
                 type="button"
                 onClick={() => go('more')}
-                className="u-bd-dashed u-clear u-sec" style={{ textAlign: 'left', padding: '12px 14px', borderRadius: 12, cursor: 'pointer' }}
+                className="u-bd-dashed u-clear u-sec s-b2981861"
               >
                 ✨ <b>{MORE_WAYS.length} more ways</b>
                 <br />
@@ -135,9 +130,9 @@ export function Dashboard({
 
           {/* Latest Tries and Failures */}
           <section className="u-card">
-            <h3 style={{ margin: 0, fontSize: 17 }}>Latest tries and failures</h3>
+            <h3 className="s-a270944d">Latest tries and failures</h3>
             {tries.length === 0 ? (
-              <p className="u-muted" style={{ margin: 0, fontStyle: 'italic' }}>Nothing tried yet.</p>
+              <p className="u-muted s-f334e660">Nothing tried yet.</p>
             ) : (
               [...tries]
                 .reverse()
@@ -161,7 +156,7 @@ export function Dashboard({
         </div>
 
         {/* Right Column: Stage 1 Family Runway & Today Check-in Hub (~37%) */}
-        <div style={{ display: 'grid', gap: 18, minWidth: 0, position: 'sticky', top: 0 }}>
+        <div className="s-73244e5e">
           <StageOneRunwayCard
             values={values}
             currentIncome={income}
@@ -170,9 +165,9 @@ export function Dashboard({
 
           {/* Today & Next Check-in */}
           <section className="u-card" data-testid="dash-today">
-            <h3 style={{ margin: 0, fontSize: 17 }}>Today and next</h3>
+            <h3 className="s-a270944d">Today and next</h3>
             {last ? (
-              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
+              <p className="s-5d79d2f8">
                 Last check-in {new Date(last.at).toLocaleDateString('en', { dateStyle: 'medium' })}: feeling{' '}
                 {String(last.data.feeling ?? '—')}, {String(last.data.hours ?? 0)} hours
                 {last.data.tomorrow ? (
@@ -183,10 +178,10 @@ export function Dashboard({
                 ) : null}
               </p>
             ) : (
-              <p className="u-muted" style={{ margin: 0, fontStyle: 'italic', fontSize: 13 }}>No check-in yet.</p>
+              <p className="u-muted s-9ec2b4c4">No check-in yet.</p>
             )}
             {open.slice(-3).map((e) => (
-              <div key={e.id} className="u-sec" style={{ fontSize: 13 }}>
+              <div key={e.id} className="u-sec s-a5418807">
                 🎯 {String(e.data.text ?? '')}
               </div>
             ))}

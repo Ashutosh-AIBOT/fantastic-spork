@@ -32,24 +32,24 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
   const scope = ctx.level !== 'app' ? SCOPE_TABLE[ctx.level] : null
 
   return (
-    <div data-testid="card-mcp-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
+    <div data-testid="card-mcp-page" className="s-9d12884b">
       <header className="page-header">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3" /></svg>
         </span>
-        <div style={{ flex: '1 1 0', minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>MCP &amp; access · {ctx.label}</h1>
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Agents (Claude Code, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
+        <div className="s-6c9f0cb1">
+          <h1 className="s-febf4dca">MCP &amp; access · {ctx.label}</h1>
+          <p className="u-muted s-dbbc2377">Agents (Claude Code, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
         </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <section className="u-card">
-        <div style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '6px 14px', fontSize: 13 }}>
+        <div className="s-fec22b8a">
           <span className="u-muted">Card id</span><code data-testid="mcp-card-id">{ctx.cardId}</code>
           <span className="u-muted">Type</span><span>{ctx.level}{scope ? ` · ${scope.card}` : ''}</span>
           <span className="u-muted">Agents may reach</span><span>{scope?.agentScope ?? '—'}</span>
           <span className="u-muted">Card token</span>
-          <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span className="s-0da5f422">
             <span data-testid="mcp-token-state">{s?.tokenPresent ? 'present (kept in a private file, never shown)' : 'none — agents use your main token'}</span>
             <button type="button" className="u-ghost" data-testid="mcp-rotate" onClick={() => void rotate()}>{s?.tokenPresent ? 'Rotate' : 'Make one'}</button>
           </span>
@@ -57,23 +57,23 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
       </section>
       <section className="u-card">
         <strong>Connect an agent to this card</strong>
-        <span className="u-muted" style={{ fontSize: 12 }}>Copy into the agent's settings; the app does not edit other programs' files.</span>
+        <span className="u-muted s-11fcdc57">Copy into the agent's settings; the app does not edit other programs' files.</span>
         {s ? (['claude', 'hermes', 'openclaw'] as const).map((k) => (
-          <div key={k} style={{ display: 'grid', gap: 4 }}>
-            <span style={{ display: 'flex', justifyContent: 'space-between' }}><span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
+          <div key={k} className="s-5095f43b">
+            <span className="s-d69bb3ff"><span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
               <button type="button" className="u-ghost" data-testid={`mcp-copy-${k}`} onClick={() => copy(k, s.connect[k])}>{copied === k ? 'Copied' : 'Copy'}</button></span>
-            <pre data-testid={`mcp-connect-${k}`} className="u-s2 u-bd" style={{ margin: 0, padding: 10, borderRadius: 8, fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{s.connect[k]}</pre>
+            <pre data-testid={`mcp-connect-${k}`} className="u-s2 u-bd s-cc47aa08">{s.connect[k]}</pre>
           </div>
         )) : null}
       </section>
       <section className="u-card">
         <strong>What agents may do here ({s?.tools.length ?? 0} tools)</strong>
-        <div data-testid="mcp-tools" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        <div data-testid="mcp-tools" className="s-2bf69bb6">
           {s?.tools.map((t) => (
             <span key={t.name} title={`${t.title} — ${TIER[t.tier][0]}`} className="u-dyn-bd u-dyn-fg" style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 99, '--dyn-bd': `1px solid color-mix(in srgb, ${TIER[t.tier][1]} 35%, transparent)`, '--dyn-fg': TIER[t.tier][1] }}>{t.name}</span>
           ))}
         </div>
-        <span className="u-muted" style={{ fontSize: 12 }}>Green reads · blue changes this card · amber starts a job · red waits for your approval.</span>
+        <span className="u-muted s-11fcdc57">Green reads · blue changes this card · amber starts a job · red waits for your approval.</span>
       </section>
     </div>
   )

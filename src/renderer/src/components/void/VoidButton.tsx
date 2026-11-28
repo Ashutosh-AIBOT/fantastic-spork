@@ -80,7 +80,7 @@ export function VoidButton(): React.JSX.Element {
                 close()
               }}
             >
-              ◉ {v.name} <small style={{ opacity: 0.6 }}>· {v.note}</small>
+              ◉ {v.name} <small className="s-31127fe2">· {v.note}</small>
             </DropdownItem>
           ))}
           <div className="cosmic-navbar-dropdown-footer">

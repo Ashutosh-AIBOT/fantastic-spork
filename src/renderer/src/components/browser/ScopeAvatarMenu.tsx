@@ -78,7 +78,7 @@ export const ScopeAvatarMenu: React.FC<ScopeAvatarMenuProps> = ({
   const home = useHomeView()
 
   return (
-    <div style={{ position: 'relative', display: 'inline-block' }} ref={dropdownRef}>
+    <div className="s-318e55a4" ref={dropdownRef}>
       {/* Chrome Image 4 Circular Profile Avatar Trigger Button */}
       <button
         type="button"

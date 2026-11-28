@@ -53,17 +53,17 @@ export function CardTypePage({
   const totalPowers = cards.reduce((sum, c) => sum + Object.values(c.powers ?? {}).filter((pw) => pw?.enabled).length, 0)
 
   return (
-    <div data-testid={`card-type-page-${meta.id}`} style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
+    <div data-testid={`card-type-page-${meta.id}`} className="s-549cf686">
       <header
-        className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'grid', gap: 16 }}
+        className="u-card u-wash-accent u-bd-accent-soft s-0951cbab"
       >
-        <div className="page-header" style={{ flexWrap: 'wrap', gap: 16 }}>
+        <div className="page-header s-f87cc095">
           <span className="icon-tile" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>
           </span>
-          <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: 820, display: 'grid', gap: 4 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>
+          <div className="s-616d605a">
+            <div className="s-892a0227">
+              <h1 data-testid="page-title" className="s-febf4dca">
                 {cleanTitle}
               </h1>
               <span
@@ -72,20 +72,20 @@ export function CardTypePage({
                 {meta.ready ? 'Ready' : 'Coming soon'}
               </span>
             </div>
-            <p className="u-sec" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>{meta.description}</p>
+            <p className="u-sec s-804e4303">{meta.description}</p>
           </div>
 
           <button
             type="button"
             data-testid={`card-type-add-${meta.id}`}
             onClick={() => useCreateCardUi.getState().open(meta.ready ? meta.id : 'freelance')}
-            className="u-bd-accent-soft u-wash-accent u-text actions" style={{ padding: '10px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
+            className="u-bd-accent-soft u-wash-accent u-text actions s-0d35d23e"
           >
             + Add Card
           </button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
+        <div className="s-f4e72545">
           {[
             { label: 'Created Cards', value: String(cards.length) },
             { label: 'Active Powers', value: String(totalPowers) },
@@ -93,28 +93,28 @@ export function CardTypePage({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="u-s2 u-bd" style={{ padding: '10px 14px', borderRadius: 10 }}
+              className="u-s2 u-bd s-42ca8452"
             >
-              <div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.06em' }}>{stat.label}</div>
-              <div className="u-text" style={{ fontSize: 20, fontWeight: 800, marginTop: 2 }}>{stat.value}</div>
+              <div className="u-muted s-338ea2e9">{stat.label}</div>
+              <div className="u-text s-d86b8613">{stat.value}</div>
             </div>
           ))}
         </div>
       </header>
 
       <section className="u-card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <h3 style={{ margin: 0, fontSize: 17 }}>
+        <div className="s-8d8349a1">
+          <h3 className="s-a270944d">
             Project Cards ({filtered.length}{filtered.length !== cards.length ? ` of ${cards.length}` : ''})
           </h3>
           {cards.length > 0 ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div className="s-2feaef2d">
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search cards or profiles…"
-                className="u-bd u-s2 u-text" style={{ padding: '7px 12px', borderRadius: 8, fontSize: 12.5, minWidth: 200 }}
+                className="u-bd u-s2 u-text s-fb5fcc9a"
               />
               {(['all', 'configured', 'setup'] as const).map((f) => (
                 <button
@@ -131,7 +131,7 @@ export function CardTypePage({
         </div>
 
         {filtered.length > 0 ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 14 }}>
+          <div className="s-cd2631e9">
             {filtered.map((p, idx) => (
               <CardTypeTile
                 key={p.id}
@@ -146,12 +146,12 @@ export function CardTypePage({
           </div>
         ) : (
           <div
-            className="u-bd-dashed u-muted" style={{ padding: '28px 20px', borderRadius: 12, textAlign: 'center', display: 'grid', gap: 10, justifyItems: 'center' }}
+            className="u-bd-dashed u-muted s-26638c61"
           >
-            <div className="u-sec" style={{ fontSize: 14, fontWeight: 600 }}>
+            <div className="u-sec s-ed2cbf26">
               {cards.length === 0 ? `No ${cleanTitle} cards created yet.` : 'No cards match your filter.'}
             </div>
-            <div style={{ fontSize: 12.5 }}>
+            <div className="s-9a27cea0">
               {cards.length === 0 ? 'Click + Add Card above to create one in your profile.' : 'Try clearing the search or filter.'}
             </div>
           </div>

@@ -22,14 +22,14 @@ export function OpenSourceSection(): React.JSX.Element {
   useEffect(() => { void load() }, [load])
   const get = async (): Promise<void> => { setBusy(true); setMsg('Downloading into quarantine and scanning… (nothing in it is run)'); const r = await api().openSourceFetch({ url, why }); setBusy(false); setMsg(r.ok ? 'In quarantine. Release it to a topic once the scan is clean.' : r.error); if (r.ok) { setUrl(''); setWhy('') } await load() }
   return (
-    <section data-testid="opensource" style={{ display: 'grid', gap: 8, margin: '10px 0' }}>
-      <strong style={{ fontSize: 13 }}>Open-source downloads (10-opensource)</strong>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-        <input aria-label="GitHub repo address" placeholder="https://github.com/owner/repo" value={url} onChange={(e) => setUrl(e.target.value)} style={{ width: 260 }} />
-        <input aria-label="Why you need it" placeholder="why (kept in its tag)" value={why} onChange={(e) => setWhy(e.target.value)} style={{ width: 180 }} />
+    <section data-testid="opensource" className="s-de904f51">
+      <strong className="s-a5418807">Open-source downloads (10-opensource)</strong>
+      <div className="s-454c221e">
+        <input aria-label="GitHub repo address" placeholder="https://github.com/owner/repo" value={url} onChange={(e) => setUrl(e.target.value)} className="s-5341bb1e" />
+        <input aria-label="Why you need it" placeholder="why (kept in its tag)" value={why} onChange={(e) => setWhy(e.target.value)} className="s-f9de92c5" />
         <button type="button" className="btn secondary" disabled={busy || !url.trim()} onClick={() => void get()}>Get into quarantine</button>
       </div>
-      <ul data-testid="opensource-list" style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, display: 'grid', gap: 4 }}>
+      <ul data-testid="opensource-list" className="s-526de058">
         {rows.map((r) => (
           <li key={r.name}>{r.name} · {r.tag?.licence ?? '?'} · {r.tag?.scan ? (r.tag.scan.clean ? '✓ scan clean' : `⚠ ${r.tag.scan.report ?? 'not clean'}`) : 'not scanned'}
             {r.tag?.scan?.clean && <select aria-label={`Release ${r.name}`} defaultValue="" onChange={(e) => { if (e.target.value) void api().openSourceRelease({ name: r.name, topic: e.target.value }).then((x) => { setMsg(x.ok ? `Moved to ${x.value}` : x.error); void load() }) }}><option value="">release to…</option>{TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}</select>}
@@ -37,12 +37,12 @@ export function OpenSourceSection(): React.JSX.Element {
         ))}
       </ul>
       {reports.length > 0 && (
-        <div data-testid="tidy" style={{ fontSize: 13 }}>
+        <div data-testid="tidy" className="s-a5418807">
           {reports.length} scan report{reports.length === 1 ? '' : 's'} lying on the Desktop.{' '}
           <button type="button" className="btn ghost" onClick={() => { if (window.confirm(`Move ${reports.length} scan-report files from the Desktop to Cosmic-Work/60-reports/scans?`)) void api().workFolderTidyMove({ names: reports }).then((x) => { setMsg(x.ok ? `Moved ${x.value.length} reports.` : x.error); void load() }) }}>Move them to 60-reports</button>
         </div>
       )}
-      {msg && <span role="status" style={{ fontSize: 13 }}>{msg}</span>}
+      {msg && <span role="status" className="s-a5418807">{msg}</span>}
     </section>
   )
 }

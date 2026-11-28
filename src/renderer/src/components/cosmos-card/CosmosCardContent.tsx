@@ -145,27 +145,27 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
   }
 
   return (
-    <section className="ws-content is-bare" data-testid={`cosmos-card-${level}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
-      <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-        <header className="u-card u-wash-accent u-bd-accent-soft page-header" style={{ flexWrap: 'wrap', gap: 16 }}>
+    <section className="ws-content is-bare s-2372ee4c" data-testid={`cosmos-card-${level}`}>
+      <div className="s-549cf686">
+        <header className="u-card u-wash-accent u-bd-accent-soft page-header s-f87cc095">
           <span className="icon-tile" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
           </span>
-          <div style={{ flex: '1 1 220px', minWidth: 0 }}>
-            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>
+          <div className="s-76cb05bf">
+            <h1 data-testid="page-title" className="s-febf4dca">
               {titlePrefix}: {currentName}
             </h1>
-            <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>
+            <p className="u-sec s-dbbc2377">
               {level === 'system' && system?.stars?.length ? `Stars: ${system.stars.join(', ')} · ` : ''}
               {level === 'galaxy' && galaxy?.type ? `${galaxy.type} · ` : ''}
               {childItems.length} items inside {currentName}.
             </p>
           </div>
-          <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+          <div className="actions s-aea80b72">
+            <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text s-58bde966">
               Open {level === 'void' ? 'Void AI' : `${currentName} Xomni`}
             </button>
-            <button type="button" onClick={() => { hideVoid(); closeSpecial() }} className="u-bd-strong u-s2 u-sec" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => { hideVoid(); closeSpecial() }} className="u-bd-strong u-s2 u-sec s-cc3c466e">
               ↩️ Exit
             </button>
           </div>
@@ -173,12 +173,12 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
 
         {fieldEntries.length > 0 ? (
           <section className="u-card" data-testid="cosmos-custom-fields">
-            <h3 style={{ margin: 0, fontSize: 15 }}>Custom Fields</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
+            <h3 className="s-5ad538b1">Custom Fields</h3>
+            <div className="s-a43846ae">
               {fieldEntries.map(([k, v]) => (
-                <div key={k} className="u-s2 u-bd" style={{ padding: 10, borderRadius: 8 }}>
-                  <div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>{k}</div>
-                  <div className="u-text" style={{ fontSize: 14, fontWeight: 700 }}>{v || '—'}</div>
+                <div key={k} className="u-s2 u-bd s-6116552f">
+                  <div className="u-muted s-aeace3fb">{k}</div>
+                  <div className="u-text s-ffae6290">{v || '—'}</div>
                 </div>
               ))}
             </div>
@@ -187,8 +187,8 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
 
         {activeTab === 'health' || activeTab === 'dashboard' ? (
           <section className="u-card">
-            <h3 style={{ margin: 0, fontSize: 17 }}>💗 {level === 'void' || level === 'void_instance' ? `${currentName} Health` : `${currentName} Health`}</h3>
-            <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>
+            <h3 className="s-a270944d">💗 {level === 'void' || level === 'void_instance' ? `${currentName} Health` : `${currentName} Health`}</h3>
+            <p className="u-sec s-e5fd770e">
               {level === 'system'
                 ? `Live status for ${currentName}: ${celestialsList.length} celestial body(s) tracked.`
                 : level === 'arm'
@@ -197,43 +197,43 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
                     ? `Live status for ${currentName}: ${armsList.length} spiral arm(s) tracked.`
                     : `Live status across ${galaxiesList.length} galaxy(s) inside ${currentName}.`}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+            <div className="s-846dd407">
               {[
                 { label: level === 'galaxy' ? 'Galaxy Type' : level === 'arm' ? 'Parent Galaxy' : level === 'system' ? 'Stars' : 'Void Status', value: level === 'galaxy' ? (galaxy?.type ?? 'Spiral Galaxy') : level === 'arm' ? (galaxy?.name ?? 'Galaxy') : level === 'system' ? (system?.stars?.join(', ') || 'Sun') : 'Active · Ready' },
                 ...(level === 'void' || level === 'void_instance' ? [{ label: 'Galaxies', value: String(galaxiesList.length) }] : []),
                 ...(level === 'void' || level === 'void_instance' || level === 'galaxy' ? [{ label: 'Spiral Arms', value: String(armsList.length) }] : []),
                 ...(level !== 'system' ? [{ label: 'Star Systems', value: String(systemsList.length) }] : [{ label: 'Celestial Bodies', value: String(celestialsList.length) }])
               ].map((h) => (
-                <div key={h.label} className="u-s2 u-bd" style={{ padding: 12, borderRadius: 10 }}>
-                  <div className="u-text" style={{ fontSize: 18, fontWeight: 800 }}>{h.value}</div>
-                  <div className="u-muted" style={{ fontSize: 12 }}>{h.label}</div>
+                <div key={h.label} className="u-s2 u-bd s-506fb344">
+                  <div className="u-text s-168040f6">{h.value}</div>
+                  <div className="u-muted s-11fcdc57">{h.label}</div>
                 </div>
               ))}
             </div>
           </section>
         ) : (activeTab === 'details' || activeTab === 'about') && about ? (
           <section className="u-card">
-            <h3 style={{ margin: 0, fontSize: 17 }}>{about.title}</h3>
-            {about.summary.map((line, i) => <p key={i} className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>{line}</p>)}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+            <h3 className="s-a270944d">{about.title}</h3>
+            {about.summary.map((line, i) => <p key={i} className="u-sec s-e5fd770e">{line}</p>)}
+            <div className="s-846dd407">
               {about.highlights.map((h) => (
-                <div key={h.label} className="u-s2 u-bd" style={{ padding: 12, borderRadius: 10 }}>
-                  <div className="u-text" style={{ fontSize: 18, fontWeight: 800 }}>{h.value}</div>
-                  <div className="u-muted" style={{ fontSize: 12 }}>{h.label}</div>
+                <div key={h.label} className="u-s2 u-bd s-506fb344">
+                  <div className="u-text s-168040f6">{h.value}</div>
+                  <div className="u-muted s-11fcdc57">{h.label}</div>
                 </div>
               ))}
             </div>
           </section>
         ) : (
           <section className="u-card">
-            <h3 style={{ margin: 0, fontSize: 17 }}>Inside {currentName} ({childItems.length})</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+            <h3 className="s-a270944d">Inside {currentName} ({childItems.length})</h3>
+            <div className="s-4da68dfc">
               {childItems.map((item) => (
-                <div key={item.id} className="u-s2 u-bd-accent-soft" style={{ padding: 14, borderRadius: 12, display: 'grid', gap: 8 }}>
-                  <strong className="u-text" style={{ fontSize: 16 }}>{item.icon ?? meta.icon} {item.name}</strong>
-                  {item.kind ? <div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>L6 · {item.kind}</div> : null}
-                  {item.note ? <div className="u-sec" style={{ fontSize: 12 }}>{item.note}</div> : null}
-                  {item.moons?.length ? <div className="u-muted" style={{ fontSize: 11.5 }}>Moons: {item.moons.join(', ')}</div> : null}
+                <div key={item.id} className="u-s2 u-bd-accent-soft s-183c8fea">
+                  <strong className="u-text s-7da4e821">{item.icon ?? meta.icon} {item.name}</strong>
+                  {item.kind ? <div className="u-muted s-aeace3fb">L6 · {item.kind}</div> : null}
+                  {item.note ? <div className="u-sec s-11fcdc57">{item.note}</div> : null}
+                  {item.moons?.length ? <div className="u-muted s-957b2af2">Moons: {item.moons.join(', ')}</div> : null}
                   {item.life ? (
                     <div className={[(item.life.possible ? 'u-ok' : 'u-muted')].filter(Boolean).join(' ')} style={{ fontSize: 11.5 }}>
                       {item.life.possible ? '✓ Life supported' : item.life.reason}

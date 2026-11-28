@@ -26,7 +26,7 @@ export interface RuleControlProps {
 export const RuleControl: React.FC<RuleControlProps> = ({ value, onChange, testId }) => {
   return (
     <div
-      className="u-bg u-bd" style={{ display: 'flex', alignItems: 'center', borderRadius: '8px', padding: '3px', gap: '3px', flexShrink: 0 }}
+      className="u-bg u-bd s-efd09cd1"
     >
       <button
         type="button"
@@ -73,9 +73,9 @@ export const SettingCardRow: React.FC<SettingCardRowProps> = ({
   action
 }) => (
   <div
-    className="u-field u-bd" style={{ borderRadius: '10px', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}
+    className="u-field u-bd s-57495a4a"
   >
-    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+    <div className="s-b264e9d1">
       {icon && (
         <div
           className="u-dyn-bg u-dyn-bd" style={{ width: '36px', height: '36px', borderRadius: '8px', '--dyn-bg': iconBg || 'var(--border)', '--dyn-bd': `1px solid ${iconBorder || 'var(--border)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', flexShrink: 0 }}
@@ -84,8 +84,8 @@ export const SettingCardRow: React.FC<SettingCardRowProps> = ({
         </div>
       )}
       <div>
-        <h4 className="u-text" style={{ margin: 0, fontSize: '14px', fontWeight: 600 }}>{title}</h4>
-        <p className="u-muted" style={{ margin: '3px 0 0', fontSize: '12px' }}>{description}</p>
+        <h4 className="u-text s-94a52004">{title}</h4>
+        <p className="u-muted s-c9824e02">{description}</p>
       </div>
     </div>
     <div>{action}</div>

@@ -10,8 +10,7 @@ export const AgentPromptHubModal: React.FC<AgentPromptHubModalProps> = (props) =
   if (!open) return null
   return (
     <div
-      className="add-platform-backdrop"
-      style={{ zIndex: 1200 }}
+      className="add-platform-backdrop s-4da7a79c"
       data-testid="agent-prompt-hub-modal"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()

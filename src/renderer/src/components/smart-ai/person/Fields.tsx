@@ -11,17 +11,17 @@ export function Fields({ personId, page, values, only }: { personId: string; pag
     <>
       {sections.map((s) => (
         <section key={s.title} className="u-card">
-          <h3 style={{ margin: 0, fontSize: 17 }}>{s.title}</h3>
+          <h3 className="s-a270944d">{s.title}</h3>
           <div style={grid}>{s.fields.map((f) => { const k = keyOf(page.id, f.label); return <Answer key={k} personId={personId} def={f} k={k} value={values[k] ?? ''} /> })}</div>
         </section>
       ))}
       {!only && page.slots ? (
         <section className="u-card" data-testid="slots">
-          <h3 style={{ margin: 0, fontSize: 17 }}>{page.slots.title}s (at most {page.slots.count})</h3>
-          <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+          <h3 className="s-a270944d">{page.slots.title}s (at most {page.slots.count})</h3>
+          <div className="s-72357931">
             {Array.from({ length: page.slots.count }, (_, i) => i + 1).map((n) => (
-              <div key={n} className="u-bd-dashed" style={{ padding: '14px 16px', borderRadius: 12, display: 'grid', gap: 12 }}>
-                <b className="u-accent" style={{ fontSize: 13 }}>{page.slots!.title} {n} of {page.slots!.count}</b>
+              <div key={n} className="u-bd-dashed s-6b5e4759">
+                <b className="u-accent s-a5418807">{page.slots!.title} {n} of {page.slots!.count}</b>
                 <div style={grid}>{page.slots!.fields.map((f) => { const k = keyOf(page.id, f.label, n); return <Answer key={k} personId={personId} def={f} k={k} value={values[k] ?? ''} /> })}</div>
               </div>
             ))}

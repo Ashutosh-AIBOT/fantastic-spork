@@ -57,12 +57,12 @@ export function CardPassport(): React.JSX.Element | null {
   if (!onAbout || ctx.cardId === 'app') return null
   const text = passportText(ctx, info)
   return (
-    <section data-testid="card-passport" aria-label="Card passport" className="u-bd-accent-soft u-s1" style={{ margin: '10px 22px 0', padding: '10px 14px', borderRadius: 12, display: 'grid', gap: 4, flex: '0 0 auto' }}>
-      <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <strong style={{ fontSize: 13 }}>🪪 Card passport</strong>
-        <button type="button" data-testid="passport-copy" className="cosmic-btn-secondary" style={{ fontSize: 11, padding: '2px 8px' }} onClick={() => { void navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) }) }}>{copied ? 'Copied' : 'Copy'}</button>
+    <section data-testid="card-passport" aria-label="Card passport" className="u-bd-accent-soft u-s1 s-72d535a7">
+      <span className="s-f120801a">
+        <strong className="s-a5418807">🪪 Card passport</strong>
+        <button type="button" data-testid="passport-copy" className="cosmic-btn-secondary s-81f4bcdf" onClick={() => { void navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) }) }}>{copied ? 'Copied' : 'Copy'}</button>
       </span>
-      <pre className="u-sec" style={{ margin: 0, fontSize: 12, whiteSpace: 'pre-wrap', fontFamily: 'ui-monospace, monospace' }}>{text}</pre>
+      <pre className="u-sec s-c90fdada">{text}</pre>
     </section>
   )
 }

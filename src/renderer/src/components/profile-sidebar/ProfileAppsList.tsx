@@ -99,10 +99,10 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
               className={`nav-app${isLinkActive ? ' is-active' : ''}`}
               style={{ position: 'relative' }}
             >
-              <div className="nav-app-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingRight: '4px' }}>
+              <div className="nav-app-row s-32aecc18">
                 <button
                   type="button"
-                  className="nav-app-select"
+                  className="nav-app-select s-8b4ab7f0"
                   onClick={() => {
                     onSelect(profile.id)
                     onSelectCustomLink?.(profile.id, {
@@ -115,21 +115,13 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                     })
                   }}
                   title={`Open ${preset.name} (${preset.url})`}
-                  style={{ flex: 1, minWidth: 0 }}
                 >
                   <span
-                    style={{
-                      fontSize: '0.82rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: '16px',
-                      marginRight: '2px'
-                    }}
+                    className="s-3953eddf"
                   >
                     {preset.icon || '🌐'}
                   </span>
-                  <span className="nav-app-label" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span className="nav-app-label s-1f48e7a1">
                     {preset.name}
                   </span>
                 </button>
@@ -151,37 +143,29 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                 className={`nav-app${isLinkActive ? ' is-active' : ''}`}
                 style={{ position: 'relative' }}
               >
-                <div className="nav-app-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingRight: '4px' }}>
+                <div className="nav-app-row s-32aecc18">
                   <button
                     type="button"
-                    className="nav-app-select"
+                    className="nav-app-select s-8b4ab7f0"
                     onClick={() => {
                       onSelect(profile.id)
                       onSelectCustomLink?.(profile.id, link)
                     }}
                     title={`Open ${link.name} (${link.url})`}
-                    style={{ flex: 1, minWidth: 0 }}
                   >
                     <span
-                      style={{
-                        fontSize: '0.82rem',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '16px',
-                        marginRight: '2px'
-                      }}
+                      className="s-3953eddf"
                     >
                       🌐
                     </span>
-                    <span className="nav-app-label" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <span className="nav-app-label s-1f48e7a1">
                       {link.name}
                     </span>
                   </button>
       
                   {/* Hover / Direct Actions: Hide (👁) and Remove (✕) */}
                   {showSidebarItemActions && (
-                    <div className="nav-item-actions" style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+                    <div className="nav-item-actions s-6bb0acf6">
                       <button
                         type="button"
                         onClick={async (e) => {
@@ -197,7 +181,7 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                         }}
                         title="Hide from sidebar"
                         aria-label={`Hide ${link.name}`}
-                        className="u-clear u-bd-0 u-muted" style={{ cursor: 'pointer', fontSize: '11px', padding: '2px 4px', borderRadius: '3px' }}
+                        className="u-clear u-bd-0 u-muted s-4df8a8fe"
                       >
                         👁
                       </button>
@@ -216,7 +200,7 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                         }}
                         title="Remove website link"
                         aria-label={`Remove ${link.name}`}
-                        className="u-clear u-bd-0 u-muted" style={{ cursor: 'pointer', fontSize: '13px', lineHeight: 1, padding: '2px 4px', borderRadius: '3px' }}
+                        className="u-clear u-bd-0 u-muted s-e7082903"
                       >
                         ×
                       </button>

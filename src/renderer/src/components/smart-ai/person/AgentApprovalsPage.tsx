@@ -7,13 +7,13 @@ const agentOf = (caller: string): string => caller.replace(/^mcp:/, '')
 
 function PendingRow({ item, busy, onDecide }: { item: PendingApproval; busy: boolean; onDecide: (id: string, approved: boolean) => void }): React.JSX.Element {
   return (
-    <div data-testid={`approval-${item.id}`} className="u-bd-warn-soft u-wash-warn" style={{ padding: '12px 14px', borderRadius: 10, display: 'grid', gap: 8 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+    <div data-testid={`approval-${item.id}`} className="u-bd-warn-soft u-wash-warn s-845a661a">
+      <div className="s-939b906c">
         <strong>{item.title}</strong>
-        <span className="u-muted" style={{ fontSize: 12 }}>asked by {agentOf(item.caller)} · {when(item.requestedAt)} · expires {when(item.expiresAt)}</span>
+        <span className="u-muted s-11fcdc57">asked by {agentOf(item.caller)} · {when(item.requestedAt)} · expires {when(item.expiresAt)}</span>
       </div>
-      <pre className="u-s2" style={{ margin: 0, padding: 10, borderRadius: 8, fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{item.tool} {JSON.stringify(item.args, null, 2)}</pre>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <pre className="u-s2 s-cc47aa08">{item.tool} {JSON.stringify(item.args, null, 2)}</pre>
+      <div className="s-b9b7b537">
         <button type="button" data-testid={`approve-${item.id}`} disabled={busy} className="u-primary" onClick={() => onDecide(item.id, true)}>Approve &amp; run</button>
         <button type="button" data-testid={`reject-${item.id}`} disabled={busy} className="u-ghost" onClick={() => onDecide(item.id, false)}>Reject</button>
       </div>
@@ -60,14 +60,14 @@ export function AgentApprovalsPage({ belongs, title = '✅ Approvals', intro }: 
   }
 
   return (
-    <div data-testid="agent-approvals-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
+    <div data-testid="agent-approvals-page" className="s-38adf837">
       <header className="page-header">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg>
         </span>
-        <div style={{ flex: '1 1 0', minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>{title.replace(/^[^\p{L}\p{N}]+/u, '')}</h1>
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>{intro ?? 'Agents (Hermes, OpenClaw, Claude Code…) can read and change this card at once. Anything that deletes or promotes something waits here for you.'}</p>
+        <div className="s-6c9f0cb1">
+          <h1 className="s-febf4dca">{title.replace(/^[^\p{L}\p{N}]+/u, '')}</h1>
+          <p className="u-muted s-dbbc2377">{intro ?? 'Agents (Hermes, OpenClaw, Claude Code…) can read and change this card at once. Anything that deletes or promotes something waits here for you.'}</p>
         </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
@@ -80,7 +80,7 @@ export function AgentApprovalsPage({ belongs, title = '✅ Approvals', intro }: 
         <strong>Recent decisions</strong>
         {state.history.length === 0 ? <span className="u-muted">None yet.</span> : null}
         {state.history.slice(0, 30).map((h) => (
-          <div key={`${h.id}-${h.decidedAt}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 13, flexWrap: 'wrap' }}>
+          <div key={`${h.id}-${h.decidedAt}`} className="s-848a79e0">
             <span>{h.title} <span className="u-muted">· {agentOf(h.caller)}</span></span>
             <span className="u-dyn-fg" style={{ '--dyn-fg': h.decision === 'approved' ? (h.outcome?.ok === false ? 'var(--danger)' : 'var(--success)') : 'var(--text-muted)' }}>
               {h.decision}{h.outcome?.ok === false ? ` — failed: ${h.outcome.error ?? ''}` : ''} · {when(h.decidedAt)}

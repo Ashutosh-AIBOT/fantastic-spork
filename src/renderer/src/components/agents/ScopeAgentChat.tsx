@@ -220,8 +220,8 @@ export function ScopeAgentChat({
           >
             {theme.emblem}
           </div>
-          <h3 className="u-text" style={{ fontFamily: 'var(--font-title)', fontSize: 22, fontWeight: 700, margin: '0 0 6px' }}>{theme.title}</h3>
-          <p className="u-muted" style={{ fontSize: 13, margin: '0 0 12px', maxWidth: 440 }}>
+          <h3 className="u-text s-a00a40e4">{theme.title}</h3>
+          <p className="u-muted s-6c759f91">
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />

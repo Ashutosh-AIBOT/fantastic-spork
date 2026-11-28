@@ -28,8 +28,8 @@ export function AnswerSources({ answer }: { answer: AgentAnswer | null }): React
   return (
     <div className="cx-pad" data-testid="answer-sources">
       <SidePanel id="summary" title="This answer">
-        <p className="pa-sub" style={{ margin: 0 }}><span className="pa-code">{root.code ?? root.scope}</span> {root.name}<br />{secs(root.ms)} · {tools.length && rows.length === 1 ? 'counted directly, no AI used' : answer.ai ? 'written with the AI' : 'joined from the replies'}</p>
-        <button type="button" className="pa-btn" style={{ marginTop: 10 }} onClick={() => useAgentPages.getState().openTrace(answer)}>Full information</button>
+        <p className="pa-sub s-2a0ca835"><span className="pa-code">{root.code ?? root.scope}</span> {root.name}<br />{secs(root.ms)} · {tools.length && rows.length === 1 ? 'counted directly, no AI used' : answer.ai ? 'written with the AI' : 'joined from the replies'}</p>
+        <button type="button" className="pa-btn s-e5a6d3c3" onClick={() => useAgentPages.getState().openTrace(answer)}>Full information</button>
       </SidePanel>
       <SidePanel id="agents" title="Agents" count={rows.length}>
         <ol className="cx-agents">
@@ -37,7 +37,7 @@ export function AnswerSources({ answer }: { answer: AgentAnswer | null }): React
             <li key={`${s.scope}-${s.id}`} data-testid="source-agent" style={{ marginLeft: Math.min(s.depth, 3) * 12 }}>
               <details>
                 <summary><span className={`pa-dot ${s.ok ? 'card' : 'none'}`} /><span className="pa-code">{s.code ?? ''}</span><span className="cx-an">{shortName(s)}</span><span className="pa-lvl">{LEVEL[s.scope]}</span></summary>
-                <div className="pa-meta" style={{ margin: '4px 0 6px' }}><span>{secs(s.ms)}</span>{s.score ? <span>matched {s.score}</span> : null}</div>
+                <div className="pa-meta s-2df6a67b"><span>{secs(s.ms)}</span>{s.score ? <span>matched {s.score}</span> : null}</div>
                 <div className="cx-full"><FormattedAnswer text={s.answer} /></div>
               </details>
               <p className="cx-brief">{brief(s.answer) || (s.ok ? 'Answered from what it knows.' : 'No answer.')}</p>

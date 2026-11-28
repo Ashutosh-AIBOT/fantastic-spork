@@ -22,33 +22,32 @@ export function StageOneRunwayCard({
 
   return (
     <section
-      className="card"
+      className="card s-c53ca4af"
       data-tint="gold"
-      style={{ display: 'grid', gap: 12, minWidth: 0 }}
       data-testid="stage1-runway-card"
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontSize: 16 }}>🛡️</span>
-          <span className="u-label u-warn" style={{ fontWeight: 700, letterSpacing: '.18em' }}>
+      <div className="s-f120801a">
+        <div className="s-9e79b66b">
+          <span className="s-7da4e821">🛡️</span>
+          <span className="u-label u-warn s-67bd4311">
             Stage 1: Family Safety Runway
           </span>
         </div>
         <button
           type="button"
           onClick={onEdit}
-          className="u-ghost" style={{ fontSize: 11 }}
+          className="u-ghost s-a1145300"
         >
           ⚙️ Edit Target
         </button>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+      <div className="s-706b7758">
         <div>
-          <span className="u-ok" style={{ fontSize: 28, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>
+          <span className="u-ok s-beabc095">
             ${currentIncome.toLocaleString('en')}
           </span>
-          <span className="u-muted" style={{ fontSize: 14 }}> / ${targetMonthly.toLocaleString('en')} mo</span>
+          <span className="u-muted s-05854e51"> / ${targetMonthly.toLocaleString('en')} mo</span>
         </div>
         <span className={`badge ${pct >= 100 ? 'badge-success' : 'badge-warning'}`}>
           {pct}% Secured
@@ -56,7 +55,7 @@ export function StageOneRunwayCard({
       </div>
 
       {/* Progress Bar */}
-      <div className="progress" style={{ height: 8 }}>
+      <div className="progress s-49c5d138">
         <span
           className={[(pct >= 100 ? 'u-bg-ok' : 'u-bg-warn')].filter(Boolean).join(' ')} style={{ width: `${pct}%` }}
         />
@@ -70,19 +69,19 @@ export function StageOneRunwayCard({
 
       {/* Runway Buffer Breakdown */}
       <div
-        className="u-bt" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 4, paddingTop: 10 }}
+        className="u-bt s-62b1f772"
       >
         <div>
-          <small className="u-muted" style={{ fontSize: 11 }}>Emergency Fortress</small>
-          <div className="u-text" style={{ fontSize: 14, fontWeight: 700 }}>
+          <small className="u-muted s-a1145300">Emergency Fortress</small>
+          <div className="u-text s-ffae6290">
             ${fortressFund.toLocaleString('en')}
           </div>
-          <small className="u-muted" style={{ fontSize: 10 }}>({runwayMonths} mo buffer)</small>
+          <small className="u-muted s-4355508a">({runwayMonths} mo buffer)</small>
         </div>
         <div>
-          <small className="u-muted" style={{ fontSize: 11 }}>Stage 1 Status</small>
-          <div className="u-accent" style={{ fontSize: 14, fontWeight: 700 }}>{status}</div>
-          <small className="u-muted" style={{ fontSize: 10 }}>Baseline autonomy</small>
+          <small className="u-muted s-a1145300">Stage 1 Status</small>
+          <div className="u-accent s-ffae6290">{status}</div>
+          <small className="u-muted s-4355508a">Baseline autonomy</small>
         </div>
       </div>
     </section>

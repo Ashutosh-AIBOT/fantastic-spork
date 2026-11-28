@@ -29,18 +29,18 @@ export function PlanetDashboardPage({
   const fieldEntries = customFields ? Object.entries(customFields) : []
 
   return (
-    <div data-testid="planet-dashboard-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header className="card page-header" data-tint="blue" style={{ flexWrap: 'wrap', gap: 16 }}>
+    <div data-testid="planet-dashboard-page" className="s-549cf686">
+      <header className="card page-header s-f87cc095" data-tint="blue">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 15c3 1 15-4 18-6" /></svg>
         </span>
-        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
-          <h1 data-testid="page-title" className="u-text" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>L6 · {kindLabel}: {planetName}</h1>
-          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>
+        <div className="s-76cb05bf">
+          <h1 data-testid="page-title" className="u-text s-febf4dca">L6 · {kindLabel}: {planetName}</h1>
+          <p className="u-sec s-dbbc2377">
             {facts?.stats[0] ? `${facts.stats[0].label}: ${facts.stats[0].value} · ` : ''}Live telemetry, growth, and all identities on {planetName}.
           </p>
         </div>
-        <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="actions s-aea80b72">
           <button type="button" className="btn btn-primary" onClick={() => setTab('xomni')}>
             Open {planetName} Intelligence Xomni
           </button>
@@ -52,37 +52,37 @@ export function PlanetDashboardPage({
 
       {fieldEntries.length > 0 ? (
         <section className="u-card" data-testid="planet-custom-fields">
-          <h3 style={{ margin: 0, fontSize: 15 }}>Custom Fields</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
+          <h3 className="s-5ad538b1">Custom Fields</h3>
+          <div className="s-a43846ae">
             {fieldEntries.map(([k, v]) => (
-              <div key={k} className="u-s2 u-bd" style={{ padding: 10, borderRadius: 8 }}>
-                <div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>{k}</div>
-                <div className="u-text" style={{ fontSize: 14, fontWeight: 700 }}>{v || '—'}</div>
+              <div key={k} className="u-s2 u-bd s-6116552f">
+                <div className="u-muted s-aeace3fb">{k}</div>
+                <div className="u-text s-ffae6290">{v || '—'}</div>
               </div>
             ))}
           </div>
         </section>
       ) : null}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{identityCount}</div></div>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Workspaces</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{workspaceCount}</div></div>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{profileCount}</div></div>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{cardCount}</div></div>
+      <div className="s-78d04401">
+        <div className="u-card"><div className="u-muted s-aeace3fb">Identities</div><div className="s-e43ff47b">{identityCount}</div></div>
+        <div className="u-card"><div className="u-muted s-aeace3fb">Workspaces</div><div className="s-e43ff47b">{workspaceCount}</div></div>
+        <div className="u-card"><div className="u-muted s-aeace3fb">Profiles</div><div className="s-e43ff47b">{profileCount}</div></div>
+        <div className="u-card"><div className="u-muted s-aeace3fb">Project Cards</div><div className="s-e43ff47b">{cardCount}</div></div>
       </div>
 
       <section className="u-card">
-        <h3 style={{ margin: 0, fontSize: 17 }}>Explore {planetName}</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+        <h3 className="s-a270944d">Explore {planetName}</h3>
+        <div className="s-fcdbc8b1">
           {[
             { icon: '📈', title: `${planetName} Growth`, desc: `Card type coverage and identity progress across ${planetName}.`, tab: 'growth' },
             { icon: 'ℹ️', title: `About ${planetName}`, desc: 'Physical facts, atmosphere, habitability & civilizations.', tab: 'about' },
             { icon: '👥', title: 'All Identities & Cards', desc: `${identityCount} dynamic user identities and all collected cards.`, tab: 'identities' },
             { icon: '🤖', title: `${planetName} Intelligence Xomni`, desc: `Ask ${planetName}-level Xomni about everything here.`, tab: 'xomni' }
           ].map((item) => (
-            <button key={item.tab} type="button" className="option-card u-text" onClick={() => setTab(item.tab)} style={{ textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}>
-              <strong style={{ fontSize: 15 }}>{item.icon} {item.title}</strong>
-              <span className="u-muted" style={{ fontSize: 12.5 }}>{item.desc}</span>
+            <button key={item.tab} type="button" className="option-card u-text s-cc96fdd1" onClick={() => setTab(item.tab)}>
+              <strong className="s-a428bafc">{item.icon} {item.title}</strong>
+              <span className="u-muted s-9a27cea0">{item.desc}</span>
             </button>
           ))}
         </div>

@@ -12,13 +12,13 @@ export function ObserverStrip(): React.JSX.Element {
   const cardsOf = (name: string): number => w.cards.filter((c) => c.profile === name).length
   const stats: Array<[string, number]> = [['Profiles watched', w.profiles.length], ['Cards watched', w.cards.length], ['New messages', w.newMessages], ['Reading now', w.syncing]]
   return (
-    <section data-testid="observer-strip" aria-label={`Observer of ${w.workspace}`} style={{ display: 'grid', gap: 8, padding: '12px 22px 4px', flex: '0 0 auto' }}>
-      <span className="u-accent" style={{ fontSize: 12.5 }}>🔭 Observer = Xomni of <b data-testid="observer-workspace" className="u-text">{w.workspace}</b> · watches every profile and card here, changes nothing</span>
-      <div data-testid="observer-stats" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        {stats.map(([name, n]) => <span key={name} className="u-s1 u-bd-accent-soft" style={chip}><b style={{ fontSize: 20 }}>{n}</b><small className="u-muted">{name}</small></span>)}
+    <section data-testid="observer-strip" aria-label={`Observer of ${w.workspace}`} className="s-f69cece9">
+      <span className="u-accent s-9a27cea0">🔭 Observer = Xomni of <b data-testid="observer-workspace" className="u-text">{w.workspace}</b> · watches every profile and card here, changes nothing</span>
+      <div data-testid="observer-stats" className="s-aea80b72">
+        {stats.map(([name, n]) => <span key={name} className="u-s1 u-bd-accent-soft" style={chip}><b className="s-b39dc149">{n}</b><small className="u-muted">{name}</small></span>)}
       </div>
-      <div data-testid="observer-profiles" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', fontSize: 12 }}>
-        {w.profiles.length === 0 ? <small className="u-muted">No profiles yet.</small> : w.profiles.map((p) => <span key={p.id} className="u-wash-accent" style={{ padding: '3px 10px', borderRadius: 99 }}>{p.kind === 'observer' ? '👁️' : '👤'} {p.name}{p.kind === 'observer' ? '' : ` · ${cardsOf(p.name)} cards`}</span>)}
+      <div data-testid="observer-profiles" className="s-f5a0de1b">
+        {w.profiles.length === 0 ? <small className="u-muted">No profiles yet.</small> : w.profiles.map((p) => <span key={p.id} className="u-wash-accent s-943ebc13">{p.kind === 'observer' ? '👁️' : '👤'} {p.name}{p.kind === 'observer' ? '' : ` · ${cardsOf(p.name)} cards`}</span>)}
       </div>
     </section>
   )

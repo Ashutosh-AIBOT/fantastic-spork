@@ -22,31 +22,30 @@ export function VoidScopePage({
 }: VoidScopePageProps): React.JSX.Element {
   return (
     <section
-      className="ws-content is-bare"
+      className="ws-content is-bare s-2372ee4c"
       data-testid={`void-scope-page-${targetVoidId}`}
-      style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}
     >
-      <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
+      <div className="s-549cf686">
         <header
-          className="u-card u-wash-accent u-bd-accent-soft page-header" style={{ flexWrap: 'wrap', gap: 16 }}
+          className="u-card u-wash-accent u-bd-accent-soft page-header s-f87cc095"
         >
           <span className="icon-tile" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18" /></svg>
           </span>
-          <div style={{ flex: '1 1 220px', minWidth: 0 }}>
-            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>
+          <div className="s-76cb05bf">
+            <h1 data-testid="page-title" className="s-febf4dca">
               {targetVoid?.name ?? targetVoidId}
             </h1>
-            <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>
+            <p className="u-sec s-dbbc2377">
               {targetVoid?.note ?? 'Void instance'} · {targetGalaxies.length} Galaxies inside {targetVoid?.name ?? targetVoidId}.
             </p>
           </div>
-          <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="actions s-aea80b72">
             {targetVoid?.ready !== false ? (
               <button
                 type="button"
                 onClick={onOpenL2}
-                className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
+                className="u-bd-accent-soft u-wash-accent u-text s-58bde966"
               >
                 Open L2 · {targetVoid?.name ?? targetVoidId} Card →
               </button>
@@ -54,7 +53,7 @@ export function VoidScopePage({
             <button
               type="button"
               onClick={onBack}
-              className="u-bd-strong u-s2 u-sec" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
+              className="u-bd-strong u-s2 u-sec s-cc3c466e"
             >
               ↩️ Back to The Void
             </button>
@@ -62,29 +61,29 @@ export function VoidScopePage({
         </header>
 
         <section className="u-card">
-          <h3 style={{ margin: 0, fontSize: 17 }}>
+          <h3 className="s-a270944d">
             Galaxies inside {targetVoid?.name ?? targetVoidId} ({targetGalaxies.length})
           </h3>
           {targetGalaxies.length === 0 ? (
-            <p className="u-muted" style={{ margin: 0 }}>
+            <p className="u-muted s-2a0ca835">
               {targetVoid?.ready === false
                 ? 'This Void is coming soon — no galaxies populated yet.'
                 : 'No galaxies added here yet.'}
             </p>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
+            <div className="s-6bb76e8e">
               {targetGalaxies.map((g) => (
                 <div
                   key={g.id}
-                  className="u-s2 u-bd-accent-soft" style={{ padding: 14, borderRadius: 10, display: 'grid', gap: 8 }}
+                  className="u-s2 u-bd-accent-soft s-fb08afd1"
                 >
-                  <strong className="u-text" style={{ fontSize: 15 }}>
+                  <strong className="u-text s-a428bafc">
                     {g.icon ?? '🌌'} {g.name}
                   </strong>
                   <button
                     type="button"
                     onClick={() => onOpenGalaxy(g.id)}
-                    className="u-bd-accent-soft u-wash-accent u-text" style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                    className="u-bd-accent-soft u-wash-accent u-text s-89fb9e33"
                   >
                     Open {g.name} →
                   </button>

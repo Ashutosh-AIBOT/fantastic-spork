@@ -6,10 +6,10 @@ export interface MenuItemProps { icon: string; label: string; hint?: string; act
 export function MenuItem({ icon, label, hint, active, onClick, testId }: MenuItemProps): React.JSX.Element {
   return (
     <button type="button" className={`cosmic-popover-item${active ? ' is-active' : ''}`} onClick={onClick} data-testid={testId}>
-      <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>{icon}</span>
+      <span className="cosmic-icon-sm s-5be72f40">{icon}</span>
       <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: active ? 600 : 400 }}>{label}</span>
-      {hint ? <span className="u-muted" style={{ fontSize: '11px' }}>{hint}</span> : null}
-      {active ? <span className="u-dyn-fg" style={{ fontSize: '11px', '--dyn-fg': 'var(--menu-selected-marker)', fontWeight: 700 }}>✓</span> : null}
+      {hint ? <span className="u-muted s-a1145300">{hint}</span> : null}
+      {active ? <span className="u-dyn-fg s-13aabc93">✓</span> : null}
     </button>
   )
 }

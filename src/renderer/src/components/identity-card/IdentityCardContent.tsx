@@ -30,15 +30,15 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
   if (isCommonTab(activeTab)) return <CardCommonPage tab={activeTab} />
   if (activeTab === 'about') {
     return (
-      <section className="ws-content is-bare" data-testid="identity-card-about" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
-        <div className="u-s2 u-bd" style={{ width: 'min(1200px, 100%)', margin: '0 auto', borderRadius: 14, padding: 20, display: 'grid', gap: 10 }}>
+      <section className="ws-content is-bare s-2372ee4c" data-testid="identity-card-about">
+        <div className="u-s2 u-bd s-ad6824da">
           <div className="page-header">
             <span className="icon-tile" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" /></svg>
             </span>
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>About {personName}</h1>
+            <h1 className="s-bc031727">About {personName}</h1>
           </div>
-          <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>
+          <p className="u-sec s-e5fd770e">
             L8 Identity in {isVoidPlans ? 'Voids Plans' : 'Earthly Being'} · {workspaces.length} Working Space(s), {userCompanies.length} Company(ies), {profiles.length} Profile(s), {userCards.length} Card(s).
           </p>
         </div>
@@ -66,14 +66,14 @@ export function IdentityCardContent({ overrideTab }: IdentityCardContentProps = 
 
   if (activeTab === 'workspaces') {
     return (
-      <section className="ws-content is-bare" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
+      <section className="ws-content is-bare s-2372ee4c">
         <IdentityWorkspacesPage workspaces={workspaces} profiles={profiles} cards={userCards} />
       </section>
     )
   }
 
   return (
-    <section className="ws-content is-bare" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
+    <section className="ws-content is-bare s-2372ee4c">
       <IdentityOverviewPage
         personName={person?.name ?? 'Identity'}
         planetId={planet}

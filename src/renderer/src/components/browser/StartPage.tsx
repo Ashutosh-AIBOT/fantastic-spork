@@ -61,13 +61,12 @@ export const StartPage: React.FC<StartPageProps> = ({ onNavigate }) => {
       {/* Centered Minimal Google Search Box */}
       <form onSubmit={handleSearchSubmit} className="cosmic-start-search-box">
         <svg
-          className="cosmic-icon-sm"
+          className="cosmic-icon-sm s-c26d3ad6"
           width="16"
           height="16"
           viewBox="0 0 24 24"
           fill="none"
           stroke="var(--text-muted)"
-          style={{ marginRight: '12px', flexShrink: 0 }}
         >
           <path
             strokeLinecap="round"
@@ -81,8 +80,7 @@ export const StartPage: React.FC<StartPageProps> = ({ onNavigate }) => {
           placeholder="Search with Google or enter web address"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="cosmic-omnibox-input u-accent u-sh-0 u-bd-0 u-clear"
-          style={{ fontSize: '14px' }}
+          className="cosmic-omnibox-input u-accent u-sh-0 u-bd-0 u-clear s-05854e51"
           autoFocus
         />
         {query && (

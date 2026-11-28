@@ -4,15 +4,15 @@ import { FACTS_SOURCE, type PlanetFacts } from '../../../../../shared/planet-fac
 const row: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: 16, padding: '9px 0', fontSize: 13 }
 
 /** The page for anything that is not written yet. */
-export const ComingSoon = (): React.JSX.Element => <p className="slot-empty" role="status" style={{ fontSize: 15, padding: '28px 0', textAlign: 'center' }}>Coming soon</p>
+export const ComingSoon = (): React.JSX.Element => <p className="slot-empty s-762df969" role="status">Coming soon</p>
 
 /** What we can tell about the planet: its real numbers. */
 export function PlanetStats({ facts }: { facts?: PlanetFacts }): React.JSX.Element {
   if (!facts) return <ComingSoon />
   return (
     <div>
-      {facts.stats.map((r) => <div key={r.label} className="u-bb" style={row}><span style={{ opacity: 0.7 }}>{r.label}</span><b>{r.value}</b></div>)}
-      <p style={{ fontSize: 11, opacity: 0.5, marginTop: 18 }}>Source: {FACTS_SOURCE.source}, {FACTS_SOURCE.asOf}.</p>
+      {facts.stats.map((r) => <div key={r.label} className="u-bb" style={row}><span className="s-ffc8b378">{r.label}</span><b>{r.value}</b></div>)}
+      <p className="s-cc205e6f">Source: {FACTS_SOURCE.source}, {FACTS_SOURCE.asOf}.</p>
     </div>
   )
 }

@@ -53,15 +53,15 @@ export function MorningRoutineBanner(): React.JSX.Element {
   }
 
   return (
-    <section data-testid="morning-routine-banner" className="card" data-tint="blue" style={{ display: 'grid', gap: 8 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+    <section data-testid="morning-routine-banner" className="card s-d7263132" data-tint="blue">
+      <div className="s-e6a7f997">
         <div>
-          <strong style={{ fontSize: 13.5 }}>⏰ 07:00 Morning Routine & Timer</strong>
-          <div className="u-muted" style={{ fontSize: 12 }}>
+          <strong className="s-e41405c9">⏰ 07:00 Morning Routine & Timer</strong>
+          <div className="u-muted s-11fcdc57">
             {timer ? `Timer: ${timer.installed ? (timer.enabled ? 'Installed & Enabled' : 'Installed (disabled)') : 'Not installed'} · ${timer.onCalendar}` : 'Timer status unavailable'}
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="s-aea80b72">
           <button type="button" className="btn btn-primary btn-sm" data-testid="morning-run-btn" disabled={busy} onClick={() => void runNow()}>
             {busy ? 'Running…' : 'Run Morning Check'}
           </button>
@@ -70,9 +70,9 @@ export function MorningRoutineBanner(): React.JSX.Element {
           </button>
         </div>
       </div>
-      {err ? <div className="u-bad" style={{ fontSize: 12 }}>{err}</div> : null}
+      {err ? <div className="u-bad s-11fcdc57">{err}</div> : null}
       {report ? (
-        <div data-testid="morning-report-summary" className="u-sec" style={{ fontSize: 12, display: 'grid', gap: 4 }}>
+        <div data-testid="morning-report-summary" className="u-sec s-c4263e24">
           <div>
             Report <strong>{report.date}</strong> ({report.trigger}) · Synced: <strong>{report.syncSummary.syncedCount}</strong> · Mini findings: <strong>{report.miniScan.findings.length}</strong> · Safe cleanup repos: <strong>{report.cleanupProposal.safeReposCount}</strong>
           </div>
@@ -81,11 +81,11 @@ export function MorningRoutineBanner(): React.JSX.Element {
           {report.weeklyFullScanDue ? <div className="u-warn">⚠ {report.weeklyFullScanNote ?? 'Weekly full scan is due.'}</div> : null}
           {report.syncSummary.notes.length > 0 ? <div className="u-muted">Notes: {report.syncSummary.notes.join(' · ')}</div> : null}
           {report.requiresUserApproval && !acked ? (
-            <div data-testid="morning-approval-box" className="state-card state-card-align-start" data-state="approval" style={{ flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, padding: '8px 10px' }}>
+            <div data-testid="morning-approval-box" className="state-card state-card-align-start s-2af44994" data-state="approval">
               <span className="u-warn">
                 Approval required{report.cleanupProposal.sampleSafeRepos.length > 0 ? `: ${report.cleanupProposal.sampleSafeRepos.map((r) => r.name).join(', ')}` : ' — review findings/conflicts above.'}
               </span>
-              <div style={{ display: 'flex', gap: 6 }}>
+              <div className="s-fabd50d3">
                 {report.cleanupProposal.sampleSafeRepos.length > 0 ? (
                   <button type="button" className="btn btn-primary btn-sm" data-testid="morning-approve-cleanup-btn" disabled={busy} onClick={() => void approveSampleCleanup()}>
                     Approve Safe Cleanup ({report.cleanupProposal.sampleSafeRepos.length})
@@ -100,7 +100,7 @@ export function MorningRoutineBanner(): React.JSX.Element {
           {approvalMsg ? <div className="u-ok">{approvalMsg}</div> : null}
         </div>
       ) : (
-        <div className="u-muted" style={{ fontSize: 12 }}>No morning report recorded yet for today.</div>
+        <div className="u-muted s-11fcdc57">No morning report recorded yet for today.</div>
       )}
     </section>
   )

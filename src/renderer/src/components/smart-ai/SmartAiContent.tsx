@@ -33,9 +33,9 @@ export function SmartAiContent({ project, openGroup }: { project: DashboardProje
     : active?.startsWith(C_PAGE_KEY)
       ? active.slice(C_PAGE_KEY.length)
       : 'dashboard'
-  if (isCommonTab(page)) return <section className="ws-content is-bare" aria-label={project.name} style={{ flex: '1 1 0%', minHeight: 0, display: 'flex' }}><CardCommonPage tab={page} /></section>
+  if (isCommonTab(page)) return <section className="ws-content is-bare s-9f5515c8" aria-label={project.name}><CardCommonPage tab={page} /></section>
   return (
-    <section className="ws-content is-bare" aria-label={project.name} data-testid="smart-ai-page" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
+    <section className="ws-content is-bare s-2372ee4c" aria-label={project.name} data-testid="smart-ai-page">
       {person ? <PersonPage personId={person.id} profileId={project.profileId} page={page} go={go} /> : null}
       {page === 'dashboard' ? <SmartAiDashboard project={project} /> : null}
     </section>

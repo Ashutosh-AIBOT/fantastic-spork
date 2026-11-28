@@ -67,7 +67,7 @@ export function ProfileTreeItem({ c, profile }: { c: SidebarCtx; profile: Sideba
               <span className="nav-profile-name">{label}</span>
               {(profile.isGlobalProfile || profile.id === 'global-account-profile') && (
                 <span
-                  className="u-accent-soft u-accent u-bd-accent-soft" style={{ fontSize: '9.5px', fontWeight: 700, padding: '1px 5px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.04em' }}
+                  className="u-accent-soft u-accent u-bd-accent-soft s-38cda99e"
                 >
                   Global
                 </span>
@@ -91,7 +91,7 @@ export function ProfileTreeItem({ c, profile }: { c: SidebarCtx; profile: Sideba
           {showSidebarItemActions && showSidebarProfileHideButton && (
             <button
               type="button"
-              className="nav-mute"
+              className="nav-mute s-7bffc309"
               onClick={async (e) => {
                 e.stopPropagation()
                 try {
@@ -105,7 +105,6 @@ export function ProfileTreeItem({ c, profile }: { c: SidebarCtx; profile: Sideba
               }}
               title="Hide profile from sidebar"
               aria-label={`Hide ${label} from sidebar`}
-              style={{ fontSize: '11px', padding: '0 4px', opacity: 0.65 }}
             >
               👁
             </button>

@@ -76,10 +76,10 @@ export function CardDropdown({ c, visibleCards, special, specialKind, specialNam
                   const isSelected = activeProjectId === p.id && !agentPage
                   return (
                     <button key={p.id} type="button" className={`cosmic-navbar-dropdown-item ${isSelected ? 'is-selected' : ''}`} onClick={() => { useAgentPages.getState().close(); onSelectProject?.(p.id); setCardDropdownOpen(false) }} role="menuitem">
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span className="s-9e79b66b">
                         <span>📁</span>
-                        <span style={{ fontWeight: 600 }}>{cardLabel(p) || 'Project'}</span>
-                        {p.clientName && !p.system && <span className="u-muted" style={{ fontSize: '11px' }}>[{p.clientName}]</span>}
+                        <span className="s-21a1be8a">{cardLabel(p) || 'Project'}</span>
+                        {p.clientName && !p.system && <span className="u-muted s-a1145300">[{p.clientName}]</span>}
                       </span>
                       {isSelected && <span className="cosmic-navbar-check">✓</span>}
                     </button>

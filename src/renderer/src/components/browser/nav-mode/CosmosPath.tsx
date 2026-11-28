@@ -85,7 +85,7 @@ function Level({
   if (items.length === 0 && locked) return null
   const cur = value ? items.find((i) => i.id === value) ?? null : null
   const you = (i: CosmosItem): React.JSX.Element | null =>
-    i.ours ? <span role="img" aria-label="You are here" title="You are here" className="cosmos-you u-ok" data-testid="cosmos-you" style={{ marginLeft: 6 }}>●</span> : null
+    i.ours ? <span role="img" aria-label="You are here" title="You are here" className="cosmos-you u-ok s-8cdcd88b" data-testid="cosmos-you">●</span> : null
 
   return (
     <Dropdown

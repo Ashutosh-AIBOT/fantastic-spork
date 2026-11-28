@@ -144,7 +144,7 @@ export const CompanyObservabilityView: React.FC<CompanyObservabilityViewProps> =
               <tbody>
                 {filteredTokens.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="u-muted" style={{ textAlign: 'center', padding: 28 }}>
+                    <td colSpan={6} className="u-muted s-84328fd6">
                       No project cards found in this company workspace.
                     </td>
                   </tr>

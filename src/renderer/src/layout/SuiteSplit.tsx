@@ -17,9 +17,9 @@ export function SuiteSplit({ mode, ratio, onRatio, embed, agent }: { mode: Split
   if (!agent || mode === 'normal') return <div style={{ ...fill, flex: '1 1 0%', width: '100%' }}>{embed}</div>
   if (mode === 'agent') return <div style={{ ...fill, flex: '1 1 0%', width: '100%' }}><div style={{ display: 'none' }}>{embed}</div><div style={{ ...fill, flex: '1 1 0%' }} data-testid="suite-agent-only">{agent}</div></div>
   return (
-    <div ref={box} style={{ display: 'flex', flex: '1 1 0%', minHeight: 0, width: '100%' }} data-testid="suite-split">
+    <div ref={box} className="s-00f0cca8" data-testid="suite-split">
       <div style={{ ...fill, width: `${ratio}%` }}>{embed}</div>
-      <div role="separator" aria-orientation="vertical" onPointerDown={drag} className="u-bg-border" style={{ width: 6, cursor: 'col-resize', flex: 'none' }} />
+      <div role="separator" aria-orientation="vertical" onPointerDown={drag} className="u-bg-border s-69f17247" />
       <div style={{ ...fill, flex: '1 1 0%' }}>{agent}</div>
     </div>
   )

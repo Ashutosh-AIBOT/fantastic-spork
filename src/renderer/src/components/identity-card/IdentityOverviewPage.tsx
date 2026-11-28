@@ -26,46 +26,46 @@ export function IdentityOverviewPage({
   const worldLabel = isVoidPlans ? 'Void Plans Identity' : 'Earthly Being Identity'
 
   return (
-    <div data-testid="identity-overview-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header className="u-card u-wash-accent u-bd-accent-soft page-header" style={{ flexWrap: 'wrap', gap: 16 }}>
+    <div data-testid="identity-overview-page" className="s-549cf686">
+      <header className="u-card u-wash-accent u-bd-accent-soft page-header s-f87cc095">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" /></svg>
         </span>
-        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>{worldLabel}: {personName}</h1>
-          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>
+        <div className="s-76cb05bf">
+          <h1 data-testid="page-title" className="s-febf4dca">{worldLabel}: {personName}</h1>
+          <p className="u-sec s-dbbc2377">
             Planet: <strong>{planetId}</strong> · Central hub for Home, all Working Spaces, User Companies & Observer Xomni.
           </p>
         </div>
-        <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" onClick={() => { closeSpecial(); void openProfileHome() }} className="u-bd-ok-soft u-wash-ok u-text" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+        <div className="actions s-aea80b72">
+          <button type="button" onClick={() => { closeSpecial(); void openProfileHome() }} className="u-bd-ok-soft u-wash-ok u-text s-fb617c92">
             Open Profile Home
           </button>
-          <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text s-fb617c92">
             Open Observer Xomni
           </button>
         </div>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Working Spaces</div><div style={{ fontSize: 22, fontWeight: 800 }}>{workspaceCount}</div></div>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>User Companies</div><div style={{ fontSize: 22, fontWeight: 800 }}>{companyCount}</div></div>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800 }}>{profileCount}</div></div>
-        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{cardCount}</div></div>
+      <div className="s-78d04401">
+        <div className="u-card"><div className="u-muted s-aeace3fb">Working Spaces</div><div className="s-ade0f655">{workspaceCount}</div></div>
+        <div className="u-card"><div className="u-muted s-aeace3fb">User Companies</div><div className="s-ade0f655">{companyCount}</div></div>
+        <div className="u-card"><div className="u-muted s-aeace3fb">Profiles</div><div className="s-ade0f655">{profileCount}</div></div>
+        <div className="u-card"><div className="u-muted s-aeace3fb">Project Cards</div><div className="s-ade0f655">{cardCount}</div></div>
       </div>
 
       <section className="u-card">
-        <h3 style={{ margin: 0, fontSize: 17 }}>Identity Pillars</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+        <h3 className="s-a270944d">Identity Pillars</h3>
+        <div className="s-fcdbc8b1">
           {[
             { icon: '🏡', title: 'Home', desc: 'Your Life Goal, 5 Stages, Ways to earn & My Computer.', action: () => { closeSpecial(); void openProfileHome() } },
             { icon: '🏙️', title: 'Working Spaces', desc: `${workspaceCount} workspaces with profiles and cards.`, action: () => setTab('workspaces') },
             { icon: '🏢', title: 'User Companies', desc: `${companyCount} owned companies outside working spaces.`, action: () => { closeSpecial(); void switchTo({ mode: 'companies' }) } },
             { icon: '🤖', title: 'Observer Xomni', desc: 'Top-level AI watching every workspace and card.', action: () => setTab('xomni') }
           ].map((item) => (
-            <button key={item.title} type="button" onClick={item.action} className="u-s2 u-bd u-text" style={{ padding: 16, borderRadius: 12, textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}>
-              <strong style={{ fontSize: 15 }}>{item.icon} {item.title}</strong>
-              <span className="u-muted" style={{ fontSize: 12.5 }}>{item.desc}</span>
+            <button key={item.title} type="button" onClick={item.action} className="u-s2 u-bd u-text s-ad0e847d">
+              <strong className="s-a428bafc">{item.icon} {item.title}</strong>
+              <span className="u-muted s-9a27cea0">{item.desc}</span>
             </button>
           ))}
         </div>

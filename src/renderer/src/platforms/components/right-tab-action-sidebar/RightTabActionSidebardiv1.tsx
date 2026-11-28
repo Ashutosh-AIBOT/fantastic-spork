@@ -7,13 +7,12 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
   return (
     <>
         <div
-          className="u-bb u-s1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', gap: 8 }}
+          className="u-bb u-s1 s-d8a7232f"
         >
           <div
-            className="right-sidebar-header-title u-text"
-            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 650 }}
+            className="right-sidebar-header-title u-text s-e9424e6a"
           >
-            <span style={{ fontSize: 15 }}>
+            <span className="s-a428bafc">
               {activeView === 'tab' ? platformIcon : <XomniLogo size={20} />}
             </span>
             <span>
@@ -21,7 +20,7 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
             </span>
           </div>
     
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div className="s-9e79b66b">
             {isDashboard && (onOpenDashboardEdit || onOpenDashboardSettings) && (
               <button
                 type="button"

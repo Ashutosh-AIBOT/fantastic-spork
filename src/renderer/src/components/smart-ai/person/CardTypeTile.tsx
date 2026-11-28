@@ -32,47 +32,47 @@ export function CardTypeTile({
   return (
     <div
       data-testid={`card-type-item-${project.id}`}
-      className="u-s2 u-bd-accent-soft u-sh-sm" style={{ padding: '16px 18px', borderRadius: 12, display: 'grid', gap: 12 }}
+      className="u-s2 u-bd-accent-soft u-sh-sm s-69243076"
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+      <div className="s-22305827">
         <span
-          className="u-wash-accent u-accent u-bd-accent-soft" style={{ fontSize: 11, fontWeight: 700, padding: '3px 9px', borderRadius: 99 }}
+          className="u-wash-accent u-accent u-bd-accent-soft s-de5e0e82"
         >
           {icon} #{String(index + 1).padStart(2, '0')} · {cleanTitle}
         </span>
         <span
-          className="u-wash-ok u-ok" style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 99, textTransform: 'capitalize' }}
+          className="u-wash-ok u-ok s-c393a506"
         >
           {statusLabel}
         </span>
       </div>
 
-      <div style={{ display: 'grid', gap: 4 }}>
-        <div className="u-text" style={{ fontSize: 17, fontWeight: 800 }}>{project.name}</div>
-        <div className="u-muted" style={{ fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <div className="s-5095f43b">
+        <div className="u-text s-1f1b6be3">{project.name}</div>
+        <div className="u-muted s-65023415">
           👤 {profileName}
         </div>
         {project.clientName && project.clientName !== project.name ? (
-          <div className="u-sec" style={{ fontSize: 12 }}>🏢 Client: {project.clientName}</div>
+          <div className="u-sec s-11fcdc57">🏢 Client: {project.clientName}</div>
         ) : null}
       </div>
 
       <div
-        className="u-s1 u-bd u-sec" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, padding: '8px 10px', borderRadius: 8, fontSize: 11.5 }}
+        className="u-s1 u-bd u-sec s-44f076a0"
       >
         <div><span className="u-muted">Powers</span><br /><strong>⚡ {enabledPowers}</strong></div>
         <div><span className="u-muted">Sources</span><br /><strong>📡 {sourceCount + monitorCount}</strong></div>
         <div><span className="u-muted">Created</span><br /><strong>{formatShortDate(project.createdAt)}</strong></div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <span className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.06em' }}>
+      <div className="s-22305827">
+        <span className="u-muted s-338ea2e9">
           {project.appId || 'slack'}
         </span>
         <button
           type="button"
           onClick={() => selectProjectFromNavbar(project.id, project.profileId)}
-          className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '7px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
+          className="u-bd-accent-soft u-wash-accent u-text s-3d80be8b"
         >
           Open Card →
         </button>

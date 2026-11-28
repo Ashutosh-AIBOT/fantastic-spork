@@ -40,19 +40,19 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
   if (isCommonTab(activeTab)) return <CardCommonPage tab={activeTab} />
   if (activeTab === 'about') {
     return (
-      <section className="ws-content is-bare" data-testid={`place-card-about-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
-        <div style={{ width: 'min(1200px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
+      <section className="ws-content is-bare s-2372ee4c" data-testid={`place-card-about-${placeId}`}>
+        <div className="s-2a65d238">
           <div className="u-card">
             <div className="page-header">
               <span className="icon-tile" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z" /></svg>
               </span>
               <div>
-                <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>About {meta.name}</h1>
-                <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13.5 }}>{meta.description}</p>
+                <h1 className="s-bc031727">About {meta.name}</h1>
+                <p className="u-sec s-abc7606f">{meta.description}</p>
               </div>
             </div>
-            <p className="u-muted" style={{ margin: 0, fontSize: 12 }}>Level: L7 · Observatory Place · Identities: {dynamicIdentities.length}</p>
+            <p className="u-muted s-d9037144">Level: L7 · Observatory Place · Identities: {dynamicIdentities.length}</p>
           </div>
         </div>
       </section>
@@ -78,43 +78,43 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
   }
 
   return (
-    <section className="ws-content is-bare" data-testid={`place-card-page-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
-      <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-        <header className="u-card u-wash-accent u-bd-accent-soft page-header" style={{ flexWrap: 'wrap', gap: 16 }}>
+    <section className="ws-content is-bare s-2372ee4c" data-testid={`place-card-page-${placeId}`}>
+      <div className="s-549cf686">
+        <header className="u-card u-wash-accent u-bd-accent-soft page-header s-f87cc095">
           <span className="icon-tile" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z" /></svg>
           </span>
-          <div style={{ flex: '1 1 220px', minWidth: 0 }}>
-            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>{meta.name}</h1>
-            <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>{meta.description}</p>
+          <div className="s-76cb05bf">
+            <h1 data-testid="page-title" className="s-febf4dca">{meta.name}</h1>
+            <p className="u-sec s-dbbc2377">{meta.description}</p>
           </div>
-          <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text actions" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text actions s-58bde966">
             Open {meta.name} Xomni
           </button>
         </header>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-          <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800 }}>{dynamicIdentities.length}</div></div>
-          <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Loaded Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{userCards.length}</div></div>
+        <div className="s-35741169">
+          <div className="u-card"><div className="u-muted s-aeace3fb">Identities</div><div className="s-ade0f655">{dynamicIdentities.length}</div></div>
+          <div className="u-card"><div className="u-muted s-aeace3fb">Loaded Cards</div><div className="s-ade0f655">{userCards.length}</div></div>
         </div>
 
         <section className="u-card">
-          <h3 style={{ margin: 0, fontSize: 17 }}>Identities & Accounts ({dynamicIdentities.length})</h3>
+          <h3 className="s-a270944d">Identities & Accounts ({dynamicIdentities.length})</h3>
           {dynamicIdentities.length === 0 ? (
-            <p className="u-muted" style={{ margin: 0 }}>No user accounts created here yet.</p>
+            <p className="u-muted s-2a0ca835">No user accounts created here yet.</p>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+            <div className="s-4da68dfc">
               {dynamicIdentities.map((idItem) => (
-                <div key={idItem.id} className="u-s2 u-bd-accent-soft" style={{ padding: 14, borderRadius: 10, display: 'grid', gap: 8 }}>
-                  <strong className="u-text" style={{ fontSize: 15 }}>👤 {idItem.name}</strong>
-                  <div className="u-muted" style={{ fontSize: 11.5 }}>{idItem.id}</div>
+                <div key={idItem.id} className="u-s2 u-bd-accent-soft s-fb08afd1">
+                  <strong className="u-text s-a428bafc">👤 {idItem.name}</strong>
+                  <div className="u-muted s-957b2af2">{idItem.id}</div>
                   <button
                     type="button"
                     onClick={() => {
                       void usePeople.getState().setActive(idItem.id)
                       openIdentityCard('overview')
                     }}
-                    className="u-bd-accent-soft u-wash-accent u-text" style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                    className="u-bd-accent-soft u-wash-accent u-text s-89fb9e33"
                   >
                     Open Identity Card →
                   </button>

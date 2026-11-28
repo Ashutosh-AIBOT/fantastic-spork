@@ -23,10 +23,10 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
 
   return (
     <section className="u-card" data-testid={`way-cards-${wayId}`}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+      <div className="s-8d8349a1">
         <div>
-          <h3 style={{ margin: 0, fontSize: 17 }}>Project Cards ({matchingCards.length})</h3>
-          <p className="u-muted" style={{ margin: '4px 0 0', fontSize: 12.5 }}>
+          <h3 className="s-a270944d">Project Cards ({matchingCards.length})</h3>
+          <p className="u-muted s-c748afed">
             Only cards related to this section are shown here.
           </p>
         </div>
@@ -34,39 +34,39 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
           type="button"
           data-testid={`way-add-card-${wayId}`}
           onClick={openAddCard}
-          className="u-bd-accent-soft u-bg-accent u-text" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
+          className="u-bd-accent-soft u-bg-accent u-text s-58bde966"
         >
           + Add Card
         </button>
       </div>
 
       {matchingCards.length > 0 ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+        <div className="s-4da68dfc">
           {matchingCards.map((p) => {
             const meta = typeMeta.get(p.cardType ?? 'freelance')
             return (
               <div
                 key={p.id}
                 data-testid={`way-card-item-${p.id}`}
-                className="u-s2 u-bd-accent-soft" style={{ padding: '14px 16px', borderRadius: 12, display: 'grid', gap: 10 }}
+                className="u-s2 u-bd-accent-soft s-524d8d90"
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <div className="s-22305827">
                   <span
-                    className="u-wash-accent u-accent u-bd-accent-soft" style={{ fontSize: 11, fontWeight: 700, padding: '3px 8px', borderRadius: 99 }}
+                    className="u-wash-accent u-accent u-bd-accent-soft s-b8086823"
                   >
                     {meta?.label ?? '📁 Project Card'}
                   </span>
                   {p.workflowStatus ? (
-                    <span className="u-muted" style={{ fontSize: 11, textTransform: 'capitalize' }}>
+                    <span className="u-muted s-7e46d905">
                       {p.workflowStatus}
                     </span>
                   ) : null}
                 </div>
-                <div className="u-text" style={{ fontSize: 15, fontWeight: 700 }}>{p.name}</div>
+                <div className="u-text s-9451727f">{p.name}</div>
                 <button
                   type="button"
                   onClick={() => selectProjectFromNavbar(p.id, p.profileId)}
-                  className="u-bd-strong u-hover u-text" style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                  className="u-bd-strong u-hover u-text s-89fb9e33"
                 >
                   Open Card →
                 </button>
@@ -76,15 +76,15 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
         </div>
       ) : (
         <div
-          className="u-bd-dashed u-muted" style={{ padding: '16px 18px', borderRadius: 12, fontSize: 13, display: 'grid', gap: 8 }}
+          className="u-bd-dashed u-muted s-76d81736"
         >
           <span>No project cards created for this section yet. Click <strong>+ Add Card</strong> to create one.</span>
           {relatedTypes.length > 0 ? (
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
+            <div className="s-c222aa4e">
               {relatedTypes.map((t) => (
                 <span
                   key={t.id}
-                  className="u-s1 u-bd u-muted" style={{ fontSize: 11, padding: '2px 8px', borderRadius: 99 }}
+                  className="u-s1 u-bd u-muted s-8b082830"
                 >
                   {t.label}{t.ready ? '' : ' (Soon)'}
                 </span>

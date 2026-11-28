@@ -5,7 +5,7 @@ import type { RightTabActionSidebarCtx } from './useRightTabActionSidebar'
 export function AgentActionButtons({ c }: { c: RightTabActionSidebarCtx }): React.JSX.Element {
   const { isDashboard, onOpenAgentPrompt, onOpenAgentWorking } = c
   return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 14 }}>
+        <div className="s-ab13a1d2">
           <button
             type="button"
             data-testid="right-sidebar-agent-prompt-btn"

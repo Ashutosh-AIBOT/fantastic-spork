@@ -25,21 +25,21 @@ export function ArchiveSection(): React.JSX.Element {
   useEffect(() => { void load() }, [load])
   const step = async (f: () => Promise<{ ok: boolean; error?: string }>, done: string): Promise<void> => { setBusy(true); const r = await f(); setBusy(false); setMsg(r.ok ? done : r.error ?? 'Failed'); await load() }
   return (
-    <section data-testid="archive" className="u-bt" style={{ display: 'grid', gap: 8, margin: '14px 0', paddingTop: 12 }}>
+    <section data-testid="archive" className="u-bt s-aca7f96a">
       <strong>Archive (encrypted, on GitHub)</strong>
       {v ? (
         <>
-          <span className="settings-hint" style={{ margin: 0 }}>Repo <code>{v.settings.repo}</code> (account {v.settings.account}) · keeps the last {v.settings.keepDays} days on this laptop. Sealed with the vault key + a key per pack{v.settings.allowPublic ? '; a public repo is allowed (only encrypted packs with random names are uploaded).' : '; the repo is checked to be private before every upload.'}</span>
-          <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}>
+          <span className="settings-hint s-2a0ca835">Repo <code>{v.settings.repo}</code> (account {v.settings.account}) · keeps the last {v.settings.keepDays} days on this laptop. Sealed with the vault key + a key per pack{v.settings.allowPublic ? '; a public repo is allowed (only encrypted packs with random names are uploaded).' : '; the repo is checked to be private before every upload.'}</span>
+          <label className="s-d8427594">
             <input type="checkbox" data-testid="archive-allow-public" checked={v.settings.allowPublic} onChange={(e) => { const on = e.target.checked; if (on && !window.confirm('Allow a public repo? Everything uploaded is encrypted (AES-256, random names, padded sizes), but anyone can see that the archive exists, when it was updated and roughly how big it is.')) return; void api().archiveSettings({ allowPublic: on }).then(() => load()) }} /> allow a public repo (data stays encrypted)
           </label>
-          <strong style={{ fontSize: 13 }}>Ready to archive ({v.candidates.length})</strong>
-          {v.candidates.length === 0 && <span className="settings-hint" style={{ margin: 0 }}>Nothing older than {v.settings.keepDays} days.</span>}
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, display: 'grid', gap: 4 }}>
+          <strong className="s-a5418807">Ready to archive ({v.candidates.length})</strong>
+          {v.candidates.length === 0 && <span className="settings-hint s-2a0ca835">Nothing older than {v.settings.keepDays} days.</span>}
+          <ul className="s-e7fc00a0">
             {v.candidates.slice(0, 20).map((c) => <li key={`${c.source}|${c.month}`}>{c.month} · {c.source} · {c.items} items <button type="button" className="btn ghost" disabled={busy} onClick={() => void step(() => api().archiveBuild({ source: c.source, month: c.month }), `Sealed ${c.source} ${c.month}. Upload it below.`)}>Seal</button></li>)}
           </ul>
-          {v.packs.length > 0 && <strong style={{ fontSize: 13 }}>Packs</strong>}
-          <ul data-testid="archive-packs" style={{ margin: 0, paddingLeft: 18, fontSize: 13, display: 'grid', gap: 4 }}>
+          {v.packs.length > 0 && <strong className="s-a5418807">Packs</strong>}
+          <ul data-testid="archive-packs" className="s-e7fc00a0">
             {v.packs.map((p) => (
               <li key={p.id}>{p.month} · {p.source} · {p.items} items · {mb(p.bytes)} — {packState(p)}
                 {!p.uploadedAt && <button type="button" className="btn ghost" disabled={busy} onClick={() => void step(() => api().archiveUpload({ id: p.id }), 'Uploaded and verified.')}>Upload</button>}
@@ -49,8 +49,8 @@ export function ArchiveSection(): React.JSX.Element {
             ))}
           </ul>
         </>
-      ) : <span className="settings-hint" style={{ margin: 0 }}>{msg ?? 'Loading…'}</span>}
-      {v && msg && <span role="status" style={{ fontSize: 13 }}>{msg}</span>}
+      ) : <span className="settings-hint s-2a0ca835">{msg ?? 'Loading…'}</span>}
+      {v && msg && <span role="status" className="s-a5418807">{msg}</span>}
     </section>
   )
 }

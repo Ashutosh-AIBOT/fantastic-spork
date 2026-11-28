@@ -82,7 +82,7 @@ export function Observatory(): React.JSX.Element | null {
       active
       after={shown ? (
         <ModalShell title={shown.name} icon={shown.icon} subtitle={current.name} label={`${shown.name} of ${current.name}`} onClose={() => setPage(null)}>
-          <div data-testid={`observatory-page-${shown.id}`} style={{ padding: '4px 8px' }}>
+          <div data-testid={`observatory-page-${shown.id}`} className="s-a8c50dc0">
             <ComingSoon />
           </div>
         </ModalShell>

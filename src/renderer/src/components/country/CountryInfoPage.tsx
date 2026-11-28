@@ -19,9 +19,9 @@ export function CountryInfoPage({ top }: { top: number }): React.JSX.Element | n
     <div className="info-page" role="dialog" aria-modal="true" aria-label={title} data-testid="country-page" style={{ top }}>
       <header className="info-head"><div><h2>{flag} {title}</h2><p>{page === 'dashboard' ? (filter ? 'Everything the app knows about this country, read once a day' : 'Everything the app knows about the whole world, read once a day') : 'Coming soon'}</p></div></header>
       <main className="info-scroll">
-        <div style={{ width: 'min(1240px, 100%)', margin: '0 auto' }}>
+        <div className="s-635a7082">
           {page === 'more' ? (
-            <section data-testid="country-more" style={{ padding: '8px 0', display: 'grid', gap: 8 }}><h3 style={{ margin: 0 }}>🔜 Coming soon</h3><p className="u-muted" style={{ margin: 0 }}>This page is for what comes next about {c.name}. For now everything is in About.</p></section>
+            <section data-testid="country-more" className="s-ffdd6406"><h3 className="s-2a0ca835">🔜 Coming soon</h3><p className="u-muted s-2a0ca835">This page is for what comes next about {c.name}. For now everything is in About.</p></section>
           ) : data ? <CountryDashboard data={data} busy={busy} error={error} onRefresh={() => void refresh()} /> : <p role="status">{error ?? 'Loading…'}</p>}
         </div>
       </main>

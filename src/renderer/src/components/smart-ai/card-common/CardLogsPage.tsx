@@ -36,22 +36,22 @@ export function CardLogsPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
   }, [following, load])
 
   return (
-    <div data-testid="card-logs-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
+    <div data-testid="card-logs-page" className="s-9d12884b">
       <PageHeader
         icon={<LogsIcon size={20} />}
         title={`Logs · ${ctx.label}`}
         subtitle={<>Everything done on this card, newest first: the real time, where it happened, what was done, by which method, and any error. Only this card{children ? ' and the cards inside it' : ''}; never another card.</>}
       />
-      <section className="u-card" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}>
+      <section className="u-card s-5f35d868">
+        <label className="s-d8427594">
           <input type="checkbox" data-testid="logs-include-children" checked={children} disabled={!ctx.path?.length} onChange={(e) => setChildren(e.target.checked)} /> Include the cards inside it
         </label>
         <button type="button" data-testid="logs-errors-only" className={['u-ghost', (errorsOnly ? 'u-bdc-bad' : ''), (errorsOnly ? 'u-bad' : '')].filter(Boolean).join(' ')} onClick={() => setErrorsOnly((v) => !v)}>Errors only</button>
         <button type="button" data-testid="logs-follow" className="u-ghost" onClick={() => setFollowing((f) => !f)}>{following ? '⏸ Pause' : '▶ Follow'}</button>
-        <span className="u-muted" style={{ fontSize: 12 }}>{events.length} event(s)</span>
+        <span className="u-muted s-11fcdc57">{events.length} event(s)</span>
       </section>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
-      <section data-testid="card-logs-events" style={{ display: 'grid', gap: 4 }}>
+      <section data-testid="card-logs-events" className="s-5095f43b">
         <PagedRows items={events} pageSize={100} pageSizes={[25, 50, 100]} from="first" renderPage={(pageEvents) => <CardActivityList events={pageEvents} />} />
       </section>
     </div>

@@ -44,25 +44,25 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
   const reveal = (k: KeyView, agent: string, allowed: boolean): void => { void run(api?.keysReveal?.({ id: k.id, agent, allowed })) }
 
   return (
-    <div data-testid="card-keys-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
+    <div data-testid="card-keys-page" className="s-9d12884b">
       <header className="page-header">
         <span className="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 10a4 4 0 1 0-3.5 4L21 14v3h-3v3h-3" /></svg>
         </span>
-        <div style={{ flex: '1 1 0', minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Keys &amp; access · {ctx.label}</h1>
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Keys are encrypted by your computer's key store and never shown again. Agents use them through the app; the first time an agent uses a key you approve it in Permissions.</p>
+        <div className="s-6c9f0cb1">
+          <h1 className="s-febf4dca">Keys &amp; access · {ctx.label}</h1>
+          <p className="u-muted s-dbbc2377">Keys are encrypted by your computer's key store and never shown again. Agents use them through the app; the first time an agent uses a key you approve it in Permissions.</p>
         </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       {!path?.length ? <div className="u-muted">Open this card once from the top bar so its place is known, then add keys here.</div> : (
         <section className="u-card">
           <strong>Add a key</strong>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <input aria-label="Key name" placeholder="Name (e.g. OpenAI for this card)" value={label} onChange={(e) => setLabel(e.target.value)} className="u-input" style={{ width: 230 }} />
-            <input aria-label="Service" placeholder="Service (e.g. api.openai.com)" value={service} onChange={(e) => setService(e.target.value)} className="u-input" style={{ width: 200 }} />
-            <input aria-label="Key value" type="password" autoComplete="off" placeholder="Paste the key" value={value} onChange={(e) => setValue(e.target.value)} className="u-input" style={{ width: 230 }} />
-            <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}><input type="checkbox" checked={children} onChange={(e) => setChildren(e.target.checked)} /> also the cards inside it</label>
+          <div className="s-5f35d868">
+            <input aria-label="Key name" placeholder="Name (e.g. OpenAI for this card)" value={label} onChange={(e) => setLabel(e.target.value)} className="u-input s-63f14f23" />
+            <input aria-label="Service" placeholder="Service (e.g. api.openai.com)" value={service} onChange={(e) => setService(e.target.value)} className="u-input s-0fff9bdb" />
+            <input aria-label="Key value" type="password" autoComplete="off" placeholder="Paste the key" value={value} onChange={(e) => setValue(e.target.value)} className="u-input s-63f14f23" />
+            <label className="s-d8427594"><input type="checkbox" checked={children} onChange={(e) => setChildren(e.target.checked)} /> also the cards inside it</label>
             <button type="button" className="u-primary" data-testid="keys-add" onClick={() => void add()}>Save key</button>
           </div>
         </section>
@@ -73,20 +73,20 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         {keys.map((k) => {
           const own = k.grants.some((g) => g.cardId === ctx.cardId)
           return (
-            <div key={k.id} data-testid={`key-${k.id}`} className="u-bd" style={{ display: 'grid', gap: 6, padding: '10px 12px', borderRadius: 10 }}>
-              <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+            <div key={k.id} data-testid={`key-${k.id}`} className="u-bd s-f35e2ea4">
+              <span className="s-939b906c">
                 <span><strong>{k.label}</strong> <span className="u-muted">· {k.service || 'any service'} · <code>{k.fingerprint}</code>{k.inheritedFrom ? ` · inherited from ${k.inheritedFrom}` : ''}</span></span>
-                <span className="u-muted" style={{ fontSize: 12 }}>last used {when(k.lastUsedAt)}{k.lastUsedBy ? ` by ${k.lastUsedBy}` : ''}</span>
+                <span className="u-muted s-11fcdc57">last used {when(k.lastUsedAt)}{k.lastUsedBy ? ` by ${k.lastUsedBy}` : ''}</span>
               </span>
-              <span className="u-muted" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', fontSize: 12 }}>
+              <span className="u-muted s-67fee10e">
                 approved agents: {k.approvedAgents.length ? k.approvedAgents.join(', ') : 'none yet'} ·
                 {AGENTS.map((a) => (
-                  <label key={a} title="Let this agent receive the key itself (normally the app uses it for them)" style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                  <label key={a} title="Let this agent receive the key itself (normally the app uses it for them)" className="s-32e633dc">
                     <input type="checkbox" checked={k.revealTo.includes(a)} onChange={(e) => reveal(k, a, e.target.checked)} /> give to {a}
                   </label>
                 ))}
               </span>
-              <span style={{ display: 'flex', gap: 6 }}>
+              <span className="s-fabd50d3">
                 <button type="button" className="u-ghost" onClick={() => void replace(k)}>Replace value</button>
                 {own ? <button type="button" className="u-ghost" data-testid={`key-revoke-${k.id}`} onClick={() => void revoke(k)}>Stop this card using it</button> : null}
                 <button type="button" className="u-ghost" onClick={() => void remove(k)}>Delete key</button>

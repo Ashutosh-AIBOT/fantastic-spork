@@ -83,7 +83,7 @@ export function PagedRows<T>({
               <select
                 aria-label="Rows per page"
                 data-testid="paged-rows-size"
-                className="select select-sm"
+                className="select select-sm s-7e375a99"
                 value={activeSize}
                 onChange={(e) => {
                   const nextSize = Number(e.target.value)
@@ -93,7 +93,6 @@ export function PagedRows<T>({
                     setAt(from === 'first' ? 1 : null)
                   }
                 }}
-                style={{ width: 'auto' }}
               >
                 {pageSizes.map((s) => (
                   <option key={s} value={s}>{s} / page</option>

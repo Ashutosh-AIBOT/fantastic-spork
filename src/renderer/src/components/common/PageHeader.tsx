@@ -13,12 +13,12 @@ export function PageHeader({ icon, title, subtitle, actions, titleTestId }: Page
   return (
     <header className="page-header">
       <span className="icon-tile" aria-hidden="true">{icon}</span>
-      <div style={{ flex: '1 1 0', minWidth: 0 }}>
-        <h1 data-testid={titleTestId} style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>
+      <div className="s-6c9f0cb1">
+        <h1 data-testid={titleTestId} className="s-febf4dca">
           {title}
         </h1>
         {subtitle ? (
-          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>
+          <p className="u-muted s-dbbc2377">
             {subtitle}
           </p>
         ) : null}

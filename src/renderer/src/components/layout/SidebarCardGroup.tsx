@@ -13,8 +13,8 @@ export function SidebarCardGroup({ title, icon, cards, activeId, onSelect }: {
       <div className="cosmic-card-group-header"><span>{title}</span><span>{cards.length}</span></div>
       {cards.map((card) => (
         <button key={card.id} type="button" onClick={() => onSelect(card.id)} className={`cosmic-card-item ${card.id === activeId ? 'is-active' : ''}`}>
-          <span style={{ fontSize: '12px' }}>{icon}</span>
-          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{card.name}</span>
+          <span className="s-11fcdc57">{icon}</span>
+          <span className="s-60573e9c">{card.name}</span>
         </button>
       ))}
     </div>

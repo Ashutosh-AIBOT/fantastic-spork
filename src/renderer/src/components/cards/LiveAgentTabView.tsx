@@ -33,21 +33,20 @@ export function LiveAgentTabView({
 
   return (
     <section
-      className="ws-content is-bare"
+      className="ws-content is-bare s-9f817f7e"
       data-testid={`live-agent-tab-${agent}`}
-      style={{ flex: '1 1 0%', minHeight: 0, display: 'flex', flexDirection: 'column', height: '100%' }}
     >
       <div
-        className="u-bb u-s1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 14px', fontSize: 12.5 }}
+        className="u-bb u-s1 s-a8dc7fb4"
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+        <div className="s-9b92d268">
           <span>{preset.icon}</span>
           <strong className="u-text">{preset.name}</strong>
           <span className="u-muted">·</span>
-          <span className="u-muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span className="u-muted s-1f48e7a1">
             {entityName}
           </span>
-          <code className="u-info u-wash-info" style={{ fontSize: 11, padding: '2px 7px', borderRadius: 6 }}>
+          <code className="u-info u-wash-info s-601b8191">
             {preset.url}
           </code>
         </div>
@@ -55,13 +54,13 @@ export function LiveAgentTabView({
           type="button"
           data-testid={`live-agent-reload-${agent}`}
           onClick={handleReload}
-          className="u-bd-strong u-s2 u-text" style={{ padding: '4px 10px', borderRadius: 7, fontSize: 12, cursor: 'pointer' }}
+          className="u-bd-strong u-s2 u-text s-ceeae8b2"
         >
           ↻ Reload
         </button>
       </div>
 
-      <div style={{ flex: '1 1 0%', minHeight: 0, position: 'relative', display: 'flex' }}>
+      <div className="s-5578aba9">
         <CardLiveWebEmbed
           key={`${agent}:${cardId}:${reloadKey}`}
           projectId={cardId}

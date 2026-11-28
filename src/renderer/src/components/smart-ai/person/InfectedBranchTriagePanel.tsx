@@ -30,31 +30,31 @@ export function InfectedBranchTriagePanel(): React.JSX.Element {
   }, [])
 
   return (
-    <section data-testid="infected-branch-triage" className="u-card u-bdc-warn" style={{ display: 'grid', gap: 8 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+    <section data-testid="infected-branch-triage" className="u-card u-bdc-warn s-d7263132">
+      <div className="s-10724976">
         <div>
-          <strong style={{ fontSize: 13.5 }}>🌿 Historical Infected Branch Triage (Read-Only)</strong>
-          <div className="u-muted" style={{ fontSize: 12 }}>Inspects Orbit-Dashboards, functional-spatula, paperclip & B.JobPortalApp without mutating git history.</div>
+          <strong className="s-e41405c9">🌿 Historical Infected Branch Triage (Read-Only)</strong>
+          <div className="u-muted s-11fcdc57">Inspects Orbit-Dashboards, functional-spatula, paperclip & B.JobPortalApp without mutating git history.</div>
         </div>
-        <button type="button" data-testid="triage-refresh-btn" disabled={busy} onClick={() => void inspect()} className="u-bd-warn-soft u-wash-warn u-warn" style={{ padding: '6px 10px', borderRadius: 6, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
+        <button type="button" data-testid="triage-refresh-btn" disabled={busy} onClick={() => void inspect()} className="u-bd-warn-soft u-wash-warn u-warn s-c0924ff2">
           {busy ? 'Inspecting…' : 'Inspect Branches'}
         </button>
       </div>
-      {err ? <div className="u-bad" style={{ fontSize: 12 }}>{err}</div> : null}
-      <div style={{ display: 'grid', gap: 6 }}>
+      {err ? <div className="u-bad s-11fcdc57">{err}</div> : null}
+      <div className="s-9dde1686">
         {items.map((item) => (
-          <div key={item.repoName} className="u-s2 u-bd" style={{ padding: '8px 10px', borderRadius: 8, fontSize: 12 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+          <div key={item.repoName} className="u-s2 u-bd s-c85fbc2a">
+            <div className="s-d466b1a0">
               <strong>{item.repoName}</strong>
               <span className="u-dyn-fg" style={{ '--dyn-fg': item.status === 'needs-triage' ? 'var(--warning)' : item.status === 'clean' ? 'var(--success)' : 'var(--text-muted)' }}>
                 {item.status === 'needs-triage' ? `${item.infectedBranches.length} branch(es) to review` : item.status === 'clean' ? 'Clean' : 'Not on disk'}
               </span>
             </div>
             {item.infectedBranches.length > 0 ? (
-              <div className="u-sec" style={{ marginTop: 4 }}>
+              <div className="u-sec s-6b1f0d97">
                 Branches: <code>{item.infectedBranches.join(', ')}</code>
                 {item.recommendedCommands.length > 0 ? (
-                  <pre className="u-s1 u-bd" style={{ margin: '4px 0 0', padding: 6, borderRadius: 6, fontSize: 11, overflow: 'auto' }}>{item.recommendedCommands.join('\n')}</pre>
+                  <pre className="u-s1 u-bd s-4d5930bd">{item.recommendedCommands.join('\n')}</pre>
                 ) : null}
               </div>
             ) : null}

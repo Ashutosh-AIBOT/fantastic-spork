@@ -161,19 +161,13 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
   return (
     <div
       data-testid="tab-storage-section"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        gap: 14,
-        overflow: 'hidden'
-      }}
+      className="s-7cb88ba2"
     >
       {/* Controls Bar: Sub-tabs, Search & Refresh */}
       <div
-        className="u-s1 u-bd" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '10px 14px', borderRadius: 8 }}
+        className="u-s1 u-bd s-f0398a85"
       >
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div className="s-fabd50d3">
           {(
             [
               { id: 'ALL', label: `All Storage (${storageItems.length})` },
@@ -197,14 +191,14 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
           })}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="s-ca8dfae5">
           <input
             type="text"
             placeholder="Search key or token name..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="storage-search-input"
-            className="u-s2 u-bd u-text" style={{ borderRadius: 6, padding: '5px 12px', fontSize: 12, width: 200 }}
+            className="u-s2 u-bd u-text s-d60c72fe"
           />
 
           <button
@@ -222,10 +216,10 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
 
       {/* Storage & Cookie Table */}
       <div
-        className="u-s1 u-bd" style={{ borderRadius: 8, flex: 1, minHeight: 0, overflowY: 'auto' }}
+        className="u-s1 u-bd s-c343aaa6"
       >
         {filteredItems.length === 0 ? (
-          <div className="u-muted" style={{ padding: 40, textAlign: 'center', fontSize: 13 }}>
+          <div className="u-muted s-1b9d968e">
             {activeSubTab === 'COOKIES'
               ? `No cookies stored for ${platform || 'workspace'} in this partition (Awaiting session login)`
               : activeSubTab === 'LOCAL_STORAGE'
@@ -234,23 +228,18 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
           </div>
         ) : (
           <table
-            style={{
-              width: '100%',
-              borderCollapse: 'collapse',
-              fontSize: 12,
-              textAlign: 'left'
-            }}
+            className="s-4b3b568d"
           >
             <thead>
               <tr
-                className="u-bb u-s1 u-muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.04em' }}
+                className="u-bb u-s1 u-muted s-ee75a64d"
               >
-                <th style={{ padding: '10px 14px' }}>Key / Token Name</th>
-                <th style={{ padding: '10px 14px' }}>Type</th>
-                <th style={{ padding: '10px 14px' }}>Security & Flags</th>
-                <th style={{ padding: '10px 14px' }}>Hit Count & Access</th>
-                <th style={{ padding: '10px 14px' }}>Cached Value</th>
-                <th style={{ padding: '10px 14px', textAlign: 'right' }}>Actions</th>
+                <th className="s-3cf3a74b">Key / Token Name</th>
+                <th className="s-3cf3a74b">Type</th>
+                <th className="s-3cf3a74b">Security & Flags</th>
+                <th className="s-3cf3a74b">Hit Count & Access</th>
+                <th className="s-3cf3a74b">Cached Value</th>
+                <th className="s-496aacd3">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -262,20 +251,20 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                   <tr
                     key={item.key}
                     data-testid={`storage-row-${item.key}`}
-                    className="u-bb" style={{ transition: 'background 0.1s ease' }}
+                    className="u-bb s-80d0104b"
                   >
-                    <td className="u-text" style={{ padding: '10px 14px', fontWeight: 650 }}>
-                      <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <td className="u-text s-42410211">
+                      <div className="s-e2cc18db">
                         <span>{item.key}</span>
                         {item.domain && (
-                          <span className="u-muted" style={{ fontSize: 10, fontFamily: 'monospace' }}>
+                          <span className="u-muted s-b8567a3f">
                             {item.domain}
                           </span>
                         )}
                       </div>
                     </td>
 
-                    <td style={{ padding: '10px 14px' }}>
+                    <td className="s-3cf3a74b">
                       <span
                         className="u-dyn-bg u-dyn-fg u-dyn-bd" style={{ fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 4, '--dyn-bg': item.type === 'cookie'
                               ? 'color-mix(in srgb, var(--info) 15%, transparent)'
@@ -297,55 +286,55 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                       </span>
                     </td>
 
-                    <td style={{ padding: '10px 14px' }}>
-                      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                    <td className="s-3cf3a74b">
+                      <div className="s-0e941c4b">
                         {item.secure && (
                           <span
-                            className="u-wash-ok u-ok u-bd-ok-soft" style={{ fontSize: 9.5, padding: '1px 5px', borderRadius: 4 }}
+                            className="u-wash-ok u-ok u-bd-ok-soft s-3ca273a2"
                           >
                             Secure
                           </span>
                         )}
                         {item.httpOnly && (
                           <span
-                            className="u-wash-info u-info u-bd-info-soft" style={{ fontSize: 9.5, padding: '1px 5px', borderRadius: 4 }}
+                            className="u-wash-info u-info u-bd-info-soft s-3ca273a2"
                           >
                             HttpOnly
                           </span>
                         )}
                         {!item.secure && !item.httpOnly && (
-                          <span className="u-muted" style={{ fontSize: 10 }}>Client-Accessible</span>
+                          <span className="u-muted s-4355508a">Client-Accessible</span>
                         )}
                       </div>
                     </td>
 
-                    <td style={{ padding: '10px 14px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <td className="s-3cf3a74b">
+                      <div className="s-9e79b66b">
                         <span
-                          className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 11, fontWeight: 700, padding: '2px 6px', borderRadius: 4 }}
+                          className="u-info u-wash-info u-bd-info-soft s-17ce3ead"
                         >
                           {item.accessCount || 1} hits
                         </span>
-                        <span className="u-muted" style={{ fontSize: 10 }}>frequent</span>
+                        <span className="u-muted s-4355508a">frequent</span>
                       </div>
                     </td>
 
-                    <td style={{ padding: '10px 14px', maxWidth: 260 }}>
+                    <td className="s-35535f73">
                       <div
-                        className="u-sec u-s2" style={{ fontSize: 11, fontFamily: 'monospace', padding: '4px 8px', borderRadius: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                        className="u-sec u-s2 s-d541031a"
                         title={isVisible ? item.value : 'Masked value'}
                       >
                         {isVisible ? item.value : '••••••••••••••••••••'}
                       </div>
                     </td>
 
-                    <td style={{ padding: '10px 14px', textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <td className="s-496aacd3">
+                      <div className="s-687e3e0d">
                         <button
                           type="button"
                           onClick={() => toggleVisibility(item.key)}
                           data-testid={`toggle-visibility-${item.key}`}
-                          className="u-hover u-bd u-sec" style={{ padding: '3px 7px', borderRadius: 4, fontSize: 10.5, cursor: 'pointer' }}
+                          className="u-hover u-bd u-sec s-64ffd74a"
                           title={isVisible ? 'Hide value' : 'Show value'}
                         >
                           {isVisible ? 'Hide' : 'Reveal'}

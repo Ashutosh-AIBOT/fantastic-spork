@@ -150,8 +150,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
 
   return (
     <div
-      className="add-platform-backdrop u-s2"
-      style={{ position: 'fixed', inset: 0, backdropFilter: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1300 }}
+      className="add-platform-backdrop u-s2 s-2d558878"
       data-testid="tab-observability-hub-modal"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
@@ -160,28 +159,27 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
       }}
     >
       <div
-        className="add-platform-panel accounts-hub-panel u-text u-bg u-bd u-sh-lg"
+        className="add-platform-panel accounts-hub-panel u-text u-bg u-bd u-sh-lg s-234a4c63"
         role="dialog"
         aria-modal="true"
         aria-labelledby="tab-observability-title"
-        style={{ width: 'min(1560px, 98vw)', height: 'min(95vh, 980px)', maxHeight: 'min(95vh, 980px)', padding: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', userSelect: 'none', borderRadius: 12 }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
         <header
-          className="u-bb u-s1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 20px' }}
+          className="u-bb u-s1 s-c9dd3491"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="s-b264e9d1">
             <div
               className={[(isProjectScope ? 'u-wash-accent' : 'u-wash-info'), (isProjectScope ? 'u-bd-accent-soft' : 'u-bd-info-soft')].filter(Boolean).join(' ')} style={{ width: 38, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}
             >
               <span>{isProjectScope ? '📁' : platformIcon}</span>
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div className="s-ca8dfae5">
                 <h2
                   id="tab-observability-title"
-                  className="u-text" style={{ margin: 0, fontSize: 16, fontWeight: 700 }}
+                  className="u-text s-21f95433"
                 >
                   {isProjectScope
                     ? `📁 ${projectName || 'Project'} · Project Observability & Developer Hub`
@@ -190,13 +188,13 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                 {isProjectScope ? (
                   <>
                     <span
-                      className="u-accent u-wash-accent u-bd-accent-soft" style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}
+                      className="u-accent u-wash-accent u-bd-accent-soft s-26d15055"
                     >
                       PROJECT LEVEL
                     </span>
                     {projectName && (
                       <span
-                        className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 10.5, fontWeight: 650, padding: '2px 8px', borderRadius: 4 }}
+                        className="u-info u-wash-info u-bd-info-soft s-7b23ad46"
                       >
                         📁 {projectName}
                       </span>
@@ -205,13 +203,13 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                 ) : (
                   <>
                     <span
-                      className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}
+                      className="u-info u-wash-info u-bd-info-soft s-26d15055"
                     >
                       {platformLabel}
                     </span>
                     {projectName && (
                       <span
-                        className="u-accent u-wash-accent u-bd-accent-soft" style={{ fontSize: 10.5, fontWeight: 650, padding: '2px 8px', borderRadius: 4 }}
+                        className="u-accent u-wash-accent u-bd-accent-soft s-7b23ad46"
                       >
                         📁 {projectName}
                       </span>
@@ -219,7 +217,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                   </>
                 )}
               </div>
-              <p className="u-muted" style={{ margin: '3px 0 0', fontSize: 11.5 }}>
+              <p className="u-muted s-a38f8568">
                 {isProjectScope
                   ? 'Multiplatform developer observability across all sources configured on this project card'
                   : 'Live API endpoints, cURL generation, cookies, and bot detection for this active webview'}
@@ -233,7 +231,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
             onClick={onClose}
             aria-label="Close Tab Observability Hub"
             title="Close"
-            className="u-clear u-bd u-muted" style={{ fontSize: 18, lineHeight: 1, width: 32, height: 32, borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s ease' }}
+            className="u-clear u-bd u-muted s-28554f6c"
           >
             ×
           </button>
@@ -243,10 +241,10 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
         {isProjectScope && (
           <div
             data-testid="project-multiplatform-switcher"
-            className="u-s1 u-bb" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 20px', overflowX: 'auto' }}
+            className="u-s1 u-bb s-fd32b06c"
           >
             <span
-              className="u-muted" style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: 4 }}
+              className="u-muted s-5cd70272"
             >
               Project Sources:
             </span>
@@ -278,13 +276,13 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
         )}
 
         {/* Modal Body: Left Navigation Sidebar + Content Area */}
-        <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+        <div className="s-21d43fdd">
           {/* Left Navigation Sidebar */}
           <aside
-            className="u-br u-s1" style={{ width: 260, minWidth: 260, padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: 6 }}
+            className="u-br u-s1 s-98c87dfd"
           >
             <div
-              className="u-muted" style={{ fontSize: 11, fontWeight: 650, textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 6px' }}
+              className="u-muted s-6f71203e"
             >
               Observability Tools
             </div>
@@ -299,8 +297,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                   onClick={() => setActiveCategory(cat.id)}
                   className={['u-dyn-bd', (isSelected ? 'u-wash-info' : 'u-clear'), (isSelected ? 'u-info' : 'u-sec')].filter(Boolean).join(' ')} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, '--dyn-bd': isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent', cursor: 'pointer', fontSize: 13, fontWeight: isSelected ? 650 : 500, textAlign: 'left', transition: 'all 0.12s ease' }}
                 >
-                  <span style={{ fontSize: 16 }}>{cat.icon}</span>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <span className="s-7da4e821">{cat.icon}</span>
+                  <div className="s-e2cc18db">
                     <span>{cat.label}</span>
                     <span className={[(isSelected ? 'u-info' : 'u-muted')].filter(Boolean).join(' ')} style={{ fontSize: 10, fontWeight: 400 }}>
                       {cat.description}
@@ -312,24 +310,24 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
 
             {isProjectScope ? (
               <div
-                className="u-s1 u-bd u-muted" style={{ marginTop: 'auto', borderRadius: 6, padding: '8px 10px', fontSize: 11 }}
+                className="u-s1 u-bd u-muted s-a1c91abc"
               >
                 <div>📁 Project: <strong className="u-sec">{projectName || 'Active Project Card'}</strong></div>
                 {companyName && (
-                  <div className="u-muted" style={{ fontSize: 10, marginTop: 2 }}>🏢 Company: {companyName}</div>
+                  <div className="u-muted s-1759175a">🏢 Company: {companyName}</div>
                 )}
-                <div className="u-muted" style={{ fontSize: 9.5, marginTop: 4 }}>
+                <div className="u-muted s-0b2e1c47">
                   Sources: {availableSources.map((s) => s.label).join(', ') || 'Slack, WhatsApp, Teams'}
                 </div>
               </div>
             ) : (
               companyName && (
                 <div
-                  className="u-s1 u-bd u-muted" style={{ marginTop: 'auto', borderRadius: 6, padding: '8px 10px', fontSize: 11 }}
+                  className="u-s1 u-bd u-muted s-a1c91abc"
                 >
                   <div>🏢 Working Space: <strong className="u-sec">{companyName}</strong></div>
                   {partitionKey && (
-                    <div className="u-muted" style={{ fontSize: 9.5, fontFamily: 'monospace', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div className="u-muted s-88df970f">
                       Partition: {partitionKey}
                     </div>
                   )}
@@ -340,10 +338,10 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
 
           {/* Right Main Content Area */}
           <main
-            className="u-bg" style={{ flex: 1, padding: 20, minWidth: 0, display: 'flex', flexDirection: 'column', overflowY: 'auto' }}
+            className="u-bg s-573a9645"
           >
             <SuiteFactsPanel suiteId={scope === 'project' ? null : platform} slot={activeCategory} projectId={projectCardId} />
-            <div style={{ flex: '1 0 auto', minHeight: '78vh', display: 'flex', flexDirection: 'column' }}>
+            <div className="s-ed0bf28a">
             {activeCategory === 'apis' && (
               <TabApisSection
                 platform={activeSectionPlatform}

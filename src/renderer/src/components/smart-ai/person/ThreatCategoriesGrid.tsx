@@ -26,10 +26,10 @@ export function ThreatCategoriesGrid({
     const catFindings = findings.filter((f) => f.categoryId === selected.id)
     const hasActionable = catFindings.some((f) => f.level === 'HIGH' || f.level === 'CRITICAL' || f.level === 'CHECK')
     return (
-      <section data-testid={`category-subpage-${selected.id}`} className="u-card" style={{ display: 'grid', gap: 12 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+      <section data-testid={`category-subpage-${selected.id}`} className="u-card s-ef57bf5f">
+        <div className="s-55c0ab4c">
           <button type="button" className="u-ghost" onClick={() => onSelect(null)}>← All 20 Categories</button>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="s-b9b7b537">
             <button type="button" className="u-primary" data-testid={`scan-category-${selected.id}`} onClick={() => onScanCategory(selected.id)}>
               Scan this category (L2)
             </button>
@@ -38,14 +38,14 @@ export function ThreatCategoriesGrid({
             </button>
           </div>
         </div>
-        <h2 style={{ margin: 0 }}>{selected.num}. {selected.title}</h2>
-        <div className="u-muted" style={{ fontSize: 13 }}>Level: {selected.threatLevel} · Tools: {selected.tools.map((t) => `${t.name} (${t.installed ? 'installed' : 'missing'})`).join(', ')}</div>
-        <ul style={{ margin: 0, paddingLeft: 18 }}>
+        <h2 className="s-2a0ca835">{selected.num}. {selected.title}</h2>
+        <div className="u-muted s-a5418807">Level: {selected.threatLevel} · Tools: {selected.tools.map((t) => `${t.name} (${t.installed ? 'installed' : 'missing'})`).join(', ')}</div>
+        <ul className="s-d0e39840">
           {selected.threatTypes.map((tt) => <li key={tt}>{tt}</li>)}
         </ul>
         <div data-testid="category-findings-table">
           {catFindings.length === 0 ? <p className="u-muted">No findings in this category.</p> : catFindings.map((f) => (
-            <div key={f.id} className="u-bb" style={{ padding: '6px 0' }}>
+            <div key={f.id} className="u-bb s-f47e0704">
               <strong>[{f.level}]</strong> {f.summary} {f.path ? <code className="u-muted">{f.path}</code> : null}
             </div>
           ))}
@@ -55,7 +55,7 @@ export function ThreatCategoriesGrid({
   }
 
   return (
-    <div data-testid="threat-categories-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
+    <div data-testid="threat-categories-grid" className="s-6bb76e8e">
       {categories.map((c) => {
         const installedCount = c.tools.filter((t) => t.installed).length
         const openCount = findings.filter((f) => f.categoryId === c.id).length
@@ -65,16 +65,16 @@ export function ThreatCategoriesGrid({
             type="button"
             data-testid={`category-tile-${c.id}`}
             onClick={() => onSelect(c.id)}
-            className="u-card" style={{ textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}
+            className="u-card s-cc96fdd1"
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <div className="s-d69bb3ff">
               <strong>{c.num}. {c.title}</strong>
-              <span className="u-muted" style={{ fontSize: 12 }}>{c.threatLevel}</span>
+              <span className="u-muted s-11fcdc57">{c.threatLevel}</span>
             </div>
-            <div className="u-muted" style={{ fontSize: 12 }}>
+            <div className="u-muted s-11fcdc57">
               {installedCount === 0 ? `Not covered — install ${c.tools[0]?.name ?? 'scanner'}` : `${installedCount}/${c.tools.length} tools installed`}
             </div>
-            <div className="u-muted" style={{ fontSize: 12 }}>
+            <div className="u-muted s-11fcdc57">
               Open: {openCount} · Last scan: {lastScannedAt ? new Date(lastScannedAt).toLocaleDateString() : 'Never'}
             </div>
           </button>

@@ -27,13 +27,13 @@ export function CardActivityList({ events }: { events: readonly ActivityEvent[] 
   return (
     <>
       {groupActivityByDayMinute(events).map((d) => (
-        <section key={d.day} data-testid={`activity-day-${d.day}`} style={{ display: 'grid', gap: 4 }}>
-          <div className="u-s1 u-bb u-muted" style={{ position: 'sticky', top: 0, zIndex: 1, padding: '4px 8px', fontSize: 11, fontWeight: 700, letterSpacing: '.08em' }}>
+        <section key={d.day} data-testid={`activity-day-${d.day}`} className="s-5095f43b">
+          <div className="u-s1 u-bb u-muted s-73622afb">
             {d.day} · {d.minutes.reduce((n, m) => n + m.events.length, 0)} events
           </div>
           {d.minutes.map((m) => (
-            <div key={m.minute} data-testid="activity-minute" style={{ display: 'grid', gap: 4 }}>
-              <div className="u-muted" style={{ fontSize: 10.5, fontFamily: 'ui-monospace, monospace', padding: '2px 8px' }}>{m.minute}</div>
+            <div key={m.minute} data-testid="activity-minute" className="s-5095f43b">
+              <div className="u-muted s-75f3e15b">{m.minute}</div>
               {m.events.map((e, i) => <CardActivityRow key={`${e.t}-${e.cardId}-${i}`} event={e} showPath />)}
             </div>
           ))}

@@ -7,7 +7,7 @@ import { type SplitViewMode } from '../../../hooks/useDashboard'
 export function SplitModeIcon({ mode }: { mode: 'normal' | 'split' | 'agent' }): React.JSX.Element {
   if (mode === 'split') {
     return (
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" style={{ flexShrink: 0 }}>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" className="s-b62856e7">
         <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" />
         <line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" strokeDasharray="1 1" />
         <circle cx="11" cy="8" r="1.5" fill="currentColor" stroke="none" />
@@ -16,7 +16,7 @@ export function SplitModeIcon({ mode }: { mode: 'normal' | 'split' | 'agent' }):
   }
   if (mode === 'agent') {
     return (
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" style={{ flexShrink: 0 }}>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" className="s-b62856e7">
         <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" />
         <rect x="8" y="3" width="5" height="10" rx="1" fill="currentColor" stroke="none" opacity="0.85" />
       </svg>
@@ -24,7 +24,7 @@ export function SplitModeIcon({ mode }: { mode: 'normal' | 'split' | 'agent' }):
   }
   // 'normal'
   return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" style={{ flexShrink: 0 }}>
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" className="s-b62856e7">
       <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" />
       <rect x="3" y="3" width="5" height="10" rx="1" fill="currentColor" stroke="none" opacity="0.85" />
     </svg>

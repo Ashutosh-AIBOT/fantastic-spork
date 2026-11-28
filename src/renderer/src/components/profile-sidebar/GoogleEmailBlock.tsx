@@ -6,7 +6,7 @@ export function GoogleEmailBlock({ c }: { c: SidebarCtx }): React.JSX.Element | 
   return (
     <>
     {showGoogleEmailInputInSidebar ? (
-        <div style={{ padding: '6px 10px 4px' }}>
+        <div className="s-b11f9c00">
           <label className="field-label" htmlFor="google-email">
             Google email
           </label>

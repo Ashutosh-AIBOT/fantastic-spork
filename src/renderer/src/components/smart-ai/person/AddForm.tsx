@@ -13,15 +13,15 @@ export function AddForm({ fields, button, onAdd, testId }: { fields: FormField[]
     onAdd(data); setV({})
   }
   return (
-    <form onSubmit={submit} data-testid={testId} style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', alignItems: 'end' }}>
+    <form onSubmit={submit} data-testid={testId} className="s-a213b602">
       {fields.map((f) => (
         <label key={f.key} style={{ display: 'grid', gap: 5, gridColumn: f.wide || f.kind === 'long' ? '1 / -1' : undefined }}><span className="u-label">{f.label}</span>
-          {f.kind === 'long' ? <textarea aria-label={f.label} rows={3} value={v[f.key] ?? ''} onChange={(e) => setV({ ...v, [f.key]: e.target.value })} className="u-input" style={{ resize: 'vertical' }} />
+          {f.kind === 'long' ? <textarea aria-label={f.label} rows={3} value={v[f.key] ?? ''} onChange={(e) => setV({ ...v, [f.key]: e.target.value })} className="u-input s-a35b8b9c" />
             : f.kind === 'select' ? <select aria-label={f.label} value={v[f.key] ?? ''} onChange={(e) => setV({ ...v, [f.key]: e.target.value })} className="u-input"><option value="">Choose</option>{f.options?.map((o) => <option key={o}>{o}</option>)}</select>
             : <input aria-label={f.label} type={f.kind === 'date' ? 'date' : 'text'} inputMode={f.kind === 'number' ? 'decimal' : undefined} value={v[f.key] ?? ''} onChange={(e) => setV({ ...v, [f.key]: e.target.value })} className="u-input" />}
         </label>
       ))}
-      <div style={{ gridColumn: '1 / -1' }}><button type="submit" className="u-primary">{button}</button></div>
+      <div className="s-a66f410a"><button type="submit" className="u-primary">{button}</button></div>
     </form>
   )
 }

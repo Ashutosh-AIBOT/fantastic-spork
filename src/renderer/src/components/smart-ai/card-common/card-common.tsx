@@ -106,7 +106,7 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.schedules) return <CardSchedulesPage ctx={ctx} />
   if (tab === COMMON_TABS.permissions) {
     return (
-      <div style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%' }} data-testid="card-permissions-page">
+      <div className="s-c192bdd1" data-testid="card-permissions-page">
         <AgentApprovalsPage
           belongs={(a) => approvalBelongsTo(ctx, a)}
           title={`🛂 Permissions · ${ctx.label}`}

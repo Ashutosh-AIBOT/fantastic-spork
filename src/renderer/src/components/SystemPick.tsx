@@ -8,10 +8,10 @@ import { useDashboardStore } from '../hooks/useDashboard'
 export function SystemPick(): React.JSX.Element {
   const cards = useDashboardStore((s) => s.snapshot?.projects.length ?? 0)
   return (
-    <div data-testid="system-pick" role="status" className="u-muted" style={{ flex: 1, display: 'grid', placeItems: 'center', padding: 32, textAlign: 'center' }}>
-      <div style={{ display: 'grid', gap: 8, maxWidth: 460 }}>
-        <h2 className="u-text" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 20 }}>Choose a card</h2>
-        <p style={{ margin: 0 }}>{cards.toLocaleString('en-US')} {cards === 1 ? 'card is' : 'cards are'} in this view. Open one from the sidebar to see its dashboard, or choose the Observer in the profile menu for an overview of the workspace.</p>
+    <div data-testid="system-pick" role="status" className="u-muted s-46accf8c">
+      <div className="s-a5e6d9e3">
+        <h2 className="u-text s-e5106ab0">Choose a card</h2>
+        <p className="s-2a0ca835">{cards.toLocaleString('en-US')} {cards === 1 ? 'card is' : 'cards are'} in this view. Open one from the sidebar to see its dashboard, or choose the Observer in the profile menu for an overview of the workspace.</p>
       </div>
     </div>
   )

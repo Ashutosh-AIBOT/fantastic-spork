@@ -11,14 +11,14 @@ const GETS: ReadonlyArray<{ icon: string; name: string; text: string }> = [
 export function WorkspaceInfo(): React.JSX.Element {
   return (
     <div data-testid="workspace-info">
-      <h4 style={{ margin: '0 0 6px', fontSize: 15 }}>What is a working space?</h4>
-      <p style={{ margin: '0 0 14px', fontSize: 13, lineHeight: 1.5, opacity: 0.8 }}>The home of one company, client group or project area. It keeps your profiles and cards together, and apart from everything else.</p>
-      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', opacity: 0.6, marginBottom: 8 }}>WHAT YOU GET INSIDE</div>
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
+      <h4 className="s-e646fe45">What is a working space?</h4>
+      <p className="s-cac8c974">The home of one company, client group or project area. It keeps your profiles and cards together, and apart from everything else.</p>
+      <div className="s-ce41c582">WHAT YOU GET INSIDE</div>
+      <ul className="s-2c996600">
         {GETS.map((g) => (
-          <li key={g.name} className="u-bg-border" style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '9px 11px', borderRadius: 10 }}>
-            <span style={{ fontSize: 20 }} aria-hidden="true">{g.icon}</span>
-            <span><b style={{ fontSize: 13 }}>{g.name}</b><small style={{ display: 'block', fontSize: 11.5, opacity: 0.75, marginTop: 2 }}>{g.text}</small></span>
+          <li key={g.name} className="u-bg-border s-d2da2fed">
+            <span className="s-b39dc149" aria-hidden="true">{g.icon}</span>
+            <span><b className="s-a5418807">{g.name}</b><small className="s-1af18264">{g.text}</small></span>
           </li>
         ))}
       </ul>

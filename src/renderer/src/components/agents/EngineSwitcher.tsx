@@ -10,8 +10,8 @@ export function EngineSwitcher({
   onSelectEngine: (engine: EngineType) => void
 }): React.JSX.Element {
   return (
-    <div style={{ display: 'flex', gap: 6, margin: '4px 0 8px', fontSize: 11, alignItems: 'center', flexWrap: 'wrap' }}>
-      <span className="u-muted" style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>
+    <div className="s-052739d6">
+      <span className="u-muted s-ca099d97">
         Engine:
       </span>
       {(['xomni', 'hermes', 'openclaw', 'claude', 'agy'] as const).map((eng) => {
@@ -29,7 +29,7 @@ export function EngineSwitcher({
             disabled={Boolean(why)}
             title={why ?? `Ask ${itemTheme.name} about this card`}
             onClick={() => onSelectEngine(eng)}
-            className="u-dyn-bd u-dyn-bg u-dyn-fg" style={{ '--dyn-bd': bd, borderRadius: 99, padding: '3px 10px', fontSize: 11, fontWeight: 700, cursor: why ? 'not-allowed' : 'pointer', opacity: why ? 0.5 : 1, '--dyn-bg': bg, '--dyn-fg': fg, transition: 'all var(--dur-fast) var(--ease)' }}
+            className="u-dyn-bd u-dyn-bg u-dyn-fg" style={{ '--dyn-bd': bd, borderRadius: 99, padding: '3px 10px', fontSize: 11, fontWeight: 700, cursor: why ? 'not-allowed' : 'pointer', opacity: why ? 0.5 : 1, '--dyn-bg': bg, '--dyn-fg': fg, transition: 'background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease)' }}
           >
             {itemTheme.emblem} {itemTheme.name}
           </button>

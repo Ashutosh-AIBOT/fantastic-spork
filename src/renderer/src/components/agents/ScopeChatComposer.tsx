@@ -31,7 +31,7 @@ export function ScopeChatComposer({
   onCloseSlash: () => void
 }): React.JSX.Element {
   return (
-    <div style={{ position: 'relative', width: '100%' }}>
+    <div className="s-9864299d">
       {matchingCommands.length > 0 && (
         <SlashCommandPopup
           commands={matchingCommands}

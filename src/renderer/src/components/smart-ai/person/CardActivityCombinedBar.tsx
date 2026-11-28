@@ -25,21 +25,21 @@ export const ALL_ACTIVITY_KINDS: ReadonlyArray<[ActivityKind, string]> = [
 
 export function CardActivityCombinedBar({ cards, selectedCards, levels, from, to, onToggleCard, onToggleLevel, onFrom, onTo, onExport }: Props): React.JSX.Element {
   return (
-    <div data-testid="activity-combined-controls" style={{ display: 'grid', gap: 8 }}>
-      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
+    <div data-testid="activity-combined-controls" className="s-d7263132">
+      <div className="s-2ecae081">
         {LEVELS.map((lv) => (
           <button key={lv} type="button" data-testid={`level-${lv}`} onClick={() => onToggleLevel(lv)} className={['u-ghost', (levels.includes(lv) ? 'u-bdc-info' : '')].filter(Boolean).join(' ')} style={{ padding: '2px 7px', fontSize: 11 }}>{lv}</button>
         ))}
       </div>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <label style={{ fontSize: 11.5 }}>From <input aria-label="From date" type="date" value={from} onChange={(e) => onFrom(e.target.value)} className="u-input" style={{ width: 'auto', padding: '3px 6px', fontSize: 11.5 }} /></label>
-        <label style={{ fontSize: 11.5 }}>To <input aria-label="To date" type="date" value={to} onChange={(e) => onTo(e.target.value)} className="u-input" style={{ width: 'auto', padding: '3px 6px', fontSize: 11.5 }} /></label>
-        <button type="button" data-testid="export-jsonl-btn" onClick={() => onExport('jsonl')} className="u-ghost" style={{ padding: '3px 9px', fontSize: 11.5 }}>Export JSONL</button>
-        <button type="button" data-testid="export-csv-btn" onClick={() => onExport('csv')} className="u-ghost" style={{ padding: '3px 9px', fontSize: 11.5 }}>Export CSV</button>
+      <div className="s-5f35d868">
+        <label className="s-957b2af2">From <input aria-label="From date" type="date" value={from} onChange={(e) => onFrom(e.target.value)} className="u-input s-a529c48b" /></label>
+        <label className="s-957b2af2">To <input aria-label="To date" type="date" value={to} onChange={(e) => onTo(e.target.value)} className="u-input s-a529c48b" /></label>
+        <button type="button" data-testid="export-jsonl-btn" onClick={() => onExport('jsonl')} className="u-ghost s-0c035041">Export JSONL</button>
+        <button type="button" data-testid="export-csv-btn" onClick={() => onExport('csv')} className="u-ghost s-0c035041">Export CSV</button>
       </div>
-      <div data-testid="combined-card-picks" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      <div data-testid="combined-card-picks" className="s-454c221e">
         {cards.map((c) => (
-          <label key={c.cardId} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5, cursor: 'pointer' }}>
+          <label key={c.cardId} className="s-e2e6e6dc">
             <input type="checkbox" checked={selectedCards.includes(c.cardId)} onChange={() => onToggleCard(c.cardId)} />
             <span>{c.cardId}</span>
           </label>

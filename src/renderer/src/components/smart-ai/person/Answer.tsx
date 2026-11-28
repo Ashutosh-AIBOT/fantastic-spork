@@ -12,10 +12,10 @@ export function Answer({ personId, def, k, value }: { personId: string; def: Fie
     <div style={{ minWidth: 0, gridColumn: wide ? '1 / -1' : undefined }} data-testid={`answer-${k}`}>
       <div className="u-label">{def.label}</div>
       {def.kind === 'select' ? (
-        <select aria-label={def.label} value={value} onChange={(e) => save(e.target.value)} className="u-input" style={{ marginTop: 4, maxWidth: 260 }}><option value="">Not provided yet</option>{def.options?.map((o) => <option key={o}>{o}</option>)}</select>
+        <select aria-label={def.label} value={value} onChange={(e) => save(e.target.value)} className="u-input s-b3f9247a"><option value="">Not provided yet</option>{def.options?.map((o) => <option key={o}>{o}</option>)}</select>
       ) : edit ? (
-        wide ? <textarea autoFocus aria-label={def.label} value={draft} rows={4} onChange={(e) => setDraft(e.target.value)} onBlur={() => save(draft)} onKeyDown={(e) => { if (e.key === 'Escape') setEdit(false) }} className="u-input" style={{ marginTop: 4, resize: 'vertical' }} />
-          : <input autoFocus aria-label={def.label} value={draft} inputMode={def.kind === 'number' ? 'decimal' : undefined} onChange={(e) => setDraft(e.target.value)} onBlur={() => save(draft)} onKeyDown={(e) => { if (e.key === 'Enter') save(draft); if (e.key === 'Escape') setEdit(false) }} className="u-input" style={{ marginTop: 4 }} />
+        wide ? <textarea autoFocus aria-label={def.label} value={draft} rows={4} onChange={(e) => setDraft(e.target.value)} onBlur={() => save(draft)} onKeyDown={(e) => { if (e.key === 'Escape') setEdit(false) }} className="u-input s-49c0d820" />
+          : <input autoFocus aria-label={def.label} value={draft} inputMode={def.kind === 'number' ? 'decimal' : undefined} onChange={(e) => setDraft(e.target.value)} onBlur={() => save(draft)} onKeyDown={(e) => { if (e.key === 'Enter') save(draft); if (e.key === 'Escape') setEdit(false) }} className="u-input s-6b1f0d97" />
       ) : (
         <button type="button" onClick={() => { setDraft(value); setEdit(true) }} title="Click to write" className={['u-ghost u-bd-0', (value ? 'u-text' : 'u-muted')].filter(Boolean).join(' ')} style={{ padding: '4px 0', textAlign: 'left', fontSize: 15, fontStyle: value ? 'normal' : 'italic', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', width: '100%' }}>{value || 'Not provided yet'}</button>
       )}

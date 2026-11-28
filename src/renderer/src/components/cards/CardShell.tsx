@@ -80,7 +80,7 @@ export function CardXomniView({
       <aside
         aria-label="This card's chats"
         data-testid="card-xomni-left"
-        className="u-br" style={{ padding: 8, overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}
+        className="u-br s-2be3c7fa"
       >
         <button type="button" className="btn-ghost" style={toggleBtn} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>
           {panels.l ? '‹' : '›'}
@@ -89,20 +89,19 @@ export function CardXomniView({
           <>
             <button
               type="button"
-              className="cosmic-btn-secondary"
+              className="cosmic-btn-secondary s-027d4b21"
               data-testid="new-chat"
-              style={{ margin: '6px 0 10px' }}
               onClick={() => { setSession((n) => n + 1); setSeed(null); setActive(null) }}
             >
               + New chat
             </button>
-            <div className="cx-sec u-muted" style={{ fontSize: 12, margin: '4px 4px' }}>This card's chats</div>
+            <div className="cx-sec u-muted s-80bd27e1">This card's chats</div>
             <RecentChats scope={resolvedScope} id={id} version={version} onOpen={openPast} />
           </>
         ) : null}
       </aside>
 
-      <div style={{ minWidth: 0, minHeight: 0, height: '100%' }}>
+      <div className="s-973eded3">
         <ScopeAgentChat
           key={`${resolvedScope}|${id}|${session}`}
           session={String(session)}
@@ -130,7 +129,7 @@ export function CardXomniView({
             type="button"
             onClick={() => set({ r: true })}
             title="Open A2A Bridge & Sources"
-            className="u-bd-0 u-wash-info u-info" style={{ fontSize: 10, fontWeight: 600, borderRadius: 6, padding: '6px 3px', cursor: 'pointer', writingMode: 'vertical-rl', textOrientation: 'mixed', marginTop: 10, letterSpacing: '0.05em' }}
+            className="u-bd-0 u-wash-info u-info s-aa3b342f"
           >
             ‹ BRIDGE
           </button>

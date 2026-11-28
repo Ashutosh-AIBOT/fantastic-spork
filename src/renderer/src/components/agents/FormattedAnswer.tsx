@@ -20,7 +20,7 @@ export function FormattedAnswer({ text }: { text: string }): React.JSX.Element {
   return (
     <div className="pa-ans" data-testid="formatted-answer">
       {rows.map((line, i) => {
-        const t = line.trim(); if (!t) return <div key={i} style={{ height: 6 }} />
+        const t = line.trim(); if (!t) return <div key={i} className="s-2f623bbd" />
         const group = /^▸\s*(.+)$/.exec(t); if (group) return <div key={i} className="pa-grp">{group[1]}</div>
         const bullet = /^(?:[-•*]|\d+[.)])\s+(.*)$/.exec(t)
         if (bullet) {

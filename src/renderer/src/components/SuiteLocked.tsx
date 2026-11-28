@@ -15,14 +15,13 @@ export interface SuiteLockedProps {
 export function SuiteLocked({ suiteName, message, onAddPower }: SuiteLockedProps): React.JSX.Element {
   return (
     <div
-      className="suite-locked state-card state-card-align-start"
+      className="suite-locked state-card state-card-align-start s-f6b4d20c"
       data-state="approval"
       role="note"
       data-testid="suite-locked"
-      style={{ padding: 14, gap: 10 }}
     >
-      <div className="u-warn" style={{ fontSize: 13, fontWeight: 650 }}>🔒 {suiteName} power is not added</div>
-      <div className="u-sec" style={{ fontSize: 12, lineHeight: 1.45 }}>
+      <div className="u-warn s-fc34ba0b">🔒 {suiteName} power is not added</div>
+      <div className="u-sec s-3e1cc34d">
         {message ?? `Add the ${suiteName} suite power (full control) to use its control page, APIs and storage, observability, logs and agent for this card.`}
       </div>
       {onAddPower ? (

@@ -77,7 +77,7 @@ export function SettingsPanel({
             onChange={(e) => onChange({ notificationsEnabled: e.target.checked })}
           />
         </label>
-        <p className="settings-hint" style={{ marginTop: 0 }}>
+        <p className="settings-hint s-ec0f7ffa">
           Unread alerts show a Slack-style banner with the {APP_DISPLAY_NAME} logo (top-right).
           Unmute profiles in the sidebar if a profile is silent. Use Send test notification to
           preview.
@@ -92,7 +92,7 @@ export function SettingsPanel({
           />
         </label>
 
-        <div className="settings-actions" style={{ marginTop: 0, marginBottom: 8 }}>
+        <div className="settings-actions s-96cfbad6">
           <button
             type="button"
             className="btn secondary"
