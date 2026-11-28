@@ -11,8 +11,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: var(--menu-row-h);
   padding: 6px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   border: none;
   background: transparent;
   color: var(--text-secondary);

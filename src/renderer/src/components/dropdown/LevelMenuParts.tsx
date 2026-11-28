@@ -5,14 +5,14 @@ import React, { useMemo, useState } from 'react'
  * type, "Open card ›"), a section heading with the count, rows with an icon tile and a one-line subtitle, a search box
  * once there are more than 8 children, and a quiet create button at the bottom.
  */
-export function DropdownCardHeader({ level, icon, name, type, accent = '139, 92, 246', testId, selected = false, onOpen }: {
+export function DropdownCardHeader({ level, icon, name, type, accent: _accent, testId, selected = false, onOpen }: {
   level: string; icon: React.ReactNode; name: string; type: string; accent?: string; testId?: string
   /** This card is the one open now (a tick, like a chosen row). */
   selected?: boolean
   onOpen: () => void
 }): React.JSX.Element {
   return (
-    <button type="button" role="menuitem" aria-current={selected || undefined} data-testid={testId} className={`cosmic-dd-card${selected ? ' is-selected' : ''}`} style={{ ['--dd-accent' as string]: accent }} onClick={onOpen} title={`Open the ${name} card`}>
+    <button type="button" role="menuitem" aria-current={selected || undefined} data-testid={testId} className={`cosmic-dd-card${selected ? ' is-selected' : ''}`} onClick={onOpen} title={`Open the ${name} card`}>
       <span className="cosmic-dd-chip">{level}</span>
       <span className="cosmic-dd-tile" aria-hidden>{icon}</span>
       <span className="cosmic-dd-card-text">

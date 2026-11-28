@@ -2,7 +2,7 @@ import React from 'react'
 import { CARD_TYPES } from '../../../../shared/card-types'
 import type { ProjectCardType } from '../../../../shared/dashboard-contract'
 
-const field: React.CSSProperties = { width: '100%', padding: '11px 14px', borderRadius: 10, background: '#1e293b', border: '1px solid rgba(255,255,255,0.14)', color: '#f8fafc', fontSize: 14, boxSizing: 'border-box' }
+const field: React.CSSProperties = { width: '100%', padding: '8px 12px', height: 36, borderRadius: 8, background: 'var(--field)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: 13, boxSizing: 'border-box' }
 
 /** The card type dropdown: every card type is listed, one is always chosen. Types that are not built yet are shown as Coming soon and can not be picked. */
 export function CardTypeSelect({ value, onChange }: { value: ProjectCardType; onChange: (type: ProjectCardType) => void }): React.JSX.Element {
@@ -20,7 +20,7 @@ export function CardTypeSelect({ value, onChange }: { value: ProjectCardType; on
           {later.map((t) => <option key={t.id} value={t.id} disabled>{t.label} · Coming soon</option>)}
         </optgroup>
       </select>
-      {current ? <p data-testid="card-type-description" style={{ margin: 0, fontSize: 12, color: '#94a3b8' }}>{current.description}</p> : null}
+      {current ? <p data-testid="card-type-description" style={{ margin: 0, fontSize: 12, color: 'var(--text-muted)' }}>{current.description}</p> : null}
     </div>
   )
 }

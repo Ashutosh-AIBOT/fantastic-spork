@@ -1,21 +1,21 @@
 /* Avatar menu: compact sections so the whole menu fits on screen. */
-.cosmic-profile-popover { max-height: calc(100vh - 72px); overflow-y: auto; }
+.cosmic-profile-popover { max-height: calc(100vh - 72px); overflow-y: auto; z-index: var(--z-dropdown); }
 .cosmic-profile-popover .cosmic-popover-header { padding: 10px 12px 8px; gap: 4px; }
 .cosmic-profile-popover .cosmic-popover-avatar-big { width: 42px; height: 42px; font-size: 19px; }
-.cosmic-profile-popover .cosmic-popover-section { padding: 4px 6px; }
-.cosmic-profile-popover .cosmic-popover-section-title { padding: 4px 8px 2px; font-size: 10px; letter-spacing: 0.06em; }
-.cosmic-profile-popover .cosmic-popover-item { padding: 5px 8px; font-size: 12.5px; min-height: 0; }
+.cosmic-profile-popover .cosmic-popover-section { padding: 6px; }
+.cosmic-profile-popover .cosmic-popover-section-title { padding: 4px 8px 2px; font-size: 10px; letter-spacing: 0.06em; color: var(--text-muted); }
+.cosmic-profile-popover .cosmic-popover-item { padding: 6px 10px; font-size: 12.5px; min-height: var(--menu-row-h); }
 .avatar-segmented { display: flex; gap: 4px; padding: 2px 4px 4px; }
-.avatar-seg { flex: 1; padding: 5px 6px; border: 1px solid var(--border, #2b3040); border-radius: 7px; background: transparent; color: #cbd5e1; font-size: 12px; cursor: pointer; white-space: nowrap; }
-.avatar-seg:hover { background: var(--hover, #1c2030); }
-.avatar-seg.is-active { border-color: #6366f1; background: rgba(99, 102, 241, 0.16); color: #fff; font-weight: 600; }
+.avatar-seg { flex: 1; padding: 5px 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font-size: 12px; cursor: pointer; white-space: nowrap; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.avatar-seg:hover { background: var(--menu-row-hover); color: var(--text); }
+.avatar-seg.is-active { border-color: var(--menu-selected-marker); background: var(--menu-row-selected); color: var(--text); font-weight: 600; }
 .avatar-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 4px 4px; }
-.avatar-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--border, #2b3040); border-radius: 999px; background: transparent; color: #cbd5e1; font-size: 11.5px; cursor: pointer; }
-.avatar-chip:hover { background: var(--hover, #1c2030); color: #fff; }
-.avatar-chip.is-active { border-color: #6366f1; color: #fff; }
+.avatar-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: transparent; color: var(--text-secondary); font-size: 11.5px; cursor: pointer; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.avatar-chip:hover { background: var(--menu-row-hover); color: var(--text); }
+.avatar-chip.is-active { border-color: var(--menu-selected-marker); background: var(--menu-row-selected); color: var(--menu-selected-marker); font-weight: 600; }
 .avatar-card-list { max-height: 112px; overflow-y: auto; }
 .avatar-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 2px 4px 4px; }
-.avatar-type-grid .avatar-chip { border-radius: 7px; justify-content: flex-start; }
-.avatar-current { display: flex; align-items: center; gap: 8px; margin: 2px 4px 4px; padding: 6px 10px; border-radius: 8px; background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.45); color: #fff; font-size: 12.5px; font-weight: 600; }
-.avatar-empty { margin: 2px 8px 6px; font-size: 11.5px; color: #64748b; font-style: italic; }
-.avatar-sub { margin: 4px 8px 0; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }
+.avatar-type-grid .avatar-chip { border-radius: var(--radius-sm); justify-content: flex-start; }
+.avatar-current { display: flex; align-items: center; gap: 8px; margin: 2px 4px 4px; padding: 6px 10px; min-height: var(--menu-row-h); border-radius: var(--radius-md); background: var(--menu-row-selected); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border)); color: var(--text); font-size: 12.5px; font-weight: 600; }
+.avatar-empty { margin: 2px 8px 6px; font-size: 11.5px; color: var(--text-muted); font-style: italic; }
+.avatar-sub { margin: 4px 8px 0; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }

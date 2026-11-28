@@ -8,8 +8,8 @@ export function MenuItem({ icon, label, hint, active, onClick, testId }: MenuIte
     <button type="button" className={`cosmic-popover-item${active ? ' is-active' : ''}`} onClick={onClick} data-testid={testId}>
       <span className="cosmic-icon-sm" style={{ display: 'inline-flex' }}>{icon}</span>
       <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: active ? 600 : 400 }}>{label}</span>
-      {hint ? <span style={{ fontSize: '11px', color: '#64748b' }}>{hint}</span> : null}
-      {active ? <span style={{ fontSize: '11px', color: '#818cf8', fontWeight: 700 }}>✓</span> : null}
+      {hint ? <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{hint}</span> : null}
+      {active ? <span style={{ fontSize: '11px', color: 'var(--menu-selected-marker)', fontWeight: 700 }}>✓</span> : null}
     </button>
   )
 }

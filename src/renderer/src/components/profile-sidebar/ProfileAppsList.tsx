@@ -201,7 +201,7 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                           background: 'none',
                           border: 'none',
                           cursor: 'pointer',
-                          color: '#94a3b8',
+                          color: 'var(--text-muted)',
                           fontSize: '11px',
                           padding: '2px 4px',
                           borderRadius: '3px'
@@ -228,7 +228,7 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                           background: 'none',
                           border: 'none',
                           cursor: 'pointer',
-                          color: '#94a3b8',
+                          color: 'var(--text-muted)',
                           fontSize: '13px',
                           lineHeight: 1,
                           padding: '2px 4px',
