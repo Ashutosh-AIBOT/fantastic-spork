@@ -75,7 +75,10 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     service = createScraperService({
       http: lazyHttp, store: withRunCopy(createLatestStore(io), knowledge), sink: traceHub.sink, suiteId: 'job-scrapers', sites, pool, idle, scopeOn: (id) => scope?.on(id) ?? false, inDomain: (id, d) => scopeIndex().domainsOfSite?.get(id)?.includes(d) ?? false, followed: opts.followed, scheduleOf: (id) => ruleFor(id).rule, state: states, stats, history, latestOf: (id) => hintOf(id)?.latestN, adaptive: (id) => ruleFor(id).from === 'default' && !hintOf(id)?.schedule,
       load: async (id) => { const loader = loaderOf(id); if (!loader) return createGenericScraper(registry.sites.find((s) => s.id === id)!, siteLinks(id, (r) => scope?.rowOn(r) ?? false), states.memory(id), hintOf(id)); const mod = await loader(); return adaptSite(id, mod, (mod as { RUNG?: Rung }).RUNG ?? RUNG(id)) },
-      settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) }
+      settings: { read: () => io.read('settings.json'), write: (t) => io.write('settings.json', t) },
+      perMinute: 30,
+      hostCap: {},
+      hostOf: (id) => { const u = registry.sites.find((s) => s.id === id)?.url; try { return u ? new URL(u).hostname : id } catch { return id } }
     })
     // Once a day (and at start): delete the stored items of websites that are off for everyone and followed by nobody.
     const prune = async (): Promise<void> => { if (!scope) return; void history.prune(Date.now(), pool.map((p) => p.id)).catch(() => undefined); const mine = (await opts.followed?.()) ?? new Set<string>(); const n = await service?.prune(new Set(pool.filter((p) => !scope?.chosen(p.id) && !mine.has(p.id)).map((p) => p.id))); if (n) log.info('removed stored items of websites that are off', { sites: n }) }

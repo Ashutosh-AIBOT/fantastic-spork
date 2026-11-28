@@ -44,9 +44,9 @@ describe('scraper service with a pool of websites', () => {
     return { svc, store, ran, t }
   }
   it('runs nothing when nothing is on', async () => { const { svc } = setup(new Set()); expect(await svc.tick()).toBe(0) })
-  it('a site that is on runs soon, but only 25 never-run sites start per step', async () => {
+  it('a site that is on runs soon, capped at 30 starts per step', async () => {
     const { svc } = setup(new Set(pool.map((s) => s.id)))
-    expect(await svc.tick()).toBe(25)
+    expect(await svc.tick()).toBe(30)
   })
   it('only sites that are on run; the domain list shows each with its state', async () => {
     const { svc, ran } = setup(new Set(['s1', 's2']))
