@@ -36,8 +36,8 @@
 .onboarding-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
-  background: rgba(0, 0, 0, 0.45);
+  z-index: var(--z-modal);
+  background: var(--scrim);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -53,7 +53,7 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px 18px 18px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-lg);
 }
 
 .settings-header {
@@ -121,7 +121,7 @@
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 90;
+  z-index: var(--z-toast);
   max-width: min(520px, 90vw);
   padding: 10px 16px;
   border-radius: 10px;
@@ -129,18 +129,18 @@
   border: 1px solid var(--border);
   color: var(--text);
   font-size: 0.85rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   gap: 12px;
   cursor: pointer;
   user-select: none;
-  animation: toast-slide-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+  animation: toast-slide-in var(--dur-slow) var(--ease) forwards;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), background var(--dur-fast) var(--ease);
 }
 
 .app-toast:hover {
-  background: var(--surface-3, rgba(255, 255, 255, 0.08));
+  background: var(--hover);
 }
 
 .app-toast-text {
@@ -160,12 +160,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 
 .app-toast-close:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hover);
 }
 
 @keyframes toast-slide-in {
@@ -193,14 +193,14 @@
   font-weight: 600;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  transition: all 0.15s ease;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
   box-sizing: border-box;
 }
 .dash-entry-row:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-strong);
+  background: var(--hover);
 }
 .dash-entry-row.is-active {
   border-color: var(--accent);
@@ -213,7 +213,7 @@
   margin-left: auto;
   font-size: 0.7rem;
   opacity: 0.6;
-  transition: transform 0.18s ease;
+  transition: transform var(--dur) var(--ease);
 }
 .dash-entry-chevron.open {
   transform: rotate(90deg);
@@ -229,12 +229,12 @@
   font-size: 0.88rem;
   padding: 6px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.02);
-  transition: all 0.15s ease;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
   box-sizing: border-box;
 }
 .dash-entry-app:hover {
-  border-color: rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-strong);
+  background: var(--hover);
 }
