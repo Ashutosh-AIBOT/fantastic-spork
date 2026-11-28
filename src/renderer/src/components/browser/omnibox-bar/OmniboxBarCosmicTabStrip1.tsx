@@ -13,6 +13,7 @@ import { BASE_CARD_LEVELS } from '../../../../../shared/card-levels'
 import { cardInCountry, useCountryPick } from '../../../lib/country-pick'
 import { useObserverUi } from '../../../lib/observer-ui'
 import { homeTabTitle, useCosmos, useHomeView, useObservatory } from '../../../lib/cosmos'
+import { GlobeIcon, MessageCircleIcon, SparkIcon } from '../../common/ShellIcons'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { useSetupNav } from '../../welcome'
 import { useInfoClass } from '../../../lib/cosmos-info'
@@ -161,8 +162,8 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                   className={`cosmic-tab ${isActive ? 'is-active' : ''}`}
                   onClick={() => onSelectTab?.(tab.id)}
                 >
-                  <span className="cosmic-tab-favicon">
-                    {tab.url.includes('claude') ? '🤖' : tab.url.includes('whatsapp') ? '🟢' : '🌐'}
+                  <span className="cosmic-tab-favicon" aria-hidden="true">
+                    {tab.url.includes('claude') ? <SparkIcon size={14} /> : tab.url.includes('whatsapp') ? <MessageCircleIcon size={14} /> : <GlobeIcon size={14} />}
                   </span>
                   <span className="cosmic-tab-title">{home && tab.id === 'tab_start' && !tab.url ? homeTabTitle() : tab.title || 'New Tab'}</span>
                   {tabs.length > 1 && (

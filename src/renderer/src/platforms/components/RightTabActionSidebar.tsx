@@ -34,36 +34,13 @@ export const RightTabActionSidebar: React.FC<RightTabActionSidebarProps> = (prop
   return (
     <aside
       className="right-tab-action-sidebar is-expanded"
-      style={{
-        width,
-        minWidth: 260,
-        maxWidth: 600,
-        height: '100%',
-        background: '#16171d',
-        borderLeft: '1px solid rgba(255, 255, 255, 0.08)',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'relative',
-        zIndex: 20,
-        userSelect: 'none',
-        overflowX: 'hidden',
-        flexShrink: 0
-      }}
+      style={{ width }}
       aria-label="Tab Actions and Tools Sidebar"
     >
       {/* Drag resize handle on left border */}
       <div
         className="sidebar-resizer-handle-left"
         onPointerDown={handlePointerDown}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: -4,
-          width: 8,
-          height: '100%',
-          cursor: 'col-resize',
-          zIndex: 30
-        }}
         title="Drag to resize sidebar"
       />
 

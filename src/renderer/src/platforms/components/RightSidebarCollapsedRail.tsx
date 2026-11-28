@@ -1,4 +1,5 @@
 import { XomniLogo } from '../../components/XomniLogo'
+import { BoltIcon, GearIcon, LogsIcon, ShieldIcon, SlidersIcon } from '../../components/common/ShellIcons'
 import React from 'react'
 
 export interface RightSidebarCollapsedRailProps {
@@ -42,23 +43,6 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
   return (
     <aside
       className="right-tab-action-sidebar is-collapsed"
-      style={{
-        width: 44,
-        minWidth: 44,
-        maxWidth: 44,
-        height: '100%',
-        background: '#16171d',
-        borderLeft: '1px solid rgba(255, 255, 255, 0.08)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        padding: '10px 0',
-        gap: 8,
-        position: 'relative',
-        zIndex: 20,
-        userSelect: 'none',
-        flexShrink: 0
-      }}
       aria-label="Tab Actions and Agent Sidebar (Collapsed)"
     >
       {/* Button 1: Current Tab */}
@@ -104,22 +88,12 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
           aria-label="Open Dashboard Edit"
           style={railBtnStyle}
         >
-          <span>🎛️</span>
+          <span><SlidersIcon size={16} /></span>
         </button>
       )}
 
       {/* Bottom Symmetrical Group: Project Card Logs, Project Observability & Project Settings (On ALL Tabs) */}
-      <div
-        style={{
-          marginTop: 'auto',
-          paddingTop: 8,
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 8
-        }}
-      >
+      <div className="right-rail-bottom">
         {onOpenProjectCardLogs && (
           <button
             type="button"
@@ -134,7 +108,7 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
             aria-label="Open Project Card Logs"
             style={railBtnStyle}
           >
-            <span>📜</span>
+            <span><LogsIcon size={16} /></span>
           </button>
         )}
 
@@ -158,7 +132,7 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
             aria-label="Open Project Observability & Security"
             style={railBtnStyle}
           >
-            <span>🛡️</span>
+            <span><ShieldIcon size={16} /></span>
           </button>
         )}
 
@@ -172,7 +146,7 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
             aria-label="Add Power"
             style={railBtnStyle}
           >
-            <span>⚡</span>
+            <span><BoltIcon size={16} /></span>
           </button>
         )}
 
@@ -190,7 +164,7 @@ export const RightSidebarCollapsedRail: React.FC<RightSidebarCollapsedRailProps>
             aria-label="Open Project Card Settings"
             style={railBtnStyle}
           >
-            <span>⚙️</span>
+            <span><GearIcon size={16} /></span>
           </button>
         )}
       </div>

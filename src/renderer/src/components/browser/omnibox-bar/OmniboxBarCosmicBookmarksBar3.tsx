@@ -1,5 +1,6 @@
 import React from 'react'
 import { SidebarPanelIcon } from '../../SidebarPanelIcon'
+import { PinIcon } from '../../common/ShellIcons'
 import type { OmniboxBarCtx } from './useOmniboxBar'
 import { SplitModeIcon } from './parts'
 
@@ -72,25 +73,14 @@ export function OmniboxBarCosmicBookmarksBar3({ c }: { c: OmniboxBarCtx }): Reac
                     className={`cosmic-bookmark-item cosmic-bookmark-project-card ${isActive ? 'is-active' : ''}`}
                     title={`Open ${name} workspace`}
                   >
-                    <span className="cosmic-bookmark-proj-icon">📌</span>
+                    <span className="cosmic-bookmark-proj-icon" aria-hidden="true"><PinIcon size={12} /></span>
                     <span className="cosmic-bookmark-proj-name">{name}</span>
                   </button>
                 )
               })
             ) : (
-              <span
-                className="cosmic-bookmarks-empty-hint"
-                style={{
-                  fontSize: '11px',
-                  color: '#64748b',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '0 4px',
-                  userSelect: 'none'
-                }}
-              >
-                <span>📌</span>
+              <span className="cosmic-bookmarks-empty-hint">
+                <span aria-hidden="true"><PinIcon size={12} /></span>
                 <span>Pin project cards from the sidebar to bookmark them here</span>
               </span>
             )}

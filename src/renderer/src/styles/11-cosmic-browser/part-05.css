@@ -1,12 +1,11 @@
-
 .cosmic-popover-section {
   padding: 8px 12px;
-  border-bottom: 1px solid #232734;
+  border-bottom: 1px solid var(--border);
 }
 .cosmic-popover-section-title {
   font-size: 11px;
   font-weight: 600;
-  color: #8C94A6;
+  color: var(--text-muted);
   padding: 4px 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -18,59 +17,59 @@
   gap: 10px;
   width: 100%;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: none;
   background: transparent;
-  color: #ECEEF3;
+  color: var(--text);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   text-align: left;
 }
 .cosmic-popover-item:hover {
-  background: #232736;
+  background: var(--menu-row-hover);
 }
 .cosmic-popover-item.is-active {
-  background: rgba(255, 85, 0, 0.12);
-  color: #FF8800;
+  background: var(--menu-row-selected);
+  color: var(--menu-selected-marker);
   font-weight: 600;
 }
 
 .cosmic-profile-color-dot {
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 10px;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--accent-label);
   flex-shrink: 0;
 }
 
 /* --- 4. Main Body: Dual Sidebar Layout --- */
 .cosmic-body {
   display: flex;
-  flex: 1;
+  flex: 1 1 0%;
   width: 100%;
-  height: calc(100vh - 110px);
+  min-height: 0;
   overflow: hidden;
   position: relative;
 }
 
-/* Left Sidebar (Brave Style) */
+/* Left Sidebar */
 .cosmic-sidebar-left {
   display: flex;
   flex-direction: column;
   width: 240px;
-  background: #0E1017;
-  border-right: 1px solid #232734;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
   flex-shrink: 0;
-  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width var(--dur-slow) var(--ease);
   overflow: hidden;
-  z-index: 20;
+  z-index: var(--z-sticky);
 }
 .cosmic-sidebar-left.is-collapsed {
   width: 56px;
@@ -83,14 +82,14 @@
   justify-content: space-between;
   height: 44px;
   padding: 0 12px;
-  border-bottom: 1px solid #232734;
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 
 .cosmic-company-select {
   background: transparent;
   border: none;
-  color: #ECEEF3;
+  color: var(--text);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -103,8 +102,8 @@
   white-space: nowrap;
 }
 .cosmic-company-select option {
-  background: #181A24;
-  color: #FFFFFF;
+  background: var(--surface-1);
+  color: var(--text);
 }
 
 .cosmic-sidebar-nav {
@@ -112,7 +111,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border-bottom: 1px solid #232734;
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 
@@ -126,28 +125,28 @@
   padding: 7px 10px;
   font-size: 12px;
   font-weight: 600;
-  border-radius: 7px;
-  background: #151822;
-  color: #FFFFFF;
-  border: 1px solid #282D3D;
+  border-radius: var(--radius-md);
+  background: var(--field);
+  color: var(--text);
+  border: 1px solid var(--border);
   outline: none;
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease);
 }
 .cosmic-level1-select:hover {
-  border-color: #3E455B;
+  border-color: var(--border-strong);
 }
 .cosmic-level1-select:focus {
-  border-color: #FF5500;
+  border-color: var(--accent);
 }
 .cosmic-level1-select optgroup {
-  background: #151822;
-  color: #8C94A6;
+  background: var(--surface-1);
+  color: var(--text-muted);
   font-weight: 700;
 }
 .cosmic-level1-select option {
-  background: #181A24;
-  color: #FFFFFF;
+  background: var(--surface-1);
+  color: var(--text);
   padding: 4px;
 }
 
@@ -158,20 +157,20 @@
   position: relative;
   width: 100%;
   height: 30px;
-  background: #0A0B0E;
-  border: 1px solid #232734;
-  border-radius: 6px;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 0 8px;
-  transition: all 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 .cosmic-search-box:focus-within {
-  border-color: #FF5500;
-  box-shadow: 0 0 0 2px rgba(255, 85, 0, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 .cosmic-search-icon {
   font-size: 12px;
   margin-right: 6px;
-  color: #727A8C;
+  color: var(--text-muted);
   line-height: 1;
 }
 .cosmic-search-input {
@@ -179,25 +178,25 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #ECEEF3;
+  color: var(--text);
   font-size: 12px;
   font-family: inherit;
   width: 100%;
 }
 .cosmic-search-input::placeholder {
-  color: #5C6374;
+  color: var(--text-muted);
 }
 .cosmic-search-clear {
   border: none;
   background: transparent;
-  color: #727A8C;
+  color: var(--text-muted);
   cursor: pointer;
   padding: 0 2px;
   font-size: 14px;
   line-height: 1;
 }
 .cosmic-search-clear:hover {
-  color: #FFFFFF;
+  color: var(--text);
 }
 
 .cosmic-nav-pill {
@@ -206,23 +205,23 @@
   gap: 10px;
   width: 100%;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: none;
   background: transparent;
-  color: #A0A8BA;
+  color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   text-align: left;
 }
 .cosmic-nav-pill:hover {
-  background: #1C202C;
-  color: #FFFFFF;
+  background: var(--hover);
+  color: var(--text);
 }
 .cosmic-nav-pill.is-active {
-  background: #FF5500;
-  color: #FFFFFF;
+  background: var(--accent);
+  color: var(--accent-label);
   font-weight: 600;
 }
 
@@ -244,5 +243,5 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.7px;
-  color: #727A8C;
+  color: var(--text-muted);
 }

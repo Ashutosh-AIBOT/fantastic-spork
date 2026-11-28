@@ -1,5 +1,6 @@
 import React from 'react'
 import { AppIcon } from '../../components/AppIcon'
+import { GearIcon } from '../../components/common/ShellIcons'
 import type { PlatformId } from '../../../../shared/platforms/platform-contract'
 
 export interface PlatformThinBarProps {
@@ -32,95 +33,40 @@ export const PlatformThinBar: React.FC<PlatformThinBarProps> = ({
         : 'Re-open Slack login flow'
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '6px 14px',
-        background: '#0d1117',
-        borderBottom: '1px solid #21262d',
-        fontSize: '12px',
-        flexShrink: 0
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <div className="platform-thin-bar">
+      <div className="platform-thin-bar-left">
         <AppIcon appId={iconAppId} size={14} />
-        <span style={{ fontWeight: 600, color: '#e6edf3' }}>{workspaceName}</span>
+        <span className="platform-thin-bar-title">{workspaceName}</span>
         {subtitle && (
-          <span style={{ color: '#8b949e', fontSize: '11px' }}>
+          <span className="platform-thin-bar-subtitle">
             &middot; {subtitle}
           </span>
         )}
-        <span
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '4px',
-            color: isConnected ? '#3fb950' : '#8b949e',
-            fontSize: '11px',
-            marginLeft: '4px'
-          }}
-        >
-          <span
-            style={{
-              width: '6px',
-              height: '6px',
-              borderRadius: '50%',
-              background: isConnected ? '#3fb950' : '#8b949e'
-            }}
-          />
+        <span className={`platform-thin-bar-status ${isConnected ? 'is-connected' : 'is-offline'}`}>
+          <span className="platform-thin-bar-dot" />
           {isConnected ? 'Connected' : 'Offline'}
         </span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="platform-thin-bar-actions">
         <button
           type="button"
+          className="platform-thin-bar-control-btn"
           onClick={onOpenControl}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            background: '#1f6feb',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '4px',
-            fontSize: '11px',
-            fontWeight: 600,
-            padding: '3px 10px',
-            cursor: 'pointer',
-            transition: 'background 0.15s ease'
-          }}
           title={`Configure ${workspaceName} permissions and scraping`}
         >
-          <span>⚙️ Control</span>
+          <span className="platform-thin-bar-control-label">
+            <GearIcon size={12} /> Control
+          </span>
           {channelCount > 0 && (
-            <span
-              style={{
-                background: 'rgba(255,255,255,0.25)',
-                borderRadius: '8px',
-                padding: '0 5px',
-                fontSize: '10px'
-              }}
-            >
-              {channelCount}
-            </span>
+            <span className="platform-thin-bar-count">{channelCount}</span>
           )}
         </button>
 
         <button
           type="button"
+          className="platform-thin-bar-reauth-btn"
           onClick={onReauthenticate}
-          style={{
-            background: 'transparent',
-            color: '#8b949e',
-            border: '1px solid #30363d',
-            borderRadius: '4px',
-            fontSize: '11px',
-            padding: '3px 9px',
-            cursor: 'pointer'
-          }}
           title={reauthTitle || defaultReauthTitle}
         >
           Re-authenticate

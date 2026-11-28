@@ -1,6 +1,5 @@
-
 .cosmic-navbar-header-title {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -13,40 +12,40 @@
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   border: none;
   background: transparent;
-  color: #e2e8f0;
+  color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background 0.12s ease;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .cosmic-navbar-dropdown-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: var(--menu-row-hover);
+  color: var(--text);
 }
 .cosmic-navbar-dropdown-item.is-selected {
-  background: rgba(99, 102, 241, 0.2);
-  color: #818cf8;
+  background: var(--menu-row-selected);
+  color: var(--menu-selected-marker);
   font-weight: 600;
 }
 
 .cosmic-navbar-check {
   font-size: 11px;
   font-weight: 700;
-  color: #818cf8;
+  color: var(--menu-selected-marker);
   margin-left: auto;
 }
 
 .cosmic-navbar-dropdown-empty {
   padding: 10px 12px;
   font-size: 11px;
-  color: #64748b;
+  color: var(--text-muted);
   text-align: center;
 }
 
@@ -58,21 +57,21 @@
   padding: 0 9px;
   margin-right: 4px;
   margin-bottom: 3px;
-  border-radius: 6px;
-  background: #282a2e;
-  border: 1px solid #3c4043;
-  color: #E2E8F0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
   flex-shrink: 0;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   -webkit-app-region: no-drag;
 }
 .cosmic-card-badge:hover {
-  background: #32353a;
-  border-color: #5f6368;
-  color: #FFFFFF;
+  background: var(--topbar-item-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 .cosmic-card-badge-title {
   max-width: 130px;
@@ -92,32 +91,32 @@
   padding: 0 10px;
   background: transparent;
   border: none;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
-  color: #9aa0a6;
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+  color: var(--text-muted);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: flex 0.15s ease, min-width 0.15s ease, max-width 0.15s ease, background 0.15s ease, color 0.15s ease;
+  transition: flex var(--dur-fast) var(--ease), min-width var(--dur-fast) var(--ease), max-width var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   position: relative;
   overflow: hidden;
   -webkit-app-region: no-drag;
 }
 .cosmic-tab:hover {
-  background: #2d2f31;
-  color: #e8eaed;
+  background: var(--topbar-item-hover);
+  color: var(--text);
 }
 .cosmic-tab.is-active {
-  background: #292a2d;
-  color: #FFFFFF;
-  font-weight: 500;
+  background: var(--topbar-item-active);
+  color: var(--text);
+  font-weight: 600;
 }
 .cosmic-tab.is-card-tab {
   border-top: none;
 }
 .cosmic-tab.is-card-tab.is-active {
-  background: #292a2d;
-  color: #FFFFFF;
+  background: var(--topbar-item-active);
+  color: var(--text);
 }
 
 .cosmic-tab-pinned-settings {
@@ -136,13 +135,13 @@
   top: 9px;
   bottom: 9px;
   width: 1px;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--border);
 }
 
 .cosmic-tab-divider {
   width: 1px;
   height: 18px;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--border);
   margin: 0 4px 6px 4px;
   flex-shrink: 0;
 }
@@ -154,21 +153,21 @@
   height: 26px;
   padding: 0 9px;
   margin-bottom: 3px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px dashed rgba(255, 255, 255, 0.15);
-  color: #9AA2B5;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   white-space: nowrap;
   flex-shrink: 0;
 }
 .cosmic-tab-add-website:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #FFFFFF;
+  background: var(--topbar-item-hover);
+  border-color: var(--accent);
+  color: var(--text);
 }
 .cosmic-tab-favicon {
   width: 15px;
@@ -177,6 +176,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--text-muted);
+}
+.cosmic-tab.is-active .cosmic-tab-favicon {
+  color: var(--accent-text);
 }
 .cosmic-tab-title {
   flex: 1;
@@ -191,24 +194,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   border: none;
   background: transparent;
-  color: #8C94A6;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
   padding: 0;
-  opacity: 0.7;
-  transition: all 0.15s ease;
+  opacity: 0.75;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
 }
 .cosmic-tab:not(.is-active):not(:hover) .cosmic-tab-close {
   opacity: 0;
   pointer-events: none;
 }
 .cosmic-tab-close:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #FFFFFF;
+  background: var(--hover);
+  color: var(--text);
   opacity: 1;
 }
 
@@ -219,19 +222,19 @@
   width: 28px;
   height: 28px;
   margin-bottom: 3px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   border: none;
   background: transparent;
-  color: #8C94A6;
+  color: var(--text-muted);
   font-size: 16px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   flex-shrink: 0;
   -webkit-app-region: no-drag;
 }
 .cosmic-tab-new:hover {
-  background: #1B1F2C;
-  color: #FFFFFF;
+  background: var(--topbar-item-hover);
+  color: var(--text);
 }
 
 /* Row 2: Omnibox Navigation Row */
@@ -239,7 +242,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
+  height: var(--h-address);
   padding: 0 12px;
-  background: #292a2d;
+  background: var(--topbar-bg);
 }

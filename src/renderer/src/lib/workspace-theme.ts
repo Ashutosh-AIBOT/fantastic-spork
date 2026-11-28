@@ -4,7 +4,6 @@ import { applyThemeAttribute } from './theme'
 const DARK_SIDEBAR = '#121419'
 const LIGHT_SIDEBAR = '#f0f2f5'
 const DEFAULT_ACCENT = '#a99bff'
-const DEFAULT_ACCENT_DIM = '#5b3ad6'
 
 type BrandTheme = {
   accent: string
@@ -124,10 +123,7 @@ export function applyDocumentTheme(preference: 'system' | 'light' | 'dark'): voi
   applyThemeAttribute(preference)
   if (!root.dataset.themeApp || root.dataset.themeApp === 'default') {
     lastPaintKey = ''
-    root.style.setProperty(
-      '--sidebar-tint',
-      resolvedTheme() === 'light' ? LIGHT_SIDEBAR : DARK_SIDEBAR
-    )
+    root.style.removeProperty('--sidebar-tint')
   }
 }
 
@@ -227,21 +223,17 @@ export function applyWorkspaceTheme(payload: WorkspaceThemePayload): void {
 
 export function resetWorkspaceTheme(): void {
   lastPaintKey = ''
-  const dark = resolvedTheme() === 'dark'
   const root = document.documentElement
   root.style.removeProperty('--bg')
   root.style.removeProperty('--surface')
   root.style.removeProperty('--surface-2')
   root.style.removeProperty('--border')
   root.style.removeProperty('--border-soft')
-  root.style.setProperty('--accent', dark ? DEFAULT_ACCENT : DEFAULT_ACCENT_DIM)
-  root.style.setProperty('--accent-dim', DEFAULT_ACCENT_DIM)
-  root.style.setProperty(
-    '--accent-soft',
-    dark ? 'rgba(169, 155, 255, 0.18)' : 'rgba(95, 68, 216, 0.14)'
-  )
-  root.style.setProperty('--accent-on', '#ffffff')
-  root.style.setProperty('--sidebar-tint', dark ? DARK_SIDEBAR : LIGHT_SIDEBAR)
+  root.style.removeProperty('--accent')
+  root.style.removeProperty('--accent-dim')
+  root.style.removeProperty('--accent-soft')
+  root.style.removeProperty('--accent-on')
+  root.style.removeProperty('--sidebar-tint')
   root.dataset.themeApp = 'default'
   delete root.dataset.themeChrome
 }

@@ -162,35 +162,35 @@
   vertical-align: middle;
 }
 .dash-intent-badge.is-purple {
-  color: #c084fc;
-  background: rgba(168, 85, 247, 0.14);
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 .dash-intent-badge.is-emerald {
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
 }
 .dash-intent-badge.is-blue {
-  color: #60a5fa;
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: var(--info);
+  background: color-mix(in srgb, var(--info) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--info) 28%, transparent);
 }
 .dash-intent-badge.is-red {
-  color: #f87171;
-  background: rgba(239, 68, 68, 0.14);
-  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
 }
 .dash-intent-badge.is-gray {
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
   border: 1px solid var(--border-soft);
 }
 
 /* Decisions & Agreements Vault */
 .dash-decisions-vault {
-  border-left: 3px solid #10b981;
-  background: color-mix(in srgb, #10b981 3%, color-mix(in srgb, var(--text) 3.5%, transparent));
+  border-left: 3px solid var(--success);
+  background: color-mix(in srgb, var(--success) 4%, color-mix(in srgb, var(--text) 3.5%, transparent));
 }
 .dash-badge-verified {
   display: inline-flex;
@@ -200,9 +200,9 @@
   border-radius: 999px;
   font-size: 10px;
   font-weight: 600;
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
 }
 .dash-decision-list {
   list-style: none;
@@ -218,12 +218,12 @@
   gap: 10px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--text) 3%, transparent);
   border: 1px solid var(--border-soft);
-  transition: background 0.15s ease;
+  transition: background var(--dur-fast) var(--ease);
 }
 .dash-decision-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
 }
 .dash-decision-icon {
   display: inline-flex;
@@ -234,8 +234,8 @@
   border-radius: 50%;
   font-size: 11px;
   font-weight: bold;
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.18);
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 18%, transparent);
   flex-shrink: 0;
   margin-top: 1px;
 }

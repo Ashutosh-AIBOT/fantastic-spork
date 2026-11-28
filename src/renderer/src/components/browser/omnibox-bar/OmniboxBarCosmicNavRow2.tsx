@@ -116,10 +116,9 @@ export function OmniboxBarCosmicNavRow2({ c }: { c: OmniboxBarCtx }): React.JSX.
             <button
               type="button"
               onClick={onToggleRightSidebar}
-              className="cosmic-nav-btn"
+              className="cosmic-nav-btn is-accent"
               title="Toggle API & Network Drawer"
               aria-label="Network API Monitor"
-              style={{ color: '#A78BFA' }}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />

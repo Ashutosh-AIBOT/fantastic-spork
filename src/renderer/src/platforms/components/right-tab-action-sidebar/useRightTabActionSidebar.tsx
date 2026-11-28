@@ -107,8 +107,8 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
     borderRadius: 8,
     cursor: 'pointer',
     textAlign: 'left',
-    color: '#f8fafc',
-    transition: 'all 0.15s ease'
+    color: 'var(--text)',
+    transition: 'all var(--dur-fast) var(--ease)'
   })
 
   const railBtnStyle: React.CSSProperties = {
@@ -117,7 +117,7 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
     borderRadius: 8,
     background: 'transparent',
     border: '1px solid transparent',
-    color: '#94a3b8',
+    color: 'var(--text-muted)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -126,8 +126,8 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   }
 
   const infoBoxStyle: React.CSSProperties = {
-    background: 'rgba(255, 255, 255, 0.02)',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
+    background: 'var(--surface-2)',
+    border: '1px solid var(--border)',
     borderRadius: 6,
     padding: '8px 10px'
   }
@@ -135,7 +135,7 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
   const headerBtnStyle: React.CSSProperties = {
     background: 'transparent',
     border: 'none',
-    color: '#94a3b8',
+    color: 'var(--text-muted)',
     cursor: 'pointer',
     padding: '4px 6px',
     borderRadius: 4,
@@ -154,7 +154,7 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    transition: 'all 0.15s ease'
+    transition: 'all var(--dur-fast) var(--ease)'
   }
 
   const footerBtnStyle = (bg: string, border: string): React.CSSProperties => ({
@@ -168,8 +168,8 @@ export function useRightTabActionSidebar(props: RightTabActionSidebarProps) {
     borderRadius: 8,
     cursor: 'pointer',
     textAlign: 'left',
-    color: '#f8fafc',
-    transition: 'all 0.15s ease'
+    color: 'var(--text)',
+    transition: 'all var(--dur-fast) var(--ease)'
   })
 
   // Collapsed Mode: 44px Slim Vertical Rail (Symmetrical to Left Sidebar Rail)
