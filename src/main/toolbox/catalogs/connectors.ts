@@ -11,5 +11,5 @@ export function parseConnectorDefinition(definition: string, actionsSource = '')
   const service = str(definition, 'service') || /\bconst service\s*=\s*"([^"]+)"/.exec(definition)?.[1] || ''; const name = str(definition, 'displayName'); if (!service || !name) return null
   const categories = list(definition, 'categories'); const auth = list(definition, 'authTypes')
   const home = str(definition, 'homepageUrl')
-  return { id: service, name, description: `${name} (${auth.join(', ') || 'no sign-in listed'})`, category: categories[0] ?? 'Other', categories, auth, link: /^https?:\/\//.test(home) ? home : '', actions: (actionsSource.match(/action\(\{\s*name:\s*"/g) ?? []).length, reads: (actionsSource.match(/operationType:\s*"read"/g) ?? []).length }
+  return { id: service, name, description: `${name} (${auth.join(', ') || 'no sign-in listed'})`, category: categories[0] ?? 'Other', categories, auth, link: /^https?:\/\//.test(home) ? home : '', actions: (actionsSource.match(/operationType:\s*"/g) ?? []).length, reads: (actionsSource.match(/operationType:\s*"read"/g) ?? []).length }
 }
