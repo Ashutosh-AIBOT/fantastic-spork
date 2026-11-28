@@ -13,7 +13,7 @@ import type { Msg } from './loop'
 import type { PageDeps } from './read-page'
 
 /** One polite request for the page reader: no redirects followed (the reader checks each hop), a clear User-Agent, a time limit and a byte limit. */
-const pageDeps: PageDeps = {
+export const pageDeps: PageDeps = {
   resolve: async (host) => (await lookup(host, { all: true })).map((a) => a.address),
   async get(url, o) {
     const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 15_000); o.signal?.addEventListener('abort', () => ac.abort(), { once: true })

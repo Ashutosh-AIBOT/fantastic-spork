@@ -26,3 +26,15 @@ describe('Toolbox pages', () => {
     expect(screen.getByText(/needs your approval/)).toBeTruthy(); expect(screen.getByText(/read — allowed/)).toBeTruthy()
   })
 })
+
+describe('GitHub token form', () => {
+  it('saves and removes the token and never shows it back', async () => {
+    const tokenFn = vi.fn(async (r: { token?: string; clear?: boolean }) => ({ ok: true, value: { tokenSaved: !r.clear } }))
+    mockApi({ toolboxConnectors: async () => ({ ok: true, value: { installed: true, tokenSaved: false, actions: [] } }), toolboxToken: tokenFn })
+    render(<ToolboxConnectorsPage />)
+    const input = await screen.findByTestId('github-token') as HTMLInputElement; expect(input.type).toBe('password')
+    fireEvent.change(input, { target: { value: 'ghp_abcdefgh' } }); fireEvent.click(screen.getByTestId('github-token-save'))
+    await waitFor(() => expect(screen.getByTestId('github-token-msg').textContent).toContain('saved')); expect(tokenFn).toHaveBeenCalledWith({ token: 'ghp_abcdefgh' }); expect(input.value).toBe('')
+    fireEvent.click(await screen.findByTestId('github-token-clear')); await waitFor(() => expect(screen.getByTestId('github-token-msg').textContent).toContain('removed'))
+  })
+})

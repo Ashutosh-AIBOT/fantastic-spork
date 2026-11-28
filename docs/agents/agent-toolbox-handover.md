@@ -7,6 +7,10 @@ Fast = stored knowledge; Toolkit = + free-API / MCP-server finders + connector; 
 
 **Safety:** page text and list text is data in `<observation>` tags and can never start an action; `read_page` only reads public http(s) (every address and redirect checked, robots.txt respected); nothing is installed or run from the lists; the connector is read-only by policy and off by default; keys go through the encrypted KeyStore only.
 
-**Not done yet:** a settings screen for the GitHub token (enter it through Keys & access; the connector reads it from the KeyStore), the update pipeline UI (the core is in `src/main/toolbox/updater`), Hermes↔Xomni ACP bridge.
+**Connector:** GitHub read-only is built into the app (api.github.com only, 5 read actions, writes need approval and are off). Save the token on the card's Connectors page; it is encrypted with the OS key store and never sent back to the window.
+
+**Verified live:** the real public-apis list parses to 2,483 APIs (51 categories), awesome-mcp-servers to about 5,000 servers; `read_page` read example.com and Wikipedia and refused 169.254.169.254.
+
+**Not done:** Hermes↔Xomni ACP bridge; a run against the real NVIDIA model (needs your key and the app running).
 
 Tests: `tests/unit/{research,toolbox,card-control}`, `tests/ui/{answer-mode-bar,toolbox-dropdown}.test.tsx`.

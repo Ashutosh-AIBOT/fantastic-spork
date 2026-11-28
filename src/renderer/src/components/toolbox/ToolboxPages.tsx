@@ -51,7 +51,8 @@ export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' }): React.JSX.El
 
 /** The connectors page: GitHub (read-only pilot), what each action may do, and whether it can run yet. */
 export function ToolboxConnectorsPage(): React.JSX.Element {
-  const ctx = useCurrentCard((s) => s.ctx); const [v, setV] = useState<ConnectorsView | null>(null)
+  const ctx = useCurrentCard((s) => s.ctx); const [v, setV] = useState<ConnectorsView | null>(null); const [tok, setTok] = useState(''); const [msg, setMsg] = useState('')
+  const saveToken = (clear = false): void => { void window.api.collections.toolboxToken(clear ? { clear: true } : { token: tok }).then((r) => { setMsg(r.ok ? (clear ? 'Token removed.' : 'Token saved (encrypted, this computer only).') : r.error); if (r.ok) { setTok(''); setV((x) => (x ? { ...x, tokenSaved: r.value.tokenSaved } : x)) } }) }
   useEffect(() => { void window.api?.collections?.toolboxConnectors?.().then((r) => { if (r?.ok) setV(r.value) }).catch(() => undefined) }, [])
   return (
     <div data-testid="toolbox-page-connectors" style={box}>
@@ -60,10 +61,15 @@ export function ToolboxConnectorsPage(): React.JSX.Element {
       {v ? (
         <>
           <div data-testid="connector-status" style={{ fontSize: 13 }}>
-            Gateway: <b>{v.installed ? 'installed' : 'not installed yet'}</b> · GitHub token: <b>{v.tokenSaved ? 'saved (encrypted)' : 'not saved'}</b>
-            {!v.installed ? <div style={{ color: '#fbbf24', fontSize: 12 }}>Calls answer "not installed" until the connector is installed and checked. Nothing is downloaded or run automatically.</div> : null}
-            {!v.tokenSaved ? <div style={{ color: '#fbbf24', fontSize: 12 }}>Add the token in Keys &amp; access (service: github). It is stored encrypted on this computer only.</div> : null}
+            Gateway: <b>{v.installed ? 'built in' : 'not installed yet'}</b> · GitHub token: <b>{v.tokenSaved ? 'saved (encrypted)' : 'not saved'}</b>
+            <div style={{ color: '#94a3b8', fontSize: 12 }}>Built into the app: it talks only to api.github.com, reads only, and nothing is installed.</div>
           </div>
+          <form onSubmit={(e) => { e.preventDefault(); saveToken() }} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <input type="password" autoComplete="off" aria-label="GitHub token" data-testid="github-token" placeholder="GitHub token (read access)" value={tok} onChange={(e) => setTok(e.target.value)} style={{ flex: '1 1 260px', padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.04)', color: 'inherit' }} />
+            <button type="submit" className="pa-info-btn" data-testid="github-token-save" disabled={tok.trim().length < 8}>Save token</button>
+            {v.tokenSaved ? <button type="button" className="pa-info-btn" data-testid="github-token-clear" onClick={() => saveToken(true)}>Remove token</button> : null}
+            <span data-testid="github-token-msg" style={{ fontSize: 11, color: '#94a3b8' }}>{msg}</span>
+          </form>
           <div style={{ display: 'grid', gap: 4 }}>
             {v.actions.map((a) => (
               <div key={`${a.provider}.${a.operation}`} style={{ display: 'flex', gap: 8, fontSize: 12, padding: '4px 8px', borderRadius: 6, background: 'rgba(255,255,255,0.03)' }}>

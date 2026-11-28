@@ -23,6 +23,7 @@ export const collectionsApi: CollectionsApi = {
   toolboxRefresh: () => ipcRenderer.invoke(IpcChannels.CollectionsToolboxRefresh),
   toolboxSearch: (req) => ipcRenderer.invoke(IpcChannels.CollectionsToolboxSearch, req),
   toolboxConnectors: () => ipcRenderer.invoke(IpcChannels.CollectionsToolboxConnectors),
+  toolboxToken: (req) => ipcRenderer.invoke(IpcChannels.CollectionsToolboxToken, req),
   researchCancel: (jobId) => ipcRenderer.invoke(IpcChannels.CollectionsResearchCancel, jobId),
   onResearchProgress: (callback) => { const l = (_e: Electron.IpcRendererEvent, e: Parameters<typeof callback>[0]): void => callback(e); ipcRenderer.on(IpcChannels.CollectionsResearchProgress, l); return () => ipcRenderer.removeListener(IpcChannels.CollectionsResearchProgress, l) },
   agentInfo: (req) => ipcRenderer.invoke(IpcChannels.CollectionsAgentInfo, req),

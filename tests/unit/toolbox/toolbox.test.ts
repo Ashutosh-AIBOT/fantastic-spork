@@ -100,3 +100,10 @@ describe('refresh', () => {
     const r2 = await refreshCatalogs(tb, async () => ({ ok: false, status: 503, text: async () => '' })); expect(r2.apis).toBe(80); expect(r2.errors).toHaveLength(2)
   })
 })
+
+describe('real-world list shapes', () => {
+  it('a link with no description and no icons (a tutorial) is not a server, and a repeated link is kept once', () => {
+    const md = '### Tutorials\n- [Intro](https://x.com/intro)\n### Tools\n- [a/b](https://github.com/a/b) 🐍 ☁️ - Does things\n- [a/b again](https://github.com/a/b) 🐍 - Dup'
+    expect(parseMcpServers(md).map((e) => e.name)).toEqual(['a/b'])
+  })
+})

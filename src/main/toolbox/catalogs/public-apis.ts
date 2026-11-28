@@ -10,7 +10,7 @@ const cells = (line: string): string[] => line.trim().replace(/^\||\|$/g, '').sp
  * carries the repo's campaign tag is dropped, and every description is kept as plain text (never followed, never run).
  */
 export function parsePublicApis(markdown: string): ApiEntry[] {
-  const out: ApiEntry[] = []; let category = ''; let cols: string[] | null = null
+  const out: ApiEntry[] = []; const seen = new Set<string>(); let category = ''; let cols: string[] | null = null
   for (const line of markdown.split('\n')) {
     const h = /^###\s+(.+?)\s*$/.exec(line); if (h) { category = h[1]!.trim(); cols = null; continue }
     if (!line.includes('|')) continue
@@ -19,6 +19,7 @@ export function parsePublicApis(markdown: string): ApiEntry[] {
     if (!cols || c.every((x) => /^:?-+:?$/.test(x))) continue
     if (!(cols.includes('auth') && cols.includes('https') && cols.includes('cors'))) continue
     const link = /\[([^\]]*)\]\(([^)\s]+)\)/.exec(c[0] ?? ''); if (!link || /utm_campaign=Public-apis-repo/i.test(line)) continue
+    if (seen.has(link[2]!)) continue; seen.add(link[2]!)
     const at = (k: string): string => c[cols!.indexOf(k)] ?? ''
     const cors = at('cors').toLowerCase()
     out.push({ id: `${slug(category)}/${slug(link[1]!)}`, name: link[1]!.trim(), description: plain(at('description')), category, auth: authOf(at('auth')), https: /^yes$/i.test(at('https')), cors: cors === 'yes' ? 'yes' : cors === 'no' ? 'no' : 'unknown', link: link[2]! })
