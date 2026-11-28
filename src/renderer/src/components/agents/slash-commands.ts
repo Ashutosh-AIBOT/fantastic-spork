@@ -76,9 +76,8 @@ export const SLASH_COMMANDS: readonly SlashCommand[] = [
 export function matchSlashCommands(query: string): SlashCommand[] {
   const q = query.replace(/^\//, '').toLowerCase().trim()
   if (!q) return [...SLASH_COMMANDS]
-  return SLASH_COMMANDS.filter(
-    (c) => c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q)
-  )
+  const hits = SLASH_COMMANDS.filter((c) => c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q))
+  return [...hits.filter((c) => c.name.toLowerCase().startsWith(q)), ...hits.filter((c) => !c.name.toLowerCase().startsWith(q))] // a name that starts with it first
 }
 
 /** Executes a local slash command if matched, returning formatted markdown text or action. */

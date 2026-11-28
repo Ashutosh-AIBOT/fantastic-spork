@@ -120,3 +120,17 @@ describe('research engine', () => {
     const j = e.start('slow', 'deep', 60); await Promise.resolve(); expect(e.cancel(j.id)).toBe(true); expect((await e.wait(j.id)).state).toBe('cancelled')
   })
 })
+
+import { buildTimeline } from '../../../src/main/research/timeline'
+describe('timeline', () => {
+  const obs = [{ id: 1, kind: 'read_page', text: 'a', url: 'https://www.a.com/x', sourceDate: 5, fetchedAt: 9 }, { id: 2, kind: 'search_rag', text: 'b', fetchedAt: 10 }]
+  it('sorts by event date, undated last, every entry has source, url, source date and read time, labels in IST', () => {
+    const t = buildTimeline(obs, 'unknown | Rumour spread [2]\n2026-11-20 | Second thing [1]\n2026-11-10 | First thing [1]\n2026-11-15 | Made up [9]')
+    expect(t.map((e) => e.event)).toEqual(['First thing', 'Second thing', 'Rumour spread']); expect(t[2]!.dateLabel).toBe('date unknown'); expect(t[0]!.dateLabel).toBe('10 Nov 2026')
+    expect(t[0]).toMatchObject({ source: 'a.com', url: 'https://www.a.com/x', sourceDate: 5, fetchedAt: 9 })
+  })
+  it('a timeline job returns entries and readable text', async () => {
+    const r = await runJob({ ...job(), mode: 'timeline' }, base({ model: script(['{"action":"read_page","url":"https://a.com/x"}', '{"action":"finish","answer":"2026-11-20 | It began [1]","cites":[1]}']) }), new AbortController().signal)
+    expect(r.timeline).toHaveLength(1); expect(r.answer).toContain('20 Nov 2026'); expect(r.answer).toContain('read ')
+  })
+})

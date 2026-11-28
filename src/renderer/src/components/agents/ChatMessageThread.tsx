@@ -3,6 +3,8 @@ import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/colle
 import { useAgentPages } from '../../lib/agent-pages'
 import { FormattedAnswer } from './FormattedAnswer'
 import { ToolCalls } from './ToolCalls'
+import { ResearchProgress } from './ResearchProgress'
+import { Timeline } from './Timeline'
 import type { EngineTheme } from './engine-themes'
 
 export interface ChatMsg {
@@ -18,6 +20,7 @@ export function ChatMessageThread({
   busy,
   theme,
   scope,
+  agentId,
   endRef,
   onActive,
   onResearchDeeper
@@ -26,6 +29,7 @@ export function ChatMessageThread({
   busy: boolean
   theme: EngineTheme
   scope: AgentScope
+  agentId?: string
   endRef: RefObject<HTMLDivElement | null>
   onActive?: (a: AgentAnswer | null) => void
   /** Shown under a weak Fast answer; switches the answer mode to Deep. */
@@ -54,7 +58,8 @@ export function ChatMessageThread({
             </span>
             <div className="pa-reply" data-testid="msg-agent" onClick={() => m.answer && onActive?.(m.answer)}>
               {m.answer ? <ToolCalls answer={m.answer} /> : null}
-              <FormattedAnswer text={m.text} />
+              {m.answer?.partial ? <div data-testid="partial-label" className="pa-note">Partial answer: {m.answer.partial.reason}</div> : null}
+              {m.answer?.timeline?.length ? <Timeline entries={m.answer.timeline} /> : <FormattedAnswer text={m.text} />}
               <div className="pa-actions">
                 {m.answer?.traceId !== undefined ? (
                   <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>
@@ -84,6 +89,7 @@ export function ChatMessageThread({
               <span />
               <span />
             </span>
+            {agentId ? <ResearchProgress scope={scope} id={agentId} /> : null}
           </div>
         </div>
       ) : null}

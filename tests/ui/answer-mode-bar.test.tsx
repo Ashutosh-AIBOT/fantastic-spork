@@ -52,3 +52,19 @@ describe('answer mode bar and / commands', () => {
     expect(screen.getByTestId('answer-mode-deep').getAttribute('aria-pressed')).toBe('true')
   })
 })
+
+describe('research progress and timeline', () => {
+  it('shows steps with times while researching, a Stop button, the partial label and the timeline', async () => {
+    let push: (e: unknown) => void = () => undefined; const cancel = vi.fn(async () => ({ ok: true, value: true }))
+    let finish: (v: unknown) => void = () => undefined
+    setup(); const api = (window as unknown as { api: { collections: Record<string, unknown> } }).api.collections
+    api.onResearchProgress = (cb: (e: unknown) => void) => { push = cb; return () => undefined }; api.researchCancel = cancel
+    api.agentAsk = () => new Promise((r) => { finish = r })
+    mount(); fireEvent.click(screen.getByTestId('answer-mode-deep')); type('what happened'); sendKey()
+    await waitFor(() => expect(screen.getByTestId('agent-typing')).toBeTruthy())
+    push({ jobId: 'j1', scope: 'profile', id: 'p1', state: 'running', step: { n: 1, action: 'search_rag', startedAt: Date.UTC(2026, 10, 28, 11, 0, 0), endedAt: Date.UTC(2026, 10, 28, 11, 0, 1), ok: true, note: '' } })
+    expect((await screen.findByTestId('research-step')).textContent).toContain('16:30:00'); fireEvent.click(screen.getByTestId('research-stop')); expect(cancel).toHaveBeenCalledWith('j1')
+    finish({ ok: true, value: { answer: 'x', steps: [], ai: true, mode: 'timeline', partial: { reason: 'The time budget ended.', at: 1 }, timeline: [{ dateLabel: '20 Nov 2026', eventAt: 1, event: 'It began', source: 'a.com', url: 'https://a.com/x', sourceDate: null, fetchedAt: Date.UTC(2026, 10, 28, 11, 0, 5) }] } })
+    expect((await screen.findByTestId('partial-label')).textContent).toContain('time budget'); expect(screen.getByTestId('timeline').textContent).toContain('IST')
+  })
+})

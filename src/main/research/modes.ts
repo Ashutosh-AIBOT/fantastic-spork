@@ -1,7 +1,7 @@
 import type { AgentAnswer, AgentScope, AgentStep, ModeResult, ModeRunner } from '../../shared/contracts/collections'
 import type { Toolbox } from '../toolbox'
 import { route, type Action, type Observation } from './actions'
-import type { createResearch, ResearchCtx } from './index'
+import type { createResearch, ResearchCtx } from './engine'
 import { runJob, type LoopDeps, type Msg } from './loop'
 import { readPage, type PageDeps } from './read-page'
 

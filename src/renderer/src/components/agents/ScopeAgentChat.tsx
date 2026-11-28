@@ -268,6 +268,7 @@ export function ScopeAgentChat({
             busy={busy}
             theme={theme}
             scope={scope}
+            agentId={id}
             endRef={end}
             onActive={onActive}
             onResearchDeeper={aiMode === 'local' ? undefined : () => setChosen({ mode: 'deep', budgetSec: null })}
