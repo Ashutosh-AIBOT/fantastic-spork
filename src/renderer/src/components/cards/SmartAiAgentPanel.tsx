@@ -11,7 +11,7 @@ export function SmartAiAgentPanel({
   agent,
   levelLabel,
   entityName,
-  accent = '139, 92, 246',
+  accent: _accent,
   onBack
 }: {
   agent: 'hermes' | 'paperclip' | 'openclaw'
@@ -29,11 +29,9 @@ export function SmartAiAgentPanel({
     >
       <div style={{ width: 'min(1200px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
         <header
+          className="card"
+          data-tint="clay"
           style={{
-            padding: 18,
-            borderRadius: 14,
-            background: `linear-gradient(135deg, rgba(${accent}, 0.16), rgba(15,23,42,0.9))`,
-            border: `1px solid rgba(${accent}, 0.35)`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -42,7 +40,7 @@ export function SmartAiAgentPanel({
           }}
         >
           <div>
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>
+            <h1 style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 24, fontWeight: 700, color: 'var(--text)' }}>
               {meta.icon} {meta.name} · {entityName}
             </h1>
             <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
@@ -52,28 +50,16 @@ export function SmartAiAgentPanel({
           {onBack ? (
             <button
               type="button"
+              className="btn btn-secondary btn-sm"
               onClick={onBack}
-              style={{
-                padding: '8px 14px',
-                borderRadius: 10,
-                border: '1px solid rgba(255,255,255,0.16)',
-                background: 'rgba(15,23,42,0.65)',
-                color: 'var(--text-secondary)',
-                fontSize: 12.5,
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
             >
               ↩️ Back
             </button>
           ) : null}
         </header>
         <div
+          className="card"
           style={{
-            padding: 18,
-            borderRadius: 12,
-            border: '1px solid var(--border)',
-            background: 'rgba(15,23,42,0.72)',
             display: 'grid',
             gap: 8
           }}

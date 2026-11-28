@@ -11,7 +11,7 @@ export function EngineSwitcher({
 }): React.JSX.Element {
   return (
     <div style={{ display: 'flex', gap: 6, margin: '4px 0 8px', fontSize: 11, alignItems: 'center', flexWrap: 'wrap' }}>
-      <span style={{ color: '#64748b', fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>
+      <span style={{ color: 'var(--text-muted)', fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>
         Engine:
       </span>
       {(['xomni', 'hermes', 'openclaw', 'claude'] as const).map((eng) => {
@@ -27,16 +27,16 @@ export function EngineSwitcher({
             title={why ?? `Ask ${itemTheme.name} about this card`}
             onClick={() => onSelectEngine(eng)}
             style={{
-              border: isActive ? `1px solid ${itemTheme.accentColor}` : '1px solid rgba(255,255,255,0.08)',
+              border: isActive ? `1px solid ${itemTheme.accentColor}` : '1px solid var(--border)',
               borderRadius: 99,
               padding: '3px 10px',
               fontSize: 11,
               fontWeight: 700,
               cursor: why ? 'not-allowed' : 'pointer',
               opacity: why ? 0.5 : 1,
-              background: isActive ? itemTheme.pillBackground : 'rgba(255,255,255,0.04)',
-              color: isActive ? itemTheme.accentColor : '#94a3b8',
-              transition: 'all 0.15s ease'
+              background: isActive ? itemTheme.pillBackground : 'var(--surface-1)',
+              color: isActive ? itemTheme.accentColor : 'var(--text-muted)',
+              transition: 'all var(--dur-fast) var(--ease)'
             }}
           >
             {itemTheme.emblem} {itemTheme.name}

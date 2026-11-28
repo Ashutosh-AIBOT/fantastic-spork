@@ -13,7 +13,7 @@ export interface SlashCommandPopupProps {
 export function SlashCommandPopup({
   commands,
   selectedIndex,
-  accentColor = '#8b5cf6',
+  accentColor = 'var(--accent)',
   onSelect
 }: SlashCommandPopupProps): React.JSX.Element | null {
   const listRef = useRef<HTMLDivElement>(null)
@@ -37,14 +37,14 @@ export function SlashCommandPopup({
         right: 0,
         maxHeight: 240,
         overflowY: 'auto',
-        background: 'rgba(15, 17, 23, 0.96)',
+        background: 'var(--menu-bg)',
         backdropFilter: 'blur(16px)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
+        border: '1px solid var(--menu-border)',
         borderTop: `2px solid ${accentColor}`,
-        borderRadius: 14,
-        boxShadow: '0 -10px 30px rgba(0,0,0,0.6)',
-        zIndex: 50,
-        padding: '6px 4px',
+        borderRadius: 12,
+        boxShadow: 'var(--menu-shadow)',
+        zIndex: 'var(--z-dropdown)',
+        padding: 6,
         display: 'grid',
         gap: 2
       }}
@@ -56,8 +56,8 @@ export function SlashCommandPopup({
           fontWeight: 700,
           letterSpacing: '.12em',
           textTransform: 'uppercase',
-          color: '#64748b',
-          borderBottom: '1px solid rgba(255,255,255,0.06)'
+          color: 'var(--text-muted)',
+          borderBottom: '1px solid var(--border)'
         }}
       >
         Slash Commands ({commands.length}) · <kbd style={{ fontSize: 9 }}>↑↓ navigate</kbd> <kbd style={{ fontSize: 9 }}>↵ select</kbd>
@@ -75,23 +75,23 @@ export function SlashCommandPopup({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '8px 12px',
+              padding: '8px 10px',
               borderRadius: 8,
               cursor: 'pointer',
-              background: isSelected ? 'rgba(255, 255, 255, 0.09)' : 'transparent',
-              transition: 'background 0.1s ease'
+              background: isSelected ? 'var(--menu-row-selected)' : 'transparent',
+              transition: 'background var(--dur-fast) var(--ease)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
               <span style={{ fontSize: 16 }}>{cmd.icon}</span>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: isSelected ? '#fff' : '#e2e8f0' }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: isSelected ? 'var(--menu-selected-marker)' : 'var(--text)' }}>
                   {cmd.syntax}
                 </div>
                 <div
                   style={{
                     fontSize: 11,
-                    color: '#94a3b8',
+                    color: 'var(--text-muted)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap'
@@ -107,8 +107,8 @@ export function SlashCommandPopup({
                 fontWeight: 600,
                 padding: '2px 6px',
                 borderRadius: 4,
-                background: 'rgba(255, 255, 255, 0.06)',
-                color: '#cbd5e1',
+                background: 'var(--surface-2)',
+                color: 'var(--text-secondary)',
                 marginLeft: 8,
                 flexShrink: 0
               }}

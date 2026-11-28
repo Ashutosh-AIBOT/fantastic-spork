@@ -50,7 +50,7 @@ export function ChatMessageThread({
               className="pa-mark"
               aria-hidden
               style={{
-                border: `1px solid ${m.ai === 'openclaw' ? '#ef4444' : m.ai === 'hermes' ? '#06b6d4' : m.ai === 'claude' ? '#f59e0b' : theme.accentColor}`,
+                border: `1px solid ${m.ai === 'openclaw' ? 'var(--danger)' : m.ai === 'hermes' ? 'var(--info)' : m.ai === 'claude' ? 'var(--warning)' : theme.accentColor}`,
                 fontSize: 16
               }}
             >

@@ -7,15 +7,15 @@ export const AGENT_TOOLS_CSS = `
 .cx-panel-h small{margin-left:auto;color:var(--pa-muted);font-weight:400}
 .cx-panel-b{padding:2px 0 4px}
 .cx-chev{display:inline-block;width:12px;color:var(--pa-muted);font-size:11px}
-.pa-code{display:inline-block;padding:0 6px;margin-right:6px;border-radius:5px;border:1px solid var(--pa-line);font:600 11px/18px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--pa-accent);background:rgba(255,255,255,.04);flex:none}
+.pa-code{display:inline-block;padding:0 6px;margin-right:6px;border-radius:5px;border:1px solid var(--pa-line);font:600 11px/18px var(--font-mono);color:var(--pa-accent);background:var(--surface-2);flex:none}
 .cx-calls{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .cx-calls li{display:grid;gap:2px}
-.cx-calls code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--pa-text);overflow-wrap:anywhere}
+.cx-calls code{font:12px var(--font-mono);color:var(--pa-text);overflow-wrap:anywhere}
 .cx-calls small{color:var(--pa-muted);font-size:11.5px}
 .pa-tools{margin:0 0 8px;font-size:12.5px}
 .pa-tools summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;color:var(--pa-muted);padding:3px 8px 3px 4px;border-radius:7px}
 .pa-tools summary::-webkit-details-marker{display:none}
-.pa-tools summary:hover{background:rgba(255,255,255,.06);color:var(--pa-text)}
+.pa-tools summary:hover{background:var(--hover);color:var(--pa-text)}
 .pa-tools[open] .cx-chev{transform:rotate(90deg)}
 .pa-tools ul{list-style:none;margin:6px 0 4px 6px;padding:0 0 0 12px;border-left:2px solid var(--pa-line);display:grid;gap:6px;color:var(--pa-muted)}
 .pa-tools li b{color:var(--pa-text);font-weight:600}.pa-tools li.bad{color:var(--pa-bad)}

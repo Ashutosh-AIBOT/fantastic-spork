@@ -1,19 +1,19 @@
-/** The Claude-like screen of the agent pages: sidebar, conversation with the box at the bottom, sources sidebar. */
+/** Agent screen 3-column layout: sidebar, conversation with composer at the bottom, sources sidebar. */
 export const AGENT_CX_CSS = `
 .cx.info-page{display:grid;grid-template-columns:var(--cx-l,268px) minmax(0,1fr) var(--cx-r,340px);overflow:hidden;background:var(--pa-bg);position:fixed}
-.cx-left,.cx-right{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--pa-bg)}
+.cx-left,.cx-right{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--sidebar)}
 .cx-left{border-right:1px solid var(--pa-line);padding:14px 10px 10px;position:relative}
 .cx-side-in{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;overflow:hidden}
 .cx-right .cx-side-in{overflow-y:auto;overflow-x:hidden}
 .cx-toggle{position:absolute;top:10px;right:8px;z-index:2;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--pa-muted);font-size:18px;line-height:1;cursor:pointer}
-.cx-toggle:hover{background:rgba(255,255,255,.08);color:var(--pa-text)}
+.cx-toggle:hover{background:var(--hover);color:var(--pa-text)}
 .cx-toggle.right{right:auto;left:8px}
 .cx-left.collapsed,.cx-right.collapsed{padding:10px 0;overflow:hidden}
 .cx-left.collapsed .cx-side-in,.cx-right.collapsed .cx-side-in{display:none}
 .cx-left.collapsed .cx-toggle,.cx-right.collapsed .cx-toggle{left:9px;right:auto}
 .cx-grip{position:absolute;top:0;bottom:0;width:9px;z-index:4;cursor:col-resize;background:transparent}
-.cx-grip::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;background:transparent;transition:background .12s}
-.cx-grip:hover::after,.cx-grip:focus-visible::after{background:var(--pa-accent)}
+.cx-grip::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;background:transparent;transition:background var(--dur-fast) var(--ease)}
+.cx-grip:hover::after,.cx-grip:focus-visible::after{background:var(--pa-accent-solid)}
 .cx-grip.left{left:calc(var(--cx-l,268px) - 4px)}
 .cx-grip.right{right:calc(var(--cx-r,340px) - 4px)}
 .cx-agents li,.cx-pad{min-width:0}
@@ -21,22 +21,22 @@ export const AGENT_CX_CSS = `
 .cx-right{border-left:1px solid var(--pa-line);overflow-y:auto;overflow-x:hidden;position:relative}
 .cx-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 12px;font-size:18px;font-weight:600;letter-spacing:-.01em}
 .cx-brand small{display:block;font-size:11.5px;font-weight:400;color:var(--pa-muted);letter-spacing:0}
-.cx-new{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:rgba(255,255,255,.07);color:var(--pa-text);font:inherit;font-size:14px;cursor:pointer;margin-bottom:6px}
-.cx-new:hover{background:rgba(255,255,255,.11)}
-.cx-search{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.05);color:var(--pa-text);font:inherit;font-size:13.5px;margin:4px 0 8px}
-.cx-search:focus{outline:0;border-color:var(--pa-line)}
+.cx-new{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:var(--surface-2);color:var(--pa-text);font:inherit;font-size:14px;cursor:pointer;margin-bottom:6px}
+.cx-new:hover{background:var(--hover)}
+.cx-search{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--pa-line);background:var(--field);color:var(--pa-text);font:inherit;font-size:13.5px;margin:4px 0 8px}
+.cx-search:focus{outline:0;border-color:var(--pa-accent-solid)}
 .cx-sec{margin:12px 8px 4px;font-size:12px;color:var(--pa-muted)}
 .cx-list{display:grid;gap:1px;overflow-y:auto;overflow-x:hidden;max-height:34%;min-height:0;flex:none}
 .cx-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--pa-text);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
-.cx-item:hover{background:rgba(255,255,255,.06)}
-.cx-item.on{background:rgba(255,255,255,.1);font-weight:600}
+.cx-item:hover{background:var(--hover)}
+.cx-item.on{background:var(--accent-soft);font-weight:600;color:var(--pa-accent)}
 .cx-item small{color:var(--pa-muted);font-size:11.5px;flex:none}
 .cx-item span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .cx-recents{display:flex;flex-direction:column;min-height:0;flex:1;overflow:auto}
 .cx-grp{margin:10px 10px 4px;font-size:12px;color:var(--pa-muted)}
 .cx-chat{display:block;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--pa-text);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cx-chat:hover{background:rgba(255,255,255,.06)}
-.cx-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cx-chat:hover{background:var(--hover)}
+.cx-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--pa-bg)}
 .cx-head{display:flex;align-items:center;gap:12px;padding:0 20px;min-height:52px;border-bottom:1px solid var(--pa-line);flex:none}
 .cx-title{flex:1;min-width:0;font-size:14.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cx-title small{color:var(--pa-muted);font-weight:400;margin-left:8px}
@@ -53,7 +53,7 @@ export const AGENT_CX_CSS = `
 .cx-full{margin:6px 0 4px 16px;padding:10px 12px;border:1px solid var(--pa-line);border-radius:10px;font-size:12.5px}
 .cx-refs{display:grid;gap:6px}
 .cx-refs a{display:grid;grid-template-columns:22px 1fr;column-gap:8px;padding:8px 10px;border:1px solid var(--pa-line);border-radius:10px;color:var(--pa-text);text-decoration:none}
-.cx-refs a:hover{border-color:var(--pa-accent)}
+.cx-refs a:hover{border-color:var(--pa-accent-solid)}
 .cx-ref-n{grid-row:1/3;align-self:start;font-size:11.5px;color:var(--pa-muted);padding-top:2px}
 .cx-ref-t{font-size:13px;font-weight:600;line-height:1.35}
 .cx-ref-s{font-size:11.5px;color:var(--pa-muted)}
@@ -63,7 +63,7 @@ export const AGENT_CX_CSS = `
   .cx-grip.right,.cx-right .cx-toggle{display:none}
   .cx-right.collapsed .cx-side-in{display:flex}
   .cx-right.collapsed{padding:0}
-  .cx-right{position:absolute;top:0;right:0;bottom:0;width:min(340px,92vw);transform:translateX(100%);transition:transform .18s;z-index:3;box-shadow:-12px 0 28px rgba(0,0,0,.35)}
+  .cx-right{position:absolute;top:0;right:0;bottom:0;width:min(340px,92vw);transform:translateX(100%);transition:transform var(--dur) var(--ease);z-index:var(--z-drawer);box-shadow:var(--shadow-lg)}
   .cx-right.open{transform:none}
   .cx-only-narrow{display:inline-flex}
 }

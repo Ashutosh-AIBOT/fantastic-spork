@@ -226,14 +226,14 @@ export function ScopeAgentChat({
               justifyContent: 'center',
               width: 64,
               height: 64,
-              background: 'rgba(20,22,28,0.95)',
+              background: 'var(--surface-1)',
               margin: '0 auto 12px'
             }}
           >
             {theme.emblem}
           </div>
-          <h3 style={{ fontSize: 22, fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>{theme.title}</h3>
-          <p style={{ color: '#94a3b8', fontSize: 13, margin: '0 0 12px', maxWidth: 440 }}>
+          <h3 style={{ fontFamily: 'var(--font-title)', fontSize: 22, fontWeight: 700, color: 'var(--text)', margin: '0 0 6px' }}>{theme.title}</h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '0 0 12px', maxWidth: 440 }}>
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
