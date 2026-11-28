@@ -1,0 +1,7 @@
+{
+  "name": "GitHub: issues labelled grant",
+  "url": "https://github.com/search?q=label%3Agrant+state%3Aopen&type=issues",
+  "kind": "api",
+  "ref": "github-grant",
+  "use": "Open issues labelled grant, newest first (GitHub API)"
+}

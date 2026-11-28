@@ -1,7 +1,7 @@
 {
   "name": "Lobsters: Jobs",
   "url": "https://lobste.rs/t/job",
-  "kind": "feed",
-  "ref": "https://lobste.rs/t/job.rss",
-  "use": "Jobs and requests posted to Lobsters (RSS feed)"
+  "kind": "link",
+  "ref": "blocked",
+  "use": "Link only: open it in your browser (robots.txt forbids automated reading)"
 }

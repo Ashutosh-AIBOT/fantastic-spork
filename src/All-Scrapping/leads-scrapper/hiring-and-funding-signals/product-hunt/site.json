@@ -1,7 +1,7 @@
 {
   "name": "Product Hunt",
   "url": "https://www.producthunt.com/",
-  "kind": "link",
-  "ref": "blocked",
-  "use": "Link only: open it in your browser (human check)"
+  "kind": "feed",
+  "ref": "https://www.producthunt.com/feed",
+  "use": "Daily new product and AI startup launches (Atom feed)"
 }

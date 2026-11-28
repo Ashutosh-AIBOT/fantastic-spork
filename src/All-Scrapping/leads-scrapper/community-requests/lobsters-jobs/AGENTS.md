@@ -1,6 +1,6 @@
 # Lobsters: Jobs
 
-**Purpose:** Lobsters: Jobs: Jobs and requests posted to Lobsters (RSS feed).
+**Purpose:** Lobsters: Jobs: Link only: open it in your browser (robots.txt forbids automated reading).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

@@ -1,7 +1,7 @@
 {
   "name": "Dev.to: hiring",
   "url": "https://dev.to/t/hiring",
-  "kind": "link",
-  "ref": "blocked",
-  "use": "Link only: open it in your browser (no public feed)"
+  "kind": "feed",
+  "ref": "https://dev.to/feed/tag/hiring",
+  "use": "Hiring and project lead posts on Dev.to (RSS feed)"
 }

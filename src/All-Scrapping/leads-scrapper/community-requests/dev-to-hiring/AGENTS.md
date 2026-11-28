@@ -1,6 +1,6 @@
 # Dev.to: hiring
 
-**Purpose:** Dev.to: hiring: Link only: open it in your browser (no public feed).
+**Purpose:** Dev.to: hiring: Hiring and project lead posts on Dev.to (RSS feed).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

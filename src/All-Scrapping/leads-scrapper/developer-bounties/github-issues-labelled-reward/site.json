@@ -1,0 +1,7 @@
+{
+  "name": "GitHub: issues labelled reward",
+  "url": "https://github.com/search?q=label%3Areward+state%3Aopen&type=issues",
+  "kind": "api",
+  "ref": "github-reward",
+  "use": "Open issues labelled reward, newest first (GitHub API)"
+}

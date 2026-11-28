@@ -1,6 +1,6 @@
 # Product Hunt
 
-**Purpose:** Product Hunt: Link only: open it in your browser (human check).
+**Purpose:** Product Hunt: Daily new product and AI startup launches (Atom feed).
 
 **Rules:**
 - Read only if it allows it; a link only otherwise.

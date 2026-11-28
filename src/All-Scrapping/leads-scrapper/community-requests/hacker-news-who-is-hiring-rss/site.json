@@ -1,0 +1,7 @@
+{
+  "name": "Hacker News: Who is hiring (RSS)",
+  "url": "https://hnrss.org/whoishiring/jobs",
+  "kind": "feed",
+  "ref": "https://hnrss.org/whoishiring/jobs",
+  "use": "Monthly Who is Hiring posts with direct founder/CTO contacts (RSS feed)"
+}
