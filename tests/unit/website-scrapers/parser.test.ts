@@ -52,8 +52,8 @@ describe('Domain_Sources parser', () => {
 
 it('committed registry has the verified counts', () => {
   const r = JSON.parse(readFileSync(join(process.cwd(), 'src/All-Scrapping/tester-website-scrapers/shared-website-scraper/websites.json'), 'utf8'))
-  expect(r.stats).toEqual({ domainFiles: 101, sourceRows: 102412, uniqueUrls: 23605, hosts: 27798 })
-  expect(r.sites.length).toBe(27798 + 15)
+  expect(r.stats).toEqual({ domainFiles: 101, sourceRows: 102421, uniqueUrls: 23613, hosts: 27807 })
+  expect(r.sites.length).toBe(27807 + 15)
 })
 
 it('registry timestamps are deterministic', () => {
@@ -68,8 +68,8 @@ it('keeps the app registry slim and moves source rows to resources/', () => {
   expect(Object.keys(r.sites[0]).sort()).toEqual(['domain', 'host', 'id', 'kind', 'name', 'status', 'url'])
   expect(r.sites[0].sources).toBeUndefined()
   const s = JSON.parse(readFileSync(join(process.cwd(), 'resources/website-scraper-sources.json'), 'utf8'))
-  expect(Object.keys(s.sites).length).toBe(27813)
-  expect(Object.values(s.sites).flat()).toHaveLength(102418)
+  expect(Object.keys(s.sites).length).toBe(27822)
+  expect(Object.values(s.sites).flat()).toHaveLength(102427)
 })
 
 it('splitForApp produces the two shapes', () => {

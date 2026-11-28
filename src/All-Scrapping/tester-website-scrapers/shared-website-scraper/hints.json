@@ -92675,1125 +92675,6 @@
         "windowEndHour": 24
       }
     },
-    "ld-freelancer-com": {
-      "note": "New projects with their budget (public projects API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-upwork": {
-      "reason": "Link only: open it in your browser (forbids scraping, human check)"
-    },
-    "ld-fiverr": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-peopleperhour": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-guru": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-toptal": {
-      "reason": "Link only: open it in your browser (clients are matched after an application)"
-    },
-    "ld-contra": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-braintrust": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-arc-dev": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-gun-io": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-codeable": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-99designs": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-dribbble-jobs": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-behance-jobs": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-topcoder": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-freelancermap": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-malt": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-upwork-enterprise": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-simplyhired-freelance": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-remote-freelance": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-working-not-working": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-hired": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-wellfound-freelance": {
-      "reason": "Link only: open it in your browser (challenge)"
-    },
-    "ld-catalant": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-mercor": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-outlier": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-truelancer": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-flexiple": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-internshala-freelancing": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-freelancer-india": {
-      "reason": "Link only: open it in your browser (read through Freelancer.com)"
-    },
-    "ld-fiverr-india": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-worknhire": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-hubstaff-talent": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-naukri-fastforward": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-kalibrr": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-gigindia": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-apna-gigs": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-skillbit": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-instahyre-freelance": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-cutshort-freelance": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-jooble-freelance": {
-      "reason": "Link only: open it in your browser (key needed)"
-    },
-    "ld-lancer-hub": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-workana": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-freelance-hub": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-guru-india": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-fiverr-pro": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-upwork-india": {
-      "reason": "Link only: open it in your browser (forbids scraping)"
-    },
-    "ld-remote-india-jobs": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-vahan": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-toptal-india": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-freelance-jobs-india": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-kolabtree": {
-      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
-    },
-    "ld-twine": {
-      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
-    },
-    "ld-yunojuno": {
-      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
-    },
-    "ld-workgenius": {
-      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
-    },
-    "ld-legiit": {
-      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
-    },
-    "ld-kwork": {
-      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
-    },
-    "ld-solidgigs": {
-      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
-    },
-    "ld-codementor": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-andela": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-a-team": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-crossover": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-x-team": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-supersourcing": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-talent500": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-g2i": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-upstack": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-proxify": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-lemon-io": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-terminal": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-gigster": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-10x-management": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-expert360": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-scalable-path": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-revelo": {
-      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
-    },
-    "ld-micro1": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-alignerr": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-dataannotation-tech": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-soul-ai": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-superannotate-sme-careers": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-invisible-technologies": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-mindrift": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-imerit": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-aiworkfinder": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-toloka": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-crowdgen-by-appen": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-telus-digital-ai-community": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-oneforma": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-abaka-ai": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-datamundi": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-surge-ai": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-innodata": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-shaip": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-cogito-tech": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-clickworker": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-remotasks": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-handshake-ai": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-snorkel-ai-expert-community": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-welocalize": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-sama": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-cloudfactory": {
-      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
-    },
-    "ld-make-partner-program": {
-      "reason": "Link only: open it in your browser (D. AI & automation partner directories + product channels: open it in your browser)"
-    },
-    "ld-bubble-agencies": {
-      "reason": "Link only: open it in your browser (D. AI & automation partner directories + product channels: open it in your browser)"
-    },
-    "ld-promptbase": {
-      "reason": "Link only: open it in your browser (D. AI & automation partner directories + product channels: open it in your browser)"
-    },
-    "ld-rustjobs-dev": {
-      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
-    },
-    "ld-startup-jobs": {
-      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
-    },
-    "ld-4dayweek-io": {
-      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
-    },
-    "ld-cryptocurrencyjobs": {
-      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
-    },
-    "ld-authentic-jobs": {
-      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
-    },
-    "ld-hack2skill": {
-      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
-    },
-    "ld-google-business-profile": {
-      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
-    },
-    "ld-flexingit": {
-      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
-    },
-    "ld-sulekha": {
-      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
-    },
-    "ld-designhill": {
-      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
-    },
-    "ld-personal-portfolio-site": {
-      "reason": "Link only: open it in your browser (G. Direct client channels — no middleman: open it in your browser)"
-    },
-    "ld-cold-email-instantly-smartlead": {
-      "reason": "Link only: open it in your browser (G. Direct client channels — no middleman: open it in your browser)"
-    },
-    "ld-topdevelopers-co": {
-      "reason": "Link only: open it in your browser (H. Agency directories — for your AI automation agency: open it in your browser)"
-    },
-    "ld-mentorcruise": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-lemon-squeezy": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-clarity-fm": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-superprof": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-glg": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-alphasights": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-guidepoint": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-third-bridge": {
-      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
-    },
-    "ld-draft-dev": {
-      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
-    },
-    "ld-hackmamba": {
-      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
-    },
-    "ld-logrocket-blog": {
-      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
-    },
-    "ld-digitalocean-write-for-donations": {
-      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
-    },
-    "ld-sitepoint": {
-      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
-    },
-    "ld-semaphore": {
-      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
-    },
-    "ld-opire": {
-      "reason": "Link only: open it in your browser (K. Contests, hackathons, bounties & open-source income: open it in your browser)"
-    },
-    "ld-crowdspring": {
-      "reason": "Link only: open it in your browser (K. Contests, hackathons, bounties & open-source income: open it in your browser)"
-    },
-    "ld-cloudpeeps": {
-      "reason": "Link only: open it in your browser (K. Contests, hackathons, bounties & open-source income: open it in your browser)"
-    },
-    "ld-hacker-news-freelancer-seeking-freelancer": {
-      "note": "The monthly thread where people post work they need done (Hacker News API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-hacker-news-who-wants-to-be-hired": {
-      "note": "The monthly thread where people offer their work (Hacker News API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-hacker-news-jobs": {
-      "note": "Jobs posted to Hacker News (public feed)",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://hnrss.org/jobs"
-    },
-    "ld-lobsters-jobs": {
-      "note": "Jobs and requests posted to Lobsters (RSS feed)",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://lobste.rs/t/job.rss"
-    },
-    "ld-linkedin-posts": {
-      "reason": "Link only: open it in your browser (robots.txt forbids all automated reading, needs a login)"
-    },
-    "ld-linkedin-hiring-posts": {
-      "reason": "Link only: open it in your browser (robots.txt forbids all automated reading)"
-    },
-    "ld-x-twitter-posts": {
-      "reason": "Link only: open it in your browser (X forbids automated reading)"
-    },
-    "ld-reddit-r-forhire": {
-      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
-    },
-    "ld-reddit-r-hiring": {
-      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
-    },
-    "ld-reddit-r-slavelabour": {
-      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
-    },
-    "ld-reddit-r-freelance": {
-      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
-    },
-    "ld-reddit-r-startups": {
-      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
-    },
-    "ld-indie-hackers": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-dev-to-hiring": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-hashnode": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-stack-overflow-talent": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-discord-freelance-servers": {
-      "reason": "Link only: open it in your browser (needs an invitation)"
-    },
-    "ld-slack-communities": {
-      "reason": "Link only: open it in your browser (needs an invitation)"
-    },
-    "ld-facebook-groups": {
-      "reason": "Link only: open it in your browser (needs a login)"
-    },
-    "ld-telegram-job-channels": {
-      "reason": "Link only: open it in your browser (needs an app)"
-    },
-    "ld-whatsapp-communities": {
-      "reason": "Link only: open it in your browser (needs an app)"
-    },
-    "ld-quora": {
-      "reason": "Link only: open it in your browser (needs a login)"
-    },
-    "ld-medium": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-substack": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-product-hunt-makers": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-twitter-spaces": {
-      "reason": "Link only: open it in your browser (X forbids automated reading)"
-    },
-    "ld-mastodon": {
-      "reason": "Link only: open it in your browser (per-server rules)"
-    },
-    "ld-bluesky": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-threads": {
-      "reason": "Link only: open it in your browser (needs a login)"
-    },
-    "ld-clubhouse": {
-      "reason": "Link only: open it in your browser (needs an app)"
-    },
-    "ld-github-issues-labelled-bounty": {
-      "note": "Open issues with a bounty label, newest first (GitHub API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-github-issues-labelled-paid": {
-      "note": "Open issues labelled paid, newest first (GitHub API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-algora": {
-      "reason": "Link only: open it in your browser (the bounty pages are drawn by scripts)"
-    },
-    "ld-bountysource": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-gitcoin": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-issuehunt": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-replit-bounties": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-immunefi": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-hackerone": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-bugcrowd": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-intigriti": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-yeswehack": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-open-collective": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-superteam-earn": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-layer3": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-code4rena": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-sherlock": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-cantina": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-codeforces-gym": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-kaggle-competitions": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-drivendata": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-zindi": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-devpost": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-mlh": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-unstop-competitions": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-hackerearth-challenges": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-good-first-issues": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-up-for-grabs": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-google-summer-of-code": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-outreachy": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-techcrunch-startups": {
-      "note": "Startup news and funding rounds",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://techcrunch.com/category/startups/feed/"
-    },
-    "ld-techcrunch-venture": {
-      "note": "Venture rounds, the companies that just raised money",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://techcrunch.com/category/venture/feed/"
-    },
-    "ld-crunchbase-news": {
-      "note": "Funding rounds and launches",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://news.crunchbase.com/feed/"
-    },
-    "ld-yourstory": {
-      "note": "Indian startup news and funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://yourstory.com/feed"
-    },
-    "ld-inc42": {
-      "note": "Indian startup funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://inc42.com/feed/"
-    },
-    "ld-eu-startups": {
-      "note": "European startups and funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://www.eu-startups.com/feed/"
-    },
-    "ld-tech-eu": {
-      "note": "European tech funding news",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://tech.eu/feed"
-    },
-    "ld-sifted": {
-      "note": "European startup news",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://sifted.eu/feed"
-    },
-    "ld-betakit": {
-      "note": "Canadian startup news and funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://betakit.com/feed/"
-    },
-    "ld-e27": {
-      "note": "Southeast Asian startup news and funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://e27.co/feed/"
-    },
-    "ld-startup-daily": {
-      "note": "Australian startup news and funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://www.startupdaily.net/feed/"
-    },
-    "ld-saastr": {
-      "note": "SaaS company news and funding",
-      "schedule": {
-        "timesPerDay": 6,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      },
-      "feedUrl": "https://www.saastr.com/feed/"
-    },
-    "ld-hacker-news-show-hn": {
-      "note": "New products shown by their makers (Hacker News API)",
-      "schedule": {
-        "timesPerDay": 12,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "ld-product-hunt": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-betalist": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-entrackr": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-finsmes": {
-      "reason": "Link only: open it in your browser (forbids automated requests)"
-    },
-    "ld-tech-in-asia": {
-      "reason": "Link only: open it in your browser (forbids automated requests)"
-    },
-    "ld-venturebeat": {
-      "reason": "Link only: open it in your browser (did not answer when checked)"
-    },
-    "ld-tracxn": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-crunchbase": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-pitchbook": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-angellist-venture": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-cb-insights": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-dealroom": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-startup-india": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-y-combinator-companies": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-techstars-companies": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-500-global-portfolio": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-sequoia-surge": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-central-public-procurement-portal": {
-      "reason": "Link only: open it in your browser (tender pages are drawn by scripts)"
-    },
-    "ld-gem-bids": {
-      "reason": "Link only: open it in your browser (needs a login)"
-    },
-    "ld-ireps-railway-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-cpwd-tenders": {
-      "reason": "Link only: open it in your browser (tender pages are drawn by scripts)"
-    },
-    "ld-nic-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-tender-tiger": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-tender247": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-bid-assist": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-tender-detail": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-tenders-info": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-tender-wizard": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-ongc-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-ntpc-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-coal-india-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-indian-oil-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-bhel-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-nhai-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-drdo-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-isro-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-aiims-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-maharashtra-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-karnataka-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-tamil-nadu-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-uttar-pradesh-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-gujarat-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-delhi-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-ted-eu-tenders": {
-      "reason": "Link only: open it in your browser (tender pages are drawn by scripts)"
-    },
-    "ld-sam-gov": {
-      "reason": "Link only: open it in your browser (needs a key for its API)"
-    },
-    "ld-find-a-tender-uk": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-contracts-finder-uk": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-ungm": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-world-bank-procurement": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-asian-development-bank-tenders": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-african-development-bank": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-inter-american-development-bank": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-ebrd-procurement": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-austender": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-canadabuys": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-bidnet-direct": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-merx": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-developmentaid": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-devex": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-etimad-saudi-arabia": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-tenders-gov-za": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-philippines-philgeps": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-bangladesh-e-gp": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-sri-lanka-procurement": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-nepal-public-procurement": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-global-tenders": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-tenders-info-global": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-tenderimpulse": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-clutch": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-goodfirms": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-designrush": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-the-manifest": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-sortlist": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-upcity": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-g2": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-capterra": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-trustradius": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-software-advice": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-getapp": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-owler": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-tracxn-companies": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-crunchbase-companies": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-yellow-pages": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-justdial": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-indiamart": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-tradeindia": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-exportersindia": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-alibaba": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-thomasnet": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-kompass": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-dun-and-bradstreet": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-mca-company-search": {
-      "reason": "Link only: open it in your browser (needs a captcha)"
-    },
-    "ld-zauba-corp": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-tofler": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-glassdoor-companies": {
-      "reason": "Link only: open it in your browser (human check)"
-    },
-    "ld-ambitionbox": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-comparably": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-builtwith": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-eventbrite": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-meetup": {
-      "reason": "Link only: open it in your browser (login)"
-    },
-    "ld-luma": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-allevents": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-konfhub": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-townscript": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-insider": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-10times": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-conference-index": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-dev-events": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-confs-tech": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-lanyrd": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-devpost-hackathons": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-mlh-hackathons": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-hackathon-com": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-unstop-hackathons": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-hackerearth-hackathons": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-devfolio": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-major-league-hacking-fellowship": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-ai-events": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-neurips": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-icml": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-cvpr": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-web-summit": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-sxsw": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-collision": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-techcrunch-disrupt": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-startup-grind": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-nasscom-events": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
-    "ld-global-startup-ecosystem": {
-      "reason": "Link only: open it in your browser (no public feed)"
-    },
     "jb-impact-com": {
       "note": "Open roles at  impact.com  (67 when checked), straight from its own career page",
       "schedule": {
@@ -110481,6 +109362,1210 @@
     },
     "jb-naukri-sarkari": {
       "reason": "Link only: the official site of Naukri Sarkari; open it for the latest notices"
+    },
+    "ld-freelancer-com": {
+      "note": "New projects with their budget (public projects API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-upwork": {
+      "reason": "Link only: open it in your browser (forbids scraping, human check)"
+    },
+    "ld-fiverr": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-peopleperhour": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-guru": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-toptal": {
+      "reason": "Link only: open it in your browser (clients are matched after an application)"
+    },
+    "ld-contra": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-braintrust": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-arc-dev": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-gun-io": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-codeable": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-99designs": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-dribbble-jobs": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-behance-jobs": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-topcoder": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-freelancermap": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-malt": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-upwork-enterprise": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-simplyhired-freelance": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-remote-freelance": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-working-not-working": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-hired": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-wellfound-freelance": {
+      "reason": "Link only: open it in your browser (challenge)"
+    },
+    "ld-catalant": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-mercor": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-outlier": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-truelancer": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-flexiple": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-internshala-freelancing": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-freelancer-india": {
+      "reason": "Link only: open it in your browser (read through Freelancer.com)"
+    },
+    "ld-fiverr-india": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-worknhire": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-hubstaff-talent": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-naukri-fastforward": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-kalibrr": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-gigindia": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-apna-gigs": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-skillbit": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-instahyre-freelance": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-cutshort-freelance": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-jooble-freelance": {
+      "reason": "Link only: open it in your browser (key needed)"
+    },
+    "ld-lancer-hub": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-workana": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-freelance-hub": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-guru-india": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-fiverr-pro": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-upwork-india": {
+      "reason": "Link only: open it in your browser (forbids scraping)"
+    },
+    "ld-remote-india-jobs": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-vahan": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-toptal-india": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-freelance-jobs-india": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-kolabtree": {
+      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
+    },
+    "ld-twine": {
+      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
+    },
+    "ld-yunojuno": {
+      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
+    },
+    "ld-workgenius": {
+      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
+    },
+    "ld-legiit": {
+      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
+    },
+    "ld-kwork": {
+      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
+    },
+    "ld-solidgigs": {
+      "reason": "Link only: open it in your browser (A. Main freelance marketplaces: open it in your browser)"
+    },
+    "ld-codementor": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-andela": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-a-team": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-crossover": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-x-team": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-supersourcing": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-talent500": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-g2i": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-upstack": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-proxify": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-lemon-io": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-terminal": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-gigster": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-10x-management": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-expert360": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-scalable-path": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-revelo": {
+      "reason": "Link only: open it in your browser (B. Vetted & premium developer networks: open it in your browser)"
+    },
+    "ld-micro1": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-alignerr": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-dataannotation-tech": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-soul-ai": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-superannotate-sme-careers": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-invisible-technologies": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-mindrift": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-imerit": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-aiworkfinder": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-toloka": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-crowdgen-by-appen": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-telus-digital-ai-community": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-oneforma": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-abaka-ai": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-datamundi": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-surge-ai": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-innodata": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-shaip": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-cogito-tech": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-clickworker": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-remotasks": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-handshake-ai": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-snorkel-ai-expert-community": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-welocalize": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-sama": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-cloudfactory": {
+      "reason": "Link only: open it in your browser (C. AI training, RLHF & model evaluation: open it in your browser)"
+    },
+    "ld-make-partner-program": {
+      "reason": "Link only: open it in your browser (D. AI & automation partner directories + product channels: open it in your browser)"
+    },
+    "ld-bubble-agencies": {
+      "reason": "Link only: open it in your browser (D. AI & automation partner directories + product channels: open it in your browser)"
+    },
+    "ld-promptbase": {
+      "reason": "Link only: open it in your browser (D. AI & automation partner directories + product channels: open it in your browser)"
+    },
+    "ld-rustjobs-dev": {
+      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
+    },
+    "ld-startup-jobs": {
+      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
+    },
+    "ld-4dayweek-io": {
+      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
+    },
+    "ld-cryptocurrencyjobs": {
+      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
+    },
+    "ld-authentic-jobs": {
+      "reason": "Link only: open it in your browser (E. Remote & contract job boards: open it in your browser)"
+    },
+    "ld-hack2skill": {
+      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
+    },
+    "ld-google-business-profile": {
+      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
+    },
+    "ld-flexingit": {
+      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
+    },
+    "ld-sulekha": {
+      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
+    },
+    "ld-designhill": {
+      "reason": "Link only: open it in your browser (F. India-focused platforms: open it in your browser)"
+    },
+    "ld-personal-portfolio-site": {
+      "reason": "Link only: open it in your browser (G. Direct client channels — no middleman: open it in your browser)"
+    },
+    "ld-cold-email-instantly-smartlead": {
+      "reason": "Link only: open it in your browser (G. Direct client channels — no middleman: open it in your browser)"
+    },
+    "ld-topdevelopers-co": {
+      "reason": "Link only: open it in your browser (H. Agency directories — for your AI automation agency: open it in your browser)"
+    },
+    "ld-mentorcruise": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-lemon-squeezy": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-clarity-fm": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-superprof": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-glg": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-alphasights": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-guidepoint": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-third-bridge": {
+      "reason": "Link only: open it in your browser (I. Consulting, mentoring, courses & digital products: open it in your browser)"
+    },
+    "ld-draft-dev": {
+      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
+    },
+    "ld-hackmamba": {
+      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
+    },
+    "ld-logrocket-blog": {
+      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
+    },
+    "ld-digitalocean-write-for-donations": {
+      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
+    },
+    "ld-sitepoint": {
+      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
+    },
+    "ld-semaphore": {
+      "reason": "Link only: open it in your browser (J. Paid technical writing: open it in your browser)"
+    },
+    "ld-opire": {
+      "reason": "Link only: open it in your browser (K. Contests, hackathons, bounties & open-source income: open it in your browser)"
+    },
+    "ld-crowdspring": {
+      "reason": "Link only: open it in your browser (K. Contests, hackathons, bounties & open-source income: open it in your browser)"
+    },
+    "ld-cloudpeeps": {
+      "reason": "Link only: open it in your browser (K. Contests, hackathons, bounties & open-source income: open it in your browser)"
+    },
+    "ld-hacker-news-freelancer-seeking-freelancer": {
+      "note": "The monthly thread where people post work they need done (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-who-wants-to-be-hired": {
+      "note": "The monthly thread where people offer their work (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-hacker-news-who-is-hiring-rss": {
+      "note": "Monthly Who is Hiring posts with direct founder/CTO contacts (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://hnrss.org/whoishiring/jobs"
+    },
+    "ld-hacker-news-jobs": {
+      "note": "Jobs posted to Hacker News (public feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://hnrss.org/jobs"
+    },
+    "ld-dev-to-hiring": {
+      "note": "Hiring and project lead posts on Dev.to (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://dev.to/feed/tag/hiring"
+    },
+    "ld-dev-to-freelance": {
+      "note": "Freelance work and project leads on Dev.to (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://dev.to/feed/tag/freelance"
+    },
+    "ld-lobsters-jobs": {
+      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
+    },
+    "ld-linkedin-posts": {
+      "reason": "Link only: open it in your browser (robots.txt forbids all automated reading, needs a login)"
+    },
+    "ld-linkedin-hiring-posts": {
+      "reason": "Link only: open it in your browser (robots.txt forbids all automated reading)"
+    },
+    "ld-x-twitter-posts": {
+      "reason": "Link only: open it in your browser (X forbids automated reading)"
+    },
+    "ld-reddit-r-forhire": {
+      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
+    },
+    "ld-reddit-r-hiring": {
+      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
+    },
+    "ld-reddit-r-slavelabour": {
+      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
+    },
+    "ld-reddit-r-freelance": {
+      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
+    },
+    "ld-reddit-r-startups": {
+      "reason": "Link only: open it in your browser (robots.txt forbids automated reading)"
+    },
+    "ld-indie-hackers": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-hashnode": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-stack-overflow-talent": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-discord-freelance-servers": {
+      "reason": "Link only: open it in your browser (needs an invitation)"
+    },
+    "ld-slack-communities": {
+      "reason": "Link only: open it in your browser (needs an invitation)"
+    },
+    "ld-facebook-groups": {
+      "reason": "Link only: open it in your browser (needs a login)"
+    },
+    "ld-telegram-job-channels": {
+      "reason": "Link only: open it in your browser (needs an app)"
+    },
+    "ld-whatsapp-communities": {
+      "reason": "Link only: open it in your browser (needs an app)"
+    },
+    "ld-quora": {
+      "reason": "Link only: open it in your browser (needs a login)"
+    },
+    "ld-medium": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-substack": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-product-hunt-makers": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-twitter-spaces": {
+      "reason": "Link only: open it in your browser (X forbids automated reading)"
+    },
+    "ld-mastodon": {
+      "reason": "Link only: open it in your browser (per-server rules)"
+    },
+    "ld-bluesky": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-threads": {
+      "reason": "Link only: open it in your browser (needs a login)"
+    },
+    "ld-clubhouse": {
+      "reason": "Link only: open it in your browser (needs an app)"
+    },
+    "ld-github-issues-labelled-bounty": {
+      "note": "Open issues with a bounty label, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-github-issues-labelled-paid": {
+      "note": "Open issues labelled paid, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-github-issues-labelled-reward": {
+      "note": "Open issues labelled reward, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-github-issues-labelled-grant": {
+      "note": "Open issues labelled grant, newest first (GitHub API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-algora": {
+      "reason": "Link only: open it in your browser (the bounty pages are drawn by scripts)"
+    },
+    "ld-bountysource": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-gitcoin": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-issuehunt": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-replit-bounties": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-immunefi": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-hackerone": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-bugcrowd": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-intigriti": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-yeswehack": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-open-collective": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-superteam-earn": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-layer3": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-code4rena": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-sherlock": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-cantina": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-codeforces-gym": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-kaggle-competitions": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-drivendata": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-zindi": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-devpost": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-mlh": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-unstop-competitions": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-hackerearth-challenges": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-good-first-issues": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-up-for-grabs": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-google-summer-of-code": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-outreachy": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-techcrunch-startups": {
+      "note": "Startup news and funding rounds",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://techcrunch.com/category/startups/feed/"
+    },
+    "ld-techcrunch-venture": {
+      "note": "Venture rounds, the companies that just raised money",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://techcrunch.com/category/venture/feed/"
+    },
+    "ld-crunchbase-news": {
+      "note": "Funding rounds and launches",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://news.crunchbase.com/feed/"
+    },
+    "ld-yourstory": {
+      "note": "Indian startup news and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://yourstory.com/feed"
+    },
+    "ld-inc42": {
+      "note": "Indian startup funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://inc42.com/feed/"
+    },
+    "ld-eu-startups": {
+      "note": "European startups and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://www.eu-startups.com/feed/"
+    },
+    "ld-tech-eu": {
+      "note": "European tech funding news",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://tech.eu/feed"
+    },
+    "ld-sifted": {
+      "note": "European startup news",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://sifted.eu/feed"
+    },
+    "ld-betakit": {
+      "note": "Canadian startup news and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://betakit.com/feed/"
+    },
+    "ld-e27": {
+      "note": "Southeast Asian startup news and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://e27.co/feed/"
+    },
+    "ld-startup-daily": {
+      "note": "Australian startup news and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://www.startupdaily.net/feed/"
+    },
+    "ld-saastr": {
+      "note": "SaaS company news and funding",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://www.saastr.com/feed/"
+    },
+    "ld-product-hunt": {
+      "note": "Daily new product and AI startup launches (Atom feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://www.producthunt.com/feed"
+    },
+    "ld-siliconangle-ai": {
+      "note": "AI startup launches, funding, and enterprise deals (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://siliconangle.com/category/ai/feed/"
+    },
+    "ld-geekwire": {
+      "note": "Tech startup funding and launches (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://www.geekwire.com/feed/"
+    },
+    "ld-infoq-ai-and-ml": {
+      "note": "AI, ML, and data engineering news (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://feed.infoq.com/ai-ml-data-eng"
+    },
+    "ld-the-new-stack": {
+      "note": "Cloud, DevOps, and AI infrastructure engineering (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://thenewstack.io/feed/"
+    },
+    "ld-hackernoon-ai": {
+      "note": "AI builder stories and launches (RSS feed)",
+      "schedule": {
+        "timesPerDay": 6,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://hackernoon.com/tagged/ai/feed"
+    },
+    "ld-hacker-news-show-hn": {
+      "note": "New products shown by their makers (Hacker News API)",
+      "schedule": {
+        "timesPerDay": 12,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "ld-betalist": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-entrackr": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-finsmes": {
+      "reason": "Link only: open it in your browser (forbids automated requests)"
+    },
+    "ld-tech-in-asia": {
+      "reason": "Link only: open it in your browser (forbids automated requests)"
+    },
+    "ld-venturebeat": {
+      "reason": "Link only: open it in your browser (did not answer when checked)"
+    },
+    "ld-tracxn": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-crunchbase": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-pitchbook": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-angellist-venture": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-cb-insights": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-dealroom": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-startup-india": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-y-combinator-companies": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-techstars-companies": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-500-global-portfolio": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-sequoia-surge": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-central-public-procurement-portal": {
+      "reason": "Link only: open it in your browser (tender pages are drawn by scripts)"
+    },
+    "ld-gem-bids": {
+      "reason": "Link only: open it in your browser (needs a login)"
+    },
+    "ld-ireps-railway-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-cpwd-tenders": {
+      "reason": "Link only: open it in your browser (tender pages are drawn by scripts)"
+    },
+    "ld-nic-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-tender-tiger": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-tender247": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-bid-assist": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-tender-detail": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-tenders-info": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-tender-wizard": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-ongc-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-ntpc-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-coal-india-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-indian-oil-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-bhel-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-nhai-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-drdo-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-isro-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-aiims-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-maharashtra-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-karnataka-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-tamil-nadu-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-uttar-pradesh-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-gujarat-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-delhi-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-ted-eu-tenders": {
+      "reason": "Link only: open it in your browser (tender pages are drawn by scripts)"
+    },
+    "ld-sam-gov": {
+      "reason": "Link only: open it in your browser (needs a key for its API)"
+    },
+    "ld-find-a-tender-uk": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-contracts-finder-uk": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-ungm": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-world-bank-procurement": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-asian-development-bank-tenders": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-african-development-bank": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-inter-american-development-bank": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-ebrd-procurement": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-austender": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-canadabuys": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-bidnet-direct": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-merx": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-developmentaid": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-devex": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-etimad-saudi-arabia": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-tenders-gov-za": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-philippines-philgeps": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-bangladesh-e-gp": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-sri-lanka-procurement": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-nepal-public-procurement": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-global-tenders": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-tenders-info-global": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-tenderimpulse": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-clutch": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-goodfirms": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-designrush": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-the-manifest": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-sortlist": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-upcity": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-g2": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-capterra": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-trustradius": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-software-advice": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-getapp": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-owler": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-tracxn-companies": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-crunchbase-companies": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-yellow-pages": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-justdial": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-indiamart": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-tradeindia": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-exportersindia": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-alibaba": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-thomasnet": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-kompass": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-dun-and-bradstreet": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-mca-company-search": {
+      "reason": "Link only: open it in your browser (needs a captcha)"
+    },
+    "ld-zauba-corp": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-tofler": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-glassdoor-companies": {
+      "reason": "Link only: open it in your browser (human check)"
+    },
+    "ld-ambitionbox": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-comparably": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-builtwith": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-eventbrite": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-meetup": {
+      "reason": "Link only: open it in your browser (login)"
+    },
+    "ld-luma": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-allevents": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-konfhub": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-townscript": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-insider": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-10times": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-conference-index": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-dev-events": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-confs-tech": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-lanyrd": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-devpost-hackathons": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-mlh-hackathons": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-hackathon-com": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-unstop-hackathons": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-hackerearth-hackathons": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-devfolio": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-major-league-hacking-fellowship": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-ai-events": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-neurips": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-icml": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-cvpr": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-web-summit": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-sxsw": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-collision": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-techcrunch-disrupt": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-startup-grind": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-nasscom-events": {
+      "reason": "Link only: open it in your browser (no public feed)"
+    },
+    "ld-global-startup-ecosystem": {
+      "reason": "Link only: open it in your browser (no public feed)"
     }
   }
 }

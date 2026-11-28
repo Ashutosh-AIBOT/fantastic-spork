@@ -13,6 +13,8 @@ export async function scrape(http: PoliteHttp, siteId: string, sourceId = siteId
   if (ref === 'hn-seeking-freelancer' || ref === 'hn-wants-hired') return readThread(http, ref as ThreadKind, siteId, sourceId, now)
   if (ref === 'github-bounty') return readIssues(http, 'bounty', siteId, sourceId, now)
   if (ref === 'github-paid') return readIssues(http, 'paid', siteId, sourceId, now)
+  if (ref === 'github-reward') return readIssues(http, 'reward', siteId, sourceId, now)
+  if (ref === 'github-grant') return readIssues(http, 'grant', siteId, sourceId, now)
   if (ref === 'hn-show') return readShow(http, siteId, sourceId, now)
   return []
 }

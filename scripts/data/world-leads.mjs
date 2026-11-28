@@ -70,9 +70,12 @@ Freelance Jobs India | https://www.freelancejobsindia.com/ | no public feed
 const community = [...S(`
 Hacker News: Freelancer? Seeking freelancer? | https://news.ycombinator.com/ | api | hn-seeking-freelancer | The monthly thread where people post work they need done (Hacker News API)
 Hacker News: Who wants to be hired? | https://news.ycombinator.com/ | api | hn-wants-hired | The monthly thread where people offer their work (Hacker News API)
+Hacker News: Who is hiring (RSS) | https://hnrss.org/whoishiring/jobs | feed | https://hnrss.org/whoishiring/jobs | Monthly Who is Hiring posts with direct founder/CTO contacts (RSS feed)
 Hacker News: Jobs | https://hnrss.org/jobs | feed | https://hnrss.org/jobs | Jobs posted to Hacker News (public feed)
-Lobsters: Jobs | https://lobste.rs/t/job | feed | https://lobste.rs/t/job.rss | Jobs and requests posted to Lobsters (RSS feed)
+Dev.to: hiring | https://dev.to/t/hiring | feed | https://dev.to/feed/tag/hiring | Hiring and project lead posts on Dev.to (RSS feed)
+Dev.to: freelance | https://dev.to/t/freelance | feed | https://dev.to/feed/tag/freelance | Freelance work and project leads on Dev.to (RSS feed)
 `), ...L(`
+Lobsters: Jobs | https://lobste.rs/t/job | robots.txt forbids automated reading
 LinkedIn posts | https://www.linkedin.com/feed/ | robots.txt forbids all automated reading, needs a login
 LinkedIn Hiring Posts | https://www.linkedin.com/search/results/content/?keywords=hiring | robots.txt forbids all automated reading
 X (Twitter) posts | https://x.com/search?q=hiring%20freelancer | X forbids automated reading
@@ -82,7 +85,6 @@ Reddit: r/slavelabour | https://www.reddit.com/r/slavelabour/ | robots.txt forbi
 Reddit: r/freelance | https://www.reddit.com/r/freelance/ | robots.txt forbids automated reading
 Reddit: r/startups | https://www.reddit.com/r/startups/ | robots.txt forbids automated reading
 Indie Hackers | https://www.indiehackers.com/ | no public feed
-Dev.to: hiring | https://dev.to/t/hiring | no public feed
 Hashnode | https://hashnode.com/ | no public feed
 Stack Overflow Talent | https://stackoverflow.com/jobs | no public feed
 Discord: freelance servers | https://discord.com/ | needs an invitation
@@ -103,6 +105,8 @@ Clubhouse | https://www.clubhouse.com/ | needs an app
 const bounties = [...S(`
 GitHub: issues labelled bounty | https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues | api | github-bounty | Open issues with a bounty label, newest first (GitHub API)
 GitHub: issues labelled paid | https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues | api | github-paid | Open issues labelled paid, newest first (GitHub API)
+GitHub: issues labelled reward | https://github.com/search?q=label%3Areward+state%3Aopen&type=issues | api | github-reward | Open issues labelled reward, newest first (GitHub API)
+GitHub: issues labelled grant | https://github.com/search?q=label%3Agrant+state%3Aopen&type=issues | api | github-grant | Open issues labelled grant, newest first (GitHub API)
 `), ...L(`
 Algora | https://algora.io/bounties | the bounty pages are drawn by scripts
 Bountysource | https://www.bountysource.com/ | no public feed
@@ -146,9 +150,14 @@ BetaKit | https://betakit.com/ | feed | https://betakit.com/feed/ | Canadian sta
 e27 | https://e27.co/ | feed | https://e27.co/feed/ | Southeast Asian startup news and funding
 Startup Daily | https://www.startupdaily.net/ | feed | https://www.startupdaily.net/feed/ | Australian startup news and funding
 SaaStr | https://www.saastr.com/ | feed | https://www.saastr.com/feed/ | SaaS company news and funding
+Product Hunt | https://www.producthunt.com/ | feed | https://www.producthunt.com/feed | Daily new product and AI startup launches (Atom feed)
+SiliconANGLE: AI | https://siliconangle.com/category/ai/ | feed | https://siliconangle.com/category/ai/feed/ | AI startup launches, funding, and enterprise deals (RSS feed)
+GeekWire | https://www.geekwire.com/ | feed | https://www.geekwire.com/feed/ | Tech startup funding and launches (RSS feed)
+InfoQ: AI & ML | https://www.infoq.com/ai-ml-data-eng/ | feed | https://feed.infoq.com/ai-ml-data-eng | AI, ML, and data engineering news (RSS feed)
+The New Stack | https://thenewstack.io/ | feed | https://thenewstack.io/feed/ | Cloud, DevOps, and AI infrastructure engineering (RSS feed)
+HackerNoon: AI | https://hackernoon.com/tagged/ai | feed | https://hackernoon.com/tagged/ai/feed | AI builder stories and launches (RSS feed)
 Hacker News: Show HN | https://news.ycombinator.com/show | api | hn-show | New products shown by their makers (Hacker News API)
 `), ...L(`
-Product Hunt | https://www.producthunt.com/ | human check
 BetaList | https://betalist.com/ | no public feed
 Entrackr | https://entrackr.com/ | no public feed
 FinSMEs | https://www.finsmes.com/ | forbids automated requests

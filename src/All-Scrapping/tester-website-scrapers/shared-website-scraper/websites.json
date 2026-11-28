@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 102412,
-    "uniqueUrls": 23605,
-    "hosts": 27798
+    "sourceRows": 102421,
+    "uniqueUrls": 23613,
+    "hosts": 27807
   },
   "sites": [
     {
@@ -136549,13 +136549,22 @@
       "status": "tool"
     },
     {
+      "id": "ld-dev-to-freelance",
+      "name": "Dev.to: freelance",
+      "host": "dev.to",
+      "url": "https://dev.to/t/freelance",
+      "kind": "source",
+      "domain": 4001,
+      "status": "pending"
+    },
+    {
       "id": "ld-dev-to-hiring",
       "name": "Dev.to: hiring",
       "host": "dev.to",
       "url": "https://dev.to/t/hiring",
       "kind": "source",
       "domain": 4001,
-      "status": "tool"
+      "status": "pending"
     },
     {
       "id": "ld-developmentaid",
@@ -136873,6 +136882,15 @@
       "status": "tool"
     },
     {
+      "id": "ld-geekwire",
+      "name": "GeekWire",
+      "host": "geekwire.com",
+      "url": "https://www.geekwire.com/",
+      "kind": "source",
+      "domain": 4003,
+      "status": "pending"
+    },
+    {
       "id": "ld-gem-bids",
       "name": "GeM Bids",
       "host": "bidplus.gem.gov.in",
@@ -136927,10 +136945,28 @@
       "status": "pending"
     },
     {
+      "id": "ld-github-issues-labelled-grant",
+      "name": "GitHub: issues labelled grant",
+      "host": "github.com",
+      "url": "https://github.com/search?q=label%3Agrant+state%3Aopen&type=issues",
+      "kind": "source",
+      "domain": 4002,
+      "status": "pending"
+    },
+    {
       "id": "ld-github-issues-labelled-paid",
       "name": "GitHub: issues labelled paid",
       "host": "github.com",
       "url": "https://github.com/search?q=label%3Apaid+state%3Aopen&type=issues",
+      "kind": "source",
+      "domain": 4002,
+      "status": "pending"
+    },
+    {
+      "id": "ld-github-issues-labelled-reward",
+      "name": "GitHub: issues labelled reward",
+      "host": "github.com",
+      "url": "https://github.com/search?q=label%3Areward+state%3Aopen&type=issues",
       "kind": "source",
       "domain": 4002,
       "status": "pending"
@@ -137098,6 +137134,15 @@
       "status": "pending"
     },
     {
+      "id": "ld-hacker-news-who-is-hiring-rss",
+      "name": "Hacker News: Who is hiring (RSS)",
+      "host": "hnrss.org",
+      "url": "https://hnrss.org/whoishiring/jobs",
+      "kind": "source",
+      "domain": 4001,
+      "status": "pending"
+    },
+    {
       "id": "ld-hacker-news-who-wants-to-be-hired",
       "name": "Hacker News: Who wants to be hired?",
       "host": "news.ycombinator.com",
@@ -137123,6 +137168,15 @@
       "kind": "source",
       "domain": 4006,
       "status": "tool"
+    },
+    {
+      "id": "ld-hackernoon-ai",
+      "name": "HackerNoon: AI",
+      "host": "hackernoon.com",
+      "url": "https://hackernoon.com/tagged/ai",
+      "kind": "source",
+      "domain": 4003,
+      "status": "pending"
     },
     {
       "id": "ld-hackerone",
@@ -137240,6 +137294,15 @@
       "kind": "source",
       "domain": 4001,
       "status": "tool"
+    },
+    {
+      "id": "ld-infoq-ai-and-ml",
+      "name": "InfoQ: AI & ML",
+      "host": "infoq.com",
+      "url": "https://www.infoq.com/ai-ml-data-eng/",
+      "kind": "source",
+      "domain": 4003,
+      "status": "pending"
     },
     {
       "id": "ld-innodata",
@@ -137491,7 +137554,7 @@
       "url": "https://lobste.rs/t/job",
       "kind": "source",
       "domain": 4001,
-      "status": "pending"
+      "status": "tool"
     },
     {
       "id": "ld-logrocket-blog",
@@ -137815,7 +137878,7 @@
       "url": "https://www.producthunt.com/",
       "kind": "source",
       "domain": 4003,
-      "status": "tool"
+      "status": "pending"
     },
     {
       "id": "ld-product-hunt-makers",
@@ -138029,6 +138092,15 @@
       "name": "Sifted",
       "host": "sifted.eu",
       "url": "https://sifted.eu/",
+      "kind": "source",
+      "domain": 4003,
+      "status": "pending"
+    },
+    {
+      "id": "ld-siliconangle-ai",
+      "name": "SiliconANGLE: AI",
+      "host": "siliconangle.com",
+      "url": "https://siliconangle.com/category/ai/",
       "kind": "source",
       "domain": 4003,
       "status": "pending"
@@ -138428,6 +138500,15 @@
       "kind": "source",
       "domain": 4005,
       "status": "tool"
+    },
+    {
+      "id": "ld-the-new-stack",
+      "name": "The New Stack",
+      "host": "thenewstack.io",
+      "url": "https://thenewstack.io/",
+      "kind": "source",
+      "domain": 4003,
+      "status": "pending"
     },
     {
       "id": "ld-third-bridge",

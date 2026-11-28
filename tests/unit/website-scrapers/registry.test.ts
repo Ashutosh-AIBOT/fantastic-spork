@@ -6,12 +6,12 @@ const fixture = join(process.cwd(), 'tests/unit/website-scrapers/fixtures/source
 
 describe('slim registry', () => {
   it('has the exact counts and only the bundled fields', () => {
-    expect(registry.stats).toEqual({ domainFiles: 101, sourceRows: 102412, uniqueUrls: 23605, hosts: 27798 })
-    expect(registry.sites).toHaveLength(27813)
+    expect(registry.stats).toEqual({ domainFiles: 101, sourceRows: 102421, uniqueUrls: 23613, hosts: 27807 })
+    expect(registry.sites).toHaveLength(27822)
     expect(registry.sites[0]).not.toHaveProperty('sources')
   })
   it('filters by kind and looks up by id', () => {
-    expect(sitesOf('source')).toHaveLength(27798)
+    expect(sitesOf('source')).toHaveLength(27807)
     expect(sitesOf('job')).toHaveLength(15)
     expect(siteById('arxiv-org')?.host).toBe('arxiv.org')
   })
