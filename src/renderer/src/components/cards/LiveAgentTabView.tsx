@@ -56,7 +56,7 @@ export function LiveAgentTabView({
           <span style={{ color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {entityName}
           </span>
-          <code style={{ fontSize: 11, color: 'var(--info)', background: 'rgba(56,189,248,0.1)', padding: '2px 7px', borderRadius: 6 }}>
+          <code style={{ fontSize: 11, color: 'var(--info)', background: 'color-mix(in srgb, var(--info) 12%, transparent)', padding: '2px 7px', borderRadius: 6 }}>
             {preset.url}
           </code>
         </div>
