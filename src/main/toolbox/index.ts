@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { atomicWriteFileSync } from '../storage/atomic-write'
-import { createIndex } from './index-store'
+import { createIndex, type Indexed } from './index-store'
 import { parseMcpServers, type McpEntry } from './catalogs/mcp-servers'
 import { parseConnectorDefinition, type ConnectorEntry } from './catalogs/connectors'
 import { parsePublicApis, type ApiEntry } from './catalogs/public-apis'
@@ -18,6 +18,7 @@ export { parsePublicApis, parseMcpServers, createIndex, readSettings, writeSetti
 
 interface Snapshot<T> { indexedAt: number; entries: T[] }
 import type { CallResult } from './connector'
+export interface BrowseQuery { query: string; category?: string; offset?: number; limit?: number; auth?: string; official?: boolean; runs?: string; language?: string; https?: boolean }
 export interface Toolbox {
   /** The connector (GitHub read-only pilot); set once the gateway is installed and promoted. */
   connector?: (req: { provider: string; operation: string; input: Record<string, unknown> }) => Promise<CallResult>
@@ -36,6 +37,8 @@ export interface Toolbox {
   findConnector: (q: { query: string; category?: string; limit?: number }) => { indexedAt: number; results: Array<ConnectorEntry & { score: number }> }
   /** Replaces the list of connector services (read as text from the checked open-connector download). */
   loadConnectors: (entries: ConnectorEntry[], at?: number) => number
+  /** Browse a list: a page of matches, the total and the categories with counts; filters differ per list (sign-in kind, official, where it runs, language). */
+  browse: (kind: 'api' | 'mcp' | 'connector', q: BrowseQuery) => { indexedAt: number; total: number; categories: Array<{ name: string; count: number }>; results: Array<Indexed & Record<string, any>> }
   parse: (kind: 'public-apis' | 'mcp-servers', markdown: string) => number
   load: (kind: 'public-apis' | 'mcp-servers', markdown: string, at?: number) => number
 }
@@ -57,6 +60,12 @@ export function createToolbox(dir: string, now: () => number = Date.now): Toolbo
     findMcp: (q) => ({ indexedAt: mcps.indexedAt, results: mcpIndex.search(q.query, { category: q.category, limit: q.limit }) }),
     findConnector: (q) => ({ indexedAt: cons.indexedAt, results: conIndex.search(q.query, { category: q.category, limit: q.limit }) }),
     loadConnectors(entries, at = now()) { mkdirSync(dir, { recursive: true }); cons = { indexedAt: at, entries }; atomicWriteFileSync(file('connectors.json'), JSON.stringify(cons)); conIndex = createIndex(entries); return entries.length },
+    browse(kind, q) {
+      const base = { category: q.category || undefined, offset: q.offset, limit: q.limit }
+      if (kind === 'api') { const r = apiIndex.page(q.query, { ...base, filter: (e) => (!q.auth || e.auth === q.auth) && (q.https !== true || e.https) }); return { indexedAt: apis.indexedAt, total: r.total, categories: r.categories, results: r.rows } }
+      if (kind === 'mcp') { const r = mcpIndex.page(q.query, { ...base, filter: (e) => (q.official !== true || e.official) && (!q.runs || e.scope.includes(q.runs as 'cloud')) && (!q.language || e.languages.includes(q.language)) }); return { indexedAt: mcps.indexedAt, total: r.total, categories: r.categories, results: r.rows } }
+      const r = conIndex.page(q.query, { ...base, filter: (e) => !q.auth || e.auth.includes(q.auth) }); return { indexedAt: cons.indexedAt, total: r.total, categories: r.categories, results: r.rows }
+    },
     parse: (kind, markdown) => (kind === 'public-apis' ? parsePublicApis(markdown) : parseMcpServers(markdown)).length,
     load(kind, markdown, at = now()) {
       mkdirSync(dir, { recursive: true })

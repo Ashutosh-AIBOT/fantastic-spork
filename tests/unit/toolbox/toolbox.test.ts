@@ -121,3 +121,16 @@ describe('connector catalog (read as text)', () => {
     expect(createToolbox(d).findConnector({ query: 'github' }).results[0]!.id).toBe('github')
   })
 })
+
+describe('browse (pages, totals, categories, filters)', () => {
+  const many = Array.from({ length: 130 }, (_v, i) => `| [Api${i}](https://a${i}.com) | thing ${i % 2 ? 'weather' : 'cats'} | ${i % 3 === 0 ? 'No' : '\`apiKey\`'} | Yes | Yes |`).join('\n')
+  const md = `### Animals\n| API | Description | Auth | HTTPS | CORS |\n|---|---|---|---|---|\n${many}\n### Weather\n| API | Description | Auth | HTTPS | CORS |\n|---|---|---|---|---|\n| [Rain](https://r.com) | rain | No | Yes | Yes |`
+  it('gives every entry across pages (not just the first 40), the total, categories with counts, and filters', () => {
+    const tb = createToolbox(dir()); tb.load('public-apis', md, 1)
+    const first = tb.browse('api', { query: '', limit: 50 }); expect(first.total).toBe(131); expect(first.results).toHaveLength(50)
+    const seen = new Set<string>(); for (let off = 0; off < first.total; off += 50) for (const r of tb.browse('api', { query: '', offset: off, limit: 50 }).results) seen.add(r.id); expect(seen.size).toBe(131)
+    expect(first.categories).toEqual([{ name: 'Animals', count: 130 }, { name: 'Weather', count: 1 }])
+    expect(tb.browse('api', { query: '', auth: 'none' }).total).toBe(44 + 1); expect(tb.browse('api', { query: 'weather', category: 'Animals' }).total).toBe(65)
+    expect(tb.browse('api', { query: 'weather' }).categories.some((c) => c.name === 'Weather')).toBe(true)
+  })
+})

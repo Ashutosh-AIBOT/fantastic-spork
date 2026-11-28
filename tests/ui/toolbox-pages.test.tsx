@@ -7,12 +7,12 @@ import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-act
 
 const view = (on: boolean) => ({ enabled: true, apis: 2, mcps: 1, tools: ['findApi', 'findMcp', 'connector', 'web', 'deep'].map((key) => ({ key, on, inherited: true })) })
 afterEach(cleanup)
-const mockApi = (extra: Record<string, unknown> = {}) => { (window as unknown as { api: unknown }).api = { collections: { toolboxView: async () => ({ ok: true, value: view(true) }), toolboxSet: vi.fn(async () => ({ ok: true, value: view(false) })), toolboxRefresh: vi.fn(async () => ({ ok: true, value: { apis: 2, mcps: 1, errors: [] } })), toolboxUpdate: async () => ({ ok: true, value: [] }), toolboxSearch: async () => ({ ok: true, value: { indexedAt: 0, results: [] } }), ...extra } } }
+const mockApi = (extra: Record<string, unknown> = {}) => { (window as unknown as { api: unknown }).api = { collections: { toolboxView: async () => ({ ok: true, value: view(true) }), toolboxSet: vi.fn(async () => ({ ok: true, value: view(false) })), toolboxRefresh: vi.fn(async () => ({ ok: true, value: { apis: 2, mcps: 1, errors: [] } })), toolboxUpdate: async () => ({ ok: true, value: [] }), toolboxSearch: async () => ({ ok: true, value: { indexedAt: 0, total: 0, categories: [], results: [] } }), ...extra } } }
 
 describe('Toolbox pages', () => {
   it('the three pages are common tabs of every card', () => { for (const t of ['card-toolbox-apis', 'card-toolbox-mcp', 'card-toolbox-connectors']) expect(isCommonTab(t)).toBe(true); expect(COMMON_TABS.tbApis).toBe('card-toolbox-apis') })
   it('the APIs page searches the list, shows entries with links and flips the card switch', async () => {
-    const search = vi.fn(async () => ({ ok: true, value: { indexedAt: 1, results: [{ id: 'a/cat', name: 'Cat Facts', description: 'Daily cat facts', category: 'Animals', link: 'https://cat.example', score: 1, auth: 'none', https: true }] } }))
+    const search = vi.fn(async () => ({ ok: true, value: { indexedAt: 1, total: 1, categories: [{ name: 'Animals', count: 1 }], results: [{ id: 'a/cat', name: 'Cat Facts', description: 'Daily cat facts', category: 'Animals', link: 'https://cat.example', score: 1, auth: 'none', https: true }] } }))
     mockApi({ toolboxSearch: search }); useCurrentCard.setState({ ctx: { ...useCurrentCard.getState().ctx, cardId: 'c1', label: 'My card' } })
     render(<ToolboxListPage kind="api" />)
     expect((await screen.findByTestId('toolbox-entry')).textContent).toContain('Cat Facts'); expect(screen.getByText('Cat Facts').getAttribute('href')).toBe('https://cat.example')
@@ -66,5 +66,17 @@ describe('Gateway box', () => {
     render(<ToolboxConnectorsPage />)
     expect((await screen.findByTestId('gateway-state')).textContent).toContain('ready'); fireEvent.click(screen.getByTestId('gateway-start'))
     await waitFor(() => expect(screen.getByTestId('gateway-state').textContent).toContain('running')); expect(gw).toHaveBeenCalledWith({ action: 'start' })
+  })
+})
+
+describe('List page shows everything', () => {
+  it('shows the total, category counts, filters and loads more pages', async () => {
+    const entry = (i: number) => ({ id: `a/${i}`, name: `Api ${i}`, description: 'd', category: 'Animals', link: `https://a${i}.com`, score: 0, auth: 'none', https: true })
+    const search = vi.fn(async (r: { offset?: number }) => ({ ok: true, value: { indexedAt: 1, total: 120, categories: [{ name: 'Animals', count: 100 }, { name: 'Weather', count: 20 }], results: Array.from({ length: Math.min(50, 120 - (r.offset ?? 0)) }, (_v, i) => entry((r.offset ?? 0) + i)) } }))
+    mockApi({ toolboxSearch: search }); render(<ToolboxListPage kind="api" />)
+    await waitFor(() => expect(screen.getByTestId('toolbox-count').textContent).toContain('120 found · showing 50'))
+    expect((screen.getByTestId('toolbox-category') as HTMLSelectElement).textContent).toContain('Weather (20)'); expect(screen.getAllByTestId('toolbox-entry')).toHaveLength(50)
+    fireEvent.click(screen.getByTestId('toolbox-more')); await waitFor(() => expect(screen.getAllByTestId('toolbox-entry')).toHaveLength(100)); fireEvent.click(screen.getByTestId('toolbox-more')); await waitFor(() => expect(screen.getAllByTestId('toolbox-entry')).toHaveLength(120)); expect(screen.queryByTestId('toolbox-more')).toBeNull()
+    fireEvent.change(screen.getByTestId('toolbox-auth'), { target: { value: 'none' } }); await waitFor(() => expect(search).toHaveBeenLastCalledWith(expect.objectContaining({ kind: 'api', auth: 'none', offset: 0 })))
   })
 })

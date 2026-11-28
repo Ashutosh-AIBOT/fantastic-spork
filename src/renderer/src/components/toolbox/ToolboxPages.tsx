@@ -22,30 +22,38 @@ function CardSwitch({ cardKey, tool, label }: { cardKey: string; tool: ToolKey; 
 /** A searchable page of one list: the free public APIs or the MCP servers. Links open in the browser; nothing is installed or called from here. */
 export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' | 'connector' }): React.JSX.Element {
   const ctx = useCurrentCard((s) => s.ctx)
-  const [q, setQ] = useState(''); const [category, setCategory] = useState(''); const [rows, setRows] = useState<ToolboxEntry[]>([]); const [at, setAt] = useState(0); 
-  const run = useCallback(() => { void window.api.collections.toolboxSearch({ kind, query: q, category: category || undefined, limit: 40 }).then((r) => { if (r.ok) { setRows(r.value.results); setAt(r.value.indexedAt) } }) }, [kind, q, category])
+  const [q, setQ] = useState(''); const [category, setCategory] = useState(''); const [auth, setAuth] = useState(''); const [official, setOfficial] = useState(false); const [runs, setRuns] = useState(''); const [https, setHttps] = useState(false)
+  const [rows, setRows] = useState<ToolboxEntry[]>([]); const [total, setTotal] = useState(0); const [cats, setCats] = useState<Array<{ name: string; count: number }>>([]); const [at, setAt] = useState(0); const [more, setMore] = useState(false)
+  const PAGE = 50
+  const req = useCallback((offset: number) => ({ kind, query: q, category: category || undefined, auth: auth || undefined, official: official || undefined, runs: runs || undefined, https: https || undefined, offset, limit: PAGE }), [kind, q, category, auth, official, runs, https])
+  const run = useCallback(() => { void window.api.collections.toolboxSearch(req(0)).then((r) => { if (r.ok) { setRows(r.value.results); setTotal(r.value.total); setCats(r.value.categories); setAt(r.value.indexedAt) } }) }, [req])
   useEffect(() => { const t = setTimeout(run, 150); return () => clearTimeout(t) }, [run])
-  const cats = [...new Set(rows.map((r) => r.category))].sort()
+  const showMore = (): void => { setMore(true); void window.api.collections.toolboxSearch(req(rows.length)).then((r) => { if (r.ok) setRows((x) => [...x, ...r.value.results]) }).finally(() => setMore(false)) }
+  const sel: React.CSSProperties = { padding: '6px 8px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', color: 'inherit', border: '1px solid rgba(255,255,255,0.12)' }
+  const authOptions = kind === 'api' ? [['', 'Any sign-in'], ['none', 'No key needed'], ['apiKey', 'API key'], ['OAuth', 'OAuth']] : kind === 'connector' ? [['', 'Any sign-in'], ['no_auth', 'No sign-in needed'], ['api_key', 'API key'], ['oauth2', 'OAuth']] : []
   return (
     <div data-testid={`toolbox-page-${kind}`} style={box}>
       <h2 style={{ margin: 0 }}>{kind === 'api' ? '🔌 Free APIs' : kind === 'mcp' ? '🧩 MCP servers' : '🐙 Connector services'} · {ctx.label}</h2>
       {kind === 'connector' ? null : <CardSwitch cardKey={ctx.cardId} tool={kind === 'api' ? 'findApi' : 'findMcp'} label={kind === 'api' ? 'Xomni may look up free APIs' : 'Xomni may look up MCP servers'} />}
       <SourcePanel name={kind === 'api' ? 'public-apis' : kind === 'mcp' ? 'awesome-mcp-servers' : 'open-connector'} onChanged={run} />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <input aria-label="Search the list" data-testid="toolbox-search" placeholder={kind === 'api' ? 'weather, cats, currency…' : kind === 'mcp' ? 'files, github, database…' : 'slack, stripe, notion…'} value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: '1 1 220px', padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.04)', color: 'inherit' }} />
-        <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)} style={{ padding: '6px 8px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', color: 'inherit' }}><option value="">All categories</option>{cats.map((c) => <option key={c} value={c}>{c}</option>)}</select>
-        
+        <input aria-label="Search the list" data-testid="toolbox-search" placeholder={kind === 'api' ? 'weather, cats, currency…' : kind === 'mcp' ? 'files, github, database…' : 'slack, stripe, notion…'} value={q} onChange={(e) => setQ(e.target.value)} style={{ ...sel, flex: '1 1 220px' }} />
+        <select aria-label="Category" data-testid="toolbox-category" value={category} onChange={(e) => setCategory(e.target.value)} style={sel}><option value="">All categories ({cats.reduce((n, c) => n + c.count, 0).toLocaleString('en-IN')})</option>{cats.map((c) => <option key={c.name} value={c.name}>{c.name} ({c.count})</option>)}</select>
+        {authOptions.length ? <select aria-label="Sign-in" data-testid="toolbox-auth" value={auth} onChange={(e) => setAuth(e.target.value)} style={sel}>{authOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select> : null}
+        {kind === 'api' ? <label style={{ fontSize: 12 }}><input type="checkbox" checked={https} onChange={(e) => setHttps(e.target.checked)} /> https only</label> : null}
+        {kind === 'mcp' ? <><label style={{ fontSize: 12 }}><input type="checkbox" data-testid="toolbox-official" checked={official} onChange={(e) => setOfficial(e.target.checked)} /> official only</label><select aria-label="Runs" value={runs} onChange={(e) => setRuns(e.target.value)} style={sel}><option value="">Runs anywhere</option><option value="local">Runs locally</option><option value="cloud">Cloud</option></select></> : null}
       </div>
-      <div style={{ fontSize: 11, color: '#94a3b8' }}>{at ? `List downloaded ${new Date(at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })} · ${rows.length} shown` : 'The list is empty: download it first.'}</div>
+      <div data-testid="toolbox-count" style={{ fontSize: 11, color: '#94a3b8' }}>{at ? `${total.toLocaleString('en-IN')} found · showing ${rows.length.toLocaleString('en-IN')} · list downloaded ${new Date(at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}` : 'The list is empty: use "Download and check" above, then "Approve and use".'}</div>
       <div style={{ display: 'grid', gap: 6 }}>
         {rows.map((r) => (
           <div key={r.id} data-testid="toolbox-entry" style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)' }}>
             <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}><a href={r.link} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: '#a5b4fc' }}>{r.name}</a><span style={chip}>{r.category}</span>
-              {kind === 'connector' ? <><span style={chip}>{r.actions ?? 0} actions ({r.reads ?? 0} read)</span>{r.id === 'github' ? <span style={{ ...chip, background: 'rgba(34,197,94,0.18)', color: '#86efac' }}>built in · usable</span> : <span style={chip}>listed only</span>}</> : kind === 'api' ? <><span style={chip}>auth: {r.auth}</span><span style={chip}>{r.https ? 'https' : 'http'}</span></> : <>{r.official ? <span style={chip}>official</span> : null}{(r.languages ?? []).map((l) => <span key={l} style={chip}>{l}</span>)}{(r.scope ?? []).map((l) => <span key={l} style={chip}>{l}</span>)}</>}</div>
+              {kind === 'connector' ? <><span style={chip}>{r.actions ?? 0} actions ({r.reads ?? 0} read)</span>{r.id === 'github' ? <span style={{ ...chip, background: 'rgba(34,197,94,0.18)', color: '#86efac' }}>built in · usable</span> : <span style={chip}>{Array.isArray(r.auth) ? r.auth.join(' / ') : 'listed'}</span>}</> : kind === 'api' ? <><span style={chip}>{r.auth === 'none' ? 'no key needed' : `auth: ${r.auth}`}</span><span style={chip}>{r.https ? 'https' : 'http'}</span></> : <>{r.official ? <span style={chip}>official</span> : null}{(r.languages ?? []).map((l) => <span key={l} style={chip}>{l}</span>)}{(r.scope ?? []).map((l) => <span key={l} style={chip}>{l}</span>)}</>}</div>
             <div style={{ fontSize: 12, color: '#94a3b8' }}>{r.description}</div>
           </div>
         ))}
       </div>
+      {rows.length < total ? <button type="button" className="pa-info-btn" data-testid="toolbox-more" disabled={more} onClick={showMore}>{more ? 'Loading…' : `Show more (${(total - rows.length).toLocaleString('en-IN')} left)`}</button> : null}
     </div>
   )
 }

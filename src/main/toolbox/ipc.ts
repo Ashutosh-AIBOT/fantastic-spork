@@ -68,8 +68,9 @@ export function registerToolboxIpc(tb: () => Toolbox): void {
     tb().setCardTool(String(q.cardKey).slice(0, 200), q.key as ToolKey, q.on === true); return { ok: true as const, value: tb().view(String(q.cardKey)) }
   })
   handleInvoke(IpcChannels.CollectionsToolboxSearch, (r: unknown) => {
-    const q = r as { kind?: string; query?: string; category?: string; limit?: number }; const o = { query: String(q?.query ?? '').slice(0, 200), category: q?.category ? String(q.category).slice(0, 80) : undefined, limit: Math.min(Number(q?.limit) || 25, 50) }
-    return { ok: true as const, value: q?.kind === 'mcp' ? tb().findMcp(o) : q?.kind === 'connector' ? tb().findConnector(o) : tb().findApi(o) }
+    const q = r as { kind?: string; query?: string; category?: string; offset?: number; limit?: number; auth?: string; official?: boolean; runs?: string; language?: string; https?: boolean }
+    const kind = q?.kind === 'mcp' || q?.kind === 'connector' ? q.kind : 'api'; const t = (v: unknown, n: number): string | undefined => (typeof v === 'string' && v ? v.slice(0, n) : undefined)
+    return { ok: true as const, value: tb().browse(kind, { query: String(q?.query ?? '').slice(0, 200), category: t(q?.category, 80), offset: Number(q?.offset) || 0, limit: Number(q?.limit) || 40, auth: t(q?.auth, 20), official: q?.official === true, runs: t(q?.runs, 10), language: t(q?.language, 20), https: q?.https === true }) }
   })
   handleInvoke(IpcChannels.CollectionsToolboxConnectors, async () => ({ ok: true as const, value: { installed: true, gateway: { image: await imageReady(dockerDeps()).catch(() => false), running: await gatewayRunning(dockerDeps()).catch(() => false) }, tokenSaved: (await store()).has(), actions: KNOWN_ACTIONS.map((a) => ({ ...a })) } }))
 }

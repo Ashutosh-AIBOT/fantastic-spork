@@ -84,7 +84,7 @@ export interface CollectionsApi {
   toolboxSet: (req: { cardKey: string; key: import('../../toolbox').ToolKey; on: boolean }) => Promise<CollectionsResult<import('../../toolbox').ToolboxView>>
   /** Downloads the free-API and MCP-server lists again. */
   toolboxRefresh: () => Promise<CollectionsResult<{ apis: number; mcps: number; errors: string[] }>>
-  toolboxSearch: (req: { kind: 'api' | 'mcp' | 'connector'; query: string; category?: string; limit?: number }) => Promise<CollectionsResult<import('../../toolbox').ToolboxSearchResult>>
+  toolboxSearch: (req: { kind: 'api' | 'mcp' | 'connector'; query: string; category?: string; offset?: number; limit?: number; auth?: string; official?: boolean; runs?: string; language?: string; https?: boolean }) => Promise<CollectionsResult<import('../../toolbox').ToolboxSearchResult>>
   toolboxConnectors: () => Promise<CollectionsResult<import('../../toolbox').ConnectorsView>>
   /** Saves (encrypted, this computer only) or removes the GitHub token; the token is never sent back to the window. */
   toolboxToken: (req: { token?: string; clear?: boolean }) => Promise<CollectionsResult<{ tokenSaved: boolean }>>
