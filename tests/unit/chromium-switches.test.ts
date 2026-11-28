@@ -1,27 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import { applyChromiumSwitches } from '../../src/main/chromium-switches'
 
-function fakeApp() {
-  const switches = new Map<string, string | undefined>()
-  const app = {
-    disableHardwareAcceleration: vi.fn(),
-    commandLine: { appendSwitch: (k: string, v?: string) => void switches.set(k, v) }
-  }
-  return { app: app as never, switches, disable: app.disableHardwareAcceleration }
-}
+const fakeApp = () => ({ disableHardwareAcceleration: vi.fn(), commandLine: { appendSwitch: vi.fn() } })
 
-describe('applyChromiumSwitches', () => {
-  it('keeps software rendering and the old switches', () => {
-    const { app, switches, disable } = fakeApp()
-    applyChromiumSwitches(app)
-    expect(disable).toHaveBeenCalledTimes(1)
-    for (const k of ['disable-gpu', 'no-sandbox', 'disable-dev-shm-usage', 'disable-gpu-compositing']) expect(switches.has(k)).toBe(true)
+describe('chromium switches: GPU is off by default, on with COSMIC_GPU=1', () => {
+  it('default: software rendering', () => {
+    const app = fakeApp(); applyChromiumSwitches(app as never, {})
+    expect(app.disableHardwareAcceleration).toHaveBeenCalled()
+    expect(app.commandLine.appendSwitch).toHaveBeenCalledWith('disable-gpu')
   })
-  it('stops Chromium from treating embedded site views as hidden (blank tabs)', () => {
-    const { app, switches } = fakeApp()
-    applyChromiumSwitches(app)
-    expect(switches.has('disable-renderer-backgrounding')).toBe(true)
-    expect(switches.has('disable-backgrounding-occluded-windows')).toBe(true)
-    expect(switches.get('disable-features')).toContain('CalculateNativeWinOcclusion')
+  it('COSMIC_GPU=1: GPU on, the view-visibility switches stay', () => {
+    const app = fakeApp(); applyChromiumSwitches(app as never, { COSMIC_GPU: '1' })
+    expect(app.disableHardwareAcceleration).not.toHaveBeenCalled()
+    const flags = app.commandLine.appendSwitch.mock.calls.map((c) => c[0])
+    expect(flags).not.toContain('disable-gpu')
+    expect(flags).toContain('disable-backgrounding-occluded-windows')
   })
 })

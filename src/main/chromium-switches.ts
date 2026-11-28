@@ -9,9 +9,11 @@ import { app, type App } from 'electron'
  * that a view is hidden (page visibility "hidden", no painting) even though it is attached to a visible window,
  * and the tab shows an empty grey area (seen on Linux/X11).
  */
-export function applyChromiumSwitches(app: App): void {
-  app.disableHardwareAcceleration()
-  const flags = ['disable-gpu', 'no-sandbox', 'disable-dev-shm-usage', 'disable-gpu-compositing', 'disable-renderer-backgrounding', 'disable-backgrounding-occluded-windows']
+export function applyChromiumSwitches(app: App, env: NodeJS.ProcessEnv = process.env): void {
+  // COSMIC_GPU=1 turns the graphics card on: much smoother scrolling and animation, but on broken drivers it can show a blank window.
+  const gpu = env.COSMIC_GPU === '1'
+  if (!gpu) app.disableHardwareAcceleration()
+  const flags = ['no-sandbox', 'disable-dev-shm-usage', 'disable-renderer-backgrounding', 'disable-backgrounding-occluded-windows', ...(gpu ? [] : ['disable-gpu', 'disable-gpu-compositing'])]
   for (const flag of flags) app.commandLine.appendSwitch(flag)
   app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion')
 }
