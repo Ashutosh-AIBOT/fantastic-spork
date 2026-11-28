@@ -10,7 +10,8 @@ import { cardActivity } from '../card-activity'
  * leaves maximized / full screen / is minimised within GRACE_MS of that, and no window button was pressed, it puts
  * the window back and writes the event to the app activity log (so the cause can be traced).
  */
-export const GRACE_MS = 2000
+/** Longer than the agent pages' 4 s status check (which re-shows the view each time), so the whole time an agent tab is open is covered. */
+export const GRACE_MS = 6000
 
 interface Shape { maximized: boolean; fullScreen: boolean }
 type Log = (detail: string) => void
