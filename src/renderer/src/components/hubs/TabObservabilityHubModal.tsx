@@ -156,9 +156,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
     borderRadius: 6,
     fontSize: 11.5,
     fontWeight: isSelected ? 700 : 500,
-    background: isSelected ? 'rgba(59, 130, 246, 0.22)' : 'rgba(255, 255, 255, 0.04)',
-    color: isSelected ? '#93c5fd' : '#94a3b8',
-    border: isSelected ? '1px solid rgba(59, 130, 246, 0.45)' : '1px solid rgba(255, 255, 255, 0.08)',
+    background: isSelected ? 'color-mix(in srgb, var(--info) 22%, transparent)' : 'var(--surface-1)',
+    color: isSelected ? 'var(--info)' : 'var(--text-muted)',
+    border: isSelected ? '1px solid color-mix(in srgb, var(--info) 45%, transparent)' : '1px solid var(--border)',
     cursor: 'pointer',
     transition: 'all 0.15s ease'
   })
@@ -169,7 +169,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0, 0, 0, 0.45)',
+        background: 'var(--surface-2)',
         backdropFilter: 'none',
         display: 'flex',
         alignItems: 'center',
@@ -196,12 +196,12 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          color: '#f8fafc',
+          color: 'var(--text)',
           userSelect: 'none',
-          background: '#0d0f17',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          background: 'var(--bg)',
+          border: '1px solid var(--border)',
           borderRadius: 12,
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)'
+          boxShadow: 'var(--shadow-lg)'
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -212,8 +212,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '14px 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-            background: '#131620'
+            borderBottom: '1px solid var(--border)',
+            background: 'var(--surface-1)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -222,8 +222,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                 width: 38,
                 height: 38,
                 borderRadius: 10,
-                background: isProjectScope ? 'rgba(167, 139, 250, 0.15)' : 'rgba(59, 130, 246, 0.15)',
-                border: isProjectScope ? '1px solid rgba(167, 139, 250, 0.3)' : '1px solid rgba(59, 130, 246, 0.3)',
+                background: isProjectScope ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'color-mix(in srgb, var(--info) 15%, transparent)',
+                border: isProjectScope ? '1px solid color-mix(in srgb, var(--accent) 30%, transparent)' : '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -236,7 +236,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <h2
                   id="tab-observability-title"
-                  style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}
+                  style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}
                 >
                   {isProjectScope
                     ? `📁 ${projectName || 'Project'} · Project Observability & Developer Hub`
@@ -248,9 +248,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                       style={{
                         fontSize: 10.5,
                         fontWeight: 700,
-                        color: '#a78bfa',
-                        background: 'rgba(167, 139, 250, 0.15)',
-                        border: '1px solid rgba(167, 139, 250, 0.3)',
+                        color: 'var(--accent-label)',
+                        background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
                         padding: '2px 8px',
                         borderRadius: 4
                       }}
@@ -262,9 +262,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                         style={{
                           fontSize: 10.5,
                           fontWeight: 650,
-                          color: '#60a5fa',
-                          background: 'rgba(59, 130, 246, 0.15)',
-                          border: '1px solid rgba(59, 130, 246, 0.3)',
+                          color: 'var(--info)',
+                          background: 'color-mix(in srgb, var(--info) 15%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
                           padding: '2px 8px',
                           borderRadius: 4
                         }}
@@ -279,9 +279,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                       style={{
                         fontSize: 10.5,
                         fontWeight: 700,
-                        color: '#60a5fa',
-                        background: 'rgba(59, 130, 246, 0.15)',
-                        border: '1px solid rgba(59, 130, 246, 0.3)',
+                        color: 'var(--info)',
+                        background: 'color-mix(in srgb, var(--info) 15%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
                         padding: '2px 8px',
                         borderRadius: 4
                       }}
@@ -293,9 +293,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                         style={{
                           fontSize: 10.5,
                           fontWeight: 650,
-                          color: '#a78bfa',
-                          background: 'rgba(167, 139, 250, 0.15)',
-                          border: '1px solid rgba(167, 139, 250, 0.3)',
+                          color: 'var(--accent-label)',
+                          background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
                           padding: '2px 8px',
                           borderRadius: 4
                         }}
@@ -306,7 +306,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                   </>
                 )}
               </div>
-              <p style={{ margin: '3px 0 0', fontSize: 11.5, color: '#94a3b8' }}>
+              <p style={{ margin: '3px 0 0', fontSize: 11.5, color: 'var(--text-muted)' }}>
                 {isProjectScope
                   ? 'Multiplatform developer observability across all sources configured on this project card'
                   : 'Live API endpoints, cURL generation, cookies, and bot detection for this active webview'}
@@ -327,8 +327,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               height: 32,
               borderRadius: 6,
               background: 'transparent',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              color: '#94a3b8',
+              border: '1px solid var(--border)',
+              color: 'var(--text-muted)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -349,8 +349,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               alignItems: 'center',
               gap: 8,
               padding: '8px 20px',
-              background: '#10121b',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-1)',
+              borderBottom: '1px solid var(--border)',
               overflowX: 'auto'
             }}
           >
@@ -358,7 +358,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               style={{
                 fontSize: 11,
                 fontWeight: 700,
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 marginRight: 4
@@ -400,8 +400,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
             style={{
               width: 260,
               minWidth: 260,
-              borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-              background: '#11131a',
+              borderRight: '1px solid var(--border)',
+              background: 'var(--surface-1)',
               padding: '16px 12px',
               display: 'flex',
               flexDirection: 'column',
@@ -412,7 +412,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               style={{
                 fontSize: 11,
                 fontWeight: 650,
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.06em',
                 padding: '0 8px 6px'
@@ -435,9 +435,9 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                     gap: 10,
                     padding: '10px 12px',
                     borderRadius: 8,
-                    background: isSelected ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
-                    color: isSelected ? '#60a5fa' : '#cbd5e1',
-                    border: isSelected ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid transparent',
+                    background: isSelected ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'transparent',
+                    color: isSelected ? 'var(--info)' : 'var(--text-secondary)',
+                    border: isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent',
                     cursor: 'pointer',
                     fontSize: 13,
                     fontWeight: isSelected ? 650 : 500,
@@ -448,7 +448,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                   <span style={{ fontSize: 16 }}>{cat.icon}</span>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{cat.label}</span>
-                    <span style={{ fontSize: 10, color: isSelected ? '#93c5fd' : '#64748b', fontWeight: 400 }}>
+                    <span style={{ fontSize: 10, color: isSelected ? 'var(--info)' : 'var(--text-muted)', fontWeight: 400 }}>
                       {cat.description}
                     </span>
                   </div>
@@ -460,19 +460,19 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               <div
                 style={{
                   marginTop: 'auto',
-                  background: 'rgba(255, 255, 255, 0.02)',
-                  border: '1px solid rgba(255, 255, 255, 0.06)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--border)',
                   borderRadius: 6,
                   padding: '8px 10px',
                   fontSize: 11,
-                  color: '#94a3b8'
+                  color: 'var(--text-muted)'
                 }}
               >
-                <div>📁 Project: <strong style={{ color: '#cbd5e1' }}>{projectName || 'Active Project Card'}</strong></div>
+                <div>📁 Project: <strong style={{ color: 'var(--text-secondary)' }}>{projectName || 'Active Project Card'}</strong></div>
                 {companyName && (
-                  <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>🏢 Company: {companyName}</div>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>🏢 Company: {companyName}</div>
                 )}
-                <div style={{ fontSize: 9.5, color: '#64748b', marginTop: 4 }}>
+                <div style={{ fontSize: 9.5, color: 'var(--text-muted)', marginTop: 4 }}>
                   Sources: {availableSources.map((s) => s.label).join(', ') || 'Slack, WhatsApp, Teams'}
                 </div>
               </div>
@@ -481,17 +481,17 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                 <div
                   style={{
                     marginTop: 'auto',
-                    background: 'rgba(255, 255, 255, 0.02)',
-                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                    background: 'var(--surface-1)',
+                    border: '1px solid var(--border)',
                     borderRadius: 6,
                     padding: '8px 10px',
                     fontSize: 11,
-                    color: '#94a3b8'
+                    color: 'var(--text-muted)'
                   }}
                 >
-                  <div>🏢 Working Space: <strong style={{ color: '#cbd5e1' }}>{companyName}</strong></div>
+                  <div>🏢 Working Space: <strong style={{ color: 'var(--text-secondary)' }}>{companyName}</strong></div>
                   {partitionKey && (
-                    <div style={{ fontSize: 9.5, color: '#64748b', fontFamily: 'monospace', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ fontSize: 9.5, color: 'var(--text-muted)', fontFamily: 'monospace', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       Partition: {partitionKey}
                     </div>
                   )}
@@ -509,7 +509,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               display: 'flex',
               flexDirection: 'column',
               overflowY: 'auto',
-              background: '#0d0f17'
+              background: 'var(--bg)'
             }}
           >
             <SuiteFactsPanel suiteId={scope === 'project' ? null : platform} slot={activeCategory} projectId={projectCardId} />

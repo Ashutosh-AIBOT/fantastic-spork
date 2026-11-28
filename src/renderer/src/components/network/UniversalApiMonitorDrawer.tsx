@@ -100,26 +100,26 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
 
   return (
     <div
-      className={`fixed z-40 bg-[#11131A] border-[#2A2F3D] shadow-2xl flex flex-col text-slate-200 transition-all duration-200 ${
+      className={`fixed z-40 bg-[var(--surface-1)] border-[var(--border)] shadow-2xl flex flex-col text-slate-200 transition-all duration-200 ${
         dockPosition === 'bottom'
           ? 'bottom-0 left-0 right-0 h-80 border-t'
           : 'top-0 right-0 bottom-0 w-[540px] border-l'
       }`}
     >
       {/* Top Header & Tabs Bar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-[#2A2F3D] bg-[#0E1017]">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--border)] bg-[var(--surface-1)]">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-100">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Passive Network Inspector</span>
           </div>
 
-          <div className="flex items-center gap-1 ml-4 bg-[#161922] p-0.5 rounded-lg border border-[#2A2F3D]">
+          <div className="flex items-center gap-1 ml-4 bg-[var(--surface-2)] p-0.5 rounded-lg border border-[var(--border)]">
             <button
               type="button"
               onClick={() => setActiveTab('apis')}
               className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'apis' ? 'bg-[#FF5500] text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'apis' ? 'bg-[var(--accent)] text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               ⚡ Live APIs ({requests.length})
@@ -128,7 +128,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
               type="button"
               onClick={() => setActiveTab('logs')}
               className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'logs' ? 'bg-[#FF5500] text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'logs' ? 'bg-[var(--accent)] text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               📜 Activity Logs
@@ -137,7 +137,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
               type="button"
               onClick={() => setActiveTab('auth')}
               className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'auth' ? 'bg-[#FF5500] text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'auth' ? 'bg-[var(--accent)] text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               🔑 Auth & Tokens
@@ -150,7 +150,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
           <button
             type="button"
             onClick={handleClear}
-            className="px-2.5 py-1 rounded-md bg-[#161922] hover:bg-[#1E222D] border border-[#2A2F3D] text-slate-400 hover:text-slate-200"
+            className="px-2.5 py-1 rounded-md bg-[var(--surface-2)] hover:bg-[var(--hover)] border border-[var(--border)] text-slate-400 hover:text-slate-200"
             title="Clear Traffic"
           >
             Clear
@@ -158,7 +158,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
           <button
             type="button"
             onClick={() => setDockPosition(dockPosition === 'bottom' ? 'right' : 'bottom')}
-            className="px-2 py-1 rounded-md bg-[#161922] hover:bg-[#1E222D] border border-[#2A2F3D] text-slate-400 hover:text-slate-200"
+            className="px-2 py-1 rounded-md bg-[var(--surface-2)] hover:bg-[var(--hover)] border border-[var(--border)] text-slate-400 hover:text-slate-200"
             title={`Dock to ${dockPosition === 'bottom' ? 'Right' : 'Bottom'}`}
           >
             {dockPosition === 'bottom' ? '⬔ Right' : '⬓ Bottom'}
@@ -166,7 +166,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-md text-slate-400 hover:text-slate-100 hover:bg-[#1E222D]"
+            className="p-1 rounded-md text-slate-400 hover:text-slate-100 hover:bg-[var(--hover)]"
             title="Close Drawer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,13 +178,13 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
 
       {/* Filter Strip (for APIs tab) */}
       {activeTab === 'apis' && (
-        <div className="flex items-center gap-3 px-4 py-2 bg-[#13161F] border-b border-[#2A2F3D] text-xs">
+        <div className="flex items-center gap-3 px-4 py-2 bg-[var(--surface-2)] border-b border-[var(--border)] text-xs">
           <input
             type="text"
             placeholder="Filter URLs or paths..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-2.5 py-1 rounded bg-[#0C0D11] border border-[#2A2F3D] text-slate-200 placeholder-slate-500 w-64 focus:outline-none focus:ring-1 focus:ring-[#FF5500]"
+            className="px-2.5 py-1 rounded bg-[var(--bg)] border border-[var(--border)] text-slate-200 placeholder-slate-500 w-64 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
           />
 
           <div className="flex items-center gap-1">
@@ -196,7 +196,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
                 onClick={() => setSelectedMethod(m)}
                 className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
                   selectedMethod === m
-                    ? 'bg-[#1E222D] text-white border border-[#2A2F3D]'
+                    ? 'bg-[var(--hover)] text-white border border-[var(--border)]'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -210,7 +210,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
               type="checkbox"
               checked={onlyPolling}
               onChange={(e) => setOnlyPolling(e.target.checked)}
-              className="rounded bg-[#0C0D11] border-[#2A2F3D] text-[#FF5500] focus:ring-[#FF5500]"
+              className="rounded bg-[var(--bg)] border-[var(--border)] text-[var(--accent)] focus:ring-[var(--accent)]"
             />
             <span>Only Polling (Auto-Repeat)</span>
           </label>
@@ -231,7 +231,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
             <div className="w-full text-xs font-mono">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#2A2F3D] text-slate-400 text-[11px]">
+                  <tr className="border-b border-[var(--border)] text-slate-400 text-[11px]">
                     <th className="py-1.5 px-2">Method</th>
                     <th className="py-1.5 px-2">Status</th>
                     <th className="py-1.5 px-2">Host & Endpoint</th>
@@ -240,9 +240,9 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
                     <th className="py-1.5 px-2 text-right">Time</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#2A2F3D]/40">
+                <tbody className="divide-y divide-[var(--border)]">
                   {requests.map((req) => (
-                    <tr key={req.id} className="hover:bg-[#161922]/80 transition-colors">
+                    <tr key={req.id} className="hover:bg-[var(--hover)] transition-colors">
                       <td className="py-1 px-2 whitespace-nowrap">
                         <span
                           className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${getMethodBadgeClass(
@@ -299,7 +299,7 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
       {activeTab === 'logs' && (
         <div className="flex-1 overflow-auto p-4 space-y-2 font-mono text-xs">
           {requests.map((req) => (
-            <div key={req.id} className="flex items-start gap-3 p-2 rounded bg-[#0C0D11] border border-[#2A2F3D]">
+            <div key={req.id} className="flex items-start gap-3 p-2 rounded bg-[var(--bg)] border border-[var(--border)]">
               <span className="text-slate-500 text-[11px]">
                 {new Date(req.timestamp).toLocaleTimeString()}
               </span>
@@ -328,38 +328,38 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
 
           <div className="space-y-3">
             {/* Bearer Token */}
-            <div className="p-3 rounded-lg bg-[#0C0D11] border border-[#2A2F3D]">
+            <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-300">Authorization: Bearer Token</span>
                 {tokens?.bearerToken && (
                   <button
                     type="button"
                     onClick={() => handleCopy(tokens.bearerToken!, 'bearer')}
-                    className="text-xs text-[#FF5500] hover:text-[#FFA040]"
+                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
                   >
                     {copiedKey === 'bearer' ? '✓ Copied' : 'Copy'}
                   </button>
                 )}
               </div>
-              <p className="mt-1 text-xs font-mono text-slate-400 break-all bg-[#161922] p-2 rounded border border-[#2A2F3D]/60">
+              <p className="mt-1 text-xs font-mono text-slate-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
                 {tokens?.bearerToken || 'No Bearer token captured yet'}
               </p>
             </div>
 
             {/* Slack xoxc- Token */}
             {tokens?.slackClientToken && (
-              <div className="p-3 rounded-lg bg-[#0C0D11] border border-[#2A2F3D]">
+              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-300">Slack Client Token (xoxc-)</span>
                   <button
                     type="button"
                     onClick={() => handleCopy(tokens.slackClientToken!, 'xoxc')}
-                    className="text-xs text-[#FF5500] hover:text-[#FFA040]"
+                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
                   >
                     {copiedKey === 'xoxc' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-emerald-400 break-all bg-[#161922] p-2 rounded border border-[#2A2F3D]/60">
+                <p className="mt-1 text-xs font-mono text-emerald-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
                   {tokens.slackClientToken}
                 </p>
               </div>
@@ -367,18 +367,18 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
 
             {/* Slack xoxd- Cookie */}
             {tokens?.slackCookie && (
-              <div className="p-3 rounded-lg bg-[#0C0D11] border border-[#2A2F3D]">
+              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-300">Slack Session Cookie (xoxd-)</span>
                   <button
                     type="button"
                     onClick={() => handleCopy(tokens.slackCookie!, 'xoxd')}
-                    className="text-xs text-[#FF5500] hover:text-[#FFA040]"
+                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
                   >
                     {copiedKey === 'xoxd' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-emerald-400 break-all bg-[#161922] p-2 rounded border border-[#2A2F3D]/60">
+                <p className="mt-1 text-xs font-mono text-emerald-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
                   {tokens.slackCookie}
                 </p>
               </div>
@@ -386,18 +386,18 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
 
             {/* Session Cookie */}
             {tokens?.sessionCookie && (
-              <div className="p-3 rounded-lg bg-[#0C0D11] border border-[#2A2F3D]">
+              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-300">Session Cookie</span>
                   <button
                     type="button"
                     onClick={() => handleCopy(tokens.sessionCookie!, 'session')}
-                    className="text-xs text-[#FF5500] hover:text-[#FFA040]"
+                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
                   >
                     {copiedKey === 'session' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-sky-400 break-all bg-[#161922] p-2 rounded border border-[#2A2F3D]/60">
+                <p className="mt-1 text-xs font-mono text-sky-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
                   {tokens.sessionCookie}
                 </p>
               </div>
@@ -405,18 +405,18 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
 
             {/* API Key */}
             {tokens?.apiKey && (
-              <div className="p-3 rounded-lg bg-[#0C0D11] border border-[#2A2F3D]">
+              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-300">API Key</span>
                   <button
                     type="button"
                     onClick={() => handleCopy(tokens.apiKey!, 'apiKey')}
-                    className="text-xs text-[#FF5500] hover:text-[#FFA040]"
+                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
                   >
                     {copiedKey === 'apiKey' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-amber-400 break-all bg-[#161922] p-2 rounded border border-[#2A2F3D]/60">
+                <p className="mt-1 text-xs font-mono text-amber-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
                   {tokens.apiKey}
                 </p>
               </div>

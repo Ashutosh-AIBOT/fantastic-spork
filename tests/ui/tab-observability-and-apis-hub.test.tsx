@@ -489,7 +489,7 @@ describe('Tab Observability, APIs & Security Hub Suite', () => {
       // WhatsApp endpoint wa-read-messages is rendered and selected as active
       const waItem = screen.getByTestId('endpoint-item-wa-read-messages')
       expect(waItem).toBeTruthy()
-      expect(waItem.getAttribute('style')).toContain('rgba(59, 130, 246, 0.18)')
+      expect(waItem.getAttribute('style')).toContain('var(--info)')
     })
   })
 

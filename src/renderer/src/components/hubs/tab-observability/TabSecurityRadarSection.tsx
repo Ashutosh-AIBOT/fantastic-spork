@@ -279,23 +279,23 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
     switch (status) {
       case 'safe':
         return {
-          bg: 'rgba(34, 197, 94, 0.15)',
-          text: '#4ade80',
-          border: 'rgba(34, 197, 94, 0.35)',
+          bg: 'color-mix(in srgb, var(--success) 15%, transparent)',
+          text: 'var(--success)',
+          border: 'color-mix(in srgb, var(--success) 35%, transparent)',
           icon: '🟢'
         }
       case 'caution':
         return {
-          bg: 'rgba(245, 158, 11, 0.15)',
-          text: '#fbbf24',
-          border: 'rgba(245, 158, 11, 0.35)',
+          bg: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+          text: 'var(--warning)',
+          border: 'color-mix(in srgb, var(--warning) 35%, transparent)',
           icon: '🟡'
         }
       case 'danger':
         return {
-          bg: 'rgba(239, 68, 68, 0.15)',
-          text: '#f87171',
-          border: 'rgba(239, 68, 68, 0.35)',
+          bg: 'color-mix(in srgb, var(--danger) 15%, transparent)',
+          text: 'var(--danger)',
+          border: 'color-mix(in srgb, var(--danger) 35%, transparent)',
           icon: '🔴'
         }
     }
@@ -317,7 +317,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
       {/* Top Banner: Overall Tab Risk Score */}
       <div
         style={{
-          background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(20, 24, 38, 0.95) 100%)',
+          background: 'var(--surface-2)',
           border: `1px solid ${overallStyle.border}`,
           borderRadius: 10,
           padding: '16px 20px',
@@ -346,7 +346,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+              <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
                 Tab Observability & Ban Detection Radar
               </span>
               <span
@@ -377,11 +377,11 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                 </span>
               </span>
             </div>
-            <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>
               {partitionKeys && partitionKeys.length > 1 ? (
-                <>Multiplatform Project Aggregation: <strong style={{ color: '#cbd5e1' }}>{tabTitle || domain}</strong> ({partitionKeys.length} active partitions)</>
+                <>Multiplatform Project Aggregation: <strong style={{ color: 'var(--text-secondary)' }}>{tabTitle || domain}</strong> ({partitionKeys.length} active partitions)</>
               ) : (
-                <>Scoped exclusively to partition: <strong style={{ color: '#cbd5e1' }}>{tabTitle || domain}</strong> ({normalizedPlatform.toUpperCase() || 'WEBVIEW'})</>
+                <>Scoped exclusively to partition: <strong style={{ color: 'var(--text-secondary)' }}>{tabTitle || domain}</strong> ({normalizedPlatform.toUpperCase() || 'WEBVIEW'})</>
               )}
             </div>
           </div>
@@ -391,7 +391,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
         <div
           data-testid="radar-score-pill"
           style={{
-            background: 'rgba(0, 0, 0, 0.4)',
+            background: 'var(--surface-2)',
             border: `1px solid ${overallStyle.border}`,
             borderRadius: 8,
             padding: '8px 16px',
@@ -401,7 +401,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
           <div style={{ fontSize: 22, fontWeight: 800, color: overallStyle.text }}>
             {metrics.riskScore} / 100
           </div>
-          <div style={{ fontSize: 10, color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
             Session Health Index
           </div>
         </div>
@@ -417,74 +417,74 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
       >
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'var(--surface-1)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             padding: '12px 14px'
           }}
         >
-          <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Total HTTP Calls</div>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>Total HTTP Calls</div>
           <div
             data-testid="metric-total-calls"
-            style={{ fontSize: 20, fontWeight: 700, color: '#f8fafc', marginTop: 4 }}
+            style={{ fontSize: 20, fontWeight: 700, color: 'var(--text)', marginTop: 4 }}
           >
             {metrics.totalCalls}
           </div>
-          <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>Scoped to this webview</div>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>Scoped to this webview</div>
         </div>
 
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'var(--surface-1)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             padding: '12px 14px'
           }}
         >
-          <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Polling Requests</div>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>Polling Requests</div>
           <div
             data-testid="metric-polling-calls"
-            style={{ fontSize: 20, fontWeight: 700, color: '#c084fc', marginTop: 4 }}
+            style={{ fontSize: 20, fontWeight: 700, color: 'var(--accent-label)', marginTop: 4 }}
           >
             {metrics.pollingCalls}
           </div>
-          <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>{metrics.averagePollingIntervalSec}s avg pacing</div>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>{metrics.averagePollingIntervalSec}s avg pacing</div>
         </div>
 
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'var(--surface-1)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             padding: '12px 14px'
           }}
         >
-          <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Agent Auto-Writes</div>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>Agent Auto-Writes</div>
           <div
             data-testid="metric-agent-writes"
-            style={{ fontSize: 20, fontWeight: 700, color: '#60a5fa', marginTop: 4 }}
+            style={{ fontSize: 20, fontWeight: 700, color: 'var(--info)', marginTop: 4 }}
           >
             {metrics.agentWriteCalls}
           </div>
-          <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>{metrics.writesPerMinute} / min velocity</div>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>{metrics.writesPerMinute} / min velocity</div>
         </div>
 
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'var(--surface-1)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             padding: '12px 14px'
           }}
         >
-          <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>User Interactive Reads</div>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>User Interactive Reads</div>
           <div
             data-testid="metric-user-reads"
-            style={{ fontSize: 20, fontWeight: 700, color: '#4ade80', marginTop: 4 }}
+            style={{ fontSize: 20, fontWeight: 700, color: 'var(--success)', marginTop: 4 }}
           >
             {metrics.userReadCalls}
           </div>
-          <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>Manual navigation & DOM</div>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>Manual navigation & DOM</div>
         </div>
       </div>
 
@@ -492,8 +492,8 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
       <div
         data-testid="endpoint-frequencies-table"
         style={{
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid rgba(255, 255, 255, 0.06)',
+          background: 'var(--surface-1)',
+          border: '1px solid var(--border)',
           borderRadius: 8,
           padding: '14px 16px',
           display: 'flex',
@@ -502,10 +502,10 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             Top Scoped Endpoints & Call Frequency
           </div>
-          <div style={{ fontSize: 11, color: '#64748b' }}>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
             Frequency Breakdown by API Endpoint & Key
           </div>
         </div>
@@ -517,11 +517,11 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
               style={{
                 padding: '20px 16px',
                 textAlign: 'center',
-                color: '#94a3b8',
+                color: 'var(--text-muted)',
                 fontSize: 12,
-                background: 'rgba(255, 255, 255, 0.01)',
+                background: 'var(--surface-1)',
                 borderRadius: 6,
-                border: '1px dashed rgba(255, 255, 255, 0.08)'
+                border: '1px dashed var(--border)'
               }}
             >
               No network traffic intercepted yet for this partition. Log into the platform or trigger an action to start recording.
@@ -530,10 +530,10 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
             endpointFrequencies.map((ef, idx) => {
             const roleStyle =
               ef.role === 'POLLING'
-                ? { bg: 'rgba(168, 85, 247, 0.15)', text: '#c084fc', border: 'rgba(168, 85, 247, 0.3)', label: 'POLL' }
+                ? { bg: 'color-mix(in srgb, var(--accent) 15%, transparent)', text: 'var(--accent-label)', border: 'color-mix(in srgb, var(--accent) 30%, transparent)', label: 'POLL' }
                 : ef.role === 'AGENT_WRITE'
-                  ? { bg: 'rgba(59, 130, 246, 0.15)', text: '#60a5fa', border: 'rgba(59, 130, 246, 0.3)', label: 'AGENT WRITE' }
-                  : { bg: 'rgba(34, 197, 94, 0.15)', text: '#4ade80', border: 'rgba(34, 197, 94, 0.3)', label: 'USER READ' }
+                  ? { bg: 'color-mix(in srgb, var(--info) 15%, transparent)', text: 'var(--info)', border: 'color-mix(in srgb, var(--info) 30%, transparent)', label: 'AGENT WRITE' }
+                  : { bg: 'color-mix(in srgb, var(--success) 15%, transparent)', text: 'var(--success)', border: 'color-mix(in srgb, var(--success) 30%, transparent)', label: 'USER READ' }
 
             return (
               <div
@@ -545,8 +545,8 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                   justifyContent: 'space-between',
                   padding: '8px 12px',
                   borderRadius: 6,
-                  background: 'rgba(255, 255, 255, 0.02)',
-                  border: '1px solid rgba(255, 255, 255, 0.04)'
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--border)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
@@ -568,7 +568,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                     style={{
                       fontSize: 12,
                       fontFamily: 'monospace',
-                      color: '#cbd5e1',
+                      color: 'var(--text-secondary)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap'
@@ -583,11 +583,11 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                     style={{
                       fontSize: 11.5,
                       fontWeight: 700,
-                      color: '#38bdf8',
-                      background: 'rgba(56, 189, 248, 0.1)',
+                      color: 'var(--info)',
+                      background: 'color-mix(in srgb, var(--info) 10%, transparent)',
                       padding: '2px 8px',
                       borderRadius: 4,
-                      border: '1px solid rgba(56, 189, 248, 0.25)'
+                      border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)'
                     }}
                   >
                     {ef.count} calls
@@ -607,7 +607,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
           gap: 10
         }}
       >
-        <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
           4-Factor Ban & Bot Detection Risk Evaluation
         </div>
 
@@ -619,7 +619,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                 key={factor.name}
                 data-testid={`risk-factor-row-${idx}`}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.02)',
+                  background: 'var(--surface-1)',
                   border: `1px solid ${fStyle.border}`,
                   borderRadius: 8,
                   padding: '12px 16px',
@@ -631,7 +631,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 13, fontWeight: 650, color: '#f8fafc' }}>
+                    <span style={{ fontSize: 13, fontWeight: 650, color: 'var(--text)' }}>
                       {factor.name}
                     </span>
                     <span
@@ -648,7 +648,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                       {factor.status.toUpperCase()}
                     </span>
                   </div>
-                  <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.4 }}>
                     {factor.detail}
                   </div>
                 </div>
@@ -659,7 +659,7 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
                     fontWeight: 650,
                     fontFamily: 'monospace',
                     color: fStyle.text,
-                    background: 'rgba(0, 0, 0, 0.35)',
+                    background: 'var(--surface-2)',
                     padding: '6px 12px',
                     borderRadius: 6,
                     border: `1px solid ${fStyle.border}`,
@@ -677,8 +677,8 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
       {/* Safety & Human Pacing Checklist */}
       <div
         style={{
-          background: 'rgba(34, 197, 94, 0.05)',
-          border: '1px solid rgba(34, 197, 94, 0.2)',
+          background: 'color-mix(in srgb, var(--success) 5%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--success) 20%, transparent)',
           borderRadius: 8,
           padding: '14px 16px',
           display: 'flex',
@@ -686,25 +686,25 @@ export const TabSecurityRadarSection: React.FC<TabSecurityRadarSectionProps> = (
           gap: 8
         }}
       >
-        <div style={{ fontSize: 12, fontWeight: 700, color: '#4ade80', display: 'flex', alignItems: 'center', gap: 6 }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--success)', display: 'flex', alignItems: 'center', gap: 6 }}>
           <span>🛡️</span>
           <span>Active Anti-Ban Protections in this Browser Partition</span>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 11.5, color: '#cbd5e1' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, fontSize: 11.5, color: 'var(--text-secondary)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ color: '#4ade80' }}>✓</span>
+            <span style={{ color: 'var(--success)' }}>✓</span>
             <span>Gaussian Jitter: ±3.5s variance on periodic calls</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ color: '#4ade80' }}>✓</span>
+            <span style={{ color: 'var(--success)' }}>✓</span>
             <span>Authed TLS & JA3 Footprint: Matches native Chrome 124</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ color: '#4ade80' }}>✓</span>
+            <span style={{ color: 'var(--success)' }}>✓</span>
             <span>Write Cooldown: Minimum 8s delay between auto-replies</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ color: '#4ade80' }}>✓</span>
+            <span style={{ color: 'var(--success)' }}>✓</span>
             <span>Zero Cross-Tab Leakage: Strictly isolated session cookies</span>
           </div>
         </div>

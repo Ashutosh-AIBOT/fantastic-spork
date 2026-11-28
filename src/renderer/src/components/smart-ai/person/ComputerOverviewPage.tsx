@@ -14,7 +14,7 @@ interface Overview {
 }
 const EMPTY: Overview = { health: null, host: null, morning: null, approvals: 0, protectedCount: 0, trashCount: 0 }
 const gb = (b: number): string => `${(b / 1e9).toFixed(1)} GB`
-const tone = (level: string): string => (level === 'bad' ? '#fca5a5' : level === 'warn' ? '#fde68a' : '#86efac')
+const tone = (level: string): string => (level === 'bad' ? 'var(--danger)' : level === 'warn' ? 'var(--warning)' : 'var(--success)')
 
 async function readOverview(): Promise<Overview> {
   const api = window.api?.collections
@@ -79,7 +79,7 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
         </section>
       ) : null}
       {m?.requiresUserApproval ? (
-        <section style={{ ...card, borderColor: 'rgba(245,158,11,.4)' }} data-testid="ov-morning-approval">
+        <section style={{ ...card, borderColor: 'color-mix(in srgb, var(--warning) 40%, transparent)' }} data-testid="ov-morning-approval">
           <strong>The morning check needs a decision</strong>
           <span style={{ color: muted, fontSize: 13 }}>Cleanup proposals, findings or sync conflicts are waiting.</span>
           <span><button type="button" style={ghost} onClick={() => go('workshop-sync')}>Open Workshop Sync</button></span>

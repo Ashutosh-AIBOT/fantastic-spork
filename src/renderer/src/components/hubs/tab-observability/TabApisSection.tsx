@@ -219,17 +219,17 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
   const categoryBadgeColor = (cat: ApiEndpointSpec['category']) => {
     switch (cat) {
       case 'READ':
-        return { bg: 'rgba(34, 197, 94, 0.15)', text: '#4ade80', border: 'rgba(34, 197, 94, 0.3)' }
+        return { bg: 'color-mix(in srgb, var(--success) 15%, transparent)', text: 'var(--success)', border: 'color-mix(in srgb, var(--success) 30%, transparent)' }
       case 'WRITE':
-        return { bg: 'rgba(59, 130, 246, 0.15)', text: '#60a5fa', border: 'rgba(59, 130, 246, 0.3)' }
+        return { bg: 'color-mix(in srgb, var(--info) 15%, transparent)', text: 'var(--info)', border: 'color-mix(in srgb, var(--info) 30%, transparent)' }
       case 'UPDATE':
-        return { bg: 'rgba(245, 158, 11, 0.15)', text: '#fbbf24', border: 'rgba(245, 158, 11, 0.3)' }
+        return { bg: 'color-mix(in srgb, var(--warning) 15%, transparent)', text: 'var(--warning)', border: 'color-mix(in srgb, var(--warning) 30%, transparent)' }
       case 'DELETE':
-        return { bg: 'rgba(239, 68, 68, 0.15)', text: '#f87171', border: 'rgba(239, 68, 68, 0.3)' }
+        return { bg: 'color-mix(in srgb, var(--danger) 15%, transparent)', text: 'var(--danger)', border: 'color-mix(in srgb, var(--danger) 30%, transparent)' }
       case 'POLLING':
-        return { bg: 'rgba(168, 85, 247, 0.15)', text: '#c084fc', border: 'rgba(168, 85, 247, 0.3)' }
+        return { bg: 'color-mix(in srgb, var(--accent) 15%, transparent)', text: 'var(--accent-label)', border: 'color-mix(in srgb, var(--accent) 30%, transparent)' }
       default:
-        return { bg: 'rgba(255, 255, 255, 0.1)', text: '#cbd5e1', border: 'rgba(255, 255, 255, 0.2)' }
+        return { bg: 'var(--hover)', text: 'var(--text-secondary)', border: 'var(--border-strong)' }
     }
   }
 
@@ -252,10 +252,10 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 10,
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'var(--surface-1)',
           padding: '10px 14px',
           borderRadius: 8,
-          border: '1px solid rgba(255, 255, 255, 0.06)'
+          border: '1px solid var(--border)'
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -272,9 +272,9 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                   borderRadius: 6,
                   fontSize: 11.5,
                   fontWeight: active ? 700 : 500,
-                  background: active ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                  color: active ? '#93c5fd' : '#94a3b8',
-                  border: active ? '1px solid rgba(59, 130, 246, 0.5)' : '1px solid rgba(255, 255, 255, 0.08)',
+                  background: active ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'var(--surface-1)',
+                  color: active ? 'var(--info)' : 'var(--text-muted)',
+                  border: active ? '1px solid color-mix(in srgb, var(--info) 50%, transparent)' : '1px solid var(--border)',
                   cursor: 'pointer',
                   transition: 'all 0.12s ease'
                 }}
@@ -292,12 +292,12 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
           onChange={(e) => setSearchQuery(e.target.value)}
           data-testid="apis-search-input"
           style={{
-            background: 'rgba(0, 0, 0, 0.35)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'var(--surface-2)',
+            border: '1px solid var(--border)',
             borderRadius: 6,
             padding: '5px 12px',
             fontSize: 12,
-            color: '#f8fafc',
+            color: 'var(--text)',
             width: 220,
             outline: 'none'
           }}
@@ -318,8 +318,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
         {/* Left Column: Endpoints List */}
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'var(--surface-1)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             overflowY: 'auto',
             display: 'flex',
@@ -332,7 +332,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
             style={{
               fontSize: 11,
               fontWeight: 700,
-              color: '#64748b',
+              color: 'var(--text-muted)',
               textTransform: 'uppercase',
               padding: '4px 8px 6px'
             }}
@@ -341,7 +341,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
           </div>
 
           {filteredEndpoints.length === 0 ? (
-            <div style={{ padding: 16, textAlign: 'center', color: '#64748b', fontSize: 12 }}>
+            <div style={{ padding: 16, textAlign: 'center', color: 'var(--text-muted)', fontSize: 12 }}>
               No endpoints matching search
             </div>
           ) : (
@@ -363,8 +363,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                     gap: 4,
                     padding: '8px 10px',
                     borderRadius: 6,
-                    background: active ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
-                    border: active ? '1px solid rgba(59, 130, 246, 0.4)' : '1px solid transparent',
+                    background: active ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'transparent',
+                    border: active ? '1px solid color-mix(in srgb, var(--info) 40%, transparent)' : '1px solid transparent',
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.12s ease'
@@ -384,7 +384,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                     >
                       {ep.method} · {ep.category}
                     </span>
-                    <span style={{ fontSize: 10, color: '#64748b' }}>
+                    <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>
                       {ep.callCount} calls
                     </span>
                   </div>
@@ -392,7 +392,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                     style={{
                       fontSize: 12.5,
                       fontWeight: 650,
-                      color: active ? '#f8fafc' : '#cbd5e1',
+                      color: active ? 'var(--text)' : 'var(--text-secondary)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap'
@@ -403,7 +403,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                   <div
                     style={{
                       fontSize: 10.5,
-                      color: '#64748b',
+                      color: 'var(--text-muted)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
@@ -421,8 +421,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
         {/* Right Column: Endpoint Deep Inspector, cURL & Test Runner */}
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'var(--surface-1)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             padding: 16,
             overflowY: 'auto',
@@ -447,7 +447,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                   >
                     {selectedEndpoint.method}
                   </span>
-                  <span style={{ fontSize: 15, fontWeight: 700, color: '#f8fafc' }}>
+                  <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>
                     {selectedEndpoint.name}
                   </span>
                 </div>
@@ -455,8 +455,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                   style={{
                     fontSize: 12,
                     fontFamily: 'monospace',
-                    color: '#93c5fd',
-                    background: 'rgba(0, 0, 0, 0.35)',
+                    color: 'var(--info)',
+                    background: 'var(--surface-2)',
                     padding: '6px 10px',
                     borderRadius: 6,
                     wordBreak: 'break-all'
@@ -464,7 +464,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                 >
                   {selectedEndpoint.url}
                 </div>
-                <div style={{ fontSize: 12.5, color: '#cbd5e1', lineHeight: 1.4 }}>
+                <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                   {selectedEndpoint.description}
                 </div>
               </div>
@@ -472,8 +472,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               {/* Agent Autonomous Trigger & Ingestion Info */}
               <div
                 style={{
-                  background: 'rgba(99, 102, 241, 0.08)',
-                  border: '1px solid rgba(99, 102, 241, 0.25)',
+                  background: 'color-mix(in srgb, var(--accent) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)',
                   borderRadius: 8,
                   padding: '12px 14px',
                   display: 'flex',
@@ -483,11 +483,11 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ fontSize: 14 }}>🤖</span>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: '#a5b4fc' }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-label)' }}>
                     Autonomous Agent Ingestion & Trigger Role
                   </span>
                 </div>
-                <div style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.4 }}>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                   {selectedEndpoint.agentUsage}
                 </div>
               </div>
@@ -495,7 +495,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               {/* Live cURL Generator Box */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                     Live Authenticated cURL (Ready to copy / replay)
                   </span>
                   <button
@@ -507,9 +507,9 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                       borderRadius: 6,
                       fontSize: 11.5,
                       fontWeight: 650,
-                      background: copiedCurl ? 'rgba(74, 222, 128, 0.2)' : 'rgba(255, 255, 255, 0.06)',
-                      border: copiedCurl ? '1px solid rgba(74, 222, 128, 0.4)' : '1px solid rgba(255, 255, 255, 0.12)',
-                      color: copiedCurl ? '#4ade80' : '#f8fafc',
+                      background: copiedCurl ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--hover)',
+                      border: copiedCurl ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)' : '1px solid var(--border)',
+                      color: copiedCurl ? 'var(--success)' : 'var(--text)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -524,13 +524,13 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                 <pre
                   data-testid="curl-command-preview"
                   style={{
-                    background: '#0a0c12',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    background: 'var(--bg)',
+                    border: '1px solid var(--border)',
                     borderRadius: 8,
                     padding: 12,
                     fontSize: 11.5,
                     fontFamily: 'monospace',
-                    color: '#e2e8f0',
+                    color: 'var(--text)',
                     margin: 0,
                     overflowX: 'auto',
                     whiteSpace: 'pre-wrap',
@@ -545,7 +545,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               {['POST', 'PUT', 'PATCH'].includes(selectedEndpoint.method) && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: 11.5, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                       Request Payload (Custom message or parameter values)
                     </span>
                     {selectedEndpoint.sampleBody && (
@@ -561,7 +561,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                           fontSize: 10.5,
                           background: 'transparent',
                           border: 'none',
-                          color: '#60a5fa',
+                          color: 'var(--info)',
                           cursor: 'pointer'
                         }}
                       >
@@ -580,13 +580,13 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                       }))
                     }
                     style={{
-                      background: '#0a0c12',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      background: 'var(--bg)',
+                      border: '1px solid var(--border)',
                       borderRadius: 6,
                       padding: 10,
                       fontSize: 11.5,
                       fontFamily: 'monospace',
-                      color: '#f8fafc',
+                      color: 'var(--text)',
                       resize: 'vertical',
                       outline: 'none'
                     }}
@@ -597,8 +597,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               {/* Test Runner & Execution Panel */}
               <div
                 style={{
-                  background: 'rgba(255, 255, 255, 0.02)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--border)',
                   borderRadius: 8,
                   padding: 14,
                   display: 'flex',
@@ -608,10 +608,10 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 650, color: '#f8fafc' }}>
+                    <div style={{ fontSize: 13, fontWeight: 650, color: 'var(--text)' }}>
                       In-Browser Partition Runner
                     </div>
-                    <div style={{ fontSize: 11, color: '#94a3b8' }}>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                       Execute real test call inside active tab session credentials
                     </div>
                   </div>
@@ -627,10 +627,10 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                       fontSize: 12,
                       fontWeight: 700,
                       background: isExecuting
-                        ? 'rgba(59, 130, 246, 0.3)'
-                        : 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                      border: '1px solid #3b82f6',
-                      color: '#ffffff',
+                        ? 'color-mix(in srgb, var(--info) 30%, transparent)'
+                        : 'var(--accent)',
+                      border: '1px solid var(--accent)',
+                      color: 'var(--accent-text)',
                       cursor: isExecuting ? 'not-allowed' : 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -646,8 +646,8 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                   <div
                     data-testid="api-execution-result"
                     style={{
-                      background: '#090a0f',
-                      border: `1px solid ${executionResult.ok ? 'rgba(74, 222, 128, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
+                      background: 'var(--bg)',
+                      border: `1px solid ${executionResult.ok ? 'color-mix(in srgb, var(--success) 30%, transparent)' : 'color-mix(in srgb, var(--danger) 30%, transparent)'}`,
                       borderRadius: 6,
                       padding: 12,
                       display: 'flex',
@@ -663,15 +663,15 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                             fontWeight: 700,
                             padding: '2px 8px',
                             borderRadius: 4,
-                            background: executionResult.ok ? 'rgba(74, 222, 128, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                            color: executionResult.ok ? '#4ade80' : '#f87171'
+                            background: executionResult.ok ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'color-mix(in srgb, var(--danger) 20%, transparent)',
+                            color: executionResult.ok ? 'var(--success)' : 'var(--danger)'
                           }}
                         >
                           {executionResult.statusCode > 0
                             ? `HTTP ${executionResult.statusCode}`
                             : executionResult.error || 'Network Error'}
                         </span>
-                        <span style={{ fontSize: 11, color: '#94a3b8' }}>
+                        <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                           Latency: {executionResult.durationMs}ms
                         </span>
                       </div>
@@ -682,7 +682,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
                         margin: 0,
                         fontSize: 11,
                         fontFamily: 'monospace',
-                        color: executionResult.ok ? '#a7f3d0' : '#fca5a5',
+                        color: executionResult.ok ? 'var(--success)' : 'var(--danger)',
                         maxHeight: 180,
                         overflowY: 'auto',
                         whiteSpace: 'pre-wrap'
@@ -695,7 +695,7 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               </div>
             </>
           ) : (
-            <div style={{ padding: 40, textAlign: 'center', color: '#64748b' }}>
+            <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>
               Select an endpoint to inspect live cURL and execute test calls.
             </div>
           )}

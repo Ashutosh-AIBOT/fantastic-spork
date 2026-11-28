@@ -177,10 +177,10 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 10,
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'var(--surface-1)',
           padding: '10px 14px',
           borderRadius: 8,
-          border: '1px solid rgba(255, 255, 255, 0.06)'
+          border: '1px solid var(--border)'
         }}
       >
         <div style={{ display: 'flex', gap: 6 }}>
@@ -204,9 +204,9 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                   borderRadius: 6,
                   fontSize: 11.5,
                   fontWeight: active ? 700 : 500,
-                  background: active ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                  color: active ? '#93c5fd' : '#94a3b8',
-                  border: active ? '1px solid rgba(59, 130, 246, 0.5)' : '1px solid rgba(255, 255, 255, 0.08)',
+                  background: active ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'var(--surface-1)',
+                  color: active ? 'var(--info)' : 'var(--text-muted)',
+                  border: active ? '1px solid color-mix(in srgb, var(--info) 50%, transparent)' : '1px solid var(--border)',
                   cursor: 'pointer',
                   transition: 'all 0.12s ease'
                 }}
@@ -225,12 +225,12 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="storage-search-input"
             style={{
-              background: 'rgba(0, 0, 0, 0.35)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
               borderRadius: 6,
               padding: '5px 12px',
               fontSize: 12,
-              color: '#f8fafc',
+              color: 'var(--text)',
               width: 200,
               outline: 'none'
             }}
@@ -246,9 +246,9 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
               borderRadius: 6,
               fontSize: 11.5,
               fontWeight: 650,
-              background: 'rgba(255, 255, 255, 0.06)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              color: '#f8fafc',
+              background: 'var(--hover)',
+              border: '1px solid var(--border)',
+              color: 'var(--text)',
               cursor: isLoading ? 'not-allowed' : 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -264,8 +264,8 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
       {/* Storage & Cookie Table */}
       <div
         style={{
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid rgba(255, 255, 255, 0.06)',
+          background: 'var(--surface-1)',
+          border: '1px solid var(--border)',
           borderRadius: 8,
           flex: 1,
           minHeight: 0,
@@ -273,7 +273,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
         }}
       >
         {filteredItems.length === 0 ? (
-          <div style={{ padding: 40, textAlign: 'center', color: '#64748b', fontSize: 13 }}>
+          <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
             {activeSubTab === 'COOKIES'
               ? `No cookies stored for ${platform || 'workspace'} in this partition (Awaiting session login)`
               : activeSubTab === 'LOCAL_STORAGE'
@@ -292,9 +292,9 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
             <thead>
               <tr
                 style={{
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  color: '#94a3b8',
+                  borderBottom: '1px solid var(--border)',
+                  background: 'var(--surface-1)',
+                  color: 'var(--text-muted)',
                   fontSize: 11,
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em'
@@ -318,15 +318,15 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                     key={item.key}
                     data-testid={`storage-row-${item.key}`}
                     style={{
-                      borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
+                      borderBottom: '1px solid var(--border)',
                       transition: 'background 0.1s ease'
                     }}
                   >
-                    <td style={{ padding: '10px 14px', fontWeight: 650, color: '#f8fafc' }}>
+                    <td style={{ padding: '10px 14px', fontWeight: 650, color: 'var(--text)' }}>
                       <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <span>{item.key}</span>
                         {item.domain && (
-                          <span style={{ fontSize: 10, color: '#64748b', fontFamily: 'monospace' }}>
+                          <span style={{ fontSize: 10, color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                             {item.domain}
                           </span>
                         )}
@@ -342,22 +342,22 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                           borderRadius: 4,
                           background:
                             item.type === 'cookie'
-                              ? 'rgba(59, 130, 246, 0.15)'
+                              ? 'color-mix(in srgb, var(--info) 15%, transparent)'
                               : item.type === 'localStorage'
-                                ? 'rgba(168, 85, 247, 0.15)'
-                                : 'rgba(245, 158, 11, 0.15)',
+                                ? 'color-mix(in srgb, var(--accent) 15%, transparent)'
+                                : 'color-mix(in srgb, var(--warning) 15%, transparent)',
                           color:
                             item.type === 'cookie'
-                              ? '#60a5fa'
+                              ? 'var(--info)'
                               : item.type === 'localStorage'
-                                ? '#c084fc'
-                                : '#fbbf24',
+                                ? 'var(--accent-label)'
+                                : 'var(--warning)',
                           border: `1px solid ${
                             item.type === 'cookie'
-                              ? 'rgba(59, 130, 246, 0.3)'
+                              ? 'color-mix(in srgb, var(--info) 30%, transparent)'
                               : item.type === 'localStorage'
-                                ? 'rgba(168, 85, 247, 0.3)'
-                                : 'rgba(245, 158, 11, 0.3)'
+                                ? 'color-mix(in srgb, var(--accent) 30%, transparent)'
+                                : 'color-mix(in srgb, var(--warning) 30%, transparent)'
                           }`
                         }}
                       >
@@ -373,9 +373,9 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                               fontSize: 9.5,
                               padding: '1px 5px',
                               borderRadius: 4,
-                              background: 'rgba(74, 222, 128, 0.12)',
-                              color: '#4ade80',
-                              border: '1px solid rgba(74, 222, 128, 0.3)'
+                              background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+                              color: 'var(--success)',
+                              border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)'
                             }}
                           >
                             Secure
@@ -387,16 +387,16 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                               fontSize: 9.5,
                               padding: '1px 5px',
                               borderRadius: 4,
-                              background: 'rgba(59, 130, 246, 0.12)',
-                              color: '#93c5fd',
-                              border: '1px solid rgba(59, 130, 246, 0.3)'
+                              background: 'color-mix(in srgb, var(--info) 12%, transparent)',
+                              color: 'var(--info)',
+                              border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
                             }}
                           >
                             HttpOnly
                           </span>
                         )}
                         {!item.secure && !item.httpOnly && (
-                          <span style={{ fontSize: 10, color: '#64748b' }}>Client-Accessible</span>
+                          <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>Client-Accessible</span>
                         )}
                       </div>
                     </td>
@@ -407,16 +407,16 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                           style={{
                             fontSize: 11,
                             fontWeight: 700,
-                            color: '#38bdf8',
-                            background: 'rgba(56, 189, 248, 0.1)',
+                            color: 'var(--info)',
+                            background: 'color-mix(in srgb, var(--info) 10%, transparent)',
                             padding: '2px 6px',
                             borderRadius: 4,
-                            border: '1px solid rgba(56, 189, 248, 0.25)'
+                            border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)'
                           }}
                         >
                           {item.accessCount || 1} hits
                         </span>
-                        <span style={{ fontSize: 10, color: '#64748b' }}>frequent</span>
+                        <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>frequent</span>
                       </div>
                     </td>
 
@@ -425,8 +425,8 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                         style={{
                           fontSize: 11,
                           fontFamily: 'monospace',
-                          color: '#cbd5e1',
-                          background: 'rgba(0, 0, 0, 0.3)',
+                          color: 'var(--text-secondary)',
+                          background: 'var(--surface-2)',
                           padding: '4px 8px',
                           borderRadius: 4,
                           overflow: 'hidden',
@@ -449,9 +449,9 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                             padding: '3px 7px',
                             borderRadius: 4,
                             fontSize: 10.5,
-                            background: 'rgba(255, 255, 255, 0.05)',
-                            border: '1px solid rgba(255, 255, 255, 0.1)',
-                            color: '#cbd5e1',
+                            background: 'var(--hover)',
+                            border: '1px solid var(--border)',
+                            color: 'var(--text-secondary)',
                             cursor: 'pointer'
                           }}
                           title={isVisible ? 'Hide value' : 'Show value'}
@@ -467,9 +467,9 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                             padding: '3px 7px',
                             borderRadius: 4,
                             fontSize: 10.5,
-                            background: isCopied ? 'rgba(74, 222, 128, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                            border: isCopied ? '1px solid rgba(74, 222, 128, 0.4)' : '1px solid rgba(255, 255, 255, 0.1)',
-                            color: isCopied ? '#4ade80' : '#cbd5e1',
+                            background: isCopied ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--hover)',
+                            border: isCopied ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)' : '1px solid var(--border)',
+                            color: isCopied ? 'var(--success)' : 'var(--text-secondary)',
                             cursor: 'pointer'
                           }}
                           title="Copy raw value"
