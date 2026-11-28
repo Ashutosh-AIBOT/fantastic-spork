@@ -89,3 +89,14 @@ describe('per-card switches', () => {
     expect(await api!.run({ query: 'cat' }, { personId: 'p', caller: 'x', card: { id: 'cardY', level: 'L12', path: [] } })).toHaveProperty('results')
   })
 })
+
+import { refreshCatalogs } from '../../../src/main/toolbox/refresh'
+describe('refresh', () => {
+  const big = (n: number): string => `### Animals\n| API | Description | Auth | HTTPS | CORS |\n|---|---|---|---|---|\n${Array.from({ length: n }, (_v, i) => `| [A${i}](https://a${i}.com) | d | No | Yes | Yes |`).join('\n')}`
+  it('replaces a list only when it parses to a believable size, and reports errors', async () => {
+    const tb = createToolbox(dir()); const ok = (t: string) => async () => ({ ok: true, status: 200, text: async () => t })
+    const r = await refreshCatalogs(tb, async (u) => (u.includes('public-apis') ? ok(big(80))() : ok('tiny')()))
+    expect(r.apis).toBe(80); expect(r.mcps).toBe(0); expect(r.errors[0]).toContain('mcp-servers')
+    const r2 = await refreshCatalogs(tb, async () => ({ ok: false, status: 503, text: async () => '' })); expect(r2.apis).toBe(80); expect(r2.errors).toHaveLength(2)
+  })
+})

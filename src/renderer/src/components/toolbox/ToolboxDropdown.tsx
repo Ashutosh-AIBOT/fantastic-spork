@@ -16,6 +16,8 @@ export function ToolboxDropdown({ cardKey }: { cardKey: string }): React.JSX.Ele
   const load = useCallback(() => { void window.api?.collections?.toolboxView?.(cardKey).then((r) => { if (r?.ok) setView(r.value) }).catch(() => undefined) }, [cardKey])
   useEffect(load, [load])
   const toggleOpen = (): void => { setOpen((o) => { try { localStorage.setItem(openKey(cardKey), o ? '0' : '1') } catch { /* not saved */ } return !o }) }
+  const [busy, setBusy] = useState(false); const [note, setNote] = useState('')
+  const refresh = (): void => { setBusy(true); setNote(''); void window.api.collections.toolboxRefresh().then((r) => { setNote(r.ok ? (r.value.errors.length ? r.value.errors.join(' · ') : 'Lists updated.') : r.error); load() }).finally(() => setBusy(false)) }
   const flip = (key: ToolKey, on: boolean): void => { void window.api.collections.toolboxSet({ cardKey, key, on }).then((r) => { if (r.ok) setView(r.value) }) }
   const onCount = view ? ROWS.filter((r) => view.tools.find((t) => t.key === r.key)?.on).length : 0
   return (
@@ -43,6 +45,10 @@ export function ToolboxDropdown({ cardKey }: { cardKey: string }): React.JSX.Ele
               </div>
             )
           })}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 6px' }}>
+            <button type="button" data-testid="toolbox-refresh" disabled={busy} onClick={refresh} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 99, border: '1px solid rgba(255,255,255,0.12)', background: 'transparent', color: '#a5b4fc', cursor: 'pointer' }}>{busy ? 'Updating…' : view.apis + view.mcps === 0 ? 'Download the lists' : 'Update the lists'}</button>
+            <span data-testid="toolbox-note" style={{ fontSize: 10, color: '#64748b' }}>{note}</span>
+          </div>
         </div>
       ) : null}
     </div>

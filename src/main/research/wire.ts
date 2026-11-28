@@ -4,7 +4,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import { IpcChannels } from '../../shared/ipc-contract'
 import type { AgentScope, ModeRunner } from '../../shared/contracts/collections'
 import { handleInvoke } from '../ipc/handle'
-import { appToolbox } from '../toolbox'
+import { appToolbox, refreshCatalogs } from '../toolbox'
 import { createResearch, setAppResearch } from './engine'
 import { createModeRunner, loopDepsFor, type ModePorts } from './modes'
 import type { Msg } from './loop'
@@ -34,6 +34,7 @@ export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: 
   engine.events.on((e) => { for (const w of BrowserWindow.getAllWindows()) { if (!w.isDestroyed()) w.webContents.send(IpcChannels.CollectionsResearchProgress, e) } })
   const tb = (): ReturnType<typeof appToolbox> => appToolbox(app.getPath('userData'))
   handleInvoke(IpcChannels.CollectionsToolboxView, (k: unknown) => ({ ok: true as const, value: tb().view(typeof k === 'string' ? k : undefined) }))
+  handleInvoke(IpcChannels.CollectionsToolboxRefresh, async () => ({ ok: true as const, value: await refreshCatalogs(tb()) }))
   handleInvoke(IpcChannels.CollectionsToolboxSet, (r: unknown) => { const q = r as { cardKey?: string; key?: string; on?: boolean }; if (!q?.cardKey || !['findApi', 'findMcp', 'connector', 'web', 'deep'].includes(String(q.key))) return { ok: false as const, error: 'Unknown tool.' }; tb().setCardTool(String(q.cardKey).slice(0, 200), q.key as 'findApi', q.on === true); return { ok: true as const, value: tb().view(String(q.cardKey)) } })
   handleInvoke(IpcChannels.CollectionsResearchCancel, (jobId: unknown) => ({ ok: true as const, value: engine.cancel(String(jobId)) }))
   return createModeRunner(ports, engine)

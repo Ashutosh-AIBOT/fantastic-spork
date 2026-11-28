@@ -10,6 +10,7 @@ import type { ToolboxView } from '../../shared/toolbox'
 export type { ToolboxView }
 
 export type { ApiEntry, McpEntry, ToolboxSettings, ToolKey }
+export { refreshCatalogs } from './refresh'
 export { parsePublicApis, parseMcpServers, createIndex, readSettings, writeSettings }
 
 interface Snapshot<T> { indexedAt: number; entries: T[] }
@@ -28,6 +29,8 @@ export interface Toolbox {
   findApi: (q: { query: string; category?: string; auth?: ApiEntry['auth']; limit?: number }) => { indexedAt: number; results: Array<ApiEntry & { score: number }> }
   findMcp: (q: { query: string; category?: string; limit?: number }) => { indexedAt: number; results: Array<McpEntry & { score: number }> }
   /** Replaces a catalog from the README text (the update pipeline calls this after its checks). */
+  /** How many entries a README would give, without saving. */
+  parse: (kind: 'public-apis' | 'mcp-servers', markdown: string) => number
   load: (kind: 'public-apis' | 'mcp-servers', markdown: string, at?: number) => number
 }
 
@@ -45,6 +48,7 @@ export function createToolbox(dir: string, now: () => number = Date.now): Toolbo
     view: (cardKey) => { const s = readSettings(io); return { enabled: s.enabled, apis: apis.entries.length, mcps: mcps.entries.length, tools: TOOL_KEYS.map((key) => ({ key, on: toolOn(s, key, cardKey), inherited: typeof (cardKey ? s.cards?.[cardKey]?.[key] : undefined) !== 'boolean' })) } },
     findApi: (q) => ({ indexedAt: apis.indexedAt, results: apiIndex.search(q.query, { category: q.category, limit: q.limit, filter: q.auth ? (e) => e.auth === q.auth : undefined }) }),
     findMcp: (q) => ({ indexedAt: mcps.indexedAt, results: mcpIndex.search(q.query, { category: q.category, limit: q.limit }) }),
+    parse: (kind, markdown) => (kind === 'public-apis' ? parsePublicApis(markdown) : parseMcpServers(markdown)).length,
     load(kind, markdown, at = now()) {
       mkdirSync(dir, { recursive: true })
       if (kind === 'public-apis') { apis = { indexedAt: at, entries: parsePublicApis(markdown) }; atomicWriteFileSync(file('public-apis.json'), JSON.stringify(apis)); apiIndex = createIndex(apis.entries); return apis.entries.length }

@@ -82,6 +82,8 @@ export interface CollectionsApi {
   toolboxView: (cardKey?: string) => Promise<CollectionsResult<import('../../toolbox').ToolboxView>>
   /** Turns one tool on or off for one agent. */
   toolboxSet: (req: { cardKey: string; key: import('../../toolbox').ToolKey; on: boolean }) => Promise<CollectionsResult<import('../../toolbox').ToolboxView>>
+  /** Downloads the free-API and MCP-server lists again. */
+  toolboxRefresh: () => Promise<CollectionsResult<{ apis: number; mcps: number; errors: string[] }>>
   researchCancel: (jobId: string) => Promise<CollectionsResult<boolean>>
   /** Progress of research jobs: each step with its times, and the end state. Returns the unsubscribe function. */
   onResearchProgress: (callback: (e: { jobId: string; scope?: string; id?: string; state: string; partial?: boolean; step?: { n: number; action: string; startedAt: number; endedAt: number; ok: boolean; note: string } }) => void) => () => void
