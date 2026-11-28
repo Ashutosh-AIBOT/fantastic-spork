@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { BASE_CARD_LEVELS, type CardLevelId } from '../../../../shared/card-levels'
 import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/collections'
-import { AnswerSources, RecentChats, ScopeAgentChat, type EngineType } from '../agents'
+import { AnswerSources, engineSeed, RecentChats, ScopeAgentChat, type EngineType } from '../agents'
 import { AgentBridgePanel } from '../smart-ai'
 
 const KEY = 'cosmic:smart-ai-panels'
@@ -96,7 +96,7 @@ export function CardXomniView({
               + New chat
             </button>
             <div className="cx-sec u-muted s-80bd27e1">This card's chats</div>
-            <RecentChats scope={resolvedScope} id={id} version={version} onOpen={openPast} />
+            <RecentChats scope={resolvedScope} id={id} version={version} onOpen={openPast} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession((x) => x + 1) }} />
           </>
         ) : null}
       </aside>

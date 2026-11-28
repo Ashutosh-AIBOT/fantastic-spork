@@ -1,4 +1,5 @@
 import type { ActivityEvent } from '../../../../shared/card-activity'
+import type { AgentAnswer } from '../../../../shared/contracts/collections'
 import type { EngineType } from './engine-themes'
 
 /**
@@ -37,3 +38,18 @@ export function engineTurns(events: readonly ActivityEvent[], engine: 'openclaw'
   }
   return out.sort((a, b) => a.t - b.t)
 }
+
+export type ChatEngine = 'openclaw' | 'hermes' | 'claude' | 'agy'
+export const CHAT_ENGINES: readonly ChatEngine[] = ['openclaw', 'hermes', 'claude', 'agy']
+export interface PastTurn extends EngineTurn { engine: ChatEngine }
+
+/** Every OpenClaw / Hermes / Claude Code / AGY turn of one card, newest first, for the chat list. */
+export function allEngineTurns(events: readonly ActivityEvent[]): PastTurn[] {
+  return CHAT_ENGINES.flatMap((engine) => engineTurns(events, engine).map((t) => ({ ...t, engine }))).sort((a, b) => b.t - a.t)
+}
+
+/** An earlier turn of another agent, shaped as the seed of a new chat. */
+export const engineSeed = (t: PastTurn): AgentAnswer => ({ question: t.question, answer: t.answer, steps: [], ai: true, engine: t.engine })
+
+/** Tells the chat list that a turn was just saved in the card's log. */
+export const CHAT_SAVED = 'cosmic:chat-saved'

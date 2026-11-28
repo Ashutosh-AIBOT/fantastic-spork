@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ScopeAgentChat } from '../../src/renderer/src/components/agents'
-import { engineTurns, engineUnavailable, readEngine } from '../../src/renderer/src/components/agents/engine-chat'
+import { RecentChats, ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import { allEngineTurns, engineSeed, engineTurns, engineUnavailable, readEngine } from '../../src/renderer/src/components/agents/engine-chat'
 import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-activity'
 import { scopedEngineMessage } from '../../src/main/laptop/agent-bridge'
 import type { ActivityEvent } from '../../src/shared/card-activity'
@@ -43,6 +43,26 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     await waitFor(() => expect(document.body.textContent).toContain('earlier answer'))
     expect(activityRead).toHaveBeenCalledWith(expect.objectContaining({ cardId: 'L6:earth', kinds: ['agent'] }))
     expect(document.body.textContent).not.toContain('Q: [hermes]')
+  })
+
+  it('a NEW chat starts empty: the card\'s earlier OpenClaw turns are not pulled back into it', async () => {
+    localStorage.setItem('cosmic:engine:l6:earth-new', 'openclaw')
+    render(<ScopeAgentChat scope="planet" id="l6:earth-new" title="Earth" session="3" />)
+    await new Promise((r) => setTimeout(r, 30))
+    expect(document.body.textContent).not.toContain('earlier answer')
+    expect(activityRead).not.toHaveBeenCalled()
+  })
+
+  it('the chat list shows every agent\'s turns of this card (OpenClaw, Hermes, Claude Code, AGY) and reopens one with its own agent', async () => {
+    activityRead.mockResolvedValue({ ok: true, value: [ev(1, 'Q: [openclaw] first | A: a1'), ev(2, 'Q: [agy] second | A: a2')] })
+    const opened: unknown[] = []
+    render(<RecentChats scope="card" id="l6:earth-list" version={0} onOpen={() => undefined} onOpenTurn={(t) => opened.push(engineSeed(t))} />)
+    const rows = await screen.findAllByTestId('past-question')
+    expect(rows.map((r) => r.textContent)).toEqual([expect.stringContaining('second'), expect.stringContaining('first')])
+    fireEvent.click(rows[0]!)
+    expect(opened).toEqual([expect.objectContaining({ question: 'second', answer: 'a2', engine: 'agy' })])
+    expect(readEngine('l6:earth-list', 'xomni')).toBe('agy')
+    expect(allEngineTurns([ev(5, 'Q: [claude] c | A: x')])[0]?.engine).toBe('claude')
   })
 
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {

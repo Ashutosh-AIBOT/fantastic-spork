@@ -40,18 +40,23 @@ export function askClaudeCode(message: string, run: typeof execFile = execFile):
   })
 }
 
+/** The cosmic-card tools AGY may call in a chat: reads only. Anything that writes, deletes, runs scans or uses keys stays refused (headless mode cannot ask, so it is denied). */
+export const AGY_READ_TOOLS = ['get_card', 'get_project_card', 'get_summary', 'get_card_chat_history', 'list_card_activity', 'list_card_entries', 'list_card_schedules', 'list_cards_in_scope', 'list_profile_projects', 'get_profile_project', 'read_card_activity', 'read_card_logs', 'read_activity_combined', 'read_logs', 'search_knowledge', 'knowledge_query', 'get_laptop_health', 'get_laptop_storage', 'get_laptop_security', 'get_morning_report', 'get_agent_bridge_status', 'list_answer_modes', 'get_host_info'] as const
+const agySettings = (): string => JSON.stringify({ permissions: { allow: AGY_READ_TOOLS.map((t) => `mcp(cosmic-card/${t})`) } })
+
 /**
- * One turn with AGY (Antigravity CLI): `agy --print` in the home folder, JSON out. Default mode, so anything that
- * needs a permission (editing files, shell commands) is not approved in a non-interactive run: a chat can answer and
- * use its MCP tools but never change the laptop. The prompt is attached to `--print=` so it can never be read as an option.
+ * One turn with AGY (Antigravity CLI): `agy --print` in the home folder, JSON out. A headless run cannot ask for permission,
+ * so only the card's read tools are allowed (this turn only, nothing saved); editing files, shell commands and every write
+ * tool are refused: a chat can answer but never change the laptop. The prompt is attached to `--print=` so it can never be read as an option.
  */
 export function askAgy(message: string, run: typeof execFile = execFile): Promise<string> {
   return new Promise((resolve, reject) => {
-    run('agy', ['--output-format', 'json', `--print=${message}`], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000 }, (err, stdout) => {
+    run('agy', ['--output-format', 'json', `--settings=${agySettings()}`, `--print=${message}`], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000 }, (err, stdout) => {
       const text = String(stdout ?? '')
       try {
-        const j = JSON.parse(text) as { response?: string; status?: string }
+        const j = JSON.parse(text.slice(text.indexOf('{'))) as { response?: string; status?: string; denied_actions?: Array<{ action?: string; display_name?: string }> }
         if (j.response?.trim()) return resolve(j.response.trim())
+        if (j.denied_actions?.length) return reject(new Error(`AGY needed something that is not allowed in chat (${j.denied_actions.map((d) => d.display_name ?? d.action).join(', ')}); ask again without it`))
         return reject(new Error(j.status ? `AGY stopped (${j.status})` : 'AGY gave no answer'))
       } catch { return err ? reject(err) : resolve(text.trim() || 'AGY gave no answer') }
     })

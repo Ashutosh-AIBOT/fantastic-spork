@@ -7,7 +7,7 @@ import { EngineSwitcher } from './EngineSwitcher'
 import { AiModeBar } from '../ai-settings'
 import { ScopeChatComposer } from './ScopeChatComposer'
 import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
-import { engineTurns, engineUnavailable, readEngine, saveEngine } from './engine-chat'
+import { CHAT_SAVED, engineTurns, engineUnavailable, readEngine, saveEngine } from './engine-chat'
 import { ModeBar } from './ModeBar'
 import { useAiMode, useAnswerMode } from './use-answer-mode'
 import { parseSlash } from '../../../../shared/answer-modes'
@@ -45,7 +45,7 @@ export function ScopeAgentChat({
   const card = useCurrentCard((st) => st.ctx)
   // One conversation per card AND per agent: switching agent never mixes their turns.
   const key = `${scope}|${id}|${session}|${engine}`
-  const seeded = (): ChatMsg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
+  const seeded = (): ChatMsg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, seed.engine ? { id: 2, mine: false, text: seed.answer, ai: seed.engine } : { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
   const [messages, setMessages] = useState<ChatMsg[]>(kept.get(key) ?? seeded())
   const [text, setText] = useState('')
   const [chosen, setChosen] = useAnswerMode(scope, id)
@@ -63,7 +63,7 @@ export function ScopeAgentChat({
     setMessages(m)
     onActive?.(m.findLast((x) => x.answer)?.answer ?? null)
     // OpenClaw / Hermes: rebuild this card's earlier turns with that agent from the card's own log.
-    if (m.length || (engine !== 'openclaw' && engine !== 'hermes' && engine !== 'claude' && engine !== 'agy') || card.cardId === 'app') return
+    if (m.length || session !== '0' || (engine !== 'openclaw' && engine !== 'hermes' && engine !== 'claude' && engine !== 'agy') || card.cardId === 'app') return
     let live = true
     void window.api?.collections?.activityRead?.({ cardId: card.cardId, kinds: ['agent'], limit: 400 }).then((r) => {
       if (!live || !r?.ok) return
@@ -131,6 +131,7 @@ export function ScopeAgentChat({
       } else if (engine === 'openclaw' || engine === 'hermes' || engine === 'claude' || engine === 'agy') {
         const r = await window.api.collections.agentBridgeAskEngine({ engine, message, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } })
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
+        window.dispatchEvent(new Event(CHAT_SAVED))
       } else {
         const r = await window.api.collections.agentAsk({ scope, id, message, mode: asMode, ...(sl.budgetSec ?? chosen.budgetSec ? { budgetSec: sl.budgetSec ?? chosen.budgetSec ?? undefined } : {}), ...(sl.toolHint ? { toolHint: sl.toolHint } : {}) })
         if (r.ok) {

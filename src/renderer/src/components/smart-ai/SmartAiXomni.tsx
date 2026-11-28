@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import type { AgentAnswer } from '../../../../shared/contracts/collections'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { slugOfCard } from '../../../../shared/profile-home'
-import { AnswerSources, RecentChats, ScopeAgentChat } from '../agents'
+import { AnswerSources, engineSeed, RecentChats, ScopeAgentChat } from '../agents'
 import { AgentBridgePanel } from './AgentBridgePanel'
 
 const KEY = 'cosmic:smart-ai-panels'
@@ -21,7 +21,7 @@ export function SmartAiXomni({ project }: { project: DashboardProject }): React.
     <section className="ws-content is-bare" aria-label="Xomni" data-testid="smart-ai-xomni" style={{ flex: '1 1 0%', minHeight: 0, display: 'grid', gridTemplateColumns: `${panels.l ? '250px' : '40px'} minmax(0, 1fr) ${panels.r ? '320px' : '40px'}`, height: '100%' }}>
       <aside aria-label="This card's chats" data-testid="smart-ai-left" className="u-br s-2be3c7fa">
         <button type="button" className="btn-ghost" style={toggle} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>{panels.l ? '‹' : '›'}</button>
-        {panels.l ? <><button type="button" className="cosmic-btn-secondary s-027d4b21" data-testid="new-chat" onClick={() => { setSession((n) => n + 1); setSeed(null); setActive(null) }}>+ New chat</button><div className="cx-sec u-muted s-80bd27e1">This card's chats</div><RecentChats scope="card" id={project.id} version={version} onOpen={openPast} /></> : null}
+        {panels.l ? <><button type="button" className="cosmic-btn-secondary s-027d4b21" data-testid="new-chat" onClick={() => { setSession((n) => n + 1); setSeed(null); setActive(null) }}>+ New chat</button><div className="cx-sec u-muted s-80bd27e1">This card's chats</div><RecentChats scope="card" id={project.id} version={version} onOpen={openPast} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession((x) => x + 1) }} /></> : null}
       </aside>
       <div className="s-973eded3">
         <ScopeAgentChat key={`${project.id}|${session}`} session={String(session)} seed={seed} scope="card" id={project.id} title="Xomni" hint="Ask about this laptop and the agents on it." suggestions={['How is my laptop doing?', 'Which agents are running?', 'Is anything failing?']} onActive={(a) => { setActive(a); if (a) setVersion((v) => v + 1) }} />

@@ -78,10 +78,10 @@ export const ENGINE_THEMES: Record<EngineType, EngineTheme> = {
     id: 'agy',
     name: 'AGY',
     emblem: '🚀',
-    accentColor: 'var(--accent-label)',
+    accentColor: 'var(--accent-text)',
     glowAura: 'var(--shadow-md)',
-    pillBackground: 'color-mix(in srgb, var(--accent-label) 16%, transparent)',
-    borderAccent: 'var(--accent-label)',
+    pillBackground: 'color-mix(in srgb, var(--accent-text) 16%, transparent)',
+    borderAccent: 'var(--accent-text)',
     title: 'AGY (Antigravity)',
     hint: "Antigravity on this laptop: answers in chat, uses this card's MCP tools, never changes files from here.",
     placeholder: 'Ask AGY… (type / for commands)'

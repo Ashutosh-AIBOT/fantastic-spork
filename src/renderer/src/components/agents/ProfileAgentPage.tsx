@@ -7,6 +7,7 @@ import { CardKeyField } from './CardKeyField'
 import { AnswerSources } from './AnswerSources'
 import { CxShell } from './CxShell'
 import { RecentChats } from './RecentChats'
+import { engineSeed } from './engine-chat'
 import { ScopeAgentChat } from './ScopeAgentChat'
 
 const KEY_WORD = { card: 'Own key', tab: 'Tab key', global: 'Global key', none: 'No key' } as const
@@ -62,7 +63,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
             {cards.map((c) => <button key={c.id} type="button" data-testid="dash-card" className={`cx-item${card === c.id ? ' on' : ''}`} onClick={() => { setCard(card === c.id ? null : c.id); setSession((n) => n + 1); setSeed(null); setAnswerNow(null) }}><span><span className={`pa-dot ${c.key}`} /><span className="pa-code">{c.code ?? ''}</span>{c.section}</span><small>{c.sites || ''}</small></button>)}
           </div>
           <div className="cx-sec">Recents</div>
-          <RecentChats scope={scope} id={id} version={version} onOpen={openPast} />
+          <RecentChats scope={scope} id={id} version={version} onOpen={openPast} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession((x) => x + 1) }} />
         </>}
         title={<span data-testid="profile-agent-title">{info?.workspace ? `${info.workspace} › ` : ''}{info?.name ?? '…'}{chosen ? <small>{chosen.section}</small> : <small>all {cards.length} cards</small>}</span>}
         actions={<>{switcher}<button type="button" className="pa-x cx-only-narrow" onClick={() => setRightOpen((v) => !v)}>{rightOpen ? 'Hide sources' : 'Sources'}</button><button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button></>}

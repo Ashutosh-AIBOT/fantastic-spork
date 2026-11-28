@@ -45,9 +45,14 @@ describe('AGY (Antigravity) as a chat engine', () => {
     expect(await askAgy('--dangerously-skip-permissions hi', run as never)).toBe('pong')
     const [cmd, args, opts] = run.mock.calls[0]!
     expect(cmd).toBe('agy')
-    expect(args).toEqual(['--output-format', 'json', '--print=--dangerously-skip-permissions hi'])
+    expect(args).toEqual(['--output-format', 'json', expect.stringMatching(/^--settings=.*mcp\(cosmic-card\/get_card\)/), '--print=--dangerously-skip-permissions hi'])
+    expect(args.join(' ')).not.toMatch(/mcp\(\*\)|cosmic-card\/(delete|execute|purge|use_key|set_|update_|add_|remove_)/)
     expect(args).not.toContain('--dangerously-skip-permissions')
     expect((opts as { cwd: string }).cwd).not.toMatch(/Cosmic-Browser/)
+  })
+  it('a turn whose tool was denied says so instead of "stopped (SUCCESS)"', async () => {
+    const run = vi.fn((_c: string, _a: string[], _o: unknown, cb: (e: Error | null, out: string) => void) => cb(null, 'jetski: no output produced\n' + JSON.stringify({ status: 'SUCCESS', response: '', denied_actions: [{ action: 'mcp', display_name: 'McpTool' }] })))
+    await expect(askAgy('x', run as never)).rejects.toThrow(/not allowed in chat \(McpTool\)/)
   })
   it('an empty turn says why', async () => {
     const run = vi.fn((_c: string, _a: string[], _o: unknown, cb: (e: Error | null, out: string) => void) => cb(null, JSON.stringify({ status: 'ERROR' })))
