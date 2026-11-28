@@ -4,6 +4,7 @@ node_modules/
 .scratch/*
 !.scratch/remediation/
 !.scratch/freelancer-project-card/
+!.scratch/redesign-v2/
 
 # Build / Electron
 dist/
