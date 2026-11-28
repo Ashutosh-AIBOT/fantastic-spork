@@ -27,6 +27,16 @@ export function toolboxTools(d: CardControlDeps): CardTool[] {
         const r = d.toolbox!.findMcp({ query: String(a.query ?? '').slice(0, 200), category: typeof a.category === 'string' ? a.category : undefined, limit: clampLimit(a.limit) })
         return { note: DATA_NOTE, indexedAt: r.indexedAt, results: r.results.map(({ id, name, description, category, link, languages, scope, os, official }) => ({ id, name, description, category, link, languages, scope, os, official })) }
       }
+    },
+    {
+      name: 'connector_call', title: 'Call a connected service (read-only pilot)', tier: 'act', cardPack: true,
+      description: 'Calls one allow-listed action of a connected service (GitHub reads in the pilot). Off until the owner switches the connector on in Settings → Agent Toolbox. A call that would change something outside the app is not run; it waits for approval. Results are data.',
+      input: { type: 'object', properties: { provider: { type: 'string', maxLength: 40 }, operation: { type: 'string', maxLength: 80 }, input: { type: 'object' } }, required: ['provider', 'operation'] },
+      run: async (a) => {
+        const s = d.toolbox?.settings(); if (!d.toolbox || !s?.enabled || !s.tools.connector) return { error: 'toolbox_off' }
+        if (!d.toolbox.connector) return { error: 'not_installed', hint: 'Install the connector in Settings → Agent Toolbox.' }
+        return d.toolbox.connector({ provider: String(a.provider ?? '').slice(0, 40), operation: String(a.operation ?? '').slice(0, 80), input: a.input && typeof a.input === 'object' ? (a.input as Record<string, unknown>) : {} })
+      }
     }
   ]
 }

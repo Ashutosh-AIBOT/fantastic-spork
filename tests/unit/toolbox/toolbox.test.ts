@@ -63,3 +63,13 @@ describe('find tools (card control)', () => {
     const t = make(true); for (const tool of t) expect(toolAllowed(tool, { card: { id: 'c', level: 'L12', path: [] } })).toBe(true)
   })
 })
+
+describe('connector_call tool', () => {
+  const ctx = { personId: 'p', caller: 'mcp:test' }
+  it('is off by default, says not_installed when on without a gateway, and passes through to the connector when present', async () => {
+    const tb = createToolbox(dir()); const t = toolboxTools({ toolbox: tb } as never).find((x) => x.name === 'connector_call')!
+    expect(await t.run({ provider: 'github', operation: 'list_issues' }, ctx)).toEqual({ error: 'toolbox_off' })
+    tb.setSettings({ enabled: true, tools: { findApi: true, findMcp: true, connector: true } }); expect(await t.run({ provider: 'github', operation: 'list_issues' }, ctx)).toMatchObject({ error: 'not_installed' })
+    tb.connector = async (r) => ({ ok: true, data: r.operation }); expect(await t.run({ provider: 'github', operation: 'list_issues' }, ctx)).toEqual({ ok: true, data: 'list_issues' })
+  })
+})

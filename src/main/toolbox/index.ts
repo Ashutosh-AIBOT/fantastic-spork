@@ -10,7 +10,10 @@ export type { ApiEntry, McpEntry, ToolboxSettings }
 export { parsePublicApis, parseMcpServers, createIndex, readSettings, writeSettings }
 
 interface Snapshot<T> { indexedAt: number; entries: T[] }
+import type { CallResult } from './connector'
 export interface Toolbox {
+  /** The connector (GitHub read-only pilot); set once the gateway is installed and promoted. */
+  connector?: (req: { provider: string; operation: string; input: Record<string, unknown> }) => Promise<CallResult>
   settings: () => ToolboxSettings
   setSettings: (s: ToolboxSettings) => ToolboxSettings
   findApi: (q: { query: string; category?: string; auth?: ApiEntry['auth']; limit?: number }) => { indexedAt: number; results: Array<ApiEntry & { score: number }> }
