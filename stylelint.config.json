@@ -1,0 +1,19 @@
+{
+  "overrides": [
+    {
+      "files": [
+        "src/renderer/src/styles/**/*.css",
+        "!src/renderer/src/styles/00-tokens/tokens.css"
+      ],
+      "rules": {
+        "color-no-hex": true,
+        "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
+        "declaration-property-value-disallowed-list": {
+          "/^(color|background|background-color|border|border-color|fill|stroke)$/": [
+            "/^(red|blue|green|black|white|gray|grey|orange|purple|yellow)$/i"
+          ]
+        }
+      }
+    }
+  ]
+}
