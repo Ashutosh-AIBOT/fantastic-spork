@@ -63,8 +63,8 @@ export class CardErrorBoundary extends React.Component<Props, State> {
           maxWidth: 640
         }}
       >
-        <strong style={{ fontSize: 15, color: 'var(--danger)' }}>This card hit an error</strong>
-        <span style={{ fontSize: 13, fontFamily: 'var(--font-mono)', overflowWrap: 'anywhere', color: 'var(--text)' }}>{message}</span>
+        <strong className="u-bad" style={{ fontSize: 15 }}>This card hit an error</strong>
+        <span className="u-text" style={{ fontSize: 13, fontFamily: 'var(--font-mono)', overflowWrap: 'anywhere' }}>{message}</span>
         <div>
           <button
             type="button"

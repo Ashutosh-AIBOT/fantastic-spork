@@ -5,12 +5,11 @@ import { knowledgeNodeOf, SUMMARY_KINDS, type KnowledgeHit, type KnowledgeStats,
 const api = (): Window['api']['collections'] => window.api.collections
 const fmt = (t: number | null | undefined): string => (t ? new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—')
 const box: React.CSSProperties = { background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 12, padding: 14 }
-const muted = 'var(--text-muted)'
 
 function Cites({ s }: { s: SummaryView }): React.JSX.Element | null {
   const list = (s.cites as Array<{ n?: number; title?: string; url?: string; source?: string }>).filter((c) => typeof c === 'object' && c.url)
   if (!list.length) return null
-  return <ol style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 12, color: muted }}>{list.map((c) => <li key={`${c.n}-${c.url}`} value={c.n}><a href={c.url} target="_blank" rel="noreferrer" style={{ color: 'var(--info)' }}>{c.title}</a> · {c.source}</li>)}</ol>
+  return <ol className="u-muted" style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 12 }}>{list.map((c) => <li key={`${c.n}-${c.url}`} value={c.n}><a href={c.url} target="_blank" rel="noreferrer" className="u-info">{c.title}</a> · {c.source}</li>)}</ol>
 }
 
 /**
@@ -42,7 +41,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
   useEffect(() => { void load() }, [load])
   useEffect(() => { void api().knowledgeStats().then((r) => { if (r.ok) setStats(r.value) }) }, [])
 
-  if (!node) return <section data-testid="knowledge-page" style={{ padding: 22, color: muted }}>This card has no knowledge level.</section>
+  if (!node) return <section data-testid="knowledge-page" className="u-muted" style={{ padding: 22 }}>This card has no knowledge level.</section>
   const find = async (): Promise<void> => { const r = await api().knowledgeSearch({ node, text: q, limit: 20 }); if (r.ok) setHits(r.value); else setErr(r.error) }
 
   return (
@@ -50,7 +49,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
       <div style={{ ...box, display: 'grid', gap: 10 }}>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <strong style={{ fontSize: 18 }}>📚 Knowledge · {node.name ?? key}</strong>
-          {stats && <span data-testid="knowledge-stats" style={{ fontSize: 12, color: muted }}>{stats.items} items · {stats.stories} stories · {stats.sources} sites · {stats.versions} versions · since {fmt(stats.firstSeenAt)}</span>}
+          {stats && <span data-testid="knowledge-stats" className="u-muted" style={{ fontSize: 12 }}>{stats.items} items · {stats.stories} stories · {stats.sources} sites · {stats.versions} versions · since {fmt(stats.firstSeenAt)}</span>}
         </div>
         <div role="tablist" aria-label="Summary kind" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {SUMMARY_KINDS.map((k) => <button key={k.id} type="button" role="tab" aria-selected={kind === k.id} data-testid={`summary-${k.id}`} title={k.hint} className={`btn ${kind === k.id ? 'primary' : 'secondary'}`} onClick={() => setKind(k.id)}>{kind === k.id ? '✓ ' : ''}{k.label}</button>)}
@@ -63,16 +62,16 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
         <div data-testid="summary-text" style={{ whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.5 }}>
           {busy && !sum ? 'Loading…' : sum ? sum.text : kind === 'numbers' ? 'No data yet.' : 'No summary yet — it needs an AI (Settings → AI). Numbers always work.'}
         </div>
-        {sum && <span data-testid="summary-meta" style={{ fontSize: 12, color: muted }}>{sum.period} {sum.start} · built {fmt(sum.builtAt)} by {sum.by === 'ai' ? 'the AI' : 'counting'}{sum.stale ? ' · newer data has arrived' : ' · up to date'}</span>}
+        {sum && <span data-testid="summary-meta" className="u-muted" style={{ fontSize: 12 }}>{sum.period} {sum.start} · built {fmt(sum.builtAt)} by {sum.by === 'ai' ? 'the AI' : 'counting'}{sum.stale ? ' · newer data has arrived' : ' · up to date'}</span>}
         {sum && <Cites s={sum} />}
-        {err && <span role="alert" style={{ color: 'var(--danger)', fontSize: 13 }}>{err}</span>}
+        {err && <span role="alert" className="u-bad" style={{ fontSize: 13 }}>{err}</span>}
       </div>
 
       {hist.length > 1 && (
         <details style={box}>
           <summary style={{ cursor: 'pointer', fontSize: 13 }}>History of this summary ({hist.length})</summary>
           <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 12, display: 'grid', gap: 6 }}>
-            {hist.map((h) => <li key={h.id}><span style={{ color: muted }}>{h.period} {h.start} · {fmt(h.builtAt)}:</span> {h.text.slice(0, 280)}</li>)}
+            {hist.map((h) => <li key={h.id}><span className="u-muted">{h.period} {h.start} · {fmt(h.builtAt)}:</span> {h.text.slice(0, 280)}</li>)}
           </ul>
         </details>
       )}
@@ -86,10 +85,10 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
           <ul data-testid="knowledge-hits" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 }}>
             {hits.map((h) => (
               <li key={h.id} style={{ fontSize: 13 }}>
-                <a href={h.url} target="_blank" rel="noreferrer" style={{ color: 'var(--info)', fontWeight: 600 }}>{h.title}</a>
-                <div style={{ color: muted, fontSize: 12 }}>{h.source} · {h.publishedConf === 'site' ? 'published' : 'first seen'} {fmt(h.publishedAt ?? h.firstSeenAt)} · seen {fmt(h.firstSeenAt)}{h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}{h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance {Math.round(h.importance)}{h.archived ? ' · archived (Restore in Settings → Archive)' : ''}</div>
+                <a href={h.url} target="_blank" rel="noreferrer" className="u-info" style={{ fontWeight: 600 }}>{h.title}</a>
+                <div className="u-muted" style={{ fontSize: 12 }}>{h.source} · {h.publishedConf === 'site' ? 'published' : 'first seen'} {fmt(h.publishedAt ?? h.firstSeenAt)} · seen {fmt(h.firstSeenAt)}{h.versions > 1 ? ` · changed ${h.versions - 1}×` : ''}{h.alsoReportedBy.length ? ` · also reported by ${h.alsoReportedBy.join(', ')}` : ''} · importance {Math.round(h.importance)}{h.archived ? ' · archived (Restore in Settings → Archive)' : ''}</div>
                 {h.snippet && <div style={{ fontSize: 12.5 }}>{h.snippet.slice(0, 220)}</div>}
-                {h.why && <div style={{ color: muted, fontSize: 11 }}>why: {h.why}</div>}
+                {h.why && <div className="u-muted" style={{ fontSize: 11 }}>why: {h.why}</div>}
                 <div style={{ display: 'flex', gap: 6, marginTop: 2 }}>
                   <button type="button" className="btn ghost" onClick={() => void api().knowledgeFeedback({ itemId: h.id, signal: 'useful' })}>👍 useful</button>
                   <button type="button" className="btn ghost" onClick={() => { void api().knowledgeFeedback({ itemId: h.id, signal: 'noise' }); setHits(hits.filter((x) => x.id !== h.id)) }}>🗑 noise</button>
@@ -97,7 +96,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
               </li>
             ))}
           </ul>
-        ) : <span style={{ color: muted, fontSize: 13 }}>Nothing found under this card.</span>)}
+        ) : <span className="u-muted" style={{ fontSize: 13 }}>Nothing found under this card.</span>)}
       </div>
     </section>
   )

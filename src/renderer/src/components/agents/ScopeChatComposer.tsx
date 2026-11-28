@@ -41,7 +41,7 @@ export function ScopeChatComposer({
           onClose={onCloseSlash}
         />
       )}
-      <form className="pa-composer" onSubmit={onSubmit} style={{ border: `1px solid ${theme.borderAccent}` }}>
+      <form className="pa-composer u-dyn-bd" onSubmit={onSubmit} style={{ '--dyn-bd': `1px solid ${theme.borderAccent}` }}>
         <textarea
           ref={boxRef}
           rows={1}
@@ -53,10 +53,10 @@ export function ScopeChatComposer({
         />
         <button
           type="submit"
-          className="pa-send"
+          className="pa-send u-dyn-bg"
           aria-label="Send"
           disabled={busy || !text.trim()}
-          style={{ background: theme.accentColor }}
+          style={{ '--dyn-bg': theme.accentColor }}
         >
           <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden>
             <path d="M10 16V4m0 0L5 9m5-5 5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

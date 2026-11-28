@@ -4,7 +4,7 @@ import type { CardLevelId } from '../../../../../shared/card-levels'
 import { ALL_ACTIVITY_KINDS, CardActivityCombinedBar } from './CardActivityCombinedBar'
 import { describeActivityEvent } from './CardActivityRow'
 import { CardActivityList } from './CardActivityList'
-import { card, ghost, input, muted } from './ui'
+import { card, input } from './ui'
 
 function downloadBlob(content: string, filename: string, mime: string): void {
   const url = URL.createObjectURL(new Blob([content], { type: mime }))
@@ -103,30 +103,30 @@ export function CardActivityPage(): React.JSX.Element {
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🧾 Card Activity</h1>
-          <p style={{ margin: '4px 0 0', color: muted }}>Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls, errors. Kept 30 days.</p>
+          <p className="u-muted" style={{ margin: '4px 0 0' }}>Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls, errors. Kept 30 days.</p>
         </div>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
           <button
             type="button"
             data-testid="follow-toggle"
             onClick={() => setFollowing((f) => !f)}
-            style={{ ...ghost, borderColor: following ? 'color-mix(in srgb, var(--success) 60%, transparent)' : undefined }}
+            className={['u-ghost', (following ? 'u-bdc-ok' : '')].filter(Boolean).join(' ')}
           >
             {following ? '● Live' : 'Paused'}
           </button>
-          <button type="button" data-testid="mode-one" onClick={() => setMode('one')} style={{ ...ghost, borderColor: mode === 'one' ? 'color-mix(in srgb, var(--accent) 70%, transparent)' : undefined }}>One card</button>
-          <button type="button" data-testid="mode-combined" onClick={() => setMode('combined')} style={{ ...ghost, borderColor: mode === 'combined' ? 'color-mix(in srgb, var(--accent) 70%, transparent)' : undefined }}>Combined</button>
+          <button type="button" data-testid="mode-one" onClick={() => setMode('one')} className={['u-ghost', (mode === 'one' ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')}>One card</button>
+          <button type="button" data-testid="mode-combined" onClick={() => setMode('combined')} className={['u-ghost', (mode === 'combined' ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')}>Combined</button>
         </div>
       </header>
-      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
+      {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: mode === 'one' ? 'minmax(220px, 300px) minmax(0, 1fr)' : 'minmax(0, 1fr)' }}>
         {mode === 'one' ? (
           <section style={{ ...card, alignContent: 'start' }} data-testid="activity-cards">
             <strong>Cards ({cards.length})</strong>
             {cards.map((c) => (
-              <button key={c.cardId} type="button" data-testid={`activity-card-${c.cardId}`} onClick={() => setSel(c.cardId)} style={{ ...ghost, textAlign: 'left', borderColor: c.cardId === sel ? 'color-mix(in srgb, var(--accent) 60%, transparent)' : undefined }}>
+              <button key={c.cardId} type="button" data-testid={`activity-card-${c.cardId}`} onClick={() => setSel(c.cardId)} className={['u-ghost', (c.cardId === sel ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} style={{ textAlign: 'left' }}>
                 <div style={{ overflowWrap: 'anywhere' }}>{c.cardId}</div>
-                <div style={{ color: muted, fontSize: 11 }}>{c.events} events · {c.days.length} day(s)</div>
+                <div className="u-muted" style={{ fontSize: 11 }}>{c.events} events · {c.days.length} day(s)</div>
               </button>
             ))}
           </section>
@@ -149,7 +149,7 @@ export function CardActivityPage(): React.JSX.Element {
               type="button"
               data-testid="errors-only-btn"
               onClick={() => setErrorsOnly((v) => !v)}
-              style={{ ...ghost, padding: '3px 9px', fontSize: 11, borderColor: errorsOnly ? 'color-mix(in srgb, var(--danger) 80%, transparent)' : undefined, color: errorsOnly ? 'var(--danger)' : undefined }}
+              className={['u-ghost', (errorsOnly ? 'u-bdc-bad' : ''), (errorsOnly ? 'u-bad' : '')].filter(Boolean).join(' ')} style={{ padding: '3px 9px', fontSize: 11 }}
             >
               Errors only
             </button>
@@ -162,7 +162,7 @@ export function CardActivityPage(): React.JSX.Element {
               style={{ ...input, width: 220, padding: '4px 8px', fontSize: 12 }}
             />
             {ALL_ACTIVITY_KINDS.map(([k, label]) => (
-              <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} style={{ ...ghost, padding: '3px 8px', fontSize: 11, borderColor: kinds.includes(k) ? 'color-mix(in srgb, var(--accent) 70%, transparent)' : undefined }}>{label}</button>
+              <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} className={['u-ghost', (kinds.includes(k) ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} style={{ padding: '3px 8px', fontSize: 11 }}>{label}</button>
             ))}
           </div>
           <div data-testid="activity-events" style={{ display: 'grid', gap: 4 }}>

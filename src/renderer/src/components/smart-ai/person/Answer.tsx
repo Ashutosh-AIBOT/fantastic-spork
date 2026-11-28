@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { FieldDef } from '../../../../../shared/person-pages'
-import { ghost, input, label } from './ui'
+import { input, label } from './ui'
 import { usePersonStore } from './use-person-data'
 
 /** One answer: shows the value (or "Not provided yet"); a click edits it, Enter or leaving saves, Esc cancels. A choice saves at once. */
@@ -18,9 +18,9 @@ export function Answer({ personId, def, k, value }: { personId: string; def: Fie
         wide ? <textarea autoFocus aria-label={def.label} value={draft} rows={4} onChange={(e) => setDraft(e.target.value)} onBlur={() => save(draft)} onKeyDown={(e) => { if (e.key === 'Escape') setEdit(false) }} style={{ ...input, marginTop: 4, resize: 'vertical' }} />
           : <input autoFocus aria-label={def.label} value={draft} inputMode={def.kind === 'number' ? 'decimal' : undefined} onChange={(e) => setDraft(e.target.value)} onBlur={() => save(draft)} onKeyDown={(e) => { if (e.key === 'Enter') save(draft); if (e.key === 'Escape') setEdit(false) }} style={{ ...input, marginTop: 4 }} />
       ) : (
-        <button type="button" onClick={() => { setDraft(value); setEdit(true) }} title="Click to write" style={{ ...ghost, border: 0, padding: '4px 0', textAlign: 'left', fontSize: 15, color: value ? 'var(--text)' : 'var(--text-muted)', fontStyle: value ? 'normal' : 'italic', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', width: '100%' }}>{value || 'Not provided yet'}</button>
+        <button type="button" onClick={() => { setDraft(value); setEdit(true) }} title="Click to write" className={['u-ghost u-bd-0', (value ? 'u-text' : 'u-muted')].filter(Boolean).join(' ')} style={{ padding: '4px 0', textAlign: 'left', fontSize: 15, fontStyle: value ? 'normal' : 'italic', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', width: '100%' }}>{value || 'Not provided yet'}</button>
       )}
-      {def.kind === 'number' && value && Number.isNaN(Number(value.replace(/,/g, ''))) ? <small style={{ color: 'var(--warning)' }}>Not a number</small> : null}
+      {def.kind === 'number' && value && Number.isNaN(Number(value.replace(/,/g, ''))) ? <small className="u-warn">Not a number</small> : null}
     </div>
   )
 }

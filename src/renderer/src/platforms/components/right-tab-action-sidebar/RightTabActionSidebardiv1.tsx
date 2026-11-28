@@ -7,26 +7,11 @@ export function RightTabActionSidebardiv1({ c }: { c: RightTabActionSidebarCtx }
   return (
     <>
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '10px 14px',
-            borderBottom: '1px solid var(--border)',
-            background: 'var(--surface-1)',
-            gap: 8
-          }}
+          className="u-bb u-s1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', gap: 8 }}
         >
           <div
-            className="right-sidebar-header-title"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              fontSize: 13,
-              fontWeight: 650,
-              color: 'var(--text)'
-            }}
+            className="right-sidebar-header-title u-text"
+            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 650 }}
           >
             <span style={{ fontSize: 15 }}>
               {activeView === 'tab' ? platformIcon : <XomniLogo size={20} />}

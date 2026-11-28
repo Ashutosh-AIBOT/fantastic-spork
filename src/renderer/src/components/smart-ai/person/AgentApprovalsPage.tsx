@@ -8,12 +8,12 @@ const agentOf = (caller: string): string => caller.replace(/^mcp:/, '')
 
 function PendingRow({ item, busy, onDecide }: { item: PendingApproval; busy: boolean; onDecide: (id: string, approved: boolean) => void }): React.JSX.Element {
   return (
-    <div data-testid={`approval-${item.id}`} style={{ padding: '12px 14px', borderRadius: 10, border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)', background: 'color-mix(in srgb, var(--warning) 6%, transparent)', display: 'grid', gap: 8 }}>
+    <div data-testid={`approval-${item.id}`} className="u-bd-warn-soft u-wash-warn" style={{ padding: '12px 14px', borderRadius: 10, display: 'grid', gap: 8 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
         <strong>{item.title}</strong>
-        <span style={{ color: muted, fontSize: 12 }}>asked by {agentOf(item.caller)} · {when(item.requestedAt)} · expires {when(item.expiresAt)}</span>
+        <span className="u-muted" style={{ fontSize: 12 }}>asked by {agentOf(item.caller)} · {when(item.requestedAt)} · expires {when(item.expiresAt)}</span>
       </div>
-      <pre style={{ margin: 0, padding: 10, borderRadius: 8, background: 'var(--surface-2)', fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{item.tool} {JSON.stringify(item.args, null, 2)}</pre>
+      <pre className="u-s2" style={{ margin: 0, padding: 10, borderRadius: 8, fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{item.tool} {JSON.stringify(item.args, null, 2)}</pre>
       <div style={{ display: 'flex', gap: 8 }}>
         <button type="button" data-testid={`approve-${item.id}`} disabled={busy} style={primary} onClick={() => onDecide(item.id, true)}>Approve &amp; run</button>
         <button type="button" data-testid={`reject-${item.id}`} disabled={busy} style={ghost} onClick={() => onDecide(item.id, false)}>Reject</button>
@@ -64,21 +64,21 @@ export function AgentApprovalsPage({ belongs, title = '✅ Approvals', intro }: 
     <div data-testid="agent-approvals-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
       <header>
         <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>{title}</h1>
-        <p style={{ margin: '4px 0 0', color: muted }}>{intro ?? 'Agents (Hermes, OpenClaw, Claude Code…) can read and change this card at once. Anything that deletes or promotes something waits here for you.'}</p>
+        <p className="u-muted" style={{ margin: '4px 0 0' }}>{intro ?? 'Agents (Hermes, OpenClaw, Claude Code…) can read and change this card at once. Anything that deletes or promotes something waits here for you.'}</p>
       </header>
-      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
+      {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <section style={card}>
         <strong>Waiting ({state.pending.length})</strong>
-        {state.pending.length === 0 ? <span style={{ color: muted }}>Nothing is waiting for you.</span> : null}
+        {state.pending.length === 0 ? <span className="u-muted">Nothing is waiting for you.</span> : null}
         {state.pending.map((p) => <PendingRow key={p.id} item={p} busy={busy} onDecide={(id, ok) => void decide(id, ok)} />)}
       </section>
       <section style={card}>
         <strong>Recent decisions</strong>
-        {state.history.length === 0 ? <span style={{ color: muted }}>None yet.</span> : null}
+        {state.history.length === 0 ? <span className="u-muted">None yet.</span> : null}
         {state.history.slice(0, 30).map((h) => (
           <div key={`${h.id}-${h.decidedAt}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 13, flexWrap: 'wrap' }}>
-            <span>{h.title} <span style={{ color: muted }}>· {agentOf(h.caller)}</span></span>
-            <span style={{ color: h.decision === 'approved' ? (h.outcome?.ok === false ? 'var(--danger)' : 'var(--success)') : muted }}>
+            <span>{h.title} <span className="u-muted">· {agentOf(h.caller)}</span></span>
+            <span className="u-dyn-fg" style={{ '--dyn-fg': h.decision === 'approved' ? (h.outcome?.ok === false ? 'var(--danger)' : 'var(--success)') : muted }}>
               {h.decision}{h.outcome?.ok === false ? ` — failed: ${h.outcome.error ?? ''}` : ''} · {when(h.decidedAt)}
             </span>
           </div>

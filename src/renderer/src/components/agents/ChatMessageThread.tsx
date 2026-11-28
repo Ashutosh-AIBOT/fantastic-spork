@@ -47,12 +47,9 @@ export function ChatMessageThread({
         ) : (
           <div key={m.id} className="pa-row agent">
             <span
-              className="pa-mark"
+              className="pa-mark u-dyn-bd"
               aria-hidden
-              style={{
-                border: `1px solid ${m.ai === 'openclaw' ? 'var(--danger)' : m.ai === 'hermes' ? 'var(--info)' : m.ai === 'claude' ? 'var(--warning)' : theme.accentColor}`,
-                fontSize: 16
-              }}
+              style={{ '--dyn-bd': `1px solid ${m.ai === 'openclaw' ? 'var(--danger)' : m.ai === 'hermes' ? 'var(--info)' : m.ai === 'claude' ? 'var(--warning)' : theme.accentColor}`, fontSize: 16 }}
             >
               {m.ai === 'openclaw' ? '🦞' : m.ai === 'hermes' ? '🪽' : m.ai === 'claude' ? '🤖' : theme.emblem}
             </span>
@@ -80,7 +77,7 @@ export function ChatMessageThread({
       )}
       {busy ? (
         <div className="pa-row agent" role="status" data-testid="agent-typing">
-          <span className="pa-mark" aria-hidden style={{ border: `1px solid ${theme.accentColor}` }}>
+          <span className="pa-mark u-dyn-bd" aria-hidden style={{ '--dyn-bd': `1px solid ${theme.accentColor}` }}>
             {theme.emblem}
           </span>
           <div className="pa-reply">

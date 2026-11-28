@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
 import { collapseEarthPath, formatActivityTime, formatPathBreadcrumb } from '../../../../../shared/activity-time'
 import type { ActivityEvent } from '../../../../../shared/card-activity'
-import { muted } from './ui'
-
 interface Props {
   event: ActivityEvent
   showPath?: boolean
@@ -49,14 +47,7 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
   return (
     <div
       data-testid={isError ? 'activity-row-error' : 'activity-row'}
-      style={{
-        display: 'grid',
-        gap: 4,
-        padding: '6px 8px',
-        borderRadius: 6,
-        background: isError ? 'color-mix(in srgb, var(--danger) 9%, transparent)' : 'var(--surface-1)',
-        border: `1px solid ${isError ? 'color-mix(in srgb, var(--danger) 35%, transparent)' : 'var(--hover)'}`
-      }}
+      className={['u-dyn-bd', (isError ? 'u-wash-bad' : 'u-s1')].filter(Boolean).join(' ')} style={{ display: 'grid', gap: 4, padding: '6px 8px', borderRadius: 6, '--dyn-bd': `1px solid ${isError ? 'color-mix(in srgb, var(--danger) 35%, transparent)' : 'var(--hover)'}` }}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, fontSize: 12 }}>
         <span
@@ -65,20 +56,14 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
           style={{ fontFamily: 'ui-monospace, monospace', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}
         >
           <span>{secPart}</span>
-          {msPart ? <span style={{ color: muted, fontSize: 11 }}>.{msPart}</span> : null}
+          {msPart ? <span className="u-muted" style={{ fontSize: 11 }}>.{msPart}</span> : null}
         </span>
 
         {ft.skewBadge ? (
           <span
             data-testid="activity-skew-badge"
             title={ft.unverified ? 'System clock not yet verified against network time' : 'System clock differs from network time'}
-            style={{
-              fontSize: 10.5,
-              padding: '1px 6px',
-              borderRadius: 999,
-              background: ft.unverified ? 'color-mix(in srgb, var(--text-muted) 14%, transparent)' : 'color-mix(in srgb, var(--warning) 18%, transparent)',
-              color: ft.unverified ? 'var(--text-secondary)' : 'var(--warning)'
-            }}
+            className={[(ft.unverified ? 'u-s2' : 'u-wash-warn'), (ft.unverified ? 'u-sec' : 'u-warn')].filter(Boolean).join(' ')} style={{ fontSize: 10.5, padding: '1px 6px', borderRadius: 999 }}
           >
             {ft.skewBadge}
           </span>
@@ -90,7 +75,7 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
               <span
                 data-testid="activity-path-collapsed"
                 title={formatPathBreadcrumb(collapsedPrefix)}
-                style={{ fontSize: 10.5, padding: '1px 5px', borderRadius: 4, background: 'color-mix(in srgb, var(--text-muted) 15%, transparent)', color: 'var(--text-secondary)' }}
+                className="u-s2 u-sec" style={{ fontSize: 10.5, padding: '1px 5px', borderRadius: 4 }}
               >
                 …
               </span>
@@ -98,22 +83,22 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
             {visible.map((seg, idx) => (
               <span
                 key={`${seg.level}-${seg.id}-${idx}`}
-                style={{ fontSize: 10.5, padding: '1px 6px', borderRadius: 4, background: 'color-mix(in srgb, var(--info) 12%, transparent)', color: 'var(--info)' }}
+                className="u-wash-info u-info" style={{ fontSize: 10.5, padding: '1px 6px', borderRadius: 4 }}
               >
                 {seg.level}:{seg.name || seg.id}
               </span>
             ))}
           </span>
         ) : showPath ? (
-          <span style={{ fontSize: 10.5, padding: '1px 6px', borderRadius: 4, background: 'color-mix(in srgb, var(--info) 12%, transparent)', color: 'var(--info)' }}>
+          <span className="u-wash-info u-info" style={{ fontSize: 10.5, padding: '1px 6px', borderRadius: 4 }}>
             {e.level} · {e.cardId}
           </span>
         ) : null}
 
-        <span style={{ fontWeight: 600, color: isError ? 'var(--danger)' : 'var(--text)' }}>{e.kind}</span>
+        <span className={[(isError ? 'u-bad' : 'u-text')].filter(Boolean).join(' ')} style={{ fontWeight: 600 }}>{e.kind}</span>
 
         {e.source?.method ? (
-          <span style={{ fontSize: 11, fontFamily: 'ui-monospace, monospace', color: 'var(--accent-text)' }}>
+          <span className="u-accent" style={{ fontSize: 11, fontFamily: 'ui-monospace, monospace' }}>
             {e.source.layer}.{e.source.method}
           </span>
         ) : null}
@@ -125,12 +110,12 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
         ) : null}
 
         {typeof e.durationMs === 'number' ? (
-          <span style={{ fontSize: 11, color: muted, fontFamily: 'ui-monospace, monospace' }}>
+          <span className="u-muted" style={{ fontSize: 11, fontFamily: 'ui-monospace, monospace' }}>
             {e.durationMs >= 1000 ? `${(e.durationMs / 1000).toFixed(2)}s` : `${Math.round(e.durationMs)}ms`}
           </span>
         ) : null}
 
-        <span style={{ flex: '1 1 200px', overflowWrap: 'anywhere', color: isError ? 'var(--danger)' : 'var(--text)' }}>
+        <span className={[(isError ? 'u-bad' : 'u-text')].filter(Boolean).join(' ')} style={{ flex: '1 1 200px', overflowWrap: 'anywhere' }}>
           {describeActivityEvent(e)}
         </span>
 
@@ -139,7 +124,7 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
             type="button"
             data-testid="activity-error-toggle"
             onClick={() => setExpanded((v) => !v)}
-            style={{ fontSize: 11, padding: '2px 7px', borderRadius: 4, border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)', background: 'transparent', color: 'var(--danger)', cursor: 'pointer' }}
+            className="u-bd-bad-soft u-clear u-bad" style={{ fontSize: 11, padding: '2px 7px', borderRadius: 4, cursor: 'pointer' }}
           >
             {expanded ? 'Hide trace' : 'Details'}
           </button>
@@ -149,29 +134,21 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
       {expanded && hasStack ? (
         <div
           data-testid="activity-error-details"
-          style={{
-            marginTop: 4,
-            padding: 8,
-            borderRadius: 6,
-            background: 'var(--surface-2)',
-            border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
-            display: 'grid',
-            gap: 6
-          }}
+          className="u-s2 u-bd-bad-soft" style={{ marginTop: 4, padding: 8, borderRadius: 6, display: 'grid', gap: 6 }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-            <strong style={{ fontSize: 11.5, color: 'var(--danger)' }}>{e.error?.name ?? 'Error'}{e.error?.code ? ` (${e.error.code})` : ''}</strong>
+            <strong className="u-bad" style={{ fontSize: 11.5 }}>{e.error?.name ?? 'Error'}{e.error?.code ? ` (${e.error.code})` : ''}</strong>
             <button
               type="button"
               data-testid="activity-error-copy"
               onClick={handleCopy}
-              style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text)', cursor: 'pointer' }}
+              className="u-bd u-clear u-text" style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4, cursor: 'pointer' }}
             >
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
           {e.error?.stack ? (
-            <pre style={{ margin: 0, fontSize: 11, fontFamily: 'ui-monospace, monospace', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', color: 'var(--danger)' }}>
+            <pre className="u-bad" style={{ margin: 0, fontSize: 11, fontFamily: 'ui-monospace, monospace', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
               {e.error.stack}
             </pre>
           ) : null}

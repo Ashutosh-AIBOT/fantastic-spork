@@ -41,13 +41,13 @@ export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' | 'connector' })
         {kind === 'api' ? <label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" className="checkbox" checked={https} onChange={(e) => setHttps(e.target.checked)} /> https only</label> : null}
         {kind === 'mcp' ? <><label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" className="checkbox" data-testid="toolbox-official" checked={official} onChange={(e) => setOfficial(e.target.checked)} /> official only</label><select aria-label="Runs" className="select" value={runs} onChange={(e) => setRuns(e.target.value)} style={{ width: 'auto' }}><option value="">Runs anywhere</option><option value="local">Runs locally</option><option value="cloud">Cloud</option></select></> : null}
       </div>
-      <div data-testid="toolbox-count" style={{ fontSize: 11, color: 'var(--text-muted)' }}>{at ? `${total.toLocaleString('en-IN')} found · showing ${rows.length.toLocaleString('en-IN')} · list downloaded ${new Date(at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}` : 'The list is empty: use "Download and check" above, then "Approve and use".'}</div>
+      <div data-testid="toolbox-count" className="u-muted" style={{ fontSize: 11 }}>{at ? `${total.toLocaleString('en-IN')} found · showing ${rows.length.toLocaleString('en-IN')} · list downloaded ${new Date(at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}` : 'The list is empty: use "Download and check" above, then "Approve and use".'}</div>
       <div style={{ display: 'grid', gap: 6 }}>
         {rows.map((r) => (
-          <div key={r.id} data-testid="toolbox-entry" style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
-            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}><a href={r.link} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: 'var(--accent-text)' }}>{r.name}</a><span className="chip">{r.category}</span>
+          <div key={r.id} data-testid="toolbox-entry" className="u-bd u-s1" style={{ padding: '8px 10px', borderRadius: 8 }}>
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}><a href={r.link} target="_blank" rel="noreferrer" className="u-accent" style={{ fontWeight: 700 }}>{r.name}</a><span className="chip">{r.category}</span>
               {kind === 'connector' ? <><span className="chip">{r.actions ?? 0} actions ({r.reads ?? 0} read)</span>{r.id === 'github' ? <span className="badge badge-success">built in · usable</span> : <span className="chip">{Array.isArray(r.auth) ? r.auth.join(' / ') : 'listed'}</span>}</> : kind === 'api' ? <><span className="chip">{r.auth === 'none' ? 'no key needed' : `auth: ${r.auth}`}</span><span className="chip">{r.https ? 'https' : 'http'}</span></> : <>{r.official ? <span className="chip">official</span> : null}{(r.languages ?? []).map((l) => <span key={l} className="chip">{l}</span>)}{(r.scope ?? []).map((l) => <span key={l} className="chip">{l}</span>)}</>}</div>
-            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{r.description}</div>
+            <div className="u-muted" style={{ fontSize: 12 }}>{r.description}</div>
           </div>
         ))}
       </div>
@@ -71,24 +71,24 @@ export function ToolboxConnectorsPage(): React.JSX.Element {
         <>
           <div data-testid="connector-status" style={{ fontSize: 13 }}>
             Gateway: <b>{v.installed ? 'built in' : 'not installed yet'}</b> · GitHub token: <b>{v.tokenSaved ? 'saved (encrypted)' : 'not saved'}</b>
-            <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>Built into the app: it talks only to api.github.com, reads only, and nothing is installed.</div>
+            <div className="u-muted" style={{ fontSize: 12 }}>Built into the app: it talks only to api.github.com, reads only, and nothing is installed.</div>
           </div>
           <form onSubmit={(e) => { e.preventDefault(); saveToken() }} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             <input type="password" autoComplete="off" aria-label="GitHub token" data-testid="github-token" className="input" placeholder="GitHub token (read access)" value={tok} onChange={(e) => setTok(e.target.value)} style={{ flex: '1 1 260px', width: 'auto' }} />
             <button type="submit" className="btn btn-primary btn-sm" data-testid="github-token-save" disabled={tok.trim().length < 8}>Save token</button>
             {v.tokenSaved ? <button type="button" className="btn btn-secondary btn-sm" data-testid="github-token-clear" onClick={() => saveToken(true)}>Remove token</button> : null}
-            <span data-testid="github-token-msg" style={{ fontSize: 11, color: 'var(--text-muted)' }}>{msg}</span>
+            <span data-testid="github-token-msg" className="u-muted" style={{ fontSize: 11 }}>{msg}</span>
           </form>
-          <div data-testid="gateway-box" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', fontSize: 12, padding: '6px 8px', border: '1px solid var(--border)', borderRadius: 8 }}>
+          <div data-testid="gateway-box" className="u-bd" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', fontSize: 12, padding: '6px 8px', borderRadius: 8 }}>
             <b>Other services (open-connector, local Docker):</b>
             <span data-testid="gateway-state">{v.gateway?.running ? 'running on 127.0.0.1:3000' : v.gateway?.image ? 'ready, starts when a call needs it' : 'image not built yet'}</span>
             {v.gateway?.image ? (v.gateway.running ? <button type="button" className="btn btn-secondary btn-sm" data-testid="gateway-stop" onClick={() => gate('stop')}>Stop</button> : <button type="button" className="btn btn-secondary btn-sm" data-testid="gateway-start" onClick={() => gate('start')}>Start now</button>) : <button type="button" className="btn btn-secondary btn-sm" data-testid="gateway-build" onClick={() => gate('build')}>Build from the approved download</button>}
-            <span data-testid="gateway-msg" style={{ color: 'var(--text-muted)' }}>{gw}</span>
-            <span style={{ color: 'var(--text-muted)', width: '100%' }}>Reads of any listed service run; anything that changes something is refused. Add a service's credentials in its own console at http://127.0.0.1:3000 (admin token: the gateway.tokens.json file in toolbox-sources/gateway-data).</span>
+            <span data-testid="gateway-msg" className="u-muted">{gw}</span>
+            <span className="u-muted" style={{ width: '100%' }}>Reads of any listed service run; anything that changes something is refused. Add a service's credentials in its own console at http://127.0.0.1:3000 (admin token: the gateway.tokens.json file in toolbox-sources/gateway-data).</span>
           </div>
           <div style={{ display: 'grid', gap: 4 }}>
             {v.actions.map((a) => (
-              <div key={`${a.provider}.${a.operation}`} style={{ display: 'flex', gap: 8, fontSize: 12, padding: '6px 10px', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border)' }}>
+              <div key={`${a.provider}.${a.operation}`} className="u-s1 u-bd" style={{ display: 'flex', gap: 8, fontSize: 12, padding: '6px 10px', borderRadius: 8 }}>
                 <span style={{ flex: 1 }}>{a.provider} · {a.operation.replace(/_/g, ' ')}</span><span className={`badge ${a.read ? 'badge-success' : 'badge-warning'}`}>{a.read ? 'read — allowed' : 'write — needs your approval'}</span>
               </div>
             ))}

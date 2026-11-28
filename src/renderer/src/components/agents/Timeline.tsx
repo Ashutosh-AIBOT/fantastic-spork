@@ -7,10 +7,10 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }): React.JSX.E
   return (
     <ol data-testid="timeline" style={{ listStyle: 'none', padding: 0, margin: '6px 0', display: 'grid', gap: 8 }}>
       {entries.map((e, i) => (
-        <li key={i} style={{ borderLeft: '2px solid var(--accent)', paddingLeft: 10 }}>
-          <div style={{ fontWeight: 700, color: 'var(--accent-text)' }}>{e.dateLabel}</div>
+        <li key={i} className="u-dyn-bl" style={{ '--dyn-bl': '2px solid var(--accent)', paddingLeft: 10 }}>
+          <div className="u-accent" style={{ fontWeight: 700 }}>{e.dateLabel}</div>
           <div>{e.event}</div>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+          <div className="u-muted" style={{ fontSize: 11 }}>
             {e.url ? <a href={e.url} target="_blank" rel="noreferrer">{e.source}</a> : e.source}
             {e.sourceDate ? ` · source date ${formatIstDate(e.sourceDate)}` : ''} · read {formatIst(e.fetchedAt)}
           </div>

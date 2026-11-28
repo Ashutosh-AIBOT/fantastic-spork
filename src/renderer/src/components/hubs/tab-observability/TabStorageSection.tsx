@@ -171,17 +171,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
     >
       {/* Controls Bar: Sub-tabs, Search & Refresh */}
       <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 10,
-          background: 'var(--surface-1)',
-          padding: '10px 14px',
-          borderRadius: 8,
-          border: '1px solid var(--border)'
-        }}
+        className="u-s1 u-bd" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '10px 14px', borderRadius: 8 }}
       >
         <div style={{ display: 'flex', gap: 6 }}>
           {(
@@ -199,17 +189,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                 type="button"
                 data-testid={`storage-tab-${tab.id.toLowerCase()}`}
                 onClick={() => setActiveSubTab(tab.id)}
-                style={{
-                  padding: '5px 12px',
-                  borderRadius: 6,
-                  fontSize: 11.5,
-                  fontWeight: active ? 700 : 500,
-                  background: active ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'var(--surface-1)',
-                  color: active ? 'var(--info)' : 'var(--text-muted)',
-                  border: active ? '1px solid color-mix(in srgb, var(--info) 50%, transparent)' : '1px solid var(--border)',
-                  cursor: 'pointer',
-                  transition: 'all 0.12s ease'
-                }}
+                className={[(active ? 'u-wash-info' : 'u-s1'), (active ? 'u-info' : 'u-muted'), (active ? 'u-bd-info-soft' : 'u-bd')].filter(Boolean).join(' ')} style={{ padding: '5px 12px', borderRadius: 6, fontSize: 11.5, fontWeight: active ? 700 : 500, cursor: 'pointer', transition: 'all 0.12s ease' }}
               >
                 {tab.label}
               </button>
@@ -224,16 +204,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="storage-search-input"
-            style={{
-              background: 'var(--surface-2)',
-              border: '1px solid var(--border)',
-              borderRadius: 6,
-              padding: '5px 12px',
-              fontSize: 12,
-              color: 'var(--text)',
-              width: 200,
-              outline: 'none'
-            }}
+            className="u-s2 u-bd u-text" style={{ borderRadius: 6, padding: '5px 12px', fontSize: 12, width: 200, outline: 'none' }}
           />
 
           <button
@@ -241,19 +212,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
             data-testid="refresh-storage-btn"
             onClick={() => void loadStorage()}
             disabled={isLoading}
-            style={{
-              padding: '5px 10px',
-              borderRadius: 6,
-              fontSize: 11.5,
-              fontWeight: 650,
-              background: 'var(--hover)',
-              border: '1px solid var(--border)',
-              color: 'var(--text)',
-              cursor: isLoading ? 'not-allowed' : 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 4
-            }}
+            className="u-hover u-bd u-text" style={{ padding: '5px 10px', borderRadius: 6, fontSize: 11.5, fontWeight: 650, cursor: isLoading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}
           >
             <span>{isLoading ? '⏳' : '🔄'}</span>
             <span>Refresh</span>
@@ -263,17 +222,10 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
 
       {/* Storage & Cookie Table */}
       <div
-        style={{
-          background: 'var(--surface-1)',
-          border: '1px solid var(--border)',
-          borderRadius: 8,
-          flex: 1,
-          minHeight: 0,
-          overflowY: 'auto'
-        }}
+        className="u-s1 u-bd" style={{ borderRadius: 8, flex: 1, minHeight: 0, overflowY: 'auto' }}
       >
         {filteredItems.length === 0 ? (
-          <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
+          <div className="u-muted" style={{ padding: 40, textAlign: 'center', fontSize: 13 }}>
             {activeSubTab === 'COOKIES'
               ? `No cookies stored for ${platform || 'workspace'} in this partition (Awaiting session login)`
               : activeSubTab === 'LOCAL_STORAGE'
@@ -291,14 +243,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
           >
             <thead>
               <tr
-                style={{
-                  borderBottom: '1px solid var(--border)',
-                  background: 'var(--surface-1)',
-                  color: 'var(--text-muted)',
-                  fontSize: 11,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em'
-                }}
+                className="u-bb u-s1 u-muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.04em' }}
               >
                 <th style={{ padding: '10px 14px' }}>Key / Token Name</th>
                 <th style={{ padding: '10px 14px' }}>Type</th>
@@ -317,16 +262,13 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                   <tr
                     key={item.key}
                     data-testid={`storage-row-${item.key}`}
-                    style={{
-                      borderBottom: '1px solid var(--border)',
-                      transition: 'background 0.1s ease'
-                    }}
+                    className="u-bb" style={{ transition: 'background 0.1s ease' }}
                   >
-                    <td style={{ padding: '10px 14px', fontWeight: 650, color: 'var(--text)' }}>
+                    <td className="u-text" style={{ padding: '10px 14px', fontWeight: 650 }}>
                       <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <span>{item.key}</span>
                         {item.domain && (
-                          <span style={{ fontSize: 10, color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+                          <span className="u-muted" style={{ fontSize: 10, fontFamily: 'monospace' }}>
                             {item.domain}
                           </span>
                         )}
@@ -335,31 +277,21 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
 
                     <td style={{ padding: '10px 14px' }}>
                       <span
-                        style={{
-                          fontSize: 10,
-                          fontWeight: 700,
-                          padding: '2px 6px',
-                          borderRadius: 4,
-                          background:
-                            item.type === 'cookie'
+                        className="u-dyn-bg u-dyn-fg u-dyn-bd" style={{ fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 4, '--dyn-bg': item.type === 'cookie'
                               ? 'color-mix(in srgb, var(--info) 15%, transparent)'
                               : item.type === 'localStorage'
                                 ? 'color-mix(in srgb, var(--accent) 15%, transparent)'
-                                : 'color-mix(in srgb, var(--warning) 15%, transparent)',
-                          color:
-                            item.type === 'cookie'
+                                : 'color-mix(in srgb, var(--warning) 15%, transparent)', '--dyn-fg': item.type === 'cookie'
                               ? 'var(--info)'
                               : item.type === 'localStorage'
                                 ? 'var(--accent-text)'
-                                : 'var(--warning)',
-                          border: `1px solid ${
+                                : 'var(--warning)', '--dyn-bd': `1px solid ${
                             item.type === 'cookie'
                               ? 'color-mix(in srgb, var(--info) 30%, transparent)'
                               : item.type === 'localStorage'
                                 ? 'color-mix(in srgb, var(--accent) 30%, transparent)'
                                 : 'color-mix(in srgb, var(--warning) 30%, transparent)'
-                          }`
-                        }}
+                          }` }}
                       >
                         {item.type}
                       </span>
@@ -369,34 +301,20 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                         {item.secure && (
                           <span
-                            style={{
-                              fontSize: 9.5,
-                              padding: '1px 5px',
-                              borderRadius: 4,
-                              background: 'color-mix(in srgb, var(--success) 12%, transparent)',
-                              color: 'var(--success)',
-                              border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)'
-                            }}
+                            className="u-wash-ok u-ok u-bd-ok-soft" style={{ fontSize: 9.5, padding: '1px 5px', borderRadius: 4 }}
                           >
                             Secure
                           </span>
                         )}
                         {item.httpOnly && (
                           <span
-                            style={{
-                              fontSize: 9.5,
-                              padding: '1px 5px',
-                              borderRadius: 4,
-                              background: 'color-mix(in srgb, var(--info) 12%, transparent)',
-                              color: 'var(--info)',
-                              border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
-                            }}
+                            className="u-wash-info u-info u-bd-info-soft" style={{ fontSize: 9.5, padding: '1px 5px', borderRadius: 4 }}
                           >
                             HttpOnly
                           </span>
                         )}
                         {!item.secure && !item.httpOnly && (
-                          <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>Client-Accessible</span>
+                          <span className="u-muted" style={{ fontSize: 10 }}>Client-Accessible</span>
                         )}
                       </div>
                     </td>
@@ -404,35 +322,17 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                     <td style={{ padding: '10px 14px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span
-                          style={{
-                            fontSize: 11,
-                            fontWeight: 700,
-                            color: 'var(--info)',
-                            background: 'color-mix(in srgb, var(--info) 10%, transparent)',
-                            padding: '2px 6px',
-                            borderRadius: 4,
-                            border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)'
-                          }}
+                          className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 11, fontWeight: 700, padding: '2px 6px', borderRadius: 4 }}
                         >
                           {item.accessCount || 1} hits
                         </span>
-                        <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>frequent</span>
+                        <span className="u-muted" style={{ fontSize: 10 }}>frequent</span>
                       </div>
                     </td>
 
                     <td style={{ padding: '10px 14px', maxWidth: 260 }}>
                       <div
-                        style={{
-                          fontSize: 11,
-                          fontFamily: 'monospace',
-                          color: 'var(--text-secondary)',
-                          background: 'var(--surface-2)',
-                          padding: '4px 8px',
-                          borderRadius: 4,
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap'
-                        }}
+                        className="u-sec u-s2" style={{ fontSize: 11, fontFamily: 'monospace', padding: '4px 8px', borderRadius: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
                         title={isVisible ? item.value : 'Masked value'}
                       >
                         {isVisible ? item.value : '••••••••••••••••••••'}
@@ -445,15 +345,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                           type="button"
                           onClick={() => toggleVisibility(item.key)}
                           data-testid={`toggle-visibility-${item.key}`}
-                          style={{
-                            padding: '3px 7px',
-                            borderRadius: 4,
-                            fontSize: 10.5,
-                            background: 'var(--hover)',
-                            border: '1px solid var(--border)',
-                            color: 'var(--text-secondary)',
-                            cursor: 'pointer'
-                          }}
+                          className="u-hover u-bd u-sec" style={{ padding: '3px 7px', borderRadius: 4, fontSize: 10.5, cursor: 'pointer' }}
                           title={isVisible ? 'Hide value' : 'Show value'}
                         >
                           {isVisible ? 'Hide' : 'Reveal'}
@@ -463,15 +355,7 @@ export const TabStorageSection: React.FC<TabStorageSectionProps> = ({
                           type="button"
                           onClick={() => handleCopyValue(item.key, item.value)}
                           data-testid={`copy-storage-${item.key}`}
-                          style={{
-                            padding: '3px 7px',
-                            borderRadius: 4,
-                            fontSize: 10.5,
-                            background: isCopied ? 'color-mix(in srgb, var(--success) 20%, transparent)' : 'var(--hover)',
-                            border: isCopied ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)' : '1px solid var(--border)',
-                            color: isCopied ? 'var(--success)' : 'var(--text-secondary)',
-                            cursor: 'pointer'
-                          }}
+                          className={[(isCopied ? 'u-wash-ok' : 'u-hover'), (isCopied ? 'u-bd-ok-soft' : 'u-bd'), (isCopied ? 'u-ok' : 'u-sec')].filter(Boolean).join(' ')} style={{ padding: '3px 7px', borderRadius: 4, fontSize: 10.5, cursor: 'pointer' }}
                           title="Copy raw value"
                         >
                           {isCopied ? '✓' : 'Copy'}

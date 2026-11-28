@@ -27,12 +27,12 @@ export const StageBox: React.FC<{
   border?: string
   children: React.ReactNode
 }> = ({ title, titleColor = 'var(--info)', badge, bg = 'var(--bg)', border = 'var(--border)', children }) => (
-  <div style={{ background: bg, border: `1px solid ${border}`, borderRadius: 8, padding: '12px 14px' }}>
+  <div className="u-dyn-bg u-dyn-bd" style={{ '--dyn-bg': bg, '--dyn-bd': `1px solid ${border}`, borderRadius: 8, padding: '12px 14px' }}>
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-      <span style={{ fontSize: 11, fontWeight: 700, color: titleColor, textTransform: 'uppercase' }}>
+      <span className="u-dyn-fg" style={{ fontSize: 11, fontWeight: 700, '--dyn-fg': titleColor, textTransform: 'uppercase' }}>
         {title}
       </span>
-      {badge && <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>{badge}</span>}
+      {badge && <span className="u-muted" style={{ fontSize: 10 }}>{badge}</span>}
     </div>
     {children}
   </div>

@@ -1,0 +1,164 @@
+/* Token-backed utility and surface classes replacing inline color styles. Loaded last in main.css. */
+
+/* Base card pattern (mirrors ui.ts card without inline specificity so modifiers override cleanly). */
+.u-card {
+  padding: 20px 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.u-ghost {
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+}
+.u-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.u-today-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.u-agent-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+/* Text colors */
+.u-text { color: var(--text); }
+.u-sec { color: var(--text-secondary); }
+.u-muted { color: var(--text-muted); }
+.u-accent { color: var(--accent-text); }
+.u-on-accent { color: var(--accent-label); }
+.u-ok { color: var(--success); }
+.u-warn { color: var(--warning); }
+.u-info { color: var(--info); }
+.u-bad { color: var(--danger); }
+.u-on-bad { color: var(--danger-label); }
+.u-inherit { color: inherit; }
+
+/* Surfaces & backgrounds */
+.u-bg { background: var(--bg); }
+.u-s1 { background: var(--surface-1); }
+.u-s2 { background: var(--surface-2); }
+.u-sidebar { background: var(--sidebar); }
+.u-hover { background: var(--hover); }
+.u-field { background: var(--field); }
+.u-clear { background: transparent; }
+.u-bg-accent { background: var(--accent); }
+.u-accent-soft { background: var(--accent-soft); }
+.u-bg-border { background: var(--border); }
+.u-bg-ok { background: var(--success); }
+.u-bg-warn { background: var(--warning); }
+.u-bg-info { background: var(--info); }
+.u-bg-bad { background: var(--danger); }
+.u-scrim { background: var(--scrim); }
+.u-topbar { background: var(--topbar-bg); }
+
+/* Soft tinted washes */
+.u-wash-accent { background: color-mix(in srgb, var(--accent) 12%, var(--surface-1)); }
+.u-wash-ok { background: color-mix(in srgb, var(--success) 12%, var(--surface-1)); }
+.u-wash-warn { background: color-mix(in srgb, var(--warning) 12%, var(--surface-1)); }
+.u-wash-info { background: color-mix(in srgb, var(--info) 12%, var(--surface-1)); }
+.u-wash-bad { background: color-mix(in srgb, var(--danger) 12%, var(--surface-1)); }
+
+/* Borders */
+.u-bd { border: 1px solid var(--border); }
+.u-bd-strong { border: 1px solid var(--border-strong); }
+.u-bd-accent { border: 1px solid var(--accent); }
+.u-bd-ok { border: 1px solid var(--success); }
+.u-bd-warn { border: 1px solid var(--warning); }
+.u-bd-info { border: 1px solid var(--info); }
+.u-bd-bad { border: 1px solid var(--danger); }
+.u-bd-accent-soft { border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
+.u-bd-ok-soft { border: 1px solid color-mix(in srgb, var(--success) 32%, transparent); }
+.u-bd-warn-soft { border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent); }
+.u-bd-info-soft { border: 1px solid color-mix(in srgb, var(--info) 32%, transparent); }
+.u-bd-bad-soft { border: 1px solid color-mix(in srgb, var(--danger) 32%, transparent); }
+.u-bd-dashed { border: 1px dashed var(--border-strong); }
+.u-bd-dashed-accent { border: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent); }
+.u-bd-0 { border: 0; }
+
+.u-bdc { border-color: var(--border); }
+.u-bdc-strong { border-color: var(--border-strong); }
+.u-bdc-accent { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.u-bdc-ok { border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+.u-bdc-warn { border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+.u-bdc-info { border-color: color-mix(in srgb, var(--info) 45%, transparent); }
+.u-bdc-bad { border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+
+.u-bt { border-top: 1px solid var(--border); }
+.u-bb { border-bottom: 1px solid var(--border); }
+.u-bl { border-left: 1px solid var(--border); }
+.u-br { border-right: 1px solid var(--border); }
+.u-bl-accent { border-left: 3px solid var(--accent); }
+.u-bl-ok { border-left: 3px solid var(--success); }
+.u-bl-warn { border-left: 3px solid var(--warning); }
+.u-bl-info { border-left: 3px solid var(--info); }
+.u-bl-bad { border-left: 3px solid var(--danger); }
+
+/* Shadows & form accent */
+.u-sh-sm { box-shadow: var(--shadow-sm); }
+.u-sh-md { box-shadow: var(--shadow-md); }
+.u-sh-lg { box-shadow: var(--shadow-lg); }
+.u-sh-0 { box-shadow: none; }
+.u-ac { accent-color: var(--accent); }
+
+/* Dynamic CSS-variable bridge for runtime-computed colors (tokens-only rule) */
+.u-dyn-fg { color: var(--dyn-fg, inherit); }
+.u-dyn-bg { background: var(--dyn-bg, transparent); }
+.u-dyn-bd { border: var(--dyn-bd, 1px solid var(--border)); }
+.u-dyn-bdc { border-color: var(--dyn-bdc, var(--border)); }
+.u-dyn-bt { border-top: var(--dyn-bt, 1px solid var(--border)); }
+.u-dyn-bb { border-bottom: var(--dyn-bb, 1px solid var(--border)); }
+.u-dyn-bl { border-left: var(--dyn-bl, 1px solid var(--border)); }
+.u-dyn-br { border-right: var(--dyn-br, 1px solid var(--border)); }
+.u-dyn-sh { box-shadow: var(--dyn-sh, none); }
+.u-dyn-ac { accent-color: var(--dyn-ac, var(--accent)); }
+
+/* Shell progress bar & logo shadow */
+.world-switch-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-size: 200% 100%;
+  animation: world-switch-slide 0.9s linear infinite;
+}
+.xomni-logo-img {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: cover;
+}
+.xomni-logo-shadow { box-shadow: var(--shadow-md); }

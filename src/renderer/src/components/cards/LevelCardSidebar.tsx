@@ -98,9 +98,9 @@ export function LevelCardSidebar({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') shown[0]?.items[0]?.onClick(); if (e.key === 'Escape') setQuery('') }}
-        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--field)', color: 'var(--text)' }}
+        className="u-bd u-field u-text" style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6 }}
       />
-      {query.trim() && shown.length === 0 ? <span style={{ fontSize: 12, color: 'var(--text-muted)', padding: '2px 4px' }}>Nothing in this card matches.</span> : null}
+      {query.trim() && shown.length === 0 ? <span className="u-muted" style={{ fontSize: 12, padding: '2px 4px' }}>Nothing in this card matches.</span> : null}
       {shown.map((g) => {
         const isOpen = Boolean(query.trim()) || !collapsed[g.id]
         return (

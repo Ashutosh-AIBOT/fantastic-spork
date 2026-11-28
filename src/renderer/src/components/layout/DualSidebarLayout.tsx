@@ -155,14 +155,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddCompanyModal(true)}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: 'var(--text-muted)',
-                    cursor: 'pointer',
-                    fontSize: '14px',
-                    padding: '0 4px'
-                  }}
+                  className="u-clear u-bd-0 u-muted" style={{ cursor: 'pointer', fontSize: '14px', padding: '0 4px' }}
                   title="Add Working Space (1 field)"
                 >
                   +
@@ -170,18 +163,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
               </div>
             ) : (
               <div
-                style={{
-                  width: '26px',
-                  height: '26px',
-                  borderRadius: '6px',
-                  background: 'var(--accent)',
-                  color: 'var(--accent-label)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  fontSize: '12px'
-                }}
+                className="u-bg-accent u-on-accent" style={{ width: '26px', height: '26px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '12px' }}
               >
                 {(activeCompany?.name || 'C').charAt(0).toUpperCase()}
               </div>
@@ -326,7 +308,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
           {!leftCollapsed ? (
             <div className="cosmic-cards-container">
               {displayProjects.length === 0 && (
-                <div style={{ padding: '16px 8px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '11.5px', lineHeight: 1.5 }}>
+                <div className="u-muted" style={{ padding: '16px 8px', textAlign: 'center', fontSize: '11.5px', lineHeight: 1.5 }}>
                   <p>{query ? `No cards match "${searchQuery}"` : 'No project cards under this scope.'}</p>
                 </div>
               )}
@@ -406,7 +388,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
 
               {/* Dashboard Slot Rail */}
               {dashboardSlot && (
-                <div style={{ marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--border)' }}>
+                <div className="u-bt" style={{ marginTop: 'auto', paddingTop: '8px' }}>
                   {dashboardSlot}
                 </div>
               )}
@@ -478,15 +460,15 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
       {showAddCompanyModal && (
         <div className="cosmic-modal-overlay">
           <div className="cosmic-modal-card">
-            <h3 style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px', color: 'var(--text)' }}>
+            <h3 className="u-text" style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px' }}>
               Add Company
             </h3>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px' }}>
+            <p className="u-muted" style={{ fontSize: '12px', marginBottom: '16px' }}>
               Enter the company name. All profiles, project cards, and observability will be isolated to this company.
             </p>
             <form onSubmit={handleAddCompanySubmit}>
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                <label className="u-sec" style={{ display: 'block', fontSize: '11px', fontWeight: 600, marginBottom: '6px' }}>
                   COMPANY NAME
                 </label>
                 <input

@@ -43,37 +43,18 @@ export function RunwayTargetModal({
 
   return (
     <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'var(--scrim)',
-        backdropFilter: 'blur(4px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 'var(--z-modal)',
-        padding: 16
-      }}
+      className="u-scrim" style={{ position: 'fixed', inset: 0, backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-modal)', padding: 16 }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
       <div
-        style={{
-          width: 'min(500px, 100%)',
-          background: 'var(--surface-1)',
-          border: '1px solid var(--border)',
-          borderRadius: 16,
-          padding: 24,
-          display: 'grid',
-          gap: 16,
-          boxShadow: 'var(--shadow-lg)'
-        }}
+        className="u-s1 u-bd u-sh-lg" style={{ width: 'min(500px, 100%)', borderRadius: 16, padding: 24, display: 'grid', gap: 16 }}
         role="dialog"
         aria-labelledby="runway-modal-title"
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 id="runway-modal-title" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 18, color: 'var(--text)' }}>
+          <h3 id="runway-modal-title" className="u-text" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 18 }}>
             🛡️ Stage 1: Family Safety Runway Target
           </h3>
           <button type="button" onClick={onClose} style={ghost}>
@@ -90,7 +71,7 @@ export function RunwayTargetModal({
               step={100}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value) || 0)}
-              style={{ ...input, marginTop: 4, fontSize: 16, fontWeight: 700, color: 'var(--success)' }}
+              className="u-ok" style={{ ...input, marginTop: 4, fontSize: 16, fontWeight: 700 }}
               required
             />
           </div>
@@ -106,7 +87,7 @@ export function RunwayTargetModal({
               style={{ ...input, marginTop: 4 }}
               required
             />
-            <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>
+            <small className="u-muted" style={{ fontSize: 11 }}>
               Target emergency fund: ${(amount * months).toLocaleString()}
             </small>
           </div>

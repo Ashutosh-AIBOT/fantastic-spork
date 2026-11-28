@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import type { LaptopStorageReport } from '../../../../../shared/laptop'
-import { card, muted } from './ui'
+import { card } from './ui'
 
 const fmtSize = (b: number): string => {
   if (b >= 1e9) return `${(b / 1e9).toFixed(2)} GB`
@@ -53,29 +53,29 @@ export function ComputerStoragePage(): React.JSX.Element {
 
   return (
     <div data-testid="computer-storage-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header style={{ ...card, background: 'color-mix(in srgb, var(--success) 10%, var(--surface-1))', border: '1px solid color-mix(in srgb, var(--success) 32%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+      <header className="u-card u-wash-ok u-bd-ok-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
           <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>💾 Space & Disk Analysis</h1>
-          <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>System disks, Hermes/OpenClaw/agent folders, Downloads, Git repos, caches & NVIDIA NIM insights.</p>
+          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>System disks, Hermes/OpenClaw/agent folders, Downloads, Git repos, caches & NVIDIA NIM insights.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" onClick={() => void load(true)} disabled={loading} style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border-strong)', background: 'var(--hover)', color: 'var(--text)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
+          <button type="button" onClick={() => void load(true)} disabled={loading} className="u-bd-strong u-hover u-text" style={{ padding: '8px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
             {loading ? 'Scanning…' : '🔄 Rescan'}
           </button>
-          <button type="button" onClick={() => void runAi()} disabled={aiBusy || !report} style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--accent) 45%, transparent)', background: 'var(--accent-soft)', color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" onClick={() => void runAi()} disabled={aiBusy || !report} className="u-bd-accent-soft u-accent-soft u-text" style={{ padding: '8px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
             {aiBusy ? 'Analyzing…' : '🤖 Analyze with NVIDIA NIM'}
           </button>
-          <button type="button" onClick={() => void cleanCaches()} disabled={!report || report.totalCleanableBytes === 0} style={{ padding: '8px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--success) 45%, transparent)', background: 'color-mix(in srgb, var(--success) 14%, transparent)', color: 'var(--success)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" onClick={() => void cleanCaches()} disabled={!report || report.totalCleanableBytes === 0} className="u-bd-ok-soft u-wash-ok u-ok" style={{ padding: '8px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
             🧹 Clean Safe Caches ({report ? fmtSize(report.totalCleanableBytes) : '—'})
           </button>
         </div>
       </header>
 
-      {cleanMsg ? <div style={{ ...card, borderColor: 'color-mix(in srgb, var(--success) 45%, transparent)', color: 'var(--success)', fontSize: 13 }}>{cleanMsg}</div> : null}
+      {cleanMsg ? <div className="u-card u-bdc-ok u-ok" style={{ fontSize: 13 }}>{cleanMsg}</div> : null}
       {aiText ? (
-        <section style={{ ...card, borderColor: 'color-mix(in srgb, var(--accent) 40%, transparent)', background: 'color-mix(in srgb, var(--accent) 8%, var(--surface-1))' }}>
-          <h3 style={{ margin: 0, fontSize: 16, color: 'var(--accent-text)' }}>🤖 NVIDIA NIM Storage Analysis</h3>
-          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.55 }}>{aiText}</pre>
+        <section className="u-card u-bdc-accent u-wash-accent">
+          <h3 className="u-accent" style={{ margin: 0, fontSize: 16 }}>🤖 NVIDIA NIM Storage Analysis</h3>
+          <pre className="u-sec" style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13, lineHeight: 1.55 }}>{aiText}</pre>
         </section>
       ) : null}
 
@@ -85,15 +85,15 @@ export function ComputerStoragePage(): React.JSX.Element {
             <h3 style={{ margin: 0, fontSize: 17 }}>System Disks & Partitions</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
               {report.disks.map((d) => (
-                <div key={d.mount} style={{ padding: 14, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)', display: 'grid', gap: 8 }}>
+                <div key={d.mount} className="u-s2 u-bd" style={{ padding: 14, borderRadius: 10, display: 'grid', gap: 8 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                     <strong>{d.mount}</strong>
-                    <span style={{ color: barTone(d.pct), fontWeight: 700 }}>{d.pct}% used</span>
+                    <span className="u-dyn-fg" style={{ '--dyn-fg': barTone(d.pct), fontWeight: 700 }}>{d.pct}% used</span>
                   </div>
-                  <div style={{ height: 8, borderRadius: 99, background: 'var(--hover)' }}>
-                    <div style={{ width: `${Math.min(100, d.pct)}%`, height: '100%', borderRadius: 99, background: barTone(d.pct) }} />
+                  <div className="u-hover" style={{ height: 8, borderRadius: 99 }}>
+                    <div className="u-dyn-bg" style={{ width: `${Math.min(100, d.pct)}%`, height: '100%', borderRadius: 99, '--dyn-bg': barTone(d.pct) }} />
                   </div>
-                  <div style={{ fontSize: 12, color: muted }}>{fmtSize(d.used)} used of {fmtSize(d.size)} · {fmtSize(d.avail)} free</div>
+                  <div className="u-muted" style={{ fontSize: 12 }}>{fmtSize(d.used)} used of {fmtSize(d.size)} · {fmtSize(d.avail)} free</div>
                 </div>
               ))}
             </div>
@@ -105,11 +105,11 @@ export function ComputerStoragePage(): React.JSX.Element {
               {report.consumers.map((c) => (
                 <div key={c.path} style={{ display: 'grid', gap: 4 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                    <span>{c.label} <small style={{ color: muted }}>({c.path})</small></span>
+                    <span>{c.label} <small className="u-muted">({c.path})</small></span>
                     <strong>{fmtSize(c.bytes)}</strong>
                   </div>
-                  <div style={{ height: 6, borderRadius: 99, background: 'var(--hover)' }}>
-                    <div style={{ width: `${Math.max(2, Math.round((c.bytes / maxConsumer) * 100))}%`, height: '100%', borderRadius: 99, background: c.category === 'agent' ? 'var(--info)' : c.category === 'cache' ? 'var(--warning)' : 'var(--accent)' }} />
+                  <div className="u-hover" style={{ height: 6, borderRadius: 99 }}>
+                    <div className="u-dyn-bg" style={{ width: `${Math.max(2, Math.round((c.bytes / maxConsumer) * 100))}%`, height: '100%', borderRadius: 99, '--dyn-bg': c.category === 'agent' ? 'var(--info)' : c.category === 'cache' ? 'var(--warning)' : 'var(--accent)' }} />
                   </div>
                 </div>
               ))}
@@ -119,10 +119,10 @@ export function ComputerStoragePage(): React.JSX.Element {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 18 }}>
             <section style={card}>
               <h3 style={{ margin: 0, fontSize: 17 }}>Downloads ({fmtSize(report.totalDownloadsBytes)})</h3>
-              {report.downloads.length === 0 ? <p style={{ color: muted, margin: 0 }}>Downloads folder is empty.</p> : (
+              {report.downloads.length === 0 ? <p className="u-muted" style={{ margin: 0 }}>Downloads folder is empty.</p> : (
                 <div style={{ display: 'grid', gap: 8, maxHeight: 320, overflow: 'auto' }}>
                   {report.downloads.slice(0, 15).map((d) => (
-                    <div key={d.path} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 12.5, padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
+                    <div key={d.path} className="u-bb" style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 12.5, padding: '6px 0' }}>
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.name}</span>
                       <strong style={{ flexShrink: 0 }}>{fmtSize(d.bytes)}</strong>
                     </div>
@@ -133,12 +133,12 @@ export function ComputerStoragePage(): React.JSX.Element {
 
             <section style={card}>
               <h3 style={{ margin: 0, fontSize: 17 }}>Downloaded Git Repos ({report.repos.length} · {fmtSize(report.totalReposBytes)})</h3>
-              {report.repos.length === 0 ? <p style={{ color: muted, margin: 0 }}>No Git repositories found.</p> : (
+              {report.repos.length === 0 ? <p className="u-muted" style={{ margin: 0 }}>No Git repositories found.</p> : (
                 <div style={{ display: 'grid', gap: 8, maxHeight: 320, overflow: 'auto' }}>
                   {report.repos.map((r) => (
-                    <div key={r.path} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 12.5, padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
+                    <div key={r.path} className="u-bb" style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 12.5, padding: '6px 0' }}>
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        <strong>{r.name}</strong> <small style={{ color: muted }}>({r.branch})</small>
+                        <strong>{r.name}</strong> <small className="u-muted">({r.branch})</small>
                       </span>
                       <strong style={{ flexShrink: 0 }}>{fmtSize(r.bytes)}</strong>
                     </div>
@@ -148,7 +148,7 @@ export function ComputerStoragePage(): React.JSX.Element {
             </section>
           </div>
         </>
-      ) : <p style={{ color: muted }}>Scanning laptop disk…</p>}
+      ) : <p className="u-muted">Scanning laptop disk…</p>}
     </div>
   )
 }

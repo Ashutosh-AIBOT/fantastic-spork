@@ -165,17 +165,8 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
 
   return (
     <div
-      className="add-platform-backdrop"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'var(--surface-2)',
-        backdropFilter: 'none',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 1300
-      }}
+      className="add-platform-backdrop u-s2"
+      style={{ position: 'fixed', inset: 0, backdropFilter: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1300 }}
       data-testid="tab-observability-hub-modal"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
@@ -184,51 +175,20 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
       }}
     >
       <div
-        className="add-platform-panel accounts-hub-panel"
+        className="add-platform-panel accounts-hub-panel u-text u-bg u-bd u-sh-lg"
         role="dialog"
         aria-modal="true"
         aria-labelledby="tab-observability-title"
-        style={{
-          width: 'min(1560px, 98vw)',
-          height: 'min(95vh, 980px)',
-          maxHeight: 'min(95vh, 980px)',
-          padding: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          color: 'var(--text)',
-          userSelect: 'none',
-          background: 'var(--bg)',
-          border: '1px solid var(--border)',
-          borderRadius: 12,
-          boxShadow: 'var(--shadow-lg)'
-        }}
+        style={{ width: 'min(1560px, 98vw)', height: 'min(95vh, 980px)', maxHeight: 'min(95vh, 980px)', padding: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', userSelect: 'none', borderRadius: 12 }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
         <header
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '14px 20px',
-            borderBottom: '1px solid var(--border)',
-            background: 'var(--surface-1)'
-          }}
+          className="u-bb u-s1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 20px' }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div
-              style={{
-                width: 38,
-                height: 38,
-                borderRadius: 10,
-                background: isProjectScope ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'color-mix(in srgb, var(--info) 15%, transparent)',
-                border: isProjectScope ? '1px solid color-mix(in srgb, var(--accent) 30%, transparent)' : '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: 20
-              }}
+              className={[(isProjectScope ? 'u-wash-accent' : 'u-wash-info'), (isProjectScope ? 'u-bd-accent-soft' : 'u-bd-info-soft')].filter(Boolean).join(' ')} style={{ width: 38, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}
             >
               <span>{isProjectScope ? '📁' : platformIcon}</span>
             </div>
@@ -236,7 +196,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <h2
                   id="tab-observability-title"
-                  style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}
+                  className="u-text" style={{ margin: 0, fontSize: 16, fontWeight: 700 }}
                 >
                   {isProjectScope
                     ? `📁 ${projectName || 'Project'} · Project Observability & Developer Hub`
@@ -245,29 +205,13 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                 {isProjectScope ? (
                   <>
                     <span
-                      style={{
-                        fontSize: 10.5,
-                        fontWeight: 700,
-                        color: 'var(--accent-text)',
-                        background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
-                        border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
-                        padding: '2px 8px',
-                        borderRadius: 4
-                      }}
+                      className="u-accent u-wash-accent u-bd-accent-soft" style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}
                     >
                       PROJECT LEVEL
                     </span>
                     {projectName && (
                       <span
-                        style={{
-                          fontSize: 10.5,
-                          fontWeight: 650,
-                          color: 'var(--info)',
-                          background: 'color-mix(in srgb, var(--info) 15%, transparent)',
-                          border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
-                          padding: '2px 8px',
-                          borderRadius: 4
-                        }}
+                        className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 10.5, fontWeight: 650, padding: '2px 8px', borderRadius: 4 }}
                       >
                         📁 {projectName}
                       </span>
@@ -276,29 +220,13 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                 ) : (
                   <>
                     <span
-                      style={{
-                        fontSize: 10.5,
-                        fontWeight: 700,
-                        color: 'var(--info)',
-                        background: 'color-mix(in srgb, var(--info) 15%, transparent)',
-                        border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
-                        padding: '2px 8px',
-                        borderRadius: 4
-                      }}
+                      className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}
                     >
                       {platformLabel}
                     </span>
                     {projectName && (
                       <span
-                        style={{
-                          fontSize: 10.5,
-                          fontWeight: 650,
-                          color: 'var(--accent-text)',
-                          background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
-                          border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
-                          padding: '2px 8px',
-                          borderRadius: 4
-                        }}
+                        className="u-accent u-wash-accent u-bd-accent-soft" style={{ fontSize: 10.5, fontWeight: 650, padding: '2px 8px', borderRadius: 4 }}
                       >
                         📁 {projectName}
                       </span>
@@ -306,7 +234,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                   </>
                 )}
               </div>
-              <p style={{ margin: '3px 0 0', fontSize: 11.5, color: 'var(--text-muted)' }}>
+              <p className="u-muted" style={{ margin: '3px 0 0', fontSize: 11.5 }}>
                 {isProjectScope
                   ? 'Multiplatform developer observability across all sources configured on this project card'
                   : 'Live API endpoints, cURL generation, cookies, and bot detection for this active webview'}
@@ -320,21 +248,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
             onClick={onClose}
             aria-label="Close Tab Observability Hub"
             title="Close"
-            style={{
-              fontSize: 18,
-              lineHeight: 1,
-              width: 32,
-              height: 32,
-              borderRadius: 6,
-              background: 'transparent',
-              border: '1px solid var(--border)',
-              color: 'var(--text-muted)',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.15s ease'
-            }}
+            className="u-clear u-bd u-muted" style={{ fontSize: 18, lineHeight: 1, width: 32, height: 32, borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s ease' }}
           >
             ×
           </button>
@@ -344,25 +258,10 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
         {isProjectScope && (
           <div
             data-testid="project-multiplatform-switcher"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '8px 20px',
-              background: 'var(--surface-1)',
-              borderBottom: '1px solid var(--border)',
-              overflowX: 'auto'
-            }}
+            className="u-s1 u-bb" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 20px', overflowX: 'auto' }}
           >
             <span
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                color: 'var(--text-muted)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                marginRight: 4
-              }}
+              className="u-muted" style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: 4 }}
             >
               Project Sources:
             </span>
@@ -397,26 +296,10 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
         <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
           {/* Left Navigation Sidebar */}
           <aside
-            style={{
-              width: 260,
-              minWidth: 260,
-              borderRight: '1px solid var(--border)',
-              background: 'var(--surface-1)',
-              padding: '16px 12px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 6
-            }}
+            className="u-br u-s1" style={{ width: 260, minWidth: 260, padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: 6 }}
           >
             <div
-              style={{
-                fontSize: 11,
-                fontWeight: 650,
-                color: 'var(--text-muted)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                padding: '0 8px 6px'
-              }}
+              className="u-muted" style={{ fontSize: 11, fontWeight: 650, textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 6px' }}
             >
               Observability Tools
             </div>
@@ -429,26 +312,12 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
                   type="button"
                   data-testid={`category-tab-${cat.id}`}
                   onClick={() => setActiveCategory(cat.id)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    padding: '10px 12px',
-                    borderRadius: 8,
-                    background: isSelected ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'transparent',
-                    color: isSelected ? 'var(--info)' : 'var(--text-secondary)',
-                    border: isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent',
-                    cursor: 'pointer',
-                    fontSize: 13,
-                    fontWeight: isSelected ? 650 : 500,
-                    textAlign: 'left',
-                    transition: 'all 0.12s ease'
-                  }}
+                  className={['u-dyn-bd', (isSelected ? 'u-wash-info' : 'u-clear'), (isSelected ? 'u-info' : 'u-sec')].filter(Boolean).join(' ')} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, '--dyn-bd': isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent', cursor: 'pointer', fontSize: 13, fontWeight: isSelected ? 650 : 500, textAlign: 'left', transition: 'all 0.12s ease' }}
                 >
                   <span style={{ fontSize: 16 }}>{cat.icon}</span>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{cat.label}</span>
-                    <span style={{ fontSize: 10, color: isSelected ? 'var(--info)' : 'var(--text-muted)', fontWeight: 400 }}>
+                    <span className={[(isSelected ? 'u-info' : 'u-muted')].filter(Boolean).join(' ')} style={{ fontSize: 10, fontWeight: 400 }}>
                       {cat.description}
                     </span>
                   </div>
@@ -458,40 +327,24 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
 
             {isProjectScope ? (
               <div
-                style={{
-                  marginTop: 'auto',
-                  background: 'var(--surface-1)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 6,
-                  padding: '8px 10px',
-                  fontSize: 11,
-                  color: 'var(--text-muted)'
-                }}
+                className="u-s1 u-bd u-muted" style={{ marginTop: 'auto', borderRadius: 6, padding: '8px 10px', fontSize: 11 }}
               >
-                <div>📁 Project: <strong style={{ color: 'var(--text-secondary)' }}>{projectName || 'Active Project Card'}</strong></div>
+                <div>📁 Project: <strong className="u-sec">{projectName || 'Active Project Card'}</strong></div>
                 {companyName && (
-                  <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>🏢 Company: {companyName}</div>
+                  <div className="u-muted" style={{ fontSize: 10, marginTop: 2 }}>🏢 Company: {companyName}</div>
                 )}
-                <div style={{ fontSize: 9.5, color: 'var(--text-muted)', marginTop: 4 }}>
+                <div className="u-muted" style={{ fontSize: 9.5, marginTop: 4 }}>
                   Sources: {availableSources.map((s) => s.label).join(', ') || 'Slack, WhatsApp, Teams'}
                 </div>
               </div>
             ) : (
               companyName && (
                 <div
-                  style={{
-                    marginTop: 'auto',
-                    background: 'var(--surface-1)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 6,
-                    padding: '8px 10px',
-                    fontSize: 11,
-                    color: 'var(--text-muted)'
-                  }}
+                  className="u-s1 u-bd u-muted" style={{ marginTop: 'auto', borderRadius: 6, padding: '8px 10px', fontSize: 11 }}
                 >
-                  <div>🏢 Working Space: <strong style={{ color: 'var(--text-secondary)' }}>{companyName}</strong></div>
+                  <div>🏢 Working Space: <strong className="u-sec">{companyName}</strong></div>
                   {partitionKey && (
-                    <div style={{ fontSize: 9.5, color: 'var(--text-muted)', fontFamily: 'monospace', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div className="u-muted" style={{ fontSize: 9.5, fontFamily: 'monospace', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       Partition: {partitionKey}
                     </div>
                   )}
@@ -502,15 +355,7 @@ export const TabObservabilityHubModal: React.FC<TabObservabilityHubModalProps> =
 
           {/* Right Main Content Area */}
           <main
-            style={{
-              flex: 1,
-              padding: 20,
-              minWidth: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              overflowY: 'auto',
-              background: 'var(--bg)'
-            }}
+            className="u-bg" style={{ flex: 1, padding: 20, minWidth: 0, display: 'flex', flexDirection: 'column', overflowY: 'auto' }}
           >
             <SuiteFactsPanel suiteId={scope === 'project' ? null : platform} slot={activeCategory} projectId={projectCardId} />
             <div style={{ flex: '1 0 auto', minHeight: '78vh', display: 'flex', flexDirection: 'column' }}>

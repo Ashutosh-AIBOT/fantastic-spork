@@ -84,7 +84,7 @@ export function CardXomniView({
       <aside
         aria-label="This card's chats"
         data-testid="card-xomni-left"
-        style={{ borderRight: '1px solid var(--border)', padding: 8, overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}
+        className="u-br" style={{ padding: 8, overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}
       >
         <button type="button" style={toggleBtn} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>
           {panels.l ? '‹' : '›'}
@@ -100,7 +100,7 @@ export function CardXomniView({
             >
               + New chat
             </button>
-            <div className="cx-sec" style={{ fontSize: 12, color: 'var(--text-muted)', margin: '4px 4px' }}>This card's chats</div>
+            <div className="cx-sec u-muted" style={{ fontSize: 12, margin: '4px 4px' }}>This card's chats</div>
             <RecentChats scope={resolvedScope} id={id} version={version} onOpen={openPast} />
           </>
         ) : null}
@@ -124,7 +124,7 @@ export function CardXomniView({
       <aside
         aria-label="Sources"
         data-testid="card-xomni-right"
-        style={{ borderLeft: '1px solid var(--border)', padding: 8, overflow: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: panels.r ? 'stretch' : 'center' }}
+        className="u-bl" style={{ padding: 8, overflow: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: panels.r ? 'stretch' : 'center' }}
       >
         <button type="button" style={toggleBtn} aria-label={panels.r ? 'Minimise the sources' : 'Open the sources'} data-testid="toggle-right" onClick={() => set({ r: !panels.r })}>
           {panels.r ? '›' : '‹'}
@@ -134,7 +134,7 @@ export function CardXomniView({
             type="button"
             onClick={() => set({ r: true })}
             title="Open A2A Bridge & Sources"
-            style={{ border: 0, background: 'color-mix(in srgb, var(--info) 14%, transparent)', color: 'var(--info)', fontSize: 10, fontWeight: 600, borderRadius: 6, padding: '6px 3px', cursor: 'pointer', writingMode: 'vertical-rl', textOrientation: 'mixed', marginTop: 10, letterSpacing: '0.05em' }}
+            className="u-bd-0 u-wash-info u-info" style={{ fontSize: 10, fontWeight: 600, borderRadius: 6, padding: '6px 3px', cursor: 'pointer', writingMode: 'vertical-rl', textOrientation: 'mixed', marginTop: 10, letterSpacing: '0.05em' }}
           >
             ‹ BRIDGE
           </button>

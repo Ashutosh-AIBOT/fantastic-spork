@@ -33,25 +33,13 @@ export class RootErrorBoundary extends Component<Props, State> {
       return (
         <div
           role="alert"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: '100vh',
-            width: '100vw',
-            backgroundColor: 'var(--bg)',
-            color: 'var(--text)',
-            fontFamily: 'var(--font-ui)',
-            padding: 24,
-            textAlign: 'center'
-          }}
+          className="u-bg u-text" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', width: '100vw', fontFamily: 'var(--font-ui)', padding: 24, textAlign: 'center' }}
         >
           <div style={{ fontSize: 36, marginBottom: 12 }}>🛡️</div>
-          <h2 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px 0', color: 'var(--text)', fontFamily: 'var(--font-title)' }}>
+          <h2 className="u-text" style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px 0', fontFamily: 'var(--font-title)' }}>
             {this.props.fallbackTitle ?? 'Screen view recovered safely'}
           </h2>
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', maxWidth: 440, margin: '0 0 16px 0', lineHeight: 1.5 }}>
+          <p className="u-muted" style={{ fontSize: 13, maxWidth: 440, margin: '0 0 16px 0', lineHeight: 1.5 }}>
             A view state transition encountered a render mismatch. The app prevented a blank screen.
           </p>
           <button

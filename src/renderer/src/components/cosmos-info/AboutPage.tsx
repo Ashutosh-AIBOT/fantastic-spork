@@ -21,8 +21,8 @@ export function AboutPage({ scope }: { scope: string }): React.JSX.Element {
           {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
           {s.composition ? (
             <div className="info-composition" role="img" aria-label={s.composition.map((c) => `${c.label} ${c.percent}%`).join(', ')} data-testid="info-composition">
-              <div className="info-bar">{s.composition.map((c, i) => <span key={c.label} style={{ width: `${c.percent}%`, background: TONES[i % TONES.length] }} title={`${c.label} ${c.percent}%`} />)}</div>
-              <ul>{s.composition.map((c, i) => <li key={c.label}><i style={{ background: TONES[i % TONES.length] }} /><b>{c.percent}%</b> {c.label}</li>)}</ul>
+              <div className="info-bar">{s.composition.map((c, i) => <span key={c.label} className="u-dyn-bg" style={{ width: `${c.percent}%`, '--dyn-bg': TONES[i % TONES.length] }} title={`${c.label} ${c.percent}%`} />)}</div>
+              <ul>{s.composition.map((c, i) => <li key={c.label}><i className="u-dyn-bg" style={{ '--dyn-bg': TONES[i % TONES.length] }} /><b>{c.percent}%</b> {c.label}</li>)}</ul>
             </div>
           ) : null}
           {s.facts ? <dl className="info-facts">{s.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl> : null}

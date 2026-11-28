@@ -19,7 +19,7 @@ export function SuiteSplit({ mode, ratio, onRatio, embed, agent }: { mode: Split
   return (
     <div ref={box} style={{ display: 'flex', flex: '1 1 0%', minHeight: 0, width: '100%' }} data-testid="suite-split">
       <div style={{ ...fill, width: `${ratio}%` }}>{embed}</div>
-      <div role="separator" aria-orientation="vertical" onPointerDown={drag} style={{ width: 6, cursor: 'col-resize', background: 'var(--border)', flex: 'none' }} />
+      <div role="separator" aria-orientation="vertical" onPointerDown={drag} className="u-bg-border" style={{ width: 6, cursor: 'col-resize', flex: 'none' }} />
       <div style={{ ...fill, flex: '1 1 0%' }}>{agent}</div>
     </div>
   )

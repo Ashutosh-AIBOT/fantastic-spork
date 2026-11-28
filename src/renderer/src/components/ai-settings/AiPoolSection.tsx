@@ -61,7 +61,7 @@ export function AiPoolSection(): React.JSX.Element {
   const setMode = (mode: AiMode): void => { void act(() => api().aiPoolSetMode({ mode })) }
 
   return (
-    <section data-testid="ai-pool" style={{ display: 'grid', gap: 10, margin: '14px 0', paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+    <section data-testid="ai-pool" className="u-bt" style={{ display: 'grid', gap: 10, margin: '14px 0', paddingTop: 12 }}>
       <strong>AI</strong>
       <div role="radiogroup" aria-label="AI mode" style={{ display: 'flex', gap: 6 }}>
         {AI_MODES.map((m) => (
@@ -84,7 +84,7 @@ export function AiPoolSection(): React.JSX.Element {
             <li key={k.id} data-testid={`ai-pool-key-${k.id}`} style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 13 }}>
               <span style={{ minWidth: 150 }}>{k.label} <span style={{ opacity: 0.6 }}>{k.fingerprint}</span></span>
               {!k.enabled ? <span style={{ opacity: 0.6 }}>off</span> : st && (
-                <span style={{ color: STATE_COLOR[st.state] }} title={st.lastError ?? ''}>● {STATE_LABEL[st.state]} {untilLabel(st.until, now)} · {st.usedToday} today</span>
+                <span className="u-dyn-fg" style={{ '--dyn-fg': STATE_COLOR[st.state] }} title={st.lastError ?? ''}>● {STATE_LABEL[st.state]} {untilLabel(st.until, now)} · {st.usedToday} today</span>
               )}
               <label style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
                 <input aria-label={`${k.label} requests per minute`} type="number" min={1} max={10000} defaultValue={k.rpm} style={{ width: 64 }} onBlur={(e) => { const n = Number(e.target.value); if (n && n !== k.rpm) void act(() => api().aiPoolUpdate({ id: k.id, rpm: n })) }} />/min
@@ -107,7 +107,7 @@ export function AiPoolSection(): React.JSX.Element {
         <button type="button" className="btn secondary" disabled={!value.trim()} onClick={() => void add()}>Add key</button>
       </div>
       {warn && (
-        <div role="alert" data-testid="ai-pool-warning" style={{ fontSize: 13, padding: 8, border: '1px solid var(--warning)', borderRadius: 6 }}>
+        <div role="alert" data-testid="ai-pool-warning" className="u-bd-warn" style={{ fontSize: 13, padding: 8, borderRadius: 6 }}>
           Keys from several NVIDIA accounts: NVIDIA's terms may not allow splitting use over many accounts to raise limits, and a key can be blocked. A blocked key is simply skipped. Your choice.
           <div style={{ marginTop: 6, display: 'flex', gap: 6 }}>
             <button type="button" className="btn secondary" onClick={() => { void api().aiPoolAcknowledge().then(() => { setWarn(false); void load().then(() => add()) }) }}>I understand, add it</button>
@@ -116,7 +116,7 @@ export function AiPoolSection(): React.JSX.Element {
         </div>
       )}
       {note && <span className="settings-hint" style={{ margin: 0 }}>{note}</span>}
-      {error && <span role="alert" style={{ color: 'var(--danger)', fontSize: 13 }}>{error}</span>}
+      {error && <span role="alert" className="u-bad" style={{ fontSize: 13 }}>{error}</span>}
     </section>
   )
 }

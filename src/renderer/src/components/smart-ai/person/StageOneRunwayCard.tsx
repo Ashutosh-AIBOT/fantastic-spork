@@ -1,6 +1,6 @@
 import React from 'react'
 import { keyOf } from '../../../../../shared/person-pages'
-import { ghost, label } from './ui'
+import { ghost } from './ui'
 
 export interface StageOneRunwayCardProps {
   values: Record<string, string>
@@ -31,7 +31,7 @@ export function StageOneRunwayCard({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontSize: 16 }}>🛡️</span>
-          <span style={{ ...label, color: 'var(--warning)', fontWeight: 700, letterSpacing: '.18em' }}>
+          <span className="u-label u-warn" style={{ fontWeight: 700, letterSpacing: '.18em' }}>
             Stage 1: Family Safety Runway
           </span>
         </div>
@@ -46,10 +46,10 @@ export function StageOneRunwayCard({
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <div>
-          <span style={{ fontSize: 28, fontWeight: 800, color: 'var(--success)', fontVariantNumeric: 'tabular-nums' }}>
+          <span className="u-ok" style={{ fontSize: 28, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>
             ${currentIncome.toLocaleString('en')}
           </span>
-          <span style={{ color: 'var(--text-muted)', fontSize: 14 }}> / ${targetMonthly.toLocaleString('en')} mo</span>
+          <span className="u-muted" style={{ fontSize: 14 }}> / ${targetMonthly.toLocaleString('en')} mo</span>
         </div>
         <span className={`badge ${pct >= 100 ? 'badge-success' : 'badge-warning'}`}>
           {pct}% Secured
@@ -59,14 +59,11 @@ export function StageOneRunwayCard({
       {/* Progress Bar */}
       <div className="progress" style={{ height: 8 }}>
         <span
-          style={{
-            width: `${pct}%`,
-            background: pct >= 100 ? 'var(--success)' : 'var(--warning)'
-          }}
+          className={[(pct >= 100 ? 'u-bg-ok' : 'u-bg-warn')].filter(Boolean).join(' ')} style={{ width: `${pct}%` }}
         />
       </div>
 
-      <div style={{ fontSize: 12, color: gap === 0 ? 'var(--success)' : 'var(--danger)' }}>
+      <div className={[(gap === 0 ? 'u-ok' : 'u-bad')].filter(Boolean).join(' ')} style={{ fontSize: 12 }}>
         {gap === 0
           ? '✅ Baseline $5k/mo secured! Family safety runway active.'
           : `⚠️ $${gap.toLocaleString('en')} / mo gap to baseline independence.`}
@@ -74,26 +71,19 @@ export function StageOneRunwayCard({
 
       {/* Runway Buffer Breakdown */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 8,
-          marginTop: 4,
-          paddingTop: 10,
-          borderTop: '1px solid var(--border)'
-        }}
+        className="u-bt" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 4, paddingTop: 10 }}
       >
         <div>
-          <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>Emergency Fortress</small>
-          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>
+          <small className="u-muted" style={{ fontSize: 11 }}>Emergency Fortress</small>
+          <div className="u-text" style={{ fontSize: 14, fontWeight: 700 }}>
             ${fortressFund.toLocaleString('en')}
           </div>
-          <small style={{ color: 'var(--text-muted)', fontSize: 10 }}>({runwayMonths} mo buffer)</small>
+          <small className="u-muted" style={{ fontSize: 10 }}>({runwayMonths} mo buffer)</small>
         </div>
         <div>
-          <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>Stage 1 Status</small>
-          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-text)' }}>{status}</div>
-          <small style={{ color: 'var(--text-muted)', fontSize: 10 }}>Baseline autonomy</small>
+          <small className="u-muted" style={{ fontSize: 11 }}>Stage 1 Status</small>
+          <div className="u-accent" style={{ fontSize: 14, fontWeight: 700 }}>{status}</div>
+          <small className="u-muted" style={{ fontSize: 10 }}>Baseline autonomy</small>
         </div>
       </div>
     </section>

@@ -4,7 +4,7 @@ import { useDashboardStore } from '../../../hooks/useDashboard'
 import { selectProjectFromNavbar } from '../../../layout/navbar-project'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { cardsForWay, defaultCardTypeForWay } from './way-cards'
-import { card, muted } from './ui'
+import { card } from './ui'
 
 const EMPTY_ITEMS: never[] = []
 const typeMeta = new Map(CARD_TYPES.map((t) => [t.id, t]))
@@ -27,7 +27,7 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <h3 style={{ margin: 0, fontSize: 17 }}>Project Cards ({matchingCards.length})</h3>
-          <p style={{ margin: '4px 0 0', fontSize: 12.5, color: muted }}>
+          <p className="u-muted" style={{ margin: '4px 0 0', fontSize: 12.5 }}>
             Only cards related to this section are shown here.
           </p>
         </div>
@@ -35,16 +35,7 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
           type="button"
           data-testid={`way-add-card-${wayId}`}
           onClick={openAddCard}
-          style={{
-            padding: '8px 16px',
-            borderRadius: 10,
-            border: '1px solid color-mix(in srgb, var(--accent) 50%, transparent)',
-            background: 'var(--accent)',
-            color: 'var(--text)',
-            fontSize: 13,
-            fontWeight: 700,
-            cursor: 'pointer'
-          }}
+          className="u-bd-accent-soft u-bg-accent u-text" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
         >
           + Add Card
         </button>
@@ -58,50 +49,25 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
               <div
                 key={p.id}
                 data-testid={`way-card-item-${p.id}`}
-                style={{
-                  padding: '14px 16px',
-                  borderRadius: 12,
-                  background: 'var(--surface-2)',
-                  border: `1px solid color-mix(in srgb, var(--accent) 35%, transparent)`,
-                  display: 'grid',
-                  gap: 10
-                }}
+                className="u-s2 u-bd-accent-soft" style={{ padding: '14px 16px', borderRadius: 12, display: 'grid', gap: 10 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                   <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: '3px 8px',
-                      borderRadius: 99,
-                      background: `color-mix(in srgb, var(--accent) 16%, transparent)`,
-                      color: 'var(--accent-text)',
-                      border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`
-                    }}
+                    className="u-wash-accent u-accent u-bd-accent-soft" style={{ fontSize: 11, fontWeight: 700, padding: '3px 8px', borderRadius: 99 }}
                   >
                     {meta?.label ?? '📁 Project Card'}
                   </span>
                   {p.workflowStatus ? (
-                    <span style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+                    <span className="u-muted" style={{ fontSize: 11, textTransform: 'capitalize' }}>
                       {p.workflowStatus}
                     </span>
                   ) : null}
                 </div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{p.name}</div>
+                <div className="u-text" style={{ fontSize: 15, fontWeight: 700 }}>{p.name}</div>
                 <button
                   type="button"
                   onClick={() => selectProjectFromNavbar(p.id, p.profileId)}
-                  style={{
-                    justifySelf: 'start',
-                    padding: '6px 12px',
-                    borderRadius: 8,
-                    border: '1px solid var(--border-strong)',
-                    background: 'var(--hover)',
-                    color: 'var(--text)',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer'
-                  }}
+                  className="u-bd-strong u-hover u-text" style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                 >
                   Open Card →
                 </button>
@@ -111,15 +77,7 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
         </div>
       ) : (
         <div
-          style={{
-            padding: '16px 18px',
-            borderRadius: 12,
-            border: '1px dashed var(--border-strong)',
-            color: muted,
-            fontSize: 13,
-            display: 'grid',
-            gap: 8
-          }}
+          className="u-bd-dashed u-muted" style={{ padding: '16px 18px', borderRadius: 12, fontSize: 13, display: 'grid', gap: 8 }}
         >
           <span>No project cards created for this section yet. Click <strong>+ Add Card</strong> to create one.</span>
           {relatedTypes.length > 0 ? (
@@ -127,14 +85,7 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
               {relatedTypes.map((t) => (
                 <span
                   key={t.id}
-                  style={{
-                    fontSize: 11,
-                    padding: '2px 8px',
-                    borderRadius: 99,
-                    background: 'var(--surface-1)',
-                    border: '1px solid var(--border)',
-                    color: 'var(--text-muted)'
-                  }}
+                  className="u-s1 u-bd u-muted" style={{ fontSize: 11, padding: '2px 8px', borderRadius: 99 }}
                 >
                   {t.label}{t.ready ? '' : ' (Soon)'}
                 </span>

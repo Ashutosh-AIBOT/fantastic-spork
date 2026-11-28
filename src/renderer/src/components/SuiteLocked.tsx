@@ -21,8 +21,8 @@ export function SuiteLocked({ suiteName, message, onAddPower }: SuiteLockedProps
       data-testid="suite-locked"
       style={{ padding: 14, gap: 10 }}
     >
-      <div style={{ fontSize: 13, fontWeight: 650, color: 'var(--warning)' }}>🔒 {suiteName} power is not added</div>
-      <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+      <div className="u-warn" style={{ fontSize: 13, fontWeight: 650 }}>🔒 {suiteName} power is not added</div>
+      <div className="u-sec" style={{ fontSize: 12, lineHeight: 1.45 }}>
         {message ?? `Add the ${suiteName} suite power (full control) to use its control page, APIs and storage, observability, logs and agent for this card.`}
       </div>
       {onAddPower ? (

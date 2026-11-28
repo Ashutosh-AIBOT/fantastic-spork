@@ -20,9 +20,9 @@ export function Targets({ personId, entries, values }: { personId: string; entri
     <>
       <section style={card} data-testid="stages-editor">
         <h3 style={{ margin: 0, fontSize: 17 }}>The five stages to Top 1</h3>
-        <p style={{ margin: 0, color: 'var(--warning)' }}>{TOP_ONE}</p>
+        <p className="u-warn" style={{ margin: 0 }}>{TOP_ONE}</p>
         {Array.from({ length: STAGES }, (_, i) => i + 1).map((n) => (
-          <div key={n} style={{ display: 'grid', gap: '10px 20px', gridTemplateColumns: '90px repeat(auto-fit, minmax(150px, 1fr))', alignItems: 'start', paddingTop: 10, borderTop: '1px solid var(--border)' }}>
+          <div key={n} className="u-bt" style={{ display: 'grid', gap: '10px 20px', gridTemplateColumns: '90px repeat(auto-fit, minmax(150px, 1fr))', alignItems: 'start', paddingTop: 10 }}>
             <b style={{ paddingTop: 18 }}>Stage {n}</b>
             {([{ name: 'Target' }, { name: 'Unit' }, { name: 'Due' }, { name: 'Status', options: STAGE_STATUS }] as Array<{ name: string; options?: readonly string[] }>).map((f) => { const k = keyOf('stage', f.name, n); return <Answer key={k} personId={personId} def={{ label: f.name, kind: f.options ? 'select' : 'text', options: f.options }} k={k} value={values[k] ?? ''} /> })}
           </div>

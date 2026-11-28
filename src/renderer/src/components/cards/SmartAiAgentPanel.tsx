@@ -40,10 +40,10 @@ export function SmartAiAgentPanel({
           }}
         >
           <div>
-            <h1 style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 24, fontWeight: 700, color: 'var(--text)' }}>
+            <h1 className="u-text" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 24, fontWeight: 700 }}>
               {meta.icon} {meta.name} · {entityName}
             </h1>
-            <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
+            <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>
               {levelLabel} Smart AI — {meta.role}
             </p>
           </div>
@@ -64,10 +64,10 @@ export function SmartAiAgentPanel({
             gap: 8
           }}
         >
-          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>
+          <div className="u-text" style={{ fontSize: 14, fontWeight: 700 }}>
             {meta.icon} {meta.name} Context: {entityName}
           </div>
-          <div style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5 }}>
+          <div className="u-muted" style={{ fontSize: 13, lineHeight: 1.5 }}>
             {meta.role} Open <strong>Xomni</strong> in this card to chat directly or coordinate {meta.name} across child items under {entityName}.
           </div>
         </div>

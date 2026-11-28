@@ -25,7 +25,7 @@ export function ArchiveSection(): React.JSX.Element {
   useEffect(() => { void load() }, [load])
   const step = async (f: () => Promise<{ ok: boolean; error?: string }>, done: string): Promise<void> => { setBusy(true); const r = await f(); setBusy(false); setMsg(r.ok ? done : r.error ?? 'Failed'); await load() }
   return (
-    <section data-testid="archive" style={{ display: 'grid', gap: 8, margin: '14px 0', paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+    <section data-testid="archive" className="u-bt" style={{ display: 'grid', gap: 8, margin: '14px 0', paddingTop: 12 }}>
       <strong>Archive (encrypted, on GitHub)</strong>
       {v ? (
         <>

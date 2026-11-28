@@ -29,7 +29,7 @@ export function CardActivityCombinedBar({ cards, selectedCards, levels, from, to
     <div data-testid="activity-combined-controls" style={{ display: 'grid', gap: 8 }}>
       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
         {LEVELS.map((lv) => (
-          <button key={lv} type="button" data-testid={`level-${lv}`} onClick={() => onToggleLevel(lv)} style={{ ...ghost, padding: '2px 7px', fontSize: 11, borderColor: levels.includes(lv) ? 'color-mix(in srgb, var(--info) 70%, transparent)' : undefined }}>{lv}</button>
+          <button key={lv} type="button" data-testid={`level-${lv}`} onClick={() => onToggleLevel(lv)} className={['u-ghost', (levels.includes(lv) ? 'u-bdc-info' : '')].filter(Boolean).join(' ')} style={{ padding: '2px 7px', fontSize: 11 }}>{lv}</button>
         ))}
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>

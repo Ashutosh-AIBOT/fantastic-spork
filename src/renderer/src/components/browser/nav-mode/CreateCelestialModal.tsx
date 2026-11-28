@@ -50,7 +50,7 @@ export function CreateCelestialModal({ level, parentId, parentName, onCreated, o
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 12, padding: '8px 4px', minWidth: 320 }}>
-        <label style={{ display: 'grid', gap: 4, fontSize: 12.5, color: 'var(--text-secondary)' }}>
+        <label className="u-sec" style={{ display: 'grid', gap: 4, fontSize: 12.5 }}>
           <span>Name</span>
           <input
             type="text"
@@ -58,17 +58,17 @@ export function CreateCelestialModal({ level, parentId, parentName, onCreated, o
             value={name}
             onChange={(e) => { setName(e.target.value); setError(null) }}
             placeholder={level === 'L6' ? 'e.g. Mangal, Sun, Moon' : `e.g. New ${blueprint.title}`}
-            style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border-strong)', background: 'var(--field)', color: 'var(--text)', fontSize: 13 }}
+            className="u-bd-strong u-field u-text" style={{ padding: '8px 10px', borderRadius: 8, fontSize: 13 }}
           />
         </label>
 
         {level === 'L6' ? (
-          <label style={{ display: 'grid', gap: 4, fontSize: 12.5, color: 'var(--text-secondary)' }}>
+          <label className="u-sec" style={{ display: 'grid', gap: 4, fontSize: 12.5 }}>
             <span>Celestial Kind (under L5 Star System)</span>
             <select
               value={kind}
               onChange={(e) => setKind(e.target.value as L6CelestialKind)}
-              style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border-strong)', background: 'var(--field)', color: 'var(--text)', fontSize: 13 }}
+              className="u-bd-strong u-field u-text" style={{ padding: '8px 10px', borderRadius: 8, fontSize: 13 }}
             >
               <option value="planet">🪐 Planet (e.g. Earth, Mangal)</option>
               <option value="star">☀️ Star (e.g. Sun)</option>
@@ -78,25 +78,25 @@ export function CreateCelestialModal({ level, parentId, parentName, onCreated, o
           </label>
         ) : null}
 
-        <label style={{ display: 'grid', gap: 4, fontSize: 12.5, color: 'var(--text-secondary)' }}>
+        <label className="u-sec" style={{ display: 'grid', gap: 4, fontSize: 12.5 }}>
           <span>Note (optional)</span>
           <input
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Optional description"
-            style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border-strong)', background: 'var(--field)', color: 'var(--text)', fontSize: 13 }}
+            className="u-bd-strong u-field u-text" style={{ padding: '8px 10px', borderRadius: 8, fontSize: 13 }}
           />
         </label>
 
         <div style={{ display: 'grid', gap: 6 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: 'var(--text-secondary)' }}>
+          <div className="u-sec" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
             <span>Custom Fields (optional)</span>
             <button
               type="button"
               data-testid="celestial-add-field"
               onClick={() => setFields((prev) => [...prev, { key: '', value: '' }])}
-              style={{ padding: '3px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'var(--border)', color: 'var(--text)', fontSize: 11.5, cursor: 'pointer' }}
+              className="u-bd-strong u-bg-border u-text" style={{ padding: '3px 8px', borderRadius: 6, fontSize: 11.5, cursor: 'pointer' }}
             >
               + Add Field
             </button>
@@ -109,7 +109,7 @@ export function CreateCelestialModal({ level, parentId, parentName, onCreated, o
                 placeholder="Key (e.g. Orbit)"
                 value={f.key}
                 onChange={(e) => setFields((prev) => prev.map((row, i) => (i === idx ? { ...row, key: e.target.value } : row)))}
-                style={{ padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'var(--field)', color: 'var(--text)', fontSize: 12 }}
+                className="u-bd-strong u-field u-text" style={{ padding: '6px 8px', borderRadius: 6, fontSize: 12 }}
               />
               <input
                 type="text"
@@ -117,13 +117,13 @@ export function CreateCelestialModal({ level, parentId, parentName, onCreated, o
                 placeholder="Value (e.g. 687 days)"
                 value={f.value}
                 onChange={(e) => setFields((prev) => prev.map((row, i) => (i === idx ? { ...row, value: e.target.value } : row)))}
-                style={{ padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'var(--field)', color: 'var(--text)', fontSize: 12 }}
+                className="u-bd-strong u-field u-text" style={{ padding: '6px 8px', borderRadius: 6, fontSize: 12 }}
               />
               <button
                 type="button"
                 aria-label={`Remove field ${idx + 1}`}
                 onClick={() => setFields((prev) => prev.filter((_, i) => i !== idx))}
-                style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'transparent', color: 'var(--text-muted)', fontSize: 12, cursor: 'pointer' }}
+                className="u-bd-strong u-clear u-muted" style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, cursor: 'pointer' }}
               >
                 ✕
               </button>
@@ -131,13 +131,13 @@ export function CreateCelestialModal({ level, parentId, parentName, onCreated, o
           ))}
         </div>
 
-        {error ? <div style={{ color: 'var(--danger)', fontSize: 12 }}>{error}</div> : null}
+        {error ? <div className="u-bad" style={{ fontSize: 12 }}>{error}</div> : null}
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 4 }}>
-          <button type="button" onClick={onClose} style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid var(--border-strong)', background: 'transparent', color: 'var(--text-secondary)', fontSize: 12.5, cursor: 'pointer' }}>
+          <button type="button" onClick={onClose} className="u-bd-strong u-clear u-sec" style={{ padding: '7px 12px', borderRadius: 8, fontSize: 12.5, cursor: 'pointer' }}>
             Cancel
           </button>
-          <button type="submit" style={{ padding: '7px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--accent) 50%, transparent)', background: 'color-mix(in srgb, var(--accent) 28%, transparent)', color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="submit" className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '7px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
             Create {level} Card
           </button>
         </div>

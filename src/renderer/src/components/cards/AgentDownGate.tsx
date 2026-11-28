@@ -36,7 +36,7 @@ export function AgentDownGate({ tab }: { tab: string | null | undefined }): Reac
   if (!agent || !s || s.up) return null
   const n = NAME[agent]
   return (
-    <div data-testid={`agent-down-${agent}`} style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'var(--bg)', zIndex: 'var(--z-sticky)' }}>
+    <div data-testid={`agent-down-${agent}`} className="u-bg" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', zIndex: 'var(--z-sticky)' }}>
       <div className="state-card" data-state="offline" style={{ width: 'min(560px, 92%)' }}>
         <div style={{ fontSize: 40 }}>{n.icon}</div>
         <strong className="state-card-title">{n.name} is {s.installed ? 'not running' : 'not installed'}</strong>
@@ -44,7 +44,7 @@ export function AgentDownGate({ tab }: { tab: string | null | undefined }): Reac
         {s.installed ? (
           <button type="button" className="btn btn-primary" data-testid={`agent-start-${agent}`} onClick={() => { setMsg('Starting…'); void window.api.collections.agentUiStart({ agent }).then((r) => setMsg(r.ok ? r.value : r.error)) }}>▶ Start {n.name}</button>
         ) : null}
-        <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>{s.installed ? 'Or in a terminal:' : 'Install it once in a terminal:'} <code style={{ userSelect: 'all' }}>{s.how}</code></span>
+        <span className="u-muted" style={{ fontSize: 12 }}>{s.installed ? 'Or in a terminal:' : 'Install it once in a terminal:'} <code style={{ userSelect: 'all' }}>{s.how}</code></span>
         {msg && <span role="status" style={{ fontSize: 13 }}>{msg} The page opens here by itself when it is ready.</span>}
       </div>
     </div>

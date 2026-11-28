@@ -1,6 +1,6 @@
 import React from 'react'
 import type { CategoryCatalogItem, MalwareFinding } from '../../../../../shared/laptop'
-import { card, ghost, muted, primary } from './ui'
+import { card, ghost, primary } from './ui'
 
 export interface ThreatCategoriesGridProps {
   categories: readonly CategoryCatalogItem[]
@@ -40,14 +40,14 @@ export function ThreatCategoriesGrid({
           </div>
         </div>
         <h2 style={{ margin: 0 }}>{selected.num}. {selected.title}</h2>
-        <div style={{ color: muted, fontSize: 13 }}>Level: {selected.threatLevel} · Tools: {selected.tools.map((t) => `${t.name} (${t.installed ? 'installed' : 'missing'})`).join(', ')}</div>
+        <div className="u-muted" style={{ fontSize: 13 }}>Level: {selected.threatLevel} · Tools: {selected.tools.map((t) => `${t.name} (${t.installed ? 'installed' : 'missing'})`).join(', ')}</div>
         <ul style={{ margin: 0, paddingLeft: 18 }}>
           {selected.threatTypes.map((tt) => <li key={tt}>{tt}</li>)}
         </ul>
         <div data-testid="category-findings-table">
-          {catFindings.length === 0 ? <p style={{ color: muted }}>No findings in this category.</p> : catFindings.map((f) => (
-            <div key={f.id} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
-              <strong>[{f.level}]</strong> {f.summary} {f.path ? <code style={{ color: muted }}>{f.path}</code> : null}
+          {catFindings.length === 0 ? <p className="u-muted">No findings in this category.</p> : catFindings.map((f) => (
+            <div key={f.id} className="u-bb" style={{ padding: '6px 0' }}>
+              <strong>[{f.level}]</strong> {f.summary} {f.path ? <code className="u-muted">{f.path}</code> : null}
             </div>
           ))}
         </div>
@@ -70,12 +70,12 @@ export function ThreatCategoriesGrid({
           >
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <strong>{c.num}. {c.title}</strong>
-              <span style={{ color: muted, fontSize: 12 }}>{c.threatLevel}</span>
+              <span className="u-muted" style={{ fontSize: 12 }}>{c.threatLevel}</span>
             </div>
-            <div style={{ fontSize: 12, color: muted }}>
+            <div className="u-muted" style={{ fontSize: 12 }}>
               {installedCount === 0 ? `Not covered — install ${c.tools[0]?.name ?? 'scanner'}` : `${installedCount}/${c.tools.length} tools installed`}
             </div>
-            <div style={{ fontSize: 12, color: muted }}>
+            <div className="u-muted" style={{ fontSize: 12 }}>
               Open: {openCount} · Last scan: {lastScannedAt ? new Date(lastScannedAt).toLocaleDateString() : 'Never'}
             </div>
           </button>

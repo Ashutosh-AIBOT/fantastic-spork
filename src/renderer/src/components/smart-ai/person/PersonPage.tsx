@@ -22,16 +22,15 @@ import { More } from './More'
 import { Targets } from './Targets'
 import { TriesLog } from './TriesLog'
 import { WayProjectCards } from './WayProjectCards'
-import { muted } from './ui'
 import { usePerson } from './use-person-data'
 
 function PersonDetailPage({ personId, page, go }: { personId: string; page: string; go: (page: string) => void }): React.JSX.Element {
   const p = usePerson(personId)
   const def = pageOf(page)
-  if (!def) return <p style={{ color: muted }}>This page does not exist.</p>
+  if (!def) return <p className="u-muted">This page does not exist.</p>
   return (
     <div data-testid="person-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header><h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>{def.icon} {def.title}</h1><p style={{ margin: '4px 0 0', color: muted }}>{def.blurb}</p></header>
+      <header><h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>{def.icon} {def.title}</h1><p className="u-muted" style={{ margin: '4px 0 0' }}>{def.blurb}</p></header>
       {def.type === 'dashboard' ? <Dashboard personId={personId} values={p.values} entries={p.entries} go={go} />
         : def.type === 'more' ? <><WayProjectCards personId={personId} wayId={def.id} /><More personId={personId} values={p.values} /></>
         : def.type === 'targets' ? <Targets personId={personId} entries={p.entries} values={p.values} />

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { VaultBackendConfig, VaultStatus } from '../../../../../shared/data-vault'
-import { card, ghost, input, muted, primary } from './ui'
+import { card, ghost, input, primary } from './ui'
 
 export function DataVaultPage(): React.JSX.Element {
   const api = window.api?.collections
@@ -60,20 +60,20 @@ export function DataVaultPage(): React.JSX.Element {
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800 }}>🔐 Encrypted Data Vault</h1>
-          <p style={{ margin: '4px 0 0', color: muted }}>Client-side AES-256-GCM backups to yamiclaws GitHub, private Hugging Face dataset, or local folder. `.ssh`, `.env*`, and keys are never read.</p>
+          <p className="u-muted" style={{ margin: '4px 0 0' }}>Client-side AES-256-GCM backups to yamiclaws GitHub, private Hugging Face dataset, or local folder. `.ssh`, `.env*`, and keys are never read.</p>
         </div>
         <button type="button" style={primary} disabled={busy || !status?.initialized} data-testid="vault-backup-now" onClick={() => void run(() => api!.vaultBackup('manual'), (r) => setMsg(r.ok ? `Backed up ${r.filesCount} file(s) (${r.uploadedObjects} new objects) -> ${r.snapshotId}` : r.errors.join('; ')))}>
           {busy ? 'Working…' : 'Back up now'}
         </button>
       </header>
 
-      {err ? <div data-testid="vault-error" style={{ ...card, borderColor: 'color-mix(in srgb, var(--danger) 45%, transparent)', color: 'var(--danger)' }}>{err}</div> : null}
-      {msg ? <div data-testid="vault-message" style={{ ...card, borderColor: 'color-mix(in srgb, var(--success) 45%, transparent)', color: 'var(--success)' }}>{msg}</div> : null}
+      {err ? <div data-testid="vault-error" className="u-card u-bdc-bad u-bad">{err}</div> : null}
+      {msg ? <div data-testid="vault-message" className="u-card u-bdc-ok u-ok">{msg}</div> : null}
 
       {recoveryCode ? (
-        <section data-testid="vault-recovery-once" style={{ ...card, borderColor: 'color-mix(in srgb, var(--warning) 50%, transparent)', display: 'grid', gap: 10 }}>
+        <section data-testid="vault-recovery-once" className="u-card u-bdc-warn" style={{ display: 'grid', gap: 10 }}>
           <strong>⚠️ Save your recovery code now (shown once)</strong>
-          <code data-testid="vault-recovery-code" style={{ padding: 10, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 8, wordBreak: 'break-all' }}>{recoveryCode}</code>
+          <code data-testid="vault-recovery-code" className="u-s2 u-bd" style={{ padding: 10, borderRadius: 8, wordBreak: 'break-all' }}>{recoveryCode}</code>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <input type="checkbox" checked={wroteItDown} onChange={(e) => setWroteItDown(e.target.checked)} data-testid="vault-wrote-down-check" />
             I wrote it down in a safe place
@@ -141,11 +141,11 @@ export function DataVaultPage(): React.JSX.Element {
           <h2 style={{ margin: 0, fontSize: 16 }}>Snapshots per Backend</h2>
           {Object.entries(status.snapshotsByBackend).map(([backend, snaps]) => (
             <div key={backend} style={{ display: 'grid', gap: 6 }}>
-              <strong>{backend} {status.backendErrors?.[backend] ? <span style={{ color: 'var(--danger)' }}>({status.backendErrors[backend]})</span> : null}</strong>
-              {snaps.length === 0 ? <span style={{ color: muted }}>No snapshots yet.</span> : snaps.map((s) => (
+              <strong>{backend} {status.backendErrors?.[backend] ? <span className="u-bad">({status.backendErrors[backend]})</span> : null}</strong>
+              {snaps.length === 0 ? <span className="u-muted">No snapshots yet.</span> : snaps.map((s) => (
                 <div key={`${backend}:${s.id}`} style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                   <code>{s.id}</code>
-                  <span style={{ color: muted }}>{new Date(s.createdAt).toLocaleString()} · {s.totalFiles} files</span>
+                  <span className="u-muted">{new Date(s.createdAt).toLocaleString()} · {s.totalFiles} files</span>
                   <button type="button" style={ghost} disabled={busy} onClick={() => void run(() => api!.vaultVerify(s.id), (v) => setMsg(v.ok ? `Verified ${s.id}: ${v.checkedObjects} objects OK` : `Verify failed: missing ${v.missing.length}, corrupt ${v.corrupt.length}`))}>Verify</button>
                   <button type="button" style={ghost} disabled={busy} onClick={() => void (async () => {
                     const dirRes = await api?.vaultChooseEmptyDir?.()

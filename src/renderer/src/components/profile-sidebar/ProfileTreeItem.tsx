@@ -67,17 +67,7 @@ export function ProfileTreeItem({ c, profile }: { c: SidebarCtx; profile: Sideba
               <span className="nav-profile-name">{label}</span>
               {(profile.isGlobalProfile || profile.id === 'global-account-profile') && (
                 <span
-                  style={{
-                    fontSize: '9.5px',
-                    fontWeight: 700,
-                    padding: '1px 5px',
-                    borderRadius: '4px',
-                    background: 'var(--accent-soft)',
-                    color: 'var(--accent-text)',
-                    border: '1px solid color-mix(in srgb, var(--accent) 35%, var(--border))',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.04em'
-                  }}
+                  className="u-accent-soft u-accent u-bd-accent-soft" style={{ fontSize: '9.5px', fontWeight: 700, padding: '1px 5px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.04em' }}
                 >
                   Global
                 </span>

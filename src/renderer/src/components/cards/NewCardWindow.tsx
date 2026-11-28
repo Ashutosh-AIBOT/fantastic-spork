@@ -47,16 +47,16 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, initialC
   }
   return (
     <div className="cosmic-modal-overlay" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <div role="dialog" aria-modal="true" aria-label="Create a card" data-testid="new-card-window" style={{ width: 'min(760px, 94vw)', background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 16, boxShadow: 'var(--shadow-lg)', color: 'var(--text)', overflow: 'hidden' }}>
-        <header style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '18px 24px', borderBottom: '1px solid var(--border)' }}>
-          <span style={{ width: 42, height: 42, display: 'grid', placeItems: 'center', fontSize: 20, borderRadius: 10, background: 'color-mix(in srgb, var(--accent) 20%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' }} aria-hidden="true">📁</span>
-          <div style={{ flex: 1 }}><h3 style={{ margin: 0, fontSize: 18 }}>Create a card</h3><p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'var(--text-muted)' }}>Each card keeps its own session and data, separate from every other card.</p></div>
-          <button type="button" onClick={onClose} aria-label="Close" style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', fontSize: 18, cursor: 'pointer' }}>✕</button>
+      <div role="dialog" aria-modal="true" aria-label="Create a card" data-testid="new-card-window" className="u-s1 u-bd u-sh-lg u-text" style={{ width: 'min(760px, 94vw)', borderRadius: 16, overflow: 'hidden' }}>
+        <header className="u-bb" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '18px 24px' }}>
+          <span className="u-wash-accent u-bd-accent-soft" style={{ width: 42, height: 42, display: 'grid', placeItems: 'center', fontSize: 20, borderRadius: 10 }} aria-hidden="true">📁</span>
+          <div style={{ flex: 1 }}><h3 style={{ margin: 0, fontSize: 18 }}>Create a card</h3><p className="u-muted" style={{ margin: '3px 0 0', fontSize: 12.5 }}>Each card keeps its own session and data, separate from every other card.</p></div>
+          <button type="button" onClick={onClose} aria-label="Close" className="u-clear u-bd-0 u-muted" style={{ fontSize: 18, cursor: 'pointer' }}>✕</button>
         </header>
         {!profile ? (
           <div style={{ padding: '28px 24px', display: 'grid', gap: 14 }} data-testid="new-card-no-profile">
             <h4 style={{ margin: 0, fontSize: 16 }}>Create a profile first</h4>
-            <p style={{ margin: 0, color: 'var(--text-secondary)' }}>A card lives inside an Individual profile{companyName ? ` of ${companyName}` : ''}. Create one, then come back to add your card.</p>
+            <p className="u-sec" style={{ margin: 0 }}>A card lives inside an Individual profile{companyName ? ` of ${companyName}` : ''}. Create one, then come back to add your card.</p>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
               <button type="button" className="cosmic-btn-secondary" style={{ width: 'auto', padding: '9px 18px' }} onClick={onClose}>Cancel</button>
               {onAddProfile ? <button type="button" className="cosmic-btn-primary" data-testid="new-card-add-profile" style={{ width: 'auto', padding: '9px 20px' }} onClick={() => { onClose(); onAddProfile() }}>New Profile</button> : null}
@@ -80,10 +80,10 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, initialC
                 {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{flagOf(c.code)} {c.name}</option>)}
               </select>
             </label>
-            <p data-testid="new-card-where" style={{ margin: 0, fontSize: 12.5, color: 'var(--text-muted)' }}>In profile: <b style={{ color: 'var(--text)' }}>{profile.customName || profile.displayName}</b>{companyName ? <> · {companyName}</> : null}</p>
-            {error ? <p role="alert" style={{ margin: 0, color: 'var(--danger)', fontSize: 13 }}>{error}</p> : null}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'flex-end', paddingTop: 12, borderTop: '1px solid var(--border)' }}>
-              {!name.trim() ? <span data-testid="new-card-hint" style={{ marginRight: 'auto', fontSize: 12, color: 'var(--warning)' }}>Type a card name to continue.</span> : null}
+            <p data-testid="new-card-where" className="u-muted" style={{ margin: 0, fontSize: 12.5 }}>In profile: <b className="u-text">{profile.customName || profile.displayName}</b>{companyName ? <> · {companyName}</> : null}</p>
+            {error ? <p role="alert" className="u-bad" style={{ margin: 0, fontSize: 13 }}>{error}</p> : null}
+            <div className="u-bt" style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'flex-end', paddingTop: 12 }}>
+              {!name.trim() ? <span data-testid="new-card-hint" className="u-warn" style={{ marginRight: 'auto', fontSize: 12 }}>Type a card name to continue.</span> : null}
               <button type="button" className="cosmic-btn-secondary" style={{ width: 'auto', padding: '9px 18px' }} onClick={onClose}>Cancel</button>
               <button type="submit" className="cosmic-btn-primary" data-testid="new-card-submit" disabled={busy || !name.trim()} style={{ width: 'auto', padding: '9px 22px', opacity: busy || !name.trim() ? 0.55 : 1 }}>{busy ? 'Creating…' : 'Create card'}</button>
             </div>

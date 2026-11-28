@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import type { MorningRoutineReport } from '../../../../../shared/laptop-routine'
 import type { HealthSnapshot } from '../../../../../shared/laptop'
 import type { HostInfo } from '../../../../../shared/laptop-host'
-import { card, ghost, muted } from './ui'
+import { card, ghost } from './ui'
 
 interface Overview {
   health: HealthSnapshot | null
@@ -34,10 +34,10 @@ async function readOverview(): Promise<Overview> {
 
 function Tile({ label, value, sub, onClick, testId }: { label: string; value: string; sub?: string; onClick?: () => void; testId: string }): React.JSX.Element {
   return (
-    <button type="button" data-testid={testId} onClick={onClick} disabled={!onClick} style={{ ...card, gap: 4, textAlign: 'left', cursor: onClick ? 'pointer' : 'default', color: 'inherit', font: 'inherit' }}>
-      <span style={{ color: muted, fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase' }}>{label}</span>
+    <button type="button" data-testid={testId} onClick={onClick} disabled={!onClick} className="u-card u-inherit" style={{ gap: 4, textAlign: 'left', cursor: onClick ? 'pointer' : 'default', font: 'inherit' }}>
+      <span className="u-muted" style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase' }}>{label}</span>
       <strong style={{ fontSize: 22 }}>{value}</strong>
-      {sub ? <span style={{ color: muted, fontSize: 12.5 }}>{sub}</span> : null}
+      {sub ? <span className="u-muted" style={{ fontSize: 12.5 }}>{sub}</span> : null}
     </button>
   )
 }
@@ -62,7 +62,7 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
     <div data-testid="computer-overview-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
       <header>
         <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>📊 Overview</h1>
-        <p style={{ margin: '4px 0 0', color: muted }}>{h ? [o.host ? `${o.host.name} (${o.host.arch})` : null, h.host, `up ${Math.floor(h.uptimeSec / 3600)} h`, `${h.cores} cores`, o.host?.primaryPkgManager ? `installs with ${o.host.primaryPkgManager}` : null].filter(Boolean).join(' · ') : 'Reading this laptop…'}</p>
+        <p className="u-muted" style={{ margin: '4px 0 0' }}>{h ? [o.host ? `${o.host.name} (${o.host.arch})` : null, h.host, `up ${Math.floor(h.uptimeSec / 3600)} h`, `${h.cores} cores`, o.host?.primaryPkgManager ? `installs with ${o.host.primaryPkgManager}` : null].filter(Boolean).join(' · ') : 'Reading this laptop…'}</p>
       </header>
       <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
         <Tile testId="ov-cpu" label="CPU" value={h?.cpuPct == null ? '…' : `${h.cpuPct}%`} sub={h ? `load ${h.load[0].toFixed(2)}` : undefined} />
@@ -75,13 +75,13 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
       {h?.notes.length ? (
         <section style={card} data-testid="ov-notes">
           <strong>What needs attention</strong>
-          {h.notes.map((n, i) => <div key={i} style={{ color: tone(n.level), fontSize: 13 }}>{n.level === 'ok' ? '✓' : n.level === 'bad' ? '✗' : '!'} {n.text}</div>)}
+          {h.notes.map((n, i) => <div key={i} className="u-dyn-fg" style={{ '--dyn-fg': tone(n.level), fontSize: 13 }}>{n.level === 'ok' ? '✓' : n.level === 'bad' ? '✗' : '!'} {n.text}</div>)}
         </section>
       ) : null}
       {m?.requiresUserApproval ? (
-        <section style={{ ...card, borderColor: 'color-mix(in srgb, var(--warning) 40%, transparent)' }} data-testid="ov-morning-approval">
+        <section className="u-card u-bdc-warn" data-testid="ov-morning-approval">
           <strong>The morning check needs a decision</strong>
-          <span style={{ color: muted, fontSize: 13 }}>Cleanup proposals, findings or sync conflicts are waiting.</span>
+          <span className="u-muted" style={{ fontSize: 13 }}>Cleanup proposals, findings or sync conflicts are waiting.</span>
           <span><button type="button" style={ghost} onClick={() => go('workshop-sync')}>Open Workshop Sync</button></span>
         </section>
       ) : null}

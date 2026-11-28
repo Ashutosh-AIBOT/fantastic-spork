@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { KeyGrant, KeyView } from '../../../../../shared/card-keys'
 import type { CardContext } from '../../../lib/activity/capture'
-import { card, ghost, input, muted, primary } from '../person/ui'
+import { card, ghost, input, primary } from '../person/ui'
 
 const when = (iso: string | null): string => (iso ? new Date(iso).toLocaleString() : 'never')
 const AGENTS = ['openclaw', 'hermes', 'claude'] as const
@@ -48,10 +48,10 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
     <div data-testid="card-keys-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
       <header>
         <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🔑 Keys &amp; access · {ctx.label}</h1>
-        <p style={{ margin: '4px 0 0', color: muted }}>Keys are encrypted by your computer's key store and never shown again. Agents use them through the app; the first time an agent uses a key you approve it in Permissions.</p>
+        <p className="u-muted" style={{ margin: '4px 0 0' }}>Keys are encrypted by your computer's key store and never shown again. Agents use them through the app; the first time an agent uses a key you approve it in Permissions.</p>
       </header>
-      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
-      {!path?.length ? <div style={{ color: muted }}>Open this card once from the top bar so its place is known, then add keys here.</div> : (
+      {err ? <div role="alert" className="u-bad">{err}</div> : null}
+      {!path?.length ? <div className="u-muted">Open this card once from the top bar so its place is known, then add keys here.</div> : (
         <section style={card}>
           <strong>Add a key</strong>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -65,16 +65,16 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
       )}
       <section style={card} data-testid="keys-list">
         <strong>Keys this card can use ({keys.length})</strong>
-        {keys.length === 0 ? <span style={{ color: muted }}>None yet.</span> : null}
+        {keys.length === 0 ? <span className="u-muted">None yet.</span> : null}
         {keys.map((k) => {
           const own = k.grants.some((g) => g.cardId === ctx.cardId)
           return (
-            <div key={k.id} data-testid={`key-${k.id}`} style={{ display: 'grid', gap: 6, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)' }}>
+            <div key={k.id} data-testid={`key-${k.id}`} className="u-bd" style={{ display: 'grid', gap: 6, padding: '10px 12px', borderRadius: 10 }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-                <span><strong>{k.label}</strong> <span style={{ color: muted }}>· {k.service || 'any service'} · <code>{k.fingerprint}</code>{k.inheritedFrom ? ` · inherited from ${k.inheritedFrom}` : ''}</span></span>
-                <span style={{ color: muted, fontSize: 12 }}>last used {when(k.lastUsedAt)}{k.lastUsedBy ? ` by ${k.lastUsedBy}` : ''}</span>
+                <span><strong>{k.label}</strong> <span className="u-muted">· {k.service || 'any service'} · <code>{k.fingerprint}</code>{k.inheritedFrom ? ` · inherited from ${k.inheritedFrom}` : ''}</span></span>
+                <span className="u-muted" style={{ fontSize: 12 }}>last used {when(k.lastUsedAt)}{k.lastUsedBy ? ` by ${k.lastUsedBy}` : ''}</span>
               </span>
-              <span style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', fontSize: 12, color: muted }}>
+              <span className="u-muted" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', fontSize: 12 }}>
                 approved agents: {k.approvedAgents.length ? k.approvedAgents.join(', ') : 'none yet'} ·
                 {AGENTS.map((a) => (
                   <label key={a} title="Let this agent receive the key itself (normally the app uses it for them)" style={{ display: 'flex', gap: 4, alignItems: 'center' }}>

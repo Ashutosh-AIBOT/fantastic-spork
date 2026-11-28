@@ -14,7 +14,7 @@ export function SmartAiDashboard({ project }: { project: DashboardProject }): Re
   return (
     <section aria-label="This laptop and its agents" data-testid="smart-ai-dashboard" style={{ width: 'min(1600px, 100%)', margin: '24px auto 0' }}>
       <h3 style={{ margin: '0 0 12px', fontFamily: 'var(--font-title)' }}>This laptop and its agents</h3>
-      {error ? <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p> : null}
+      {error ? <p role="alert" className="u-bad">{error}</p> : null}
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 18 }} data-testid="smart-ai-health">
         {h ? (
           <>
@@ -25,12 +25,12 @@ export function SmartAiDashboard({ project }: { project: DashboardProject }): Re
           </>
         ) : <p className="powers-hint">Reading this laptop…</p>}
       </div>
-      {h ? <ul style={{ margin: '0 0 18px', paddingLeft: 18 }} data-testid="smart-ai-notes">{h.notes.map((n, i) => <li key={i} style={{ color: n.level === 'bad' ? 'var(--danger)' : n.level === 'warn' ? 'var(--warning)' : 'var(--success)' }}>{n.text}</li>)}</ul> : null}
+      {h ? <ul style={{ margin: '0 0 18px', paddingLeft: 18 }} data-testid="smart-ai-notes">{h.notes.map((n, i) => <li key={i} className="u-dyn-fg" style={{ '--dyn-fg': n.level === 'bad' ? 'var(--danger)' : n.level === 'warn' ? 'var(--warning)' : 'var(--success)' }}>{n.text}</li>)}</ul> : null}
       <h4 style={{ margin: '0 0 8px' }}>Agents on this laptop</h4>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         {(status?.agents ?? []).filter((a) => a.installed).map((a) => (
           <div key={a.id} style={tile} data-testid={`agent-tile-${a.id}`}>
-            <b>{a.name}</b><small style={{ color: a.running ? 'var(--success)' : 'var(--text-muted)' }}>{a.running ? '● running' : '○ not running'}{a.version ? ` · ${a.version}` : ''}</small>
+            <b>{a.name}</b><small className={[(a.running ? 'u-ok' : 'u-muted')].filter(Boolean).join(' ')}>{a.running ? '● running' : '○ not running'}{a.version ? ` · ${a.version}` : ''}</small>
             <button type="button" className="btn btn-secondary btn-sm" style={{ width: 'auto', justifySelf: 'start', marginTop: 6 }} onClick={() => open(a.id)}>Open {a.name}</button>
           </div>
         ))}

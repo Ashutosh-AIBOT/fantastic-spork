@@ -214,26 +214,14 @@ export function ScopeAgentChat({
       {empty ? (
         <div className="pa-hello">
           <div
-            className="pa-mark big"
+            className="pa-mark big u-dyn-sh u-dyn-bd u-s1"
             aria-hidden
-            style={{
-              fontSize: 34,
-              boxShadow: theme.glowAura,
-              border: `2px solid ${theme.accentColor}`,
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 64,
-              height: 64,
-              background: 'var(--surface-1)',
-              margin: '0 auto 12px'
-            }}
+            style={{ fontSize: 34, '--dyn-sh': theme.glowAura, '--dyn-bd': `2px solid ${theme.accentColor}`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 64, height: 64, margin: '0 auto 12px' }}
           >
             {theme.emblem}
           </div>
-          <h3 style={{ fontFamily: 'var(--font-title)', fontSize: 22, fontWeight: 700, color: 'var(--text)', margin: '0 0 6px' }}>{theme.title}</h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '0 0 12px', maxWidth: 440 }}>
+          <h3 className="u-text" style={{ fontFamily: 'var(--font-title)', fontSize: 22, fontWeight: 700, margin: '0 0 6px' }}>{theme.title}</h3>
+          <p className="u-muted" style={{ fontSize: 13, margin: '0 0 12px', maxWidth: 440 }}>
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />

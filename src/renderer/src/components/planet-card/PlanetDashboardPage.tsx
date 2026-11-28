@@ -1,7 +1,7 @@
 import React from 'react'
 import { factsOf } from '../../../../shared/planet-facts'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { card, muted } from '../smart-ai/person/ui'
+import { card } from '../smart-ai/person/ui'
 
 /** Main dashboard page of the dedicated L6 Celestial Body Card (Planet / Star / Moon). */
 export function PlanetDashboardPage({
@@ -34,8 +34,8 @@ export function PlanetDashboardPage({
     <div data-testid="planet-dashboard-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
       <header className="card" data-tint="blue" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 700, color: 'var(--text)' }}>{kindIcon} L6 · {kindLabel}: {planetName}</h1>
-          <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
+          <h1 data-testid="page-title" className="u-text" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 700 }}>{kindIcon} L6 · {kindLabel}: {planetName}</h1>
+          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>
             {facts?.stats[0] ? `${facts.stats[0].label}: ${facts.stats[0].value} · ` : ''}Live telemetry, growth, and all identities on {planetName}.
           </p>
         </div>
@@ -54,9 +54,9 @@ export function PlanetDashboardPage({
           <h3 style={{ margin: 0, fontSize: 15 }}>Custom Fields</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
             {fieldEntries.map(([k, v]) => (
-              <div key={k} style={{ padding: 10, borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
-                <div style={{ fontSize: 11, color: muted, textTransform: 'uppercase' }}>{k}</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{v || '—'}</div>
+              <div key={k} className="u-s2 u-bd" style={{ padding: 10, borderRadius: 8 }}>
+                <div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>{k}</div>
+                <div className="u-text" style={{ fontSize: 14, fontWeight: 700 }}>{v || '—'}</div>
               </div>
             ))}
           </div>
@@ -64,10 +64,10 @@ export function PlanetDashboardPage({
       ) : null}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{identityCount}</div></div>
-        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Workspaces</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{workspaceCount}</div></div>
-        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{profileCount}</div></div>
-        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{cardCount}</div></div>
+        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{identityCount}</div></div>
+        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Workspaces</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{workspaceCount}</div></div>
+        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{profileCount}</div></div>
+        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{cardCount}</div></div>
       </div>
 
       <section style={card}>
@@ -79,9 +79,9 @@ export function PlanetDashboardPage({
             { icon: '👥', title: 'All Identities & Cards', desc: `${identityCount} dynamic user identities and all collected cards.`, tab: 'identities' },
             { icon: '🤖', title: `${planetName} Intelligence Xomni`, desc: `Ask ${planetName}-level Xomni about everything here.`, tab: 'xomni' }
           ].map((item) => (
-            <button key={item.tab} type="button" className="option-card" onClick={() => setTab(item.tab)} style={{ color: 'var(--text)', textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}>
+            <button key={item.tab} type="button" className="option-card u-text" onClick={() => setTab(item.tab)} style={{ textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}>
               <strong style={{ fontSize: 15 }}>{item.icon} {item.title}</strong>
-              <span style={{ fontSize: 12.5, color: muted }}>{item.desc}</span>
+              <span className="u-muted" style={{ fontSize: 12.5 }}>{item.desc}</span>
             </button>
           ))}
         </div>

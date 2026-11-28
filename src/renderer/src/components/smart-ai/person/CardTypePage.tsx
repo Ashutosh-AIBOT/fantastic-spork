@@ -6,7 +6,7 @@ import { useProfileStore } from '../../../hooks/useProfiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { CardTypeTile } from './CardTypeTile'
 import { cardsOfType } from './way-cards'
-import { card, muted } from './ui'
+import { card } from './ui'
 
 const EMPTY_ITEMS: never[] = []
 const typeMeta = new Map(CARD_TYPES.map((t) => [t.id, t]))
@@ -46,7 +46,7 @@ export function CardTypePage({
     })
   }, [cards, query, statusFilter, profileMap])
 
-  if (!meta) return <p style={{ color: muted }}>Unknown card type.</p>
+  if (!meta) return <p className="u-muted">Unknown card type.</p>
 
   const [icon, ...rest] = meta.label.split(' ')
   const cleanTitle = rest.join(' ') || meta.label
@@ -56,29 +56,13 @@ export function CardTypePage({
   return (
     <div data-testid={`card-type-page-${meta.id}`} style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
       <header
-        style={{
-          ...card,
-          background: 'color-mix(in srgb, var(--accent) 10%, var(--surface-1))',
-          border: `1px solid color-mix(in srgb, var(--accent) 35%, transparent)`,
-          display: 'grid',
-          gap: 16
-        }}
+        className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'grid', gap: 16 }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, maxWidth: 820 }}>
             <div
               aria-hidden
-              style={{
-                width: 52,
-                height: 52,
-                borderRadius: 14,
-                display: 'grid',
-                placeItems: 'center',
-                fontSize: 26,
-                background: `color-mix(in srgb, var(--accent) 18%, transparent)`,
-                border: `1px solid color-mix(in srgb, var(--accent) 40%, transparent)`,
-                boxShadow: 'var(--shadow-sm)'
-              }}
+              className="u-wash-accent u-bd-accent-soft u-sh-sm" style={{ width: 52, height: 52, borderRadius: 14, display: 'grid', placeItems: 'center', fontSize: 26 }}
             >
               {icon}
             </div>
@@ -88,20 +72,12 @@ export function CardTypePage({
                   {cleanTitle}
                 </h1>
                 <span
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    padding: '3px 10px',
-                    borderRadius: 99,
-                    background: meta.ready ? `color-mix(in srgb, var(--accent) 20%, transparent)` : 'var(--hover)',
-                    color: meta.ready ? 'var(--accent-text)' : 'var(--text-muted)',
-                    border: meta.ready ? `1px solid color-mix(in srgb, var(--accent) 40%, transparent)` : '1px solid var(--border)'
-                  }}
+                  className={[(meta.ready ? 'u-wash-accent' : 'u-hover'), (meta.ready ? 'u-accent' : 'u-muted'), (meta.ready ? 'u-bd-accent-soft' : 'u-bd')].filter(Boolean).join(' ')} style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 99 }}
                 >
                   {meta.ready ? 'Ready' : 'Coming soon'}
                 </span>
               </div>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13.5, lineHeight: 1.5 }}>{meta.description}</p>
+              <p className="u-sec" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>{meta.description}</p>
             </div>
           </div>
 
@@ -109,16 +85,7 @@ export function CardTypePage({
             type="button"
             data-testid={`card-type-add-${meta.id}`}
             onClick={() => useCreateCardUi.getState().open(meta.ready ? meta.id : 'freelance')}
-            style={{
-              padding: '10px 18px',
-              borderRadius: 10,
-              border: `1px solid color-mix(in srgb, var(--accent) 60%, transparent)`,
-              background: `color-mix(in srgb, var(--accent) 26%, transparent)`,
-              color: 'var(--text)',
-              fontSize: 13,
-              fontWeight: 700,
-              cursor: 'pointer'
-            }}
+            className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '10px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
           >
             + Add Card
           </button>
@@ -132,15 +99,10 @@ export function CardTypePage({
           ].map((stat) => (
             <div
               key={stat.label}
-              style={{
-                padding: '10px 14px',
-                borderRadius: 10,
-                background: 'var(--surface-2)',
-                border: '1px solid var(--border)'
-              }}
+              className="u-s2 u-bd" style={{ padding: '10px 14px', borderRadius: 10 }}
             >
-              <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{stat.label}</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text)', marginTop: 2 }}>{stat.value}</div>
+              <div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.06em' }}>{stat.label}</div>
+              <div className="u-text" style={{ fontSize: 20, fontWeight: 800, marginTop: 2 }}>{stat.value}</div>
             </div>
           ))}
         </div>
@@ -158,32 +120,14 @@ export function CardTypePage({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search cards or profiles…"
-                style={{
-                  padding: '7px 12px',
-                  borderRadius: 8,
-                  border: '1px solid var(--border)',
-                  background: 'var(--surface-2)',
-                  color: 'var(--text)',
-                  fontSize: 12.5,
-                  minWidth: 200
-                }}
+                className="u-bd u-s2 u-text" style={{ padding: '7px 12px', borderRadius: 8, fontSize: 12.5, minWidth: 200 }}
               />
               {(['all', 'configured', 'setup'] as const).map((f) => (
                 <button
                   key={f}
                   type="button"
                   onClick={() => setStatusFilter(f)}
-                  style={{
-                    padding: '6px 10px',
-                    borderRadius: 8,
-                    border: statusFilter === f ? `1px solid color-mix(in srgb, var(--accent) 55%, transparent)` : '1px solid var(--border)',
-                    background: statusFilter === f ? `color-mix(in srgb, var(--accent) 20%, transparent)` : 'var(--surface-1)',
-                    color: statusFilter === f ? 'var(--text)' : 'var(--text-muted)',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textTransform: 'capitalize'
-                  }}
+                  className={[(statusFilter === f ? 'u-bd-accent-soft' : 'u-bd'), (statusFilter === f ? 'u-wash-accent' : 'u-s1'), (statusFilter === f ? 'u-text' : 'u-muted')].filter(Boolean).join(' ')} style={{ padding: '6px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer', textTransform: 'capitalize' }}
                 >
                   {f}
                 </button>
@@ -208,18 +152,9 @@ export function CardTypePage({
           </div>
         ) : (
           <div
-            style={{
-              padding: '28px 20px',
-              borderRadius: 12,
-              border: '1px dashed var(--border-strong)',
-              textAlign: 'center',
-              color: muted,
-              display: 'grid',
-              gap: 10,
-              justifyItems: 'center'
-            }}
+            className="u-bd-dashed u-muted" style={{ padding: '28px 20px', borderRadius: 12, textAlign: 'center', display: 'grid', gap: 10, justifyItems: 'center' }}
           >
-            <div style={{ fontSize: 14, color: 'var(--text-secondary)', fontWeight: 600 }}>
+            <div className="u-sec" style={{ fontSize: 14, fontWeight: 600 }}>
               {cards.length === 0 ? `No ${cleanTitle} cards created yet.` : 'No cards match your filter.'}
             </div>
             <div style={{ fontSize: 12.5 }}>

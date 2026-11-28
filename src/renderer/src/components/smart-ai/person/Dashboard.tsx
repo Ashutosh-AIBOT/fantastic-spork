@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import type { PersonEntry } from '../../../../../shared/contracts/ipc'
 import { STAGES, goalOf } from '../../../../../shared/person-home'
 import { MORE_WAYS, WAYS, keyOf } from '../../../../../shared/person-pages'
-import { card, day, muted, primary } from './ui'
+import { card, day, primary } from './ui'
 import { StageOneRunwayCard } from './StageOneRunwayCard'
 import { RunwayTargetModal } from './RunwayTargetModal'
 import { GoalAndStagesSection } from './GoalAndStagesSection'
@@ -14,9 +14,9 @@ const num = (s: string | undefined): number => {
 
 const Stat = ({ name, value, hint }: { name: string; value: React.ReactNode; hint?: string }): React.JSX.Element => (
   <div style={{ ...card, padding: '16px 18px', gap: 4 }}>
-    <b style={{ fontSize: 26, fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{value}</b>
-    <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{name}</span>
-    {hint ? <small style={{ color: muted }}>{hint}</small> : null}
+    <b className="u-text" style={{ fontSize: 26, fontVariantNumeric: 'tabular-nums' }}>{value}</b>
+    <span className="u-sec" style={{ fontSize: 13 }}>{name}</span>
+    {hint ? <small className="u-muted">{hint}</small> : null}
   </div>
 )
 
@@ -100,7 +100,7 @@ export function Dashboard({
           <section style={card}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0, fontSize: 17 }}>Ways to earn</h3>
-              <small style={{ color: 'var(--success)', fontWeight: 600 }}>${income.toLocaleString('en')} / mo recorded</small>
+              <small className="u-ok" style={{ fontWeight: 600 }}>${income.toLocaleString('en')} / mo recorded</small>
             </div>
             <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
               {rows.slice(0, WAYS.length).map((r) => (
@@ -108,20 +108,12 @@ export function Dashboard({
                   key={r.title}
                   type="button"
                   onClick={() => go(r.id)}
-                  style={{
-                    textAlign: 'left',
-                    padding: '12px 14px',
-                    borderRadius: 12,
-                    border: '1px solid var(--border)',
-                    background: 'var(--surface-2)',
-                    color: 'var(--text)',
-                    cursor: 'pointer'
-                  }}
+                  className="u-bd u-s2 u-text" style={{ textAlign: 'left', padding: '12px 14px', borderRadius: 12, cursor: 'pointer' }}
                 >
                   <div>
                     {r.icon} <b>{r.title}</b>
                   </div>
-                  <small style={{ color: r.status === 'Earning' ? 'var(--success)' : 'var(--text-muted)' }}>
+                  <small className={[(r.status === 'Earning' ? 'u-ok' : 'u-muted')].filter(Boolean).join(' ')}>
                     {r.status || 'Not provided yet'}
                     {r.income ? ` · $${r.income.toLocaleString('en')} / mo` : ''}
                   </small>
@@ -130,19 +122,11 @@ export function Dashboard({
               <button
                 type="button"
                 onClick={() => go('more')}
-                style={{
-                  textAlign: 'left',
-                  padding: '12px 14px',
-                  borderRadius: 12,
-                  border: '1px dashed var(--border-strong)',
-                  background: 'transparent',
-                  color: 'var(--text-secondary)',
-                  cursor: 'pointer'
-                }}
+                className="u-bd-dashed u-clear u-sec" style={{ textAlign: 'left', padding: '12px 14px', borderRadius: 12, cursor: 'pointer' }}
               >
                 ✨ <b>{MORE_WAYS.length} more ways</b>
                 <br />
-                <small style={{ color: muted }}>
+                <small className="u-muted">
                   {rows.slice(WAYS.length).filter((r) => r.status).length} with a status
                 </small>
               </button>
@@ -153,14 +137,14 @@ export function Dashboard({
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>Latest tries and failures</h3>
             {tries.length === 0 ? (
-              <p style={{ margin: 0, color: 'var(--text-muted)', fontStyle: 'italic' }}>Nothing tried yet.</p>
+              <p className="u-muted" style={{ margin: 0, fontStyle: 'italic' }}>Nothing tried yet.</p>
             ) : (
               [...tries]
                 .reverse()
                 .slice(0, 3)
                 .map((e) => (
                   <div key={e.id}>
-                    <b>{String(e.data.what ?? '')}</b> <span style={{ color: muted }}>· {String(e.data.result ?? '')}</span>
+                    <b>{String(e.data.what ?? '')}</b> <span className="u-muted">· {String(e.data.result ?? '')}</span>
                   </div>
                 ))
             )}
@@ -199,10 +183,10 @@ export function Dashboard({
                 ) : null}
               </p>
             ) : (
-              <p style={{ margin: 0, color: 'var(--text-muted)', fontStyle: 'italic', fontSize: 13 }}>No check-in yet.</p>
+              <p className="u-muted" style={{ margin: 0, fontStyle: 'italic', fontSize: 13 }}>No check-in yet.</p>
             )}
             {open.slice(-3).map((e) => (
-              <div key={e.id} style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
+              <div key={e.id} className="u-sec" style={{ fontSize: 13 }}>
                 🎯 {String(e.data.text ?? '')}
               </div>
             ))}

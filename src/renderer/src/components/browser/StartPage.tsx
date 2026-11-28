@@ -81,23 +81,16 @@ export const StartPage: React.FC<StartPageProps> = ({ onNavigate }) => {
           placeholder="Search with Google or enter web address"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="cosmic-omnibox-input"
-          style={{
-            fontSize: '14px',
-            color: 'var(--accent-text)',
-            outline: 'none',
-            boxShadow: 'none',
-            border: 'none',
-            backgroundColor: 'transparent'
-          }}
+          className="cosmic-omnibox-input u-accent u-sh-0 u-bd-0 u-clear"
+          style={{ fontSize: '14px', outline: 'none' }}
           autoFocus
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="cosmic-omnibox-clear"
-            style={{ color: 'var(--text-muted)' }}
+            className="cosmic-omnibox-clear u-muted"
+           
           >
             Clear
           </button>

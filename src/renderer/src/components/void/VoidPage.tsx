@@ -5,12 +5,12 @@ import { CosmosCardContent } from '../cosmos-card'
 export function VoidPage({ top }: { top: number }): React.JSX.Element {
   return (
     <div
-      className="info-page"
+      className="info-page u-bg"
       role="dialog"
       aria-modal="true"
       aria-label="The Void"
       data-testid="void-page"
-      style={{ top, backgroundColor: 'var(--bg)', display: 'flex', flexDirection: 'column' }}
+      style={{ top, display: 'flex', flexDirection: 'column' }}
     >
       <CosmosCardContent overrideLevel="void" />
     </div>

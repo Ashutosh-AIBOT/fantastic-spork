@@ -61,7 +61,7 @@ export function AgentBridgePanel({
   return (
     <div data-testid="agent-bridge-panel" style={{ display: 'grid', gap: 10, marginBottom: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <b style={{ fontSize: 13, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 6 }}>
+        <b className="u-text" style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
           <span>🔗</span> A2A Agent Bridge
         </b>
         <button
@@ -76,11 +76,11 @@ export function AgentBridgePanel({
         </button>
       </div>
 
-      <small style={{ color: 'var(--text-muted)', fontSize: 11, lineHeight: 1.4 }}>
+      <small className="u-muted" style={{ fontSize: 11, lineHeight: 1.4 }}>
         Connects Xomni & your Card to local open-source agents with scoped context.
       </small>
       {level || entityTitle ? (
-        <div data-testid="scoped-mcp-badge" style={{ fontSize: 11, color: 'var(--info)', background: 'color-mix(in srgb, var(--info) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--info) 30%, var(--border))', borderRadius: 7, padding: '5px 8px' }}>
+        <div data-testid="scoped-mcp-badge" className="u-info u-wash-info u-bd-info-soft" style={{ fontSize: 11, borderRadius: 7, padding: '5px 8px' }}>
           🔒 Scoped MCP Access: <b>{level ?? 'Card'}</b>{entityTitle ? ` · ${entityTitle}` : ''}
         </div>
       ) : null}
@@ -88,12 +88,12 @@ export function AgentBridgePanel({
       {/* Hermes */}
       <div style={cardStyle} data-testid="bridge-hermes-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)' }}>Hermes Agent</span>
+          <span className="u-text" style={{ fontSize: 12, fontWeight: 700 }}>Hermes Agent</span>
           <span style={pill(Boolean(h?.connected), Boolean(h?.online))}>
             {hConnected ? '● Connected' : h?.online ? '○ Available (:9119)' : '○ Offline'}
           </span>
         </div>
-        <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>
+        <small className="u-muted" style={{ fontSize: 11 }}>
           Full Profile & Directives synced to ~/.hermes/USER.md
         </small>
         <button
@@ -110,12 +110,12 @@ export function AgentBridgePanel({
       {/* OpenClaw */}
       <div style={cardStyle} data-testid="bridge-openclaw-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)' }}>OpenClaw Gateway</span>
+          <span className="u-text" style={{ fontSize: 12, fontWeight: 700 }}>OpenClaw Gateway</span>
           <span style={pill(Boolean(o?.connected), Boolean(o?.online))}>
             {oConnected ? '● Connected' : o?.online ? '○ Available (:18789)' : '○ Offline'}
           </span>
         </div>
-        <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>
+        <small className="u-muted" style={{ fontSize: 11 }}>
           Full Profile Model synced to ~/.openclaw/workspace/USER.md
         </small>
         <button
@@ -132,17 +132,17 @@ export function AgentBridgePanel({
       {/* MCP Presets & Status */}
       <div className="card" data-tint="blue" style={{ padding: '12px 14px', display: 'grid', gap: 8, marginBottom: 10, borderRadius: 10 }} data-testid="bridge-mcp-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--info)', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span className="u-info" style={{ fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
             <span>⚡</span> Card MCP Presets
           </span>
-          <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>JSON-RPC Stdio</span>
+          <span className="u-muted" style={{ fontSize: 10 }}>JSON-RPC Stdio</span>
         </div>
-        <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>
+        <small className="u-muted" style={{ fontSize: 11 }}>
           Exposes 2-way tools: read card, update stages, log check-in, and card chat.
         </small>
         <div style={{ display: 'grid', gap: 6, marginTop: 4 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>OpenClaw MCP</span>
+            <span className="u-sec" style={{ fontSize: 11 }}>OpenClaw MCP</span>
             {mcp?.openclawRegistered ? (
               <span style={pill(true, true)}>● Registered</span>
             ) : (
@@ -152,7 +152,7 @@ export function AgentBridgePanel({
             )}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Hermes MCP</span>
+            <span className="u-sec" style={{ fontSize: 11 }}>Hermes MCP</span>
             {mcp?.hermesRegistered ? (
               <span style={pill(true, true)}>● Registered</span>
             ) : (
@@ -162,7 +162,7 @@ export function AgentBridgePanel({
             )}
           </div>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, background: 'color-mix(in srgb, var(--info) 12%, transparent)', padding: '3px 8px', borderRadius: 4, color: 'var(--info)' }}>
+        <div className="u-wash-info u-info" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, padding: '3px 8px', borderRadius: 4 }}>
           <span>Target Profile:</span>
           <b>{person?.name ?? 'Ashutosh'} ({person?.id ?? 'vp-person-ashutosh'})</b>
         </div>
@@ -174,17 +174,17 @@ export function AgentBridgePanel({
       </div>
 
       {/* Synced Context Details */}
-      <div style={{ background: 'var(--surface-2)', borderRadius: 8, padding: '8px 10px', border: '1px solid var(--border)' }}>
-        <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
+      <div className="u-s2 u-bd" style={{ borderRadius: 8, padding: '8px 10px' }}>
+        <div className="u-sec" style={{ fontSize: 11, fontWeight: 600, marginBottom: 4 }}>
           📋 Context Shared with Agents
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, fontSize: 10, color: 'var(--text-muted)' }}>
-          <span style={{ background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 4 }}>🎯 Life Goal</span>
-          <span style={{ background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 4 }}>📊 5 Stages</span>
-          <span style={{ background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 4 }}>👤 About & Story</span>
-          <span style={{ background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 4 }}>💼 {s?.ways ?? 8} Ways</span>
-          <span style={{ background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 4 }}>✅ {s?.checkins ?? 0} Check-ins</span>
-          <span style={{ background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 4 }}>🌐 HTTP API (:47321)</span>
+        <div className="u-muted" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, fontSize: 10 }}>
+          <span className="u-s1" style={{ padding: '2px 6px', borderRadius: 4 }}>🎯 Life Goal</span>
+          <span className="u-s1" style={{ padding: '2px 6px', borderRadius: 4 }}>📊 5 Stages</span>
+          <span className="u-s1" style={{ padding: '2px 6px', borderRadius: 4 }}>👤 About & Story</span>
+          <span className="u-s1" style={{ padding: '2px 6px', borderRadius: 4 }}>💼 {s?.ways ?? 8} Ways</span>
+          <span className="u-s1" style={{ padding: '2px 6px', borderRadius: 4 }}>✅ {s?.checkins ?? 0} Check-ins</span>
+          <span className="u-s1" style={{ padding: '2px 6px', borderRadius: 4 }}>🌐 HTTP API (:47321)</span>
         </div>
       </div>
     </div>

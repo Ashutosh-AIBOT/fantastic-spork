@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { MorningVerdict } from './MorningVerdict'
 import type { MorningRoutineReport, MorningTimerStatus } from '../../../../../shared/laptop'
-import { muted } from './ui'
-
 export function MorningRoutineBanner(): React.JSX.Element {
   const [timer, setTimer] = useState<MorningTimerStatus | null>(null)
   const [report, setReport] = useState<MorningRoutineReport | null>(null)
@@ -59,7 +57,7 @@ export function MorningRoutineBanner(): React.JSX.Element {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
         <div>
           <strong style={{ fontSize: 13.5 }}>⏰ 07:00 Morning Routine & Timer</strong>
-          <div style={{ color: muted, fontSize: 12 }}>
+          <div className="u-muted" style={{ fontSize: 12 }}>
             {timer ? `Timer: ${timer.installed ? (timer.enabled ? 'Installed & Enabled' : 'Installed (disabled)') : 'Not installed'} · ${timer.onCalendar}` : 'Timer status unavailable'}
           </div>
         </div>
@@ -72,19 +70,19 @@ export function MorningRoutineBanner(): React.JSX.Element {
           </button>
         </div>
       </div>
-      {err ? <div style={{ color: 'var(--danger)', fontSize: 12 }}>{err}</div> : null}
+      {err ? <div className="u-bad" style={{ fontSize: 12 }}>{err}</div> : null}
       {report ? (
-        <div data-testid="morning-report-summary" style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'grid', gap: 4 }}>
+        <div data-testid="morning-report-summary" className="u-sec" style={{ fontSize: 12, display: 'grid', gap: 4 }}>
           <div>
             Report <strong>{report.date}</strong> ({report.trigger}) · Synced: <strong>{report.syncSummary.syncedCount}</strong> · Mini findings: <strong>{report.miniScan.findings.length}</strong> · Safe cleanup repos: <strong>{report.cleanupProposal.safeReposCount}</strong>
           </div>
           <MorningVerdict report={report} />
-          {report.miniScan.skipped?.length ? <div style={{ color: muted }}>Not checked this morning: {report.miniScan.skipped.map((x) => x.tool).join(', ')} (see Toolkit to install)</div> : null}
-          {report.weeklyFullScanDue ? <div style={{ color: 'var(--warning)' }}>⚠ {report.weeklyFullScanNote ?? 'Weekly full scan is due.'}</div> : null}
-          {report.syncSummary.notes.length > 0 ? <div style={{ color: muted }}>Notes: {report.syncSummary.notes.join(' · ')}</div> : null}
+          {report.miniScan.skipped?.length ? <div className="u-muted">Not checked this morning: {report.miniScan.skipped.map((x) => x.tool).join(', ')} (see Toolkit to install)</div> : null}
+          {report.weeklyFullScanDue ? <div className="u-warn">⚠ {report.weeklyFullScanNote ?? 'Weekly full scan is due.'}</div> : null}
+          {report.syncSummary.notes.length > 0 ? <div className="u-muted">Notes: {report.syncSummary.notes.join(' · ')}</div> : null}
           {report.requiresUserApproval && !acked ? (
             <div data-testid="morning-approval-box" className="state-card state-card-align-start" data-state="approval" style={{ flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, padding: '8px 10px' }}>
-              <span style={{ color: 'var(--warning)' }}>
+              <span className="u-warn">
                 Approval required{report.cleanupProposal.sampleSafeRepos.length > 0 ? `: ${report.cleanupProposal.sampleSafeRepos.map((r) => r.name).join(', ')}` : ' — review findings/conflicts above.'}
               </span>
               <div style={{ display: 'flex', gap: 6 }}>
@@ -99,10 +97,10 @@ export function MorningRoutineBanner(): React.JSX.Element {
               </div>
             </div>
           ) : null}
-          {approvalMsg ? <div style={{ color: 'var(--success)' }}>{approvalMsg}</div> : null}
+          {approvalMsg ? <div className="u-ok">{approvalMsg}</div> : null}
         </div>
       ) : (
-        <div style={{ fontSize: 12, color: muted }}>No morning report recorded yet for today.</div>
+        <div className="u-muted" style={{ fontSize: 12 }}>No morning report recorded yet for today.</div>
       )}
     </section>
   )

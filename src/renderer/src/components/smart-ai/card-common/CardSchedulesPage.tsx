@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { cadenceText, type Cadence, type ScheduleOutcome, type SystemJob, type UserSchedule } from '../../../../../shared/schedules'
 import type { CardContext } from '../../../lib/activity/capture'
-import { card, ghost, input, muted, primary } from '../person/ui'
+import { card, ghost, input, primary } from '../person/ui'
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const when = (iso: string | null | undefined): string => (iso ? new Date(iso).toLocaleString() : '—')
@@ -14,7 +14,7 @@ export function systemJobsFor(ctx: Pick<CardContext, 'level'>, jobs: readonly Sy
 
 function Outcome({ o }: { o: ScheduleOutcome }): React.JSX.Element {
   const [label, color] = PILL[o]
-  return <span style={{ fontSize: 11, fontWeight: 700, padding: '1px 8px', borderRadius: 99, border: `1px solid ${color}55`, color }}>{label}</span>
+  return <span className="u-dyn-bd u-dyn-fg" style={{ fontSize: 11, fontWeight: 700, padding: '1px 8px', borderRadius: 99, '--dyn-bd': `1px solid ${color}55`, '--dyn-fg': color }}>{label}</span>
 }
 
 function AddForm({ onAdd }: { onAdd: (title: string, cadence: Cadence, note: string) => Promise<string | null> }): React.JSX.Element {
@@ -37,7 +37,7 @@ function AddForm({ onAdd }: { onAdd: (title: string, cadence: Cadence, note: str
       {type === 'once' ? <input aria-label="Date and time" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} style={{ ...input, width: 'auto' }} /> : <input aria-label="Time" type="time" value={time} onChange={(e) => setTime(e.target.value)} style={{ ...input, width: 'auto' }} />}
       <input aria-label="Note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ ...input, width: 200 }} />
       <button type="button" style={primary} onClick={() => void submit()}>Add</button>
-      {err ? <span role="alert" style={{ color: 'var(--danger)', fontSize: 12 }}>{err}</span> : null}
+      {err ? <span role="alert" className="u-bad" style={{ fontSize: 12 }}>{err}</span> : null}
     </div>
   )
 }
@@ -74,27 +74,27 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
     <div data-testid="card-schedules-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
       <header>
         <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>⏰ Schedules &amp; checks · {ctx.label}</h1>
-        <p style={{ margin: '4px 0 0', color: muted }}>Your own reminders and checks for this card, and the jobs the app runs by itself that touch it.</p>
+        <p className="u-muted" style={{ margin: '4px 0 0' }}>Your own reminders and checks for this card, and the jobs the app runs by itself that touch it.</p>
       </header>
       <div role="tablist" style={{ display: 'flex', gap: 6 }}>
         {(['user', 'system'] as const).map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={tab === t} data-testid={`schedules-tab-${t}`} style={{ ...ghost, borderColor: tab === t ? 'color-mix(in srgb, var(--accent) 80%, transparent)' : undefined }} onClick={() => setTab(t)}>
+          <button key={t} type="button" role="tab" aria-selected={tab === t} data-testid={`schedules-tab-${t}`} className={['u-ghost', (tab === t ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} onClick={() => setTab(t)}>
             {t === 'user' ? `For you (${mine.length})` : `System (${shownJobs.length})`}
           </button>
         ))}
       </div>
-      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
+      {err ? <div role="alert" className="u-bad">{err}</div> : null}
       {tab === 'user' ? (
         <section style={card}>
           <AddForm onAdd={add} />
-          <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: muted }}>
+          <label className="u-muted" style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12 }}>
             <input type="checkbox" checked={children} disabled={!path?.length} onChange={(e) => setChildren(e.target.checked)} /> Include the cards inside it
           </label>
-          {mine.length === 0 ? <span style={{ color: muted }}>No schedules on this card yet.</span> : null}
+          {mine.length === 0 ? <span className="u-muted">No schedules on this card yet.</span> : null}
           {mine.map((s) => (
-            <div key={s.id} data-testid={`user-schedule-${s.id}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', opacity: s.enabled ? 1 : 0.6 }}>
-              <span><strong>{s.title}</strong> <span style={{ color: muted }}>· {cadenceText(s.cadence)}{s.cardId !== ctx.cardId ? ` · on ${s.cardPath?.at(-1)?.name ?? s.cardId}` : ''}{s.note ? ` · ${s.note}` : ''}</span></span>
-              <span style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, color: muted }}>
+            <div key={s.id} data-testid={`user-schedule-${s.id}`} className="u-bd" style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', padding: '8px 10px', borderRadius: 8, opacity: s.enabled ? 1 : 0.6 }}>
+              <span><strong>{s.title}</strong> <span className="u-muted">· {cadenceText(s.cadence)}{s.cardId !== ctx.cardId ? ` · on ${s.cardPath?.at(-1)?.name ?? s.cardId}` : ''}{s.note ? ` · ${s.note}` : ''}</span></span>
+              <span className="u-muted" style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12 }}>
                 last: {when(s.lastFiredAt)}
                 {s.cardId === ctx.cardId ? <>
                   <button type="button" style={ghost} onClick={() => void setEnabled(s, !s.enabled)}>{s.enabled ? 'Pause' : 'Resume'}</button>
@@ -107,9 +107,9 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
       ) : (
         <section style={card} data-testid="system-jobs">
           {shownJobs.map((j) => (
-            <div key={j.id} data-testid={`system-job-${j.id}`} style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)' }}>
+            <div key={j.id} data-testid={`system-job-${j.id}`} className="u-bd" style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 8 }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}><strong>{j.title}</strong><Outcome o={j.lastOutcome} /></span>
-              <span style={{ color: muted, fontSize: 12 }}>{j.cadenceText} · next: {when(j.nextRun)} · last: {when(j.lastRun)}{j.detail ? ` · ${j.detail}` : ''}</span>
+              <span className="u-muted" style={{ fontSize: 12 }}>{j.cadenceText} · next: {when(j.nextRun)} · last: {when(j.lastRun)}{j.detail ? ` · ${j.detail}` : ''}</span>
             </div>
           ))}
         </section>

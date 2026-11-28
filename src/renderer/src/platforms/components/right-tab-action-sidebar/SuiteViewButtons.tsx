@@ -14,8 +14,8 @@ export function SuiteViewButtons({ suiteId, views, actionBtnStyle }: { suiteId?:
         <button key={v.id} type="button" onClick={v.onClick} data-testid={`right-sidebar-view-${v.id}`} style={actionBtnStyle('color-mix(in srgb, var(--success) 16%, transparent)', 'color-mix(in srgb, var(--success) 40%, transparent)')}>
           <span style={{ fontSize: 20 }}>{v.icon}</span>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 650, fontSize: 13, color: 'var(--success)' }}>{v.label}</div>
-            {v.hint ? <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.3 }}>{v.hint}</div> : null}
+            <div className="u-ok" style={{ fontWeight: 650, fontSize: 13 }}>{v.label}</div>
+            {v.hint ? <div className="u-muted" style={{ fontSize: 11, marginTop: 2, lineHeight: 1.3 }}>{v.hint}</div> : null}
           </div>
         </button>
       ))}

@@ -20,7 +20,7 @@ export function CardTypeSelect({ value, onChange }: { value: ProjectCardType; on
           {later.map((t) => <option key={t.id} value={t.id} disabled>{t.label} · Coming soon</option>)}
         </optgroup>
       </select>
-      {current ? <p data-testid="card-type-description" style={{ margin: 0, fontSize: 12, color: 'var(--text-muted)' }}>{current.description}</p> : null}
+      {current ? <p data-testid="card-type-description" className="u-muted" style={{ margin: 0, fontSize: 12 }}>{current.description}</p> : null}
     </div>
   )
 }

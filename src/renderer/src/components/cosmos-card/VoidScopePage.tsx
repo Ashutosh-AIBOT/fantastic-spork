@@ -1,5 +1,5 @@
 import React from 'react'
-import { card, muted } from '../smart-ai'
+import { card } from '../smart-ai'
 
 interface VoidScopePageProps {
   targetVoidId: string
@@ -29,22 +29,13 @@ export function VoidScopePage({
     >
       <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
         <header
-          style={{
-            ...card,
-            background: 'color-mix(in srgb, var(--accent) 10%, var(--surface-1))',
-            border: `1px solid color-mix(in srgb, var(--accent) 36%, transparent)`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 16,
-            flexWrap: 'wrap'
-          }}
+          className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}
         >
           <div>
             <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>
               ◉ {targetVoid?.name ?? targetVoidId}
             </h1>
-            <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
+            <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>
               {targetVoid?.note ?? 'Void instance'} · {targetGalaxies.length} Galaxies inside {targetVoid?.name ?? targetVoidId}.
             </p>
           </div>
@@ -53,16 +44,7 @@ export function VoidScopePage({
               <button
                 type="button"
                 onClick={onOpenL2}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: 10,
-                  border: `1px solid color-mix(in srgb, var(--accent) 50%, transparent)`,
-                  background: `color-mix(in srgb, var(--accent) 22%, transparent)`,
-                  color: 'var(--text)',
-                  fontSize: 13,
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
+                className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
               >
                 Open L2 · {targetVoid?.name ?? targetVoidId} Card →
               </button>
@@ -70,16 +52,7 @@ export function VoidScopePage({
             <button
               type="button"
               onClick={onBack}
-              style={{
-                padding: '8px 14px',
-                borderRadius: 10,
-                border: '1px solid var(--border-strong)',
-                background: 'var(--surface-2)',
-                color: 'var(--text-secondary)',
-                fontSize: 13,
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
+              className="u-bd-strong u-s2 u-sec" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
             >
               ↩️ Back to The Void
             </button>
@@ -91,7 +64,7 @@ export function VoidScopePage({
             Galaxies inside {targetVoid?.name ?? targetVoidId} ({targetGalaxies.length})
           </h3>
           {targetGalaxies.length === 0 ? (
-            <p style={{ color: muted, margin: 0 }}>
+            <p className="u-muted" style={{ margin: 0 }}>
               {targetVoid?.ready === false
                 ? 'This Void is coming soon — no galaxies populated yet.'
                 : 'No galaxies added here yet.'}
@@ -101,32 +74,15 @@ export function VoidScopePage({
               {targetGalaxies.map((g) => (
                 <div
                   key={g.id}
-                  style={{
-                    padding: 14,
-                    borderRadius: 10,
-                    background: 'var(--surface-2)',
-                    border: `1px solid color-mix(in srgb, var(--accent) 30%, transparent)`,
-                    display: 'grid',
-                    gap: 8
-                  }}
+                  className="u-s2 u-bd-accent-soft" style={{ padding: 14, borderRadius: 10, display: 'grid', gap: 8 }}
                 >
-                  <strong style={{ fontSize: 15, color: 'var(--text)' }}>
+                  <strong className="u-text" style={{ fontSize: 15 }}>
                     {g.icon ?? '🌌'} {g.name}
                   </strong>
                   <button
                     type="button"
                     onClick={() => onOpenGalaxy(g.id)}
-                    style={{
-                      justifySelf: 'start',
-                      padding: '6px 12px',
-                      borderRadius: 8,
-                      border: `1px solid color-mix(in srgb, var(--accent) 45%, transparent)`,
-                      background: `color-mix(in srgb, var(--accent) 18%, transparent)`,
-                      color: 'var(--text)',
-                      fontSize: 12,
-                      fontWeight: 600,
-                      cursor: 'pointer'
-                    }}
+                    className="u-bd-accent-soft u-wash-accent u-text" style={{ justifySelf: 'start', padding: '6px 12px', borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                   >
                     Open {g.name} →
                   </button>

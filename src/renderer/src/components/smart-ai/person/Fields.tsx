@@ -21,8 +21,8 @@ export function Fields({ personId, page, values, only }: { personId: string; pag
           <h3 style={{ margin: 0, fontSize: 17 }}>{page.slots.title}s (at most {page.slots.count})</h3>
           <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             {Array.from({ length: page.slots.count }, (_, i) => i + 1).map((n) => (
-              <div key={n} style={{ padding: '14px 16px', borderRadius: 12, border: '1px dashed var(--border-strong)', display: 'grid', gap: 12 }}>
-                <b style={{ fontSize: 13, color: 'var(--accent-text)' }}>{page.slots!.title} {n} of {page.slots!.count}</b>
+              <div key={n} className="u-bd-dashed" style={{ padding: '14px 16px', borderRadius: 12, display: 'grid', gap: 12 }}>
+                <b className="u-accent" style={{ fontSize: 13 }}>{page.slots!.title} {n} of {page.slots!.count}</b>
                 <div style={grid}>{page.slots!.fields.map((f) => { const k = keyOf(page.id, f.label, n); return <Answer key={k} personId={personId} def={f} k={k} value={values[k] ?? ''} /> })}</div>
               </div>
             ))}

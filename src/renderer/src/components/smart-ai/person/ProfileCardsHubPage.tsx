@@ -5,7 +5,6 @@ import { useDashboardStore } from '../../../hooks/useDashboard'
 import { useProfileStore } from '../../../hooks/useProfiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { CardTypeTile } from './CardTypeTile'
-import { card, muted } from './ui'
 import { personCards } from './way-cards'
 
 const EMPTY_ITEMS: never[] = []
@@ -45,7 +44,7 @@ export function ProfileCardsHubPage({
           <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.8vw, 32px)', fontWeight: 800 }}>
             🗂️ Profile cards hub
           </h1>
-          <p style={{ margin: '4px 0 0', color: muted }}>
+          <p className="u-muted" style={{ margin: '4px 0 0' }}>
             All {cards.length} active project card{cards.length === 1 ? '' : 's'} under this profile.
           </p>
         </div>
@@ -53,15 +52,7 @@ export function ProfileCardsHubPage({
           type="button"
           data-testid="hub-add-card-btn"
           onClick={() => useCreateCardUi.getState().open('freelance')}
-          style={{
-            padding: '8px 14px',
-            borderRadius: 8,
-            border: '1px solid color-mix(in srgb, var(--accent) 45%, transparent)',
-            background: 'color-mix(in srgb, var(--accent) 14%, transparent)',
-            color: 'var(--accent-text)',
-            fontWeight: 700,
-            cursor: 'pointer'
-          }}
+          className="u-bd-accent-soft u-wash-accent u-accent" style={{ padding: '8px 14px', borderRadius: 8, fontWeight: 700, cursor: 'pointer' }}
         >
           ➕ Add card
         </button>
@@ -72,18 +63,11 @@ export function ProfileCardsHubPage({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Filter profile cards..."
-        style={{
-          padding: '8px 12px',
-          borderRadius: 8,
-          border: '1px solid var(--border)',
-          background: 'var(--surface-1)',
-          color: 'var(--text)',
-          fontSize: 13
-        }}
+        className="u-bd u-s1 u-text" style={{ padding: '8px 12px', borderRadius: 8, fontSize: 13 }}
       />
 
       {filtered.length === 0 ? (
-        <div style={{ ...card, padding: 24, color: muted }}>
+        <div className="u-card u-muted" style={{ padding: 24 }}>
           No project cards yet under this profile. Click <strong>➕ Add card</strong> to create one.
         </div>
       ) : (

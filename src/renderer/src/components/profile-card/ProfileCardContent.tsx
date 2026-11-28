@@ -11,7 +11,6 @@ import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
 import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 
-const muted = 'var(--text-muted)'
 const card: React.CSSProperties = {
   background: 'var(--surface-2)',
   border: '1px solid var(--border)',
@@ -61,23 +60,23 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
   return (
     <section className="ws-content is-bare" data-testid="profile-card-page" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-        <header style={{ ...card, background: 'color-mix(in srgb, var(--accent) 10%, var(--surface-1))', border: `1px solid color-mix(in srgb, var(--accent) 38%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+        <header className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div>
             <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>
               {meta.icon} L10 · Profile Card: {name}
             </h1>
-            <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
+            <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>
               Inherits {meta.name} ({meta.title}) · {profileCards.length} L12 Project Card(s) & 1 L11 Profile Home.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" onClick={() => { closeSpecial(); void openProfileHomeForProfile(profile) }} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid color-mix(in srgb, var(--success) 50%, transparent)', background: 'color-mix(in srgb, var(--success) 20%, transparent)', color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => { closeSpecial(); void openProfileHomeForProfile(profile) }} className="u-bd-ok-soft u-wash-ok u-text" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
               🏠 Open L11 Profile Home
             </button>
-            <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 14px', borderRadius: 10, border: `1px solid color-mix(in srgb, var(--accent) 50%, transparent)`, background: `color-mix(in srgb, var(--accent) 22%, transparent)`, color: 'var(--text)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
               🤖 Open Profile Xomni
             </button>
-            <button type="button" onClick={() => closeSpecial()} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid var(--border-strong)', background: 'var(--surface-2)', color: 'var(--text-secondary)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
+            <button type="button" onClick={() => closeSpecial()} className="u-bd-strong u-s2 u-sec" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
               ↩️ Exit
             </button>
           </div>
@@ -86,7 +85,7 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
         {activeTab === 'about' ? (
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>📖 About {name}</h3>
-            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 13.5 }}>
+            <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>
               {meta.description} Every L10 Profile houses an L11 Profile Home and L12 Project Cards.
             </p>
           </section>
@@ -94,13 +93,13 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>📊 {name} Dashboard</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
-              <div style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
-                <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text)' }}>{profileCards.length}</div>
-                <div style={{ fontSize: 12, color: muted }}>L12 Project Cards</div>
+              <div className="u-s2 u-bd" style={{ padding: 12, borderRadius: 10 }}>
+                <div className="u-text" style={{ fontSize: 18, fontWeight: 800 }}>{profileCards.length}</div>
+                <div className="u-muted" style={{ fontSize: 12 }}>L12 Project Cards</div>
               </div>
-              <div style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
-                <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text)' }}>{profile?.companyId || 'Workspace'}</div>
-                <div style={{ fontSize: 12, color: muted }}>L9 Parent Workspace</div>
+              <div className="u-s2 u-bd" style={{ padding: 12, borderRadius: 10 }}>
+                <div className="u-text" style={{ fontSize: 18, fontWeight: 800 }}>{profile?.companyId || 'Workspace'}</div>
+                <div className="u-muted" style={{ fontSize: 12 }}>L9 Parent Workspace</div>
               </div>
             </div>
           </section>
@@ -108,13 +107,13 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>L12 Project Cards ({profileCards.length})</h3>
             {profileCards.length === 0 ? (
-              <p style={{ margin: 0, color: muted, fontSize: 13 }}>No L12 project cards in this profile yet.</p>
+              <p className="u-muted" style={{ margin: 0, fontSize: 13 }}>No L12 project cards in this profile yet.</p>
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
                 {profileCards.map((p) => (
-                  <div key={p.id} style={{ padding: 12, borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
-                    <strong style={{ fontSize: 14, color: 'var(--text)' }}>📁 {cardLabel(p) || 'Project'}</strong>
-                    <div style={{ fontSize: 11.5, color: muted, marginTop: 4 }}>{p.cardType || 'project'}</div>
+                  <div key={p.id} className="u-s2 u-bd" style={{ padding: 12, borderRadius: 10 }}>
+                    <strong className="u-text" style={{ fontSize: 14 }}>📁 {cardLabel(p) || 'Project'}</strong>
+                    <div className="u-muted" style={{ fontSize: 11.5, marginTop: 4 }}>{p.cardType || 'project'}</div>
                   </div>
                 ))}
               </div>

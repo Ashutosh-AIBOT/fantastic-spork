@@ -20,8 +20,6 @@ export function nextSchedule(list: readonly UserSchedule[], now = new Date()): {
   return best
 }
 
-const chip: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 99, border: '1px solid var(--border)', background: 'var(--surface-1)', fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }
-
 /**
  * P17 "Today" strip on every card's Dashboard: next schedule, open requests, errors today (this card and the cards
  * inside it), and on cards that cover the laptop (The Void, Identity, Profile Home) the last morning verdict.
@@ -50,11 +48,11 @@ export function CardTodayStrip(): React.JSX.Element | null {
   const today = localDay(new Date())
   return (
     <div data-testid="card-today-strip" aria-label="Today on this card" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '8px 22px 0', flex: '0 0 auto' }}>
-      <span style={chip}>📅 Today · {ctx.label}</span>
-      <span style={chip} data-testid="today-next">⏰ {next ? `${next.title} · ${next.at.toLocaleString([], localDay(next.at) === today ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' })}` : 'no schedules'}</span>
-      <span style={{ ...chip, ...(badges.pending ? { color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 40%, transparent)' } : {}) }} data-testid="today-pending">🛂 {badges.pending ? `${badges.pending} waiting for you` : 'nothing waiting'}</span>
-      <span style={{ ...chip, ...(badges.errorsToday ? { color: 'var(--danger)', borderColor: 'color-mix(in srgb, var(--danger) 40%, transparent)' } : {}) }} data-testid="today-errors">⚠ {badges.errorsToday ? `${badges.errorsToday} error(s) today` : 'no errors today'}</span>
-      {laptopCard && morning?.verdict ? <span style={{ ...chip, color: morning.verdict.allGood ? 'var(--success)' : 'var(--warning)' }} data-testid="today-morning">🌅 {morning.verdict.headline}</span> : null}
+      <span className="u-today-chip">📅 Today · {ctx.label}</span>
+      <span className="u-today-chip" data-testid="today-next">⏰ {next ? `${next.title} · ${next.at.toLocaleString([], localDay(next.at) === today ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'short', hour: '2-digit', minute: '2-digit' })}` : 'no schedules'}</span>
+      <span className={badges.pending ? 'u-today-chip u-bad u-bdc-bad' : 'u-today-chip'} data-testid="today-pending">🛂 {badges.pending ? `${badges.pending} waiting for you` : 'nothing waiting'}</span>
+      <span className={badges.errorsToday ? 'u-today-chip u-bad u-bdc-bad' : 'u-today-chip'} data-testid="today-errors">⚠ {badges.errorsToday ? `${badges.errorsToday} error(s) today` : 'no errors today'}</span>
+      {laptopCard && morning?.verdict ? <span className={`u-today-chip ${morning.verdict.allGood ? 'u-ok' : 'u-warn'}`} data-testid="today-morning">🌅 {morning.verdict.headline}</span> : null}
     </div>
   )
 }

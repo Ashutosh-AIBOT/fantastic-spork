@@ -197,15 +197,7 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                         }}
                         title="Hide from sidebar"
                         aria-label={`Hide ${link.name}`}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          cursor: 'pointer',
-                          color: 'var(--text-muted)',
-                          fontSize: '11px',
-                          padding: '2px 4px',
-                          borderRadius: '3px'
-                        }}
+                        className="u-clear u-bd-0 u-muted" style={{ cursor: 'pointer', fontSize: '11px', padding: '2px 4px', borderRadius: '3px' }}
                       >
                         👁
                       </button>
@@ -224,16 +216,7 @@ export function ProfileAppsList({ c, profile }: { c: SidebarCtx; profile: Sideba
                         }}
                         title="Remove website link"
                         aria-label={`Remove ${link.name}`}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          cursor: 'pointer',
-                          color: 'var(--text-muted)',
-                          fontSize: '13px',
-                          lineHeight: 1,
-                          padding: '2px 4px',
-                          borderRadius: '3px'
-                        }}
+                        className="u-clear u-bd-0 u-muted" style={{ cursor: 'pointer', fontSize: '13px', lineHeight: 1, padding: '2px 4px', borderRadius: '3px' }}
                       >
                         ×
                       </button>

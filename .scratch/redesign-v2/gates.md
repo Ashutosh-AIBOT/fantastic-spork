@@ -39,12 +39,12 @@
 - **Post-Redesign Gap, Wiring & Contrast Audit**:
   - Updated `src/renderer/src/lib/workspace-theme.ts` & `src/renderer/src/layout/useAppNavigation.ts` from removed legacy vars (`--sidebar-width`, `--sidebar-tint`, `--accent-dim`, `--accent-on`, `--surface`) to canonical `tokens.css` variables (`--w-sidebar`, `--sidebar`, `--accent-pressed`, `--accent-label`, `--surface-1`) and persisted explicit theme choices via `setTheme`.
   - Fixed `--accent-label` vs `--accent-text` light-theme contrast inversions across 14 CSS partials and 26 TSX components; removed dead compact-density nav rules in `src/renderer/src/styles/01-base/part-01.css`.
-  - **Full Suite Verification (latest)**:
-    - `npm run typecheck` (`tsconfig.node.json` + `tsconfig.web.json`): passed.
-    - `npm run check:tokens`: passed (130 CSS vars, 0 missing; light/dark AA contrast pass).
-    - `npx vitest run`: **552/553 test files passed (4,195/4,196 tests)** (sole failure is pre-existing `tests/unit/all-scrapping.test.ts` from `main` `leads-scrapper`).
-    - Includes follow-up fixes for `:focus-visible` outlines (`01-base/part-01.css`, `03-auth-overlays/part-02.css`, `21-cosmos-info.css`, `11-cosmic-browser/part-05.css`), terracotta clay default accent/neutral sidebars in `workspace-theme.ts`, and `RightTabActionSidebardiv2.tsx` badge surface token.
-- **Gated (awaiting owner approval)**:
-  - `T-40`: Sidebar item ordering changes.
-  - `T-41`: App logo / icon asset replacement.
-  - `T-52`: Owner interactive walkthrough in the running Electron app.
+  - **Final Zero-Inline-Color & T-40 Gate (`feat/redesign-v2`)**:
+    - `T-40` approved & implemented (`242d945d1`): 9-group sidebar order (`Home`, `Smart AI`, `Cards`, `Life`, `Toolbox`, `My Computer`, `Safety`, `Maintenance` collapsed, `Settings` collapsed).
+    - `T-41` skipped per owner choice (retained existing Cosmic Browser logo).
+    - Migrated all `1,060` TSX `style={{ color|background|border|boxShadow|... }}` blocks across `124` TSX files to `src/renderer/src/styles/23-utilities.css` + `--dyn-*` CSS variables (`Inline color-style lines: 836 -> 0`, `Hex literals (non-token CSS): 0`, `CSS files / lines: 90 files / 14,189 lines`), tightened `tests/architecture/file-size-baseline.json`, and enforced the strict TS-AST `style={{` inline-color guardrail in `tests/architecture/design-tokens.test.ts`.
+    - `npm run typecheck`: passed (`tsconfig.node.json` & `tsconfig.web.json`).
+    - `npm run check:tokens`: passed (138 CSS vars, 0 missing; light/dark AA contrast pass).
+    - `npx vitest run`: **552/553 test files passed (4,196/4,197 tests)** (sole failure is pre-existing `tests/unit/all-scrapping.test.ts` on `main`).
+- **Remaining Owner Live Check**:
+  - `T-52`: Owner interactive walkthrough in the running Electron app (`1280×800` & `1920×1080`, light & dark themes).

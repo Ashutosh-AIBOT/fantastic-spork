@@ -67,7 +67,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
         title={<span data-testid="profile-agent-title">{info?.workspace ? `${info.workspace} › ` : ''}{info?.name ?? '…'}{chosen ? <small>{chosen.section}</small> : <small>all {cards.length} cards</small>}</span>}
         actions={<>{switcher}<button type="button" className="pa-x cx-only-narrow" onClick={() => setRightOpen((v) => !v)}>{rightOpen ? 'Hide sources' : 'Sources'}</button><button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button></>}
         right={<AnswerSources answer={answerNow} />}>
-        {error ? <p role="alert" style={{ color: 'var(--pa-bad)' }}>{error}</p> : null}
+        {error ? <p role="alert" className="u-dyn-fg" style={{ '--dyn-fg': 'var(--pa-bad)' }}>{error}</p> : null}
         <section aria-label={chosen ? 'Card agent' : 'Profile agent'} style={{ display: 'contents' }}>
           <ScopeAgentChat key={`${scope}|${id}|${session}`} session={String(session)} seed={seed} scope={scope} id={id} title={chosen ? `Agent of ${chosen.name}` : `Agent of ${info?.name ?? 'this profile'}`}
             hint={chosen ? `${chosen.sites} websites · ${KEY_WORD[chosen.key].toLowerCase()}` : `Controls the ${cards.length || ''} cards of this profile: tell it what to do and it hands the work to the card agents.`}
@@ -87,7 +87,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
             {switcher}
             <button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button>
           </header>
-          {error ? <p role="alert" style={{ color: 'var(--pa-bad)', margin: 0 }}>{error}</p> : null}
+          {error ? <p role="alert" className="u-dyn-fg" style={{ '--dyn-fg': 'var(--pa-bad)', margin: 0 }}>{error}</p> : null}
 
           {!dashboard ? (
             <div className="pa-layout">
@@ -110,7 +110,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
                       <p className="pa-sub">A card's own NVIDIA NIM key is used first; the global key answers for a card that has none.{stats.none > 0 ? ` ${stats.none} card${stats.none === 1 ? ' has' : 's have'} no key at all.` : ''}</p>
                       <table className="pa-table"><thead><tr><th>Card</th><th>Websites</th><th>Key</th><th /></tr></thead>
                         <tbody>{cards.map((c) => (
-                          <tr key={c.id} data-testid="info-card"><td><button type="button" className="pa-btn" style={{ border: 0, padding: 0, color: 'var(--pa-text)', fontWeight: 600 }} onClick={() => setCard(c.id)}>{c.section}</button></td><td>{c.sites || '–'}</td><td><CardKeyField card={c} onChanged={load} /></td><td style={{ textAlign: 'right' }}><button type="button" className="pa-btn" onClick={() => open('dashboard', page.profileId, c.id)}>Talk to it</button></td></tr>))}</tbody></table>
+                          <tr key={c.id} data-testid="info-card"><td><button type="button" className="pa-btn u-bd-0 u-dyn-fg" style={{ padding: 0, '--dyn-fg': 'var(--pa-text)', fontWeight: 600 }} onClick={() => setCard(c.id)}>{c.section}</button></td><td>{c.sites || '–'}</td><td><CardKeyField card={c} onChanged={load} /></td><td style={{ textAlign: 'right' }}><button type="button" className="pa-btn" onClick={() => open('dashboard', page.profileId, c.id)}>Talk to it</button></td></tr>))}</tbody></table>
                     </section>
                   </>
                 ) : (
