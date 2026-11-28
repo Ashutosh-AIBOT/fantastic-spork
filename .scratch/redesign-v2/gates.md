@@ -50,3 +50,20 @@
     - Pre-baseline-tightening full `npx vitest run` passed all 551/553 test files (4,195 tests; only the expected tightened `file-size.test.ts` on `UniversalApiMonitorDrawer.tsx` & pre-existing `all-scrapping.test.ts`), followed by `15/15` (`138/138` tests) in `tests/architecture` + `tests/ui/basic-look-navigation.test.tsx`.
 - **Remaining Owner Live Check**:
   - `T-52`: Owner interactive walkthrough in the running Electron app (`1280×800` & `1920×1080`, light & dark themes).
+
+## Pass 1–6 Redesign Parity & Deepening Gate (`feat/redesign-v2`)
+
+- **Branch**: `feat/redesign-v2` (commits `5e8f9e270`, `58c9ba569`, `9217a0c91`, `bf825596c`, `bfc073704`, `78a62c9c9`, + gate commit)
+- **Summary of Completed Passes**:
+  - **Pass 1 (`5e8f9e270`, `58c9ba569`)**: Regenerated `leads-scrapper` generated exports, fixed `color-scheme` & system-theme pre-paint in `index.html`, dark polarity tokens (`--win`, `--topbar-bg`), `.woff2` local fonts, and WCAG AA `--accent-label` / `--accent-text` in `workspace-theme.ts`.
+  - **Pass 2 (`9217a0c91`)**: Deleted 7 dead files, pruned unused CSS & duplicate `.btn` definitions into `02-components/button.css`, removed leaked `03-auth-overlays/part-04.css`, and updated `scripts/inline-style-codemod.mjs`.
+  - **Pass 3 (`bf825596c`)**: Retired `smart-ai/person/ui.ts` into `02-components/person.css`, migrated the 7 legacy Tailwind files in `src/cards-collection/` into `05-cards-compact/cards-legacy.css`, tokenized remaining raw color literals across `cards-collection/` & `All-Scrapping/`, and extended `tests/architecture/design-tokens.test.ts` to scan `.ts`, `cards-collection/`, `All-Scrapping/`, and spread/conditional/local inline style objects.
+  - **Pass 4 (`bfc073704`)**: TopBar circle presentation (`32×32` wrapped circle tabs with 250ms `[data-tooltip]`, status dots, `28×28` compact breadcrumb circles, `36×28` window controls); Sidebar active row `.side-row[aria-current="page"]` solid accent pill + pinned `40px` Toolbox footer outside scrolling `.side-stack` + 10-per-page `Show more` card paging; Content pages `.page-header` (`Source Serif 4`) + SVG `.icon-tile`, `.option-card[aria-selected="true"]` `"✓ Current"` on `GoalAndStagesSection`, `PagedRows` `.pager` (`25/50/100`) on `ToolboxPages.tsx` & `CardLogsPage.tsx`, `40px` `.list-row.is-compact` log rows, and `CreateAccount.tsx` SVG tile + `.btn`/`.input`.
+  - **Pass 5 (`78a62c9c9`)**: Deepened `SidebarContainer.tsx` (extracted `SidebarCollapsedRail.tsx` + 4 cohesive prop groups, graduating from `file-size-baseline.json`), `ModalOrchestrator.tsx` (extracted `modal-actions.ts` + `HubModals.tsx` + 5 cohesive prop groups, graduating from `file-size-baseline.json`), and `AppTopbar.tsx` (extracted `use-topbar-adapter.ts`); lowered `code-health-ratchet.test.ts` `any` baseline (`168 -> 165`).
+- **Verification**:
+  - `npm run typecheck`: passed (`tsconfig.node.json` + `tsconfig.web.json`).
+  - `npm run check:tokens`: passed (`157 CSS variables`, all contrast pairs pass in light & dark).
+  - `npm run verify:boundary`: passed.
+  - `npx vitest run`: **553 / 553 test files passed (4,198 / 4,198 tests passed)**, including `tests/architecture` (14 files, 123 tests).
+  - `node scripts/redesign-metrics.mjs`: `Inline style={{ count: 1808`, `Inline color-style lines: 0`, `Hex literals (total): 62 (CSS: 51, TSX/TS: 11)`, `Hex literals (non-token CSS): 0`, `rgb/hsl calls (total): 12 (CSS: 12, TSX: 0)`, `CSS files / total lines: 91 files / 13718 lines`.
+
