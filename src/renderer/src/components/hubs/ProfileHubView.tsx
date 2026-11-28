@@ -98,42 +98,42 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
   }
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#0A0B0E] text-slate-100 overflow-hidden select-none">
+    <div className="flex-1 flex flex-col h-full overflow-hidden select-none" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       {/* Top Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-[#2A2F3D] bg-[#0E1017]">
+      <div className="flex items-center justify-between px-6 py-4 border-b" style={{ background: 'var(--sidebar)', borderColor: 'var(--border)' }}>
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'var(--accent-soft)', border: '1px solid var(--border)', color: 'var(--accent-text)' }}>
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
               />
             </svg>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold text-white">
+              <h1 className="text-base font-bold" style={{ fontFamily: 'var(--font-title)', color: 'var(--text)' }}>
                 {hub?.name || 'Profile Hub Scope'}
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/10 text-violet-300 border border-violet-500/20">
+              <span className="badge badge-info">
                 Supervisor AI Active
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
               Profile: {profile?.customName || profile?.displayName || 'Active Profile'} • {linkedProjects.length} Linked Cards
             </p>
           </div>
         </div>
 
         {/* Center Tabs */}
-        <div className="flex items-center gap-1 bg-[#141720] p-1 rounded-xl border border-[#2A2F3D]">
+        <div className="flex items-center gap-1 p-1 rounded-xl border" style={{ background: 'var(--surface-1)', borderColor: 'var(--border)' }}>
           <button
             type="button"
             onClick={() => setActiveTab('chat')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === 'chat' ? 'bg-violet-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+              activeTab === 'chat' ? 'btn-primary' : 'btn-ghost'
             }`}
           >
             Supervisor AI Chat
@@ -142,7 +142,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
             type="button"
             onClick={() => setActiveTab('cards')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === 'cards' ? 'bg-violet-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+              activeTab === 'cards' ? 'btn-primary' : 'btn-ghost'
             }`}
           >
             Linked Cards ({linkedProjects.length})
@@ -151,36 +151,32 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
 
         {/* Cross-Card Info Sharing Toggle */}
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[#141720] border border-[#2A2F3D]">
+          <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl border" style={{ background: 'var(--surface-1)', borderColor: 'var(--border)' }}>
             <div className="text-right">
-              <p className="text-xs font-semibold text-white">Allow Cross-Card Info Sharing</p>
-              <p className="text-[10px] text-slate-400">
+              <p className="text-xs font-semibold" style={{ color: 'var(--text)' }}>Allow Cross-Card Info Sharing</p>
+              <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
                 {sharingEnabled ? 'Context Shared with AI' : 'Strict Isolated Partitions'}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleToggleSharing}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors ${
-                sharingEnabled ? 'bg-violet-600' : 'bg-slate-700'
-              }`}
-            >
-              <div
-                className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                  sharingEnabled ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
+            <input
+              type="checkbox"
+              role="switch"
+              className="toggle"
+              aria-label="Allow Cross-Card Info Sharing"
+              checked={sharingEnabled}
+              onChange={handleToggleSharing}
+            />
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E222D] transition-colors"
+            className="btn btn-ghost btn-icon"
             title="Close Hub View"
+            aria-label="Close Hub View"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -189,9 +185,9 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
       {/* Main Split View: Linked Cards & AI Supervisor Chat */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left: Linked Cards Deck */}
-        <div className="w-80 shrink-0 border-r border-[#2A2F3D] bg-[#0E1017] flex flex-col">
-          <div className="p-3 border-b border-[#2A2F3D]/60 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <div className="w-80 shrink-0 border-r flex flex-col" style={{ background: 'var(--sidebar)', borderColor: 'var(--border)' }}>
+          <div className="p-3 border-b flex items-center justify-between" style={{ borderColor: 'var(--border)' }}>
+            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
               Linked Cards ({linkedProjects.length})
             </span>
           </div>
@@ -200,17 +196,18 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
               <div
                 key={p.id}
                 onClick={() => onSelectProject?.(p.id)}
-                className="p-3 rounded-xl bg-[#161922] hover:bg-[#1C202C] border border-[#2A2F3D] cursor-pointer transition-colors"
+                className="p-3 rounded-xl border cursor-pointer transition-colors"
+                style={{ background: 'var(--surface-1)', borderColor: 'var(--border)' }}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold text-white truncate">{p.name}</span>
-                  <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                  <span className="text-xs font-semibold truncate" style={{ color: 'var(--text)' }}>{p.name}</span>
+                  <span className="badge">
                     {p.cardType || 'freelance'}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 truncate">Client: {p.clientName || 'General'}</p>
-                <div className="mt-2 flex items-center gap-1.5 text-[10px] text-emerald-400 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <p className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>Client: {p.clientName || 'General'}</p>
+                <div className="mt-2 flex items-center gap-1.5 text-[10px] font-medium" style={{ color: 'var(--success)' }}>
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--success)' }} />
                   Partition Ready
                 </div>
               </div>
@@ -219,7 +216,7 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
         </div>
 
         {/* Center/Right: Unified Supervisor AI Assistant */}
-        <div className="flex-1 flex flex-col bg-[#0A0B0E]">
+        <div className="flex-1 flex flex-col" style={{ background: 'var(--bg)' }}>
           {/* Chat message stream */}
           <div className="flex-1 overflow-y-auto p-6 space-y-4">
             {chatMessages.map((msg) => (
@@ -230,26 +227,29 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
                 }`}
               >
                 <div
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
+                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold"
+                  style={
                     msg.role === 'user'
-                      ? 'bg-[#FF5500] text-white'
-                      : 'bg-violet-600/30 text-violet-300 border border-violet-500/30'
-                  }`}
+                      ? { background: 'var(--accent)', color: 'var(--accent-label)' }
+                      : { background: 'var(--accent-soft)', color: 'var(--accent-text)', border: '1px solid var(--border)' }
+                  }
                 >
                   {msg.role === 'user' ? 'U' : 'AI'}
                 </div>
                 <div
                   className={`p-3.5 rounded-2xl text-xs leading-relaxed ${
-                    msg.role === 'user'
-                      ? 'bg-[#FF5500] text-white rounded-tr-none'
-                      : 'bg-[#161922] text-slate-200 border border-[#2A2F3D] rounded-tl-none shadow-sm'
+                    msg.role === 'user' ? 'rounded-tr-none' : 'rounded-tl-none border'
                   }`}
+                  style={
+                    msg.role === 'user'
+                      ? { background: 'var(--accent)', color: 'var(--accent-label)' }
+                      : { background: 'var(--surface-1)', color: 'var(--text)', borderColor: 'var(--border)' }
+                  }
                 >
                   <p>{msg.text}</p>
                   <span
-                    className={`block mt-1 text-[10px] ${
-                      msg.role === 'user' ? 'text-white/70' : 'text-slate-500'
-                    }`}
+                    className="block mt-1 text-[10px]"
+                    style={{ opacity: 0.75 }}
                   >
                     {msg.time}
                   </span>
@@ -259,25 +259,11 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
           </div>
 
           {/* Quick Action Suggestion Chips */}
-          <div className="px-6 py-2 border-t border-[#2A2F3D]/40 bg-[#0E1017]/50 flex items-center gap-2 overflow-x-auto text-xs">
-            <button
-              type="button"
-              onClick={() =>
-                setInputText(
-                  'Query Auto Knowledge Scraper docs and draft client project update.'
-                )
-              }
-              className="px-2.5 py-1 rounded-full bg-[#161922] hover:bg-[#1E222D] border border-[#2A2F3D] text-[11px] text-slate-300 shrink-0 transition-colors"
-            >
+          <div className="px-6 py-2 border-t flex items-center gap-2 overflow-x-auto text-xs" style={{ borderColor: 'var(--border)', background: 'var(--surface-1)' }}>
+            <button type="button" onClick={() => setInputText('Query Auto Knowledge Scraper docs and draft client project update.')} className="chip">
               Draft update from Scraper docs 📄
             </button>
-            <button
-              type="button"
-              onClick={() =>
-                setInputText('Cross-check freelance milestones against scraped guidelines.')
-              }
-              className="px-2.5 py-1 rounded-full bg-[#161922] hover:bg-[#1E222D] border border-[#2A2F3D] text-[11px] text-slate-300 shrink-0 transition-colors"
-            >
+            <button type="button" onClick={() => setInputText('Cross-check freelance milestones against scraped guidelines.')} className="chip">
               Audit milestones 🔍
             </button>
           </div>
@@ -285,7 +271,8 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
           {/* Chat Input */}
           <form
             onSubmit={handleSendMessage}
-            className="p-4 border-t border-[#2A2F3D] bg-[#0E1017] flex items-center gap-2"
+            className="p-4 border-t flex items-center gap-2"
+            style={{ borderColor: 'var(--border)', background: 'var(--sidebar)' }}
           >
             <input
               type="text"
@@ -296,11 +283,11 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
               }
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              className="flex-1 px-4 py-2.5 rounded-xl bg-[#161922] border border-[#2A2F3D] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+              className="input flex-1"
             />
             <button
               type="submit"
-              className="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white transition-colors"
+              className="btn btn-primary"
             >
               Send
             </button>

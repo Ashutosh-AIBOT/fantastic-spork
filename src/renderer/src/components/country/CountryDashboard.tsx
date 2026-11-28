@@ -6,7 +6,7 @@ import { dateOf, formatMoney, formatValue } from './format'
 const SECTIONS: ReadonlyArray<{ group: string; icon: string; title: string }> = [
   { group: 'economy', icon: '🏦', title: 'Economy' }, { group: 'health', icon: '🩺', title: 'Health' }, { group: 'society', icon: '👥', title: 'People and technology' }, { group: 'energy', icon: '⚡', title: 'Energy and environment' }
 ]
-const card: React.CSSProperties = { padding: 16, borderRadius: 14, background: 'var(--surface-2)', border: '1px solid rgba(255,255,255,0.07)', display: 'grid', gap: 8, alignContent: 'start' }
+const card: React.CSSProperties = { padding: 16, borderRadius: 14, background: 'var(--surface-2)', border: '1px solid var(--border)', display: 'grid', gap: 8, alignContent: 'start' }
 const row: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }
 
 function Line({ label, value, note }: { label: string; value: string; note?: string }): React.JSX.Element {

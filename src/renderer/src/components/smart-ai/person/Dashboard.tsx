@@ -14,8 +14,8 @@ const num = (s: string | undefined): number => {
 
 const Stat = ({ name, value, hint }: { name: string; value: React.ReactNode; hint?: string }): React.JSX.Element => (
   <div style={{ ...card, padding: '16px 18px', gap: 4 }}>
-    <b style={{ fontSize: 26, fontVariantNumeric: 'tabular-nums', color: '#ede9fe' }}>{value}</b>
-    <span style={{ fontSize: 13, color: '#c9ccd6' }}>{name}</span>
+    <b style={{ fontSize: 26, fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{value}</b>
+    <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{name}</span>
     {hint ? <small style={{ color: muted }}>{hint}</small> : null}
   </div>
 )
@@ -100,7 +100,7 @@ export function Dashboard({
           <section style={card}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0, fontSize: 17 }}>Ways to earn</h3>
-              <small style={{ color: '#34d399', fontWeight: 600 }}>${income.toLocaleString('en')} / mo recorded</small>
+              <small style={{ color: 'var(--success)', fontWeight: 600 }}>${income.toLocaleString('en')} / mo recorded</small>
             </div>
             <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
               {rows.slice(0, WAYS.length).map((r) => (
@@ -112,16 +112,16 @@ export function Dashboard({
                     textAlign: 'left',
                     padding: '12px 14px',
                     borderRadius: 12,
-                    border: '1px solid rgba(255,255,255,.1)',
-                    background: 'rgba(0,0,0,.22)',
-                    color: '#e8eaed',
+                    border: '1px solid var(--border)',
+                    background: 'var(--surface-2)',
+                    color: 'var(--text)',
                     cursor: 'pointer'
                   }}
                 >
                   <div>
                     {r.icon} <b>{r.title}</b>
                   </div>
-                  <small style={{ color: r.status === 'Earning' ? '#34d399' : '#9aa0b8' }}>
+                  <small style={{ color: r.status === 'Earning' ? 'var(--success)' : 'var(--text-muted)' }}>
                     {r.status || 'Not provided yet'}
                     {r.income ? ` · $${r.income.toLocaleString('en')} / mo` : ''}
                   </small>
@@ -134,9 +134,9 @@ export function Dashboard({
                   textAlign: 'left',
                   padding: '12px 14px',
                   borderRadius: 12,
-                  border: '1px dashed rgba(255,255,255,.2)',
+                  border: '1px dashed var(--border-strong)',
                   background: 'transparent',
-                  color: '#c9ccd6',
+                  color: 'var(--text-secondary)',
                   cursor: 'pointer'
                 }}
               >
@@ -153,7 +153,7 @@ export function Dashboard({
           <section style={card}>
             <h3 style={{ margin: 0, fontSize: 17 }}>Latest tries and failures</h3>
             {tries.length === 0 ? (
-              <p style={{ margin: 0, color: '#6b6f85', fontStyle: 'italic' }}>Nothing tried yet.</p>
+              <p style={{ margin: 0, color: 'var(--text-muted)', fontStyle: 'italic' }}>Nothing tried yet.</p>
             ) : (
               [...tries]
                 .reverse()
@@ -167,8 +167,8 @@ export function Dashboard({
             <div>
               <button
                 type="button"
+                className="btn btn-secondary"
                 onClick={() => go('tries')}
-                style={{ ...primary, background: 'rgba(255,255,255,.1)' }}
               >
                 Open tries and failures
               </button>
@@ -199,10 +199,10 @@ export function Dashboard({
                 ) : null}
               </p>
             ) : (
-              <p style={{ margin: 0, color: '#6b6f85', fontStyle: 'italic', fontSize: 13 }}>No check-in yet.</p>
+              <p style={{ margin: 0, color: 'var(--text-muted)', fontStyle: 'italic', fontSize: 13 }}>No check-in yet.</p>
             )}
             {open.slice(-3).map((e) => (
-              <div key={e.id} style={{ color: '#c9ccd6', fontSize: 13 }}>
+              <div key={e.id} style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
                 🎯 {String(e.data.text ?? '')}
               </div>
             ))}

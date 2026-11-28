@@ -63,7 +63,6 @@
   "src/renderer/src/components/hubs/agent-prompt-hub-modal/AgentPromptHubModalAddPlatformPanel1.tsx": 507,
   "src/renderer/src/components/hubs/agent-working-hub-modal/AgentWorkingHubModalAddPlatformPanel1.tsx": 462,
   "src/renderer/src/components/hubs/dashboard-settings-hub-view/DashboardSettingsHubViewAddPlatformPanel1.tsx": 523,
-  "src/renderer/src/components/hubs/ProfileHubView.tsx": 312,
   "src/renderer/src/components/hubs/project-settings-hub-modal/ProjectSettingsHubModalAddPlatformPanel1.tsx": 511,
   "src/renderer/src/components/hubs/tab-observability/tab-api-endpoints.ts": 360,
   "src/renderer/src/components/hubs/tab-observability/TabApisSection.tsx": 706,

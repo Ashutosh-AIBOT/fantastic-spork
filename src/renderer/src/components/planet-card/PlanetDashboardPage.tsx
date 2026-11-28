@@ -32,18 +32,18 @@ export function PlanetDashboardPage({
 
   return (
     <div data-testid="planet-dashboard-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header style={{ ...card, background: 'linear-gradient(135deg, rgba(14,165,233,0.18), rgba(15,23,42,0.9))', border: '1px solid rgba(14,165,233,0.38)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+      <header className="card" data-tint="blue" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>{kindIcon} L6 · {kindLabel}: {planetName}</h1>
-          <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
+          <h1 data-testid="page-title" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 700, color: 'var(--text)' }}>{kindIcon} L6 · {kindLabel}: {planetName}</h1>
+          <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
             {facts?.stats[0] ? `${facts.stats[0].label}: ${facts.stats[0].value} · ` : ''}Live telemetry, growth, and all identities on {planetName}.
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" onClick={() => setTab('xomni')} style={{ padding: '8px 16px', borderRadius: 10, border: '1px solid rgba(139,92,246,0.5)', background: 'rgba(139,92,246,0.22)', color: '#f8fafc', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" className="btn btn-primary" onClick={() => setTab('xomni')}>
             🤖 Open {planetName} Intelligence Xomni
           </button>
-          <button type="button" onClick={() => closeSpecial()} style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(15,23,42,0.65)', color: '#cbd5e1', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" className="btn btn-secondary" onClick={() => closeSpecial()}>
             ↩️ Exit
           </button>
         </div>
@@ -54,9 +54,9 @@ export function PlanetDashboardPage({
           <h3 style={{ margin: 0, fontSize: 15 }}>Custom Fields</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
             {fieldEntries.map(([k, v]) => (
-              <div key={k} style={{ padding: 10, borderRadius: 8, background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div key={k} style={{ padding: 10, borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
                 <div style={{ fontSize: 11, color: muted, textTransform: 'uppercase' }}>{k}</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#f8fafc' }}>{v || '—'}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{v || '—'}</div>
               </div>
             ))}
           </div>
@@ -64,10 +64,10 @@ export function PlanetDashboardPage({
       ) : null}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-        <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800 }}>{identityCount}</div></div>
-        <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Workspaces</div><div style={{ fontSize: 22, fontWeight: 800 }}>{workspaceCount}</div></div>
-        <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800 }}>{profileCount}</div></div>
-        <div style={card}><div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{cardCount}</div></div>
+        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{identityCount}</div></div>
+        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Workspaces</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{workspaceCount}</div></div>
+        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{profileCount}</div></div>
+        <div style={card}><div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{cardCount}</div></div>
       </div>
 
       <section style={card}>
@@ -79,7 +79,7 @@ export function PlanetDashboardPage({
             { icon: '👥', title: 'All Identities & Cards', desc: `${identityCount} dynamic user identities and all collected cards.`, tab: 'identities' },
             { icon: '🤖', title: `${planetName} Intelligence Xomni`, desc: `Ask ${planetName}-level Xomni about everything here.`, tab: 'xomni' }
           ].map((item) => (
-            <button key={item.tab} type="button" onClick={() => setTab(item.tab)} style={{ padding: 16, borderRadius: 12, background: 'rgba(15,23,42,0.75)', border: '1px solid rgba(255,255,255,0.1)', color: '#f8fafc', textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}>
+            <button key={item.tab} type="button" className="option-card" onClick={() => setTab(item.tab)} style={{ color: 'var(--text)', textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}>
               <strong style={{ fontSize: 15 }}>{item.icon} {item.title}</strong>
               <span style={{ fontSize: 12.5, color: muted }}>{item.desc}</span>
             </button>
