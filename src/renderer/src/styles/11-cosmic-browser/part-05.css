@@ -238,10 +238,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 6px;
-  font-size: 10px;
-  font-weight: 700;
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
 }

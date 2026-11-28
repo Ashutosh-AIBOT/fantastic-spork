@@ -158,7 +158,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#8C94A6',
+                    color: 'var(--text-muted)',
                     cursor: 'pointer',
                     fontSize: '14px',
                     padding: '0 4px'
@@ -174,8 +174,8 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
                   width: '26px',
                   height: '26px',
                   borderRadius: '6px',
-                  background: '#FF5500',
-                  color: '#FFFFFF',
+                  background: 'var(--accent)',
+                  color: 'var(--accent-label)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -326,7 +326,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
           {!leftCollapsed ? (
             <div className="cosmic-cards-container">
               {displayProjects.length === 0 && (
-                <div style={{ padding: '16px 8px', textAlign: 'center', color: '#727A8C', fontSize: '11.5px', lineHeight: 1.5 }}>
+                <div style={{ padding: '16px 8px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '11.5px', lineHeight: 1.5 }}>
                   <p>{query ? `No cards match "${searchQuery}"` : 'No project cards under this scope.'}</p>
                 </div>
               )}
@@ -406,7 +406,7 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
 
               {/* Dashboard Slot Rail */}
               {dashboardSlot && (
-                <div style={{ marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid #232734' }}>
+                <div style={{ marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--border)' }}>
                   {dashboardSlot}
                 </div>
               )}
@@ -478,15 +478,15 @@ export const DualSidebarLayout: React.FC<DualSidebarLayoutProps> = ({
       {showAddCompanyModal && (
         <div className="cosmic-modal-overlay">
           <div className="cosmic-modal-card">
-            <h3 style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px', color: '#FFFFFF' }}>
+            <h3 style={{ fontSize: '16px', fontWeight: 700, marginBottom: '6px', color: 'var(--text)' }}>
               Add Company
             </h3>
-            <p style={{ fontSize: '12px', color: '#8C94A6', marginBottom: '16px' }}>
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px' }}>
               Enter the company name. All profiles, project cards, and observability will be isolated to this company.
             </p>
             <form onSubmit={handleAddCompanySubmit}>
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: '#A0A8BA', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
                   COMPANY NAME
                 </label>
                 <input

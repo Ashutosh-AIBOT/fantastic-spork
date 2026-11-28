@@ -14,10 +14,21 @@
   min-width: 0;
   height: 100%;
   display: flex;
-  background: #202124;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
   overflow: hidden;
-  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: var(--z-sticky);
+  transition: width var(--dur-slow) var(--ease);
   will-change: width;
+}
+
+.sidebar-head-bar {
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-head-title {
+  color: var(--text-secondary);
 }
 
 .sidebar-rail.is-collapsed {
@@ -109,12 +120,12 @@ body.is-resizing-sidebar webview {
   flex-direction: column;
   gap: 10px;
   padding: 16px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  background: #16171d;
+  border-right: 1px solid var(--border);
+  background: var(--sidebar);
   overflow: auto;
   transition:
-    background 0.25s ease,
-    border-color 0.25s ease;
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 /*
@@ -145,7 +156,7 @@ body.is-resizing-sidebar webview {
   position: sticky;
   bottom: 0;
   background: inherit;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border);
 }
 
 .sidebar-brand {
@@ -197,12 +208,12 @@ body.is-resizing-sidebar webview {
 /* Primary: deep violet fill, white text */
 .btn.primary {
   background: var(--accent-btn);
-  color: #fff;
+  color: var(--accent-label);
   font-weight: 600;
   border: 1px solid var(--accent-btn);
   border-radius: 8px;
   padding: 8px 16px;
-  transition: background .15s, transform .05s;
+  transition: background var(--dur-fast) var(--ease), transform 50ms var(--ease);
 }
 
 .btn.primary:hover:not(:disabled) {

@@ -97,24 +97,30 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 34px;
   border: none;
   background: transparent;
-  color: var(--text);
+  color: var(--text-secondary);
   text-align: left;
-  padding: 6px 8px;
-  border-radius: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   min-width: 0;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .nav-profile.is-active > .nav-profile-row .nav-profile-select,
 .nav-app.is-active > .nav-app-select {
-  background: var(--surface-2);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .nav-profile-select:hover,
 .nav-app-select:hover {
-  background: var(--surface-2);
+  background: var(--hover);
+  color: var(--text);
 }
 
 .nav-disclosure {
@@ -148,7 +154,7 @@
 
 .nav-delete:hover {
   color: var(--danger);
-  background: rgba(224, 30, 90, 0.08);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
 }
 
 .nav-apps {

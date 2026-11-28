@@ -55,9 +55,12 @@
 }
 
 .nav-workspace-heading {
-  margin: 0 0 6px 4px;
-  font-size: 0.65rem;
-  font-weight: 650;
+  margin: 0 0 4px 4px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-caption);
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -82,27 +85,32 @@
 .nav-workspace-open {
   flex: 1;
   min-width: 0;
+  min-height: 34px;
   display: flex;
   align-items: center;
   gap: 7px;
   border: 1px solid transparent;
   background: transparent;
   text-align: left;
-  padding: 5px 7px;
-  border-radius: 8px;
-  color: var(--text);
+  padding: 5px 8px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
   cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 
 .nav-workspace-open:hover {
-  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  background: var(--hover);
+  color: var(--text);
   border-color: var(--border-soft);
 }
 
 .nav-workspace-row.is-selected .nav-workspace-open {
   background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  box-shadow: inset 2px 0 0 var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .ws-avatar {
@@ -119,10 +127,10 @@
   color: var(--accent-on);
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--accent) 88%, #fff),
+    color-mix(in srgb, var(--accent) 88%, var(--accent-label)),
     var(--accent-dim)
   );
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-sm);
 }
 
 .ws-app-chip {

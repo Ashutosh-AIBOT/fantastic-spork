@@ -125,22 +125,22 @@ export function SidebarContainer({
       >
         {sidebarPanelMode === 'projects' ? (
           <div className="flex flex-col w-full h-full overflow-hidden">
-            <div className="flex items-center justify-between px-3 pt-2 pb-1.5 border-b border-[#1f2233]/60 bg-[#101118] shrink-0">
-              <span className="text-xs font-semibold text-gray-300 tracking-wide select-none">
+            <div className="sidebar-head-bar flex items-center justify-between px-3 pt-2 pb-1.5 shrink-0">
+              <span className="sidebar-head-title text-xs font-semibold tracking-wide select-none">
                 {sidebarTitle}
               </span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
-                  className="sidebar-rail-btn hover:text-purple-400"
+                  className="sidebar-rail-btn"
                   onClick={() => setSidebarPanelMode('xomni')}
                   title={`Talk to Project Agent (Xomni)${activeCardProject ? ` · ${activeCardProject.name || activeCardProject.teamName}` : ''}`}
                   aria-label="Talk to Project Agent (Xomni)"
                 >
                   <XomniLogo size={18} />
                 </button>
-                <button type="button" className="sidebar-rail-btn hover:text-white" onClick={() => setSidebarCollapsed(true)} title={`Collapse Sidebar (${modKey()}B)`} aria-label="Collapse Sidebar">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" /></svg>
+                <button type="button" className="sidebar-rail-btn" onClick={() => setSidebarCollapsed(true)} title={`Collapse Sidebar (${modKey()}B)`} aria-label="Collapse Sidebar">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" /></svg>
                 </button>
               </div>
             </div>
@@ -295,7 +295,7 @@ export function SidebarContainer({
       </div>
 
       <aside
-        className={`sidebar-rail flex flex-col items-center justify-between py-2 border-r border-[#1a1d2d] bg-[#0c0d14] shrink-0 z-20 ${
+        className={`sidebar-rail flex flex-col items-center justify-between py-2 shrink-0 ${
           settings.sidebarCollapsed ? 'is-collapsed' : ''
         }`}
         style={{
@@ -321,7 +321,7 @@ export function SidebarContainer({
             aria-label="Projects & Profiles (Main Sidebar)"
             tabIndex={settings.sidebarCollapsed ? 0 : -1}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="14" width="7" height="7" rx="1.5" />
@@ -364,7 +364,7 @@ export function SidebarContainer({
             aria-label="Settings"
             tabIndex={settings.sidebarCollapsed ? 0 : -1}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <circle cx="12" cy="12" r="3" />
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>

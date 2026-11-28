@@ -3,11 +3,12 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 7px 8px;
-  border-radius: var(--radius-sm);
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text);
+  color: var(--text-secondary);
   font-size: 12px;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
@@ -15,6 +16,7 @@
 }
 .cosmic-card-item:hover {
   background: var(--hover);
+  color: var(--text);
   border-color: var(--border);
 }
 .cosmic-card-item.is-active {
@@ -22,6 +24,7 @@
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
   color: var(--accent-text);
   font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .cosmic-sidebar-footer {

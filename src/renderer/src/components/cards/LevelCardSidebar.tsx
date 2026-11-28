@@ -27,13 +27,14 @@ const groupBtnStyle: React.CSSProperties = {
   alignItems: 'center',
   justifyContent: 'space-between',
   width: '100%',
-  background: 'rgba(255,255,255,0.03)',
-  border: '1px solid rgba(255,255,255,0.06)',
+  height: 30,
+  background: 'var(--surface-2)',
+  border: '1px solid var(--border)',
   borderRadius: 6,
-  color: '#94a3b8',
+  color: 'var(--text-muted)',
   letterSpacing: '.12em',
   textTransform: 'uppercase',
-  padding: '5px 8px',
+  padding: '0 8px',
   fontSize: 10,
   fontWeight: 700,
   cursor: 'pointer',
@@ -97,9 +98,9 @@ export function LevelCardSidebar({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') shown[0]?.items[0]?.onClick(); if (e.key === 'Escape') setQuery('') }}
-        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)', color: '#e2e8f0' }}
+        style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--field)', color: 'var(--text)' }}
       />
-      {query.trim() && shown.length === 0 ? <span style={{ fontSize: 12, color: '#94a3b8', padding: '2px 4px' }}>Nothing in this card matches.</span> : null}
+      {query.trim() && shown.length === 0 ? <span style={{ fontSize: 12, color: 'var(--text-muted)', padding: '2px 4px' }}>Nothing in this card matches.</span> : null}
       {shown.map((g) => {
         const isOpen = Boolean(query.trim()) || !collapsed[g.id]
         return (
@@ -129,7 +130,7 @@ export function LevelCardSidebar({
                       {item.label}
                     </span>
                     {item.badge !== undefined ? (
-                      <span data-testid={item.testId ? `${item.testId}-badge` : undefined} style={item.badgeTone === 'alert' ? { fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'rgba(239,68,68,.22)', color: '#fca5a5' } : { fontSize: 10, opacity: 0.7 }}>{item.badge}</span>
+                      <span data-testid={item.testId ? `${item.testId}-badge` : undefined} style={item.badgeTone === 'alert' ? { fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'color-mix(in srgb, var(--danger) 16%, transparent)', color: 'var(--danger)' } : { fontSize: 10, opacity: 0.7 }}>{item.badge}</span>
                     ) : null}
                   </button>
                 ))}

@@ -72,9 +72,9 @@ export function ProfileTreeItem({ c, profile }: { c: SidebarCtx; profile: Sideba
                     fontWeight: 700,
                     padding: '1px 5px',
                     borderRadius: '4px',
-                    background: 'rgba(99, 102, 241, 0.2)',
-                    color: '#a5b4fc',
-                    border: '1px solid rgba(99, 102, 241, 0.35)',
+                    background: 'var(--accent-soft)',
+                    color: 'var(--accent-text)',
+                    border: '1px solid color-mix(in srgb, var(--accent) 35%, var(--border))',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em'
                   }}
