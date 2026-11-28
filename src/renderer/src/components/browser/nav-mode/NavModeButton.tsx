@@ -35,7 +35,7 @@ export function NavModeButton({
   const isSystem = obsView === 'system'
   const chosenSys = useWorld((s) => s.user)
   const sysUser = SYSTEM_USERS.find((u) => u.id === chosenSys) ?? SYSTEM_USERS[0]!
-  const personName = usePersonOn(planet)?.name ?? (isVoidPlans ? 'System-Controlled' : 'Identity')
+  const personName = usePersonOn(planet)?.name ?? 'Identity'
   const { companies: storeCompanies } = useCompaniesList()
   const companies = storeCompanies.length > 0 ? storeCompanies : (companiesProp ?? [])
   const [creating, setCreating] = useState(false)

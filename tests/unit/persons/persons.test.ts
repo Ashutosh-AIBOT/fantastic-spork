@@ -43,8 +43,8 @@ describe('the brief for an AI agent', () => {
 })
 
 describe('Voids Plans after the fresh start (2026-11-28)', () => {
-  it('the seeded people are System-Controlled and Ashutosh only, each with their own id', () => {
-    expect(SEED_PEOPLE.map((p) => p.name)).toEqual(['System-Controlled', 'Ashutosh'])
+  it('the only seeded person is Ashutosh (System-Controlled was removed)', () => {
+    expect(SEED_PEOPLE.map((p) => p.name)).toEqual(['Ashutosh'])
     expect(VOIDS_PEOPLE.map((p) => p.slug)).toEqual(['ashutosh'])
   })
   it('Ashutosh starts with no written entries; his answers are real Home page fields', () => {

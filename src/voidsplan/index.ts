@@ -20,7 +20,7 @@ export const SYSTEM_CONTROLLED: VoidsPerson = {
 
 /** The people of Voids Plans: only Ashutosh (the owner chose a fresh start on 2026-11-28). Hardcoded here, not stored: the app adds him at every start and never deletes him. */
 export const VOIDS_PEOPLE: ReadonlyArray<VoidsPerson> = [ASHUTOSH]
-export const VOID_PLANS_SEED_PEOPLE: ReadonlyArray<VoidsPerson> = [SYSTEM_CONTROLLED, ...VOIDS_PEOPLE]
+export const VOID_PLANS_SEED_PEOPLE: ReadonlyArray<VoidsPerson> = VOIDS_PEOPLE // one identity only (the owner removed System-Controlled on 2026-11-28)
 export const personBySlug = (slug: string | null | undefined): VoidsPerson | undefined =>
   slug === SYSTEM_CONTROLLED.slug ? SYSTEM_CONTROLLED : VOIDS_PEOPLE.find((p) => p.slug === slug)
 export const personById = (id: string | null | undefined): VoidsPerson | undefined =>
@@ -41,7 +41,7 @@ export const isFixedVoidPlansCard = (id: unknown): boolean => typeof id === 'str
 /** What an older version stored for Voids Plans before each person had their own workspaces, or for a person who was replaced; these are removed (they were only the starting items, nothing the person wrote). */
 export const RETIRED_SLUGS: readonly string[] = ['yuto', 'thiago', 'amara', 'mateo', 'liam', 'wei', 'kwame']
 /** People an earlier version wrote by hand and that were replaced: removed from the saved people (their starting items go with the legacy rule above). */
-export const RETIRED_PEOPLE: readonly string[] = RETIRED_SLUGS.map((s) => `vp-person-${s}`)
+export const RETIRED_PEOPLE: readonly string[] = [...RETIRED_SLUGS.map((s) => `vp-person-${s}`), SYSTEM_CONTROLLED_ID]
 export const isLegacyVoidPlansItem = (id: string): boolean => /^vp-(co|pr|card)-/.test(id) || id.startsWith('vp-mc-') || id.startsWith('vp-system-') || /^profile-home-vp-system-/.test(id) || RETIRED_SLUGS.some((s) => id.startsWith(`vp-${s}-`) || id.startsWith(`vp-mc-${s}-`)) || /^vp-[a-z]+-(co|pr)-smartai|^vp-[a-z]+-card-smartai-/.test(id) // the SmartAI workspace and card of an earlier version
 
 export const defaultsOf = (personId: string): Record<string, string> => personById(personId)?.defaults ?? {}

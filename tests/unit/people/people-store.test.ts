@@ -54,7 +54,7 @@ describe('PeopleStore', () => {
     const store = make()
     await store.create('Asha', 'earth')
     setWorld('void-plans')
-    const seededNames = ['System-Controlled', 'Ashutosh']
+    const seededNames = ['Ashutosh']
     expect((await store.list()).people.map((x) => x.name)).toEqual(seededNames)
     const v = await store.create('Asha', 'earth')
     expect(v.people.map((p) => [p.name, p.world])).toEqual([...seededNames.map((n) => [n, 'void-plans']), ['Asha', 'void-plans']]); expect(v.activeId).toBe('id2')
@@ -64,11 +64,11 @@ describe('PeopleStore', () => {
     await expect(store.setActive('id2')).rejects.toThrow('No such account.')
     setWorld('void-plans'); expect((await make().list()).activeId).toBe('id2')
   })
-  it('a hand-written person who was retired (Yuto, and the 6 removed on 2026-11-28) is removed from the saved people; Ashutosh is added', async () => {
+  it('a hand-written person who was retired (Yuto, the 6 removed on 2026-11-28, and System-Controlled) is removed from the saved people; Ashutosh is added and becomes active', async () => {
     const { writeFileSync } = await import('node:fs'); const file = join(dir, 'people.json')
-    const saved = [['vp-person-yuto', 'Yuto Tanaka'], ['vp-person-liam', 'Liam O’Connor'], ['vp-person-thiago', 'Thiago Barbosa Lima']].map(([id, name]) => ({ id, name, planetId: 'earth', createdAt: 'x', world: 'void-plans' }))
-    writeFileSync(file, JSON.stringify({ people: saved, activeId: null, activeVoid: 'vp-person-liam' }))
+    const saved = [['vp-person-system-controlled', 'System-Controlled'], ['vp-person-yuto', 'Yuto Tanaka'], ['vp-person-liam', 'Liam O’Connor'], ['vp-person-thiago', 'Thiago Barbosa Lima']].map(([id, name]) => ({ id, name, planetId: 'earth', createdAt: 'x', world: 'void-plans' }))
+    writeFileSync(file, JSON.stringify({ people: saved, activeId: null, activeVoid: 'vp-person-system-controlled' }))
     setWorld('void-plans'); const state = await new PeopleStore(file).list()
-    expect(state.people.map((p) => p.name)).toEqual(['System-Controlled', 'Ashutosh']); expect(state.activeId).toBe('vp-person-system-controlled')
+    expect(state.people.map((p) => p.name)).toEqual(['Ashutosh']); expect(state.activeId).toBe('vp-person-ashutosh')
   })
 })

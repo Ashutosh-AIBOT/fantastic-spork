@@ -61,9 +61,9 @@ describe('Profile Home separation & Void Plans System-Controlled', () => {
     expect(cardCountsByType(projects, 'ashutosh', 'p1').get('content_creation')).toBe(1)
   })
 
-  it('seeds the System-Controlled identity; no Ashutosh Clones workspace any more (fresh start)', () => {
-    expect(VOID_PLANS_SEED_PEOPLE[0]?.id).toBe(SYSTEM_CONTROLLED_ID)
-    expect(VOID_PLANS_SEED_PEOPLE[0]?.name).toBe('System-Controlled')
+  it('seeds only the Ashutosh identity (no System-Controlled); no Ashutosh Clones workspace any more', () => {
+    expect(VOID_PLANS_SEED_PEOPLE.map((p) => p.name)).toEqual(['Ashutosh'])
+    expect(VOID_PLANS_SEED_PEOPLE.some((p) => p.id === SYSTEM_CONTROLLED_ID)).toBe(false)
     expect(VOID_PLANS_WORKSPACES.some((w) => w.plainName === 'Ashutosh Clones')).toBe(false)
     expect(VOID_PLANS_PROFILES.every((p) => VOID_PLANS_CARDS.some((c) => c.profileId === p.id && c.cardType === 'smart_ai'))).toBe(true)
   })
