@@ -72,7 +72,7 @@ export function createScraperService(deps: ServiceDeps) {
       const scraper = await deps.load(siteId)
       const site = { ...s, schedule: plan(s.id), latestN: deps.latestOf?.(s.id) ?? (poolIds.has(s.id) ? 50 : 100), killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
-      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats, history: deps.history }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
+      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats, history: deps.history, state: deps.state }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
       await learned.after(siteId, run)
     } catch (e) {
       await deps.store.addRun(siteId, { at: now(), outcome: 'error', rung: null, items: 0, newItems: 0, durationMs: 0, reason: e instanceof Error ? e.message : String(e) })
@@ -111,7 +111,7 @@ export function createScraperService(deps: ServiceDeps) {
       await deps.settings.write(JSON.stringify([...d]))
     },
     /** One scheduler step (see `tick.ts`). */
-    tick: (): Promise<number> => runTick({ sites: deps.sites, pool: deps.pool ?? [], store: deps.store, scopeOn: deps.scopeOn, followed: deps.followed, loadOff, running, enqueue: (id) => queue.enqueue(id, 'scheduled'), claim: budget.claim, modeOf: (id) => { const s = byId.get(id); return s ? modeOf(s) : 'daily' }, plan, awake: (id) => learned.awake(id), startedAt, now }),
+    tick: (): Promise<number> => runTick({ sites: deps.sites, pool: deps.pool ?? [], store: deps.store, scopeOn: deps.scopeOn, followed: deps.followed, loadOff, running, enqueue: (id) => queue.enqueue(id, 'scheduled'), claim: budget.claim, modeOf: (id) => { const s = byId.get(id); return s ? modeOf(s) : 'daily' }, ladderOf: deps.state ? async (id) => (await deps.state!.get(id)).ladder : undefined, plan, awake: (id) => learned.awake(id), startedAt, now }),
     stop: (): void => queue.stop()
   }
 }

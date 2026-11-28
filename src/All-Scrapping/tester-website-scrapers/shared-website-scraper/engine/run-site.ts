@@ -1,12 +1,14 @@
 import { TraceDenied, withTrace, type TraceDeps } from '../../../../shared/trace'
 import { RobotsDenied } from '../http/fetcher'
 import { deriveHealth, type RunRecord } from '../health'
+import type { StateStore } from '../state/site-state'
+import { failureOf, step } from './ladder'
 import type { ScraperStore } from '../store/latest'
 import type { HistoryStore } from '../store/history'
 import type { StatsStore } from './stats'
 import type { PoliteHttp, ScrapeOutcome, SiteConfig, SiteRecord, SiteScraper, SourceRecord } from '../types'
 
-export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number; /** When given, the site's numbers (total, new a day, health) are updated after every run. */ stats?: StatsStore; /** When given, everything a read finds is also kept by day. */ history?: HistoryStore }
+export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number; /** When given, the site's numbers (total, new a day, health) are updated after every run. */ stats?: StatsStore; /** When given, everything a read finds is also kept by day. */ history?: HistoryStore; state?: StateStore }
 export interface RunInput {
   site: SiteRecord; source: SourceRecord; config: SiteConfig; scraper: SiteScraper
   /** The power id the run is traced under (e.g. the engine suite id), and the card that asked, if any. */
@@ -51,6 +53,12 @@ export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord
         outcome: outcome!.health === 'blocked' ? 'blocked' : outcome!.items.length === 0 && !outcome!.unchanged && !quiet ? 'empty' : 'ok'
       }
   await deps.store.addRun(site.id, run)
+  if (deps.state) {
+    const prev = (await deps.state.get(site.id)).ladder
+    const fail = failureOf(run)
+    const next = step(prev, fail ? { type: 'read-failed', failure: fail, reason: run.reason ?? fail, at: run.at } : { type: 'read-ok', at: run.at })
+    await deps.state.patch(site.id, { ladder: next }).catch(() => undefined)
+  }
   if (deps.stats) { const total = (await deps.store.items(source.id)).length; await deps.stats.record(site.id, run, total, deriveHealth(await deps.store.runs(site.id)).health).catch(() => undefined) }
   return run
 }

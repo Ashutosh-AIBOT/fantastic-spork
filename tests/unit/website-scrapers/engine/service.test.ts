@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { adaptSite, createLatestStore, createScraperService, type PoliteHttp, type SiteSummaryRecord } from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
+import {
+  adaptSite,
+  createLatestStore,
+  createScraperService,
+  createStateStore,
+  type PoliteHttp,
+  type SiteSummaryRecord
+} from '../../../../src/All-Scrapping/tester-website-scrapers/shared-website-scraper'
 
 const mem = () => { const m = new Map<string, string>(); return { read: async (k: string) => m.get(k) ?? null, write: async (k: string, t: string) => { m.set(k, t) } } }
 const sites = [{ id: 'a', name: 'A', host: 'a.com', url: 'https://a.com', kind: 'job', domain: null, status: 'custom' }] as SiteSummaryRecord[]
@@ -37,5 +44,21 @@ describe('scraper service', () => {
     await svc.setEnabled('a', false)
     expect(await svc.tick()).toBe(0)
     expect((await svc.list())[0]!.enabled).toBe(false)
+  })
+  it('switched off wins: a site in retrying(2) that is switched off is never enqueued and keeps its ladder state', async () => {
+    const io = mem()
+    const state = createStateStore(io)
+    const ladderState = { kind: 'retrying' as const, round: 2 as const, at: Date.parse('2026-11-18T00:00:00Z'), reason: 'HTTP 500' }
+    await state.patch('a', { ladder: ladderState })
+    const settings = mem()
+    const t = { v: Date.parse('2026-11-20T08:00:00Z') }
+    const svc = createScraperService({
+      http: {} as PoliteHttp, store: createLatestStore(mem()), state, sink: () => {}, suiteId: 'job-scrapers', now: () => t.v, sites,
+      load: async (id) => adaptSite(id, { default: async () => [item(1)] }),
+      settings: { read: () => settings.read('s'), write: (x) => settings.write('s', x) }
+    })
+    await svc.setEnabled('a', false)
+    expect(await svc.tick()).toBe(0)
+    expect((await state.get('a')).ladder).toEqual(ladderState)
   })
 })

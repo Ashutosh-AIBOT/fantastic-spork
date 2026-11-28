@@ -2,6 +2,7 @@ import type { Schedule } from '../schedule/plan'
 import { nextRunAfter } from '../schedule/plan'
 import type { ScraperStore } from '../store/latest'
 import type { SiteSummaryRecord } from '../types'
+import { isReadable, nextRetryAt, type LadderState } from './ladder'
 import { modeOf as defaultModeOf, type Mode } from './mode'
 
 const DAY = 86_400_000
@@ -9,7 +10,7 @@ export interface TickCtx {
   sites: readonly SiteSummaryRecord[]; pool: readonly SiteSummaryRecord[]; store: ScraperStore
   scopeOn?: (siteId: string) => boolean; followed?: () => Promise<ReadonlySet<string>>
   loadOff: () => Promise<Set<string>>; running: ReadonlySet<string>; enqueue: (siteId: string) => void
-  claim?: (siteId: string) => boolean; modeOf?: (siteId: string) => Mode
+  claim?: (siteId: string) => boolean; modeOf?: (siteId: string) => Mode; ladderOf?: (siteId: string) => Promise<LadderState | undefined>
   plan: (siteId: string) => Schedule; awake: (siteId: string) => Promise<boolean>; startedAt: number; now: () => number
 }
 
@@ -30,6 +31,13 @@ export async function tick(c: TickCtx): Promise<number> {
   for (const s of c.pool) {
     if (!c.scopeOn?.(s.id) || c.running.has(s.id)) continue
     if (!(await c.awake(s.id))) continue
+    const ladder = await c.ladderOf?.(s.id)
+    if (!isReadable(ladder)) continue
+    const retryAt = ladder ? nextRetryAt(ladder) : null
+    if (retryAt !== null) {
+      if (retryAt <= c.now()) due.push({ id: s.id, tier: getMode(s) === 'daily' ? 0 : 1, followed: mine.has(s.id) })
+      continue
+    }
     const runs = await c.store.runs(s.id)
     const last = runs[0]?.at
     const mode = getMode(s)
