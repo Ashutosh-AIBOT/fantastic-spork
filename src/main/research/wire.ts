@@ -32,6 +32,9 @@ export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: 
   }
   const engine = createResearch(o.db, (ctx) => loopDepsFor(ports, ctx)); engine.jobs.markInterrupted(); setAppResearch(engine)
   engine.events.on((e) => { for (const w of BrowserWindow.getAllWindows()) { if (!w.isDestroyed()) w.webContents.send(IpcChannels.CollectionsResearchProgress, e) } })
+  const tb = (): ReturnType<typeof appToolbox> => appToolbox(app.getPath('userData'))
+  handleInvoke(IpcChannels.CollectionsToolboxView, (k: unknown) => ({ ok: true as const, value: tb().view(typeof k === 'string' ? k : undefined) }))
+  handleInvoke(IpcChannels.CollectionsToolboxSet, (r: unknown) => { const q = r as { cardKey?: string; key?: string; on?: boolean }; if (!q?.cardKey || !['findApi', 'findMcp', 'connector', 'web', 'deep'].includes(String(q.key))) return { ok: false as const, error: 'Unknown tool.' }; tb().setCardTool(String(q.cardKey).slice(0, 200), q.key as 'findApi', q.on === true); return { ok: true as const, value: tb().view(String(q.cardKey)) } })
   handleInvoke(IpcChannels.CollectionsResearchCancel, (jobId: unknown) => ({ ok: true as const, value: engine.cancel(String(jobId)) }))
   return createModeRunner(ports, engine)
 }

@@ -12,6 +12,7 @@ import { useCardBadges } from './card-common/card-common'
 import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
 import { computerHits, SmartRowsSearch } from './SmartRowsSearch'
 import { WaysTypeRows } from './WaysTypeRows'
+import { ToolboxDropdown } from '../toolbox'
 
 const EMPTY_ITEMS: never[] = []
 const groupSlug = (g: string): string => g.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
@@ -192,6 +193,7 @@ export function SmartAiRows({
           </React.Fragment>
         )
       })}
+      <ToolboxDropdown cardKey={projectId} />
     </div>
   )
 }

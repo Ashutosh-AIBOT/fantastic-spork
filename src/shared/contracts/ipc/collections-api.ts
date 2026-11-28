@@ -78,6 +78,10 @@ export interface CollectionsApi {
   /** Ask the agent of a card, a profile (all its cards) or a workspace (all its profiles); it asks the agents below it and answers with their replies. */
   agentAsk: (req: AgentAskRequest) => Promise<CollectionsResult<AgentAnswer>>
   /** Stops a Deep or Timeline research job (the job id comes with its progress events). */
+  /** The Toolbox of one agent (card id, or scope:id): each tool, whether it is on here, and the list sizes. */
+  toolboxView: (cardKey?: string) => Promise<CollectionsResult<import('../../toolbox').ToolboxView>>
+  /** Turns one tool on or off for one agent. */
+  toolboxSet: (req: { cardKey: string; key: import('../../toolbox').ToolKey; on: boolean }) => Promise<CollectionsResult<import('../../toolbox').ToolboxView>>
   researchCancel: (jobId: string) => Promise<CollectionsResult<boolean>>
   /** Progress of research jobs: each step with its times, and the end state. Returns the unsubscribe function. */
   onResearchProgress: (callback: (e: { jobId: string; scope?: string; id?: string; state: string; partial?: boolean; step?: { n: number; action: string; startedAt: number; endedAt: number; ok: boolean; note: string } }) => void) => () => void

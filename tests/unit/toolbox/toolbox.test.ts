@@ -41,7 +41,7 @@ describe('index and settings', () => {
   })
   it('a query with search operators is safe', () => { expect(() => idx.search('cat" OR NOT (*')).not.toThrow() })
   it('settings default to the connector off and round-trip', () => {
-    const tb = createToolbox(dir()); expect(tb.settings()).toEqual({ enabled: true, tools: { findApi: true, findMcp: true, connector: false } })
+    const tb = createToolbox(dir()); expect(tb.settings()).toEqual({ enabled: true, tools: { findApi: true, findMcp: true, connector: false }, cards: {} })
     tb.setSettings({ enabled: true, tools: { findApi: false, findMcp: true, connector: true } }); expect(tb.settings().tools).toEqual({ findApi: false, findMcp: true, connector: true })
   })
   it('a loaded catalog survives a restart', () => {
@@ -71,5 +71,21 @@ describe('connector_call tool', () => {
     expect(await t.run({ provider: 'github', operation: 'list_issues' }, ctx)).toEqual({ error: 'toolbox_off' })
     tb.setSettings({ enabled: true, tools: { findApi: true, findMcp: true, connector: true } }); expect(await t.run({ provider: 'github', operation: 'list_issues' }, ctx)).toMatchObject({ error: 'not_installed' })
     tb.connector = async (r) => ({ ok: true, data: r.operation }); expect(await t.run({ provider: 'github', operation: 'list_issues' }, ctx)).toEqual({ ok: true, data: 'list_issues' })
+  })
+})
+
+describe('per-card switches', () => {
+  it('a card can turn a tool off or on for itself; the master switch always wins; the default is the global setting', () => {
+    const tb = createToolbox(dir()); expect(tb.allowed('findApi', 'c1')).toBe(true); expect(tb.allowed('connector', 'c1')).toBe(false)
+    tb.setCardTool('c1', 'findApi', false); tb.setCardTool('c1', 'connector', true)
+    expect(tb.allowed('findApi', 'c1')).toBe(false); expect(tb.allowed('findApi', 'c2')).toBe(true); expect(tb.allowed('connector', 'c1')).toBe(true); expect(tb.allowed('connector', 'c2')).toBe(false)
+    expect(tb.view('c1').tools.find((t) => t.key === 'findApi')).toMatchObject({ on: false, inherited: false })
+    tb.setSettings({ ...tb.settings(), enabled: false }); expect(tb.allowed('connector', 'c1')).toBe(false)
+  })
+  it('a card with the finder off gets toolbox_off from the tool', async () => {
+    const tb = createToolbox(dir()); tb.load('public-apis', fx('public-apis.sample.md'), 1); tb.setCardTool('cardX', 'findApi', false)
+    const [api] = toolboxTools({ toolbox: tb } as never)
+    expect(await api!.run({ query: 'cat' }, { personId: 'p', caller: 'x', card: { id: 'cardX', level: 'L12', path: [] } })).toEqual({ error: 'toolbox_off' })
+    expect(await api!.run({ query: 'cat' }, { personId: 'p', caller: 'x', card: { id: 'cardY', level: 'L12', path: [] } })).toHaveProperty('results')
   })
 })

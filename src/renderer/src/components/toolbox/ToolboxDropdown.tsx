@@ -1,0 +1,50 @@
+import React, { useCallback, useEffect, useState } from 'react'
+import type { ToolboxView, ToolKey } from '../../../../shared/toolbox'
+
+const ROWS: Array<{ key: ToolKey; icon: string; title: string; hint: (v: ToolboxView) => string }> = [
+  { key: 'findApi', icon: '🔌', title: 'Free APIs', hint: (v) => `${v.apis.toLocaleString('en-US')} public APIs to find` },
+  { key: 'findMcp', icon: '🧩', title: 'MCP servers', hint: (v) => `${v.mcps.toLocaleString('en-US')} servers to find (never installed)` },
+  { key: 'connector', icon: '🐙', title: 'GitHub connector', hint: () => 'read-only; writes need your approval' },
+  { key: 'deep', icon: '🔬', title: 'Deep research', hint: () => 'Deep and Timeline answers (cloud AI)' }
+]
+const openKey = (id: string): string => `cosmic:toolbox-open:${id}`
+
+/** The "Toolbox" dropdown of a card sidebar: every tool Xomni of this card may use, each with its own on/off switch. */
+export function ToolboxDropdown({ cardKey }: { cardKey: string }): React.JSX.Element {
+  const [view, setView] = useState<ToolboxView | null>(null)
+  const [open, setOpen] = useState<boolean>(() => { try { return localStorage.getItem(openKey(cardKey)) === '1' } catch { return false } })
+  const load = useCallback(() => { void window.api?.collections?.toolboxView?.(cardKey).then((r) => { if (r?.ok) setView(r.value) }).catch(() => undefined) }, [cardKey])
+  useEffect(load, [load])
+  const toggleOpen = (): void => { setOpen((o) => { try { localStorage.setItem(openKey(cardKey), o ? '0' : '1') } catch { /* not saved */ } return !o }) }
+  const flip = (key: ToolKey, on: boolean): void => { void window.api.collections.toolboxSet({ cardKey, key, on }).then((r) => { if (r.ok) setView(r.value) }) }
+  const onCount = view ? ROWS.filter((r) => view.tools.find((t) => t.key === r.key)?.on).length : 0
+  return (
+    <div data-testid="toolbox-dropdown" style={{ display: 'grid', gap: 2, marginTop: 4 }}>
+      <button type="button" data-testid="toolbox-toggle" aria-expanded={open} onClick={toggleOpen}
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', background: 'linear-gradient(90deg, rgba(139,92,246,0.18), rgba(56,189,248,0.10))', border: '1px solid rgba(167,139,250,0.35)', borderRadius: 6, color: '#ddd6fe', letterSpacing: '.12em', textTransform: 'uppercase', padding: '5px 8px', fontSize: 10, fontWeight: 700, cursor: 'pointer', textAlign: 'left' }}>
+        <span>🧰 Toolbox{view ? ` · ${onCount}/${ROWS.length} on` : ''}</span><span aria-hidden>{open ? '▾' : '▸'}</span>
+      </button>
+      {open && view ? (
+        <div style={{ display: 'grid', gap: 3, paddingLeft: 2 }}>
+          {!view.enabled ? <div data-testid="toolbox-master-off" style={{ fontSize: 11, color: '#fbbf24', padding: '2px 6px' }}>The whole Toolbox is switched off in Settings → Agent Toolbox.</div> : null}
+          {ROWS.map((r) => {
+            const t = view.tools.find((x) => x.key === r.key); const on = Boolean(t?.on)
+            return (
+              <div key={r.key} data-testid={`toolbox-row-${r.key}`} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 6px', borderRadius: 6, background: on ? 'rgba(139,92,246,0.10)' : 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <span aria-hidden style={{ fontSize: 14 }}>{r.icon}</span>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: 'block', fontSize: 12, fontWeight: 600, color: on ? '#e2e8f0' : '#94a3b8' }}>{r.title}</span>
+                  <span style={{ display: 'block', fontSize: 10, color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.hint(view)}</span>
+                </span>
+                <button type="button" role="switch" aria-checked={on} aria-label={`${r.title} ${on ? 'on' : 'off'}`} data-testid={`toolbox-switch-${r.key}`} disabled={!view.enabled} onClick={() => flip(r.key, !on)}
+                  style={{ width: 34, height: 18, borderRadius: 99, border: 'none', padding: 2, cursor: view.enabled ? 'pointer' : 'not-allowed', background: on ? '#8b5cf6' : '#334155', display: 'flex', justifyContent: on ? 'flex-end' : 'flex-start', transition: 'background .15s' }}>
+                  <span style={{ width: 14, height: 14, borderRadius: '50%', background: '#fff' }} />
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      ) : null}
+    </div>
+  )
+}

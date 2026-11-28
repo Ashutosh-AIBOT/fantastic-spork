@@ -4,9 +4,12 @@ import { atomicWriteFileSync } from '../storage/atomic-write'
 import { createIndex } from './index-store'
 import { parseMcpServers, type McpEntry } from './catalogs/mcp-servers'
 import { parsePublicApis, type ApiEntry } from './catalogs/public-apis'
-import { readSettings, writeSettings, type ToolboxSettings } from './settings'
+import { readSettings, toolOn, writeSettings, TOOL_KEYS, type ToolKey, type ToolboxSettings } from './settings'
 
-export type { ApiEntry, McpEntry, ToolboxSettings }
+import type { ToolboxView } from '../../shared/toolbox'
+export type { ToolboxView }
+
+export type { ApiEntry, McpEntry, ToolboxSettings, ToolKey }
 export { parsePublicApis, parseMcpServers, createIndex, readSettings, writeSettings }
 
 interface Snapshot<T> { indexedAt: number; entries: T[] }
@@ -16,6 +19,12 @@ export interface Toolbox {
   connector?: (req: { provider: string; operation: string; input: Record<string, unknown> }) => Promise<CallResult>
   settings: () => ToolboxSettings
   setSettings: (s: ToolboxSettings) => ToolboxSettings
+  /** Is this tool on for this agent (card, profile, workspace or planet key)? */
+  allowed: (key: ToolKey, cardKey?: string) => boolean
+  /** Switch one tool on or off for one agent. */
+  setCardTool: (cardKey: string, key: ToolKey, on: boolean) => ToolboxSettings
+  /** What the card's Toolbox dropdown shows: each tool, whether it is on here, and how many entries its list holds. */
+  view: (cardKey?: string) => ToolboxView
   findApi: (q: { query: string; category?: string; auth?: ApiEntry['auth']; limit?: number }) => { indexedAt: number; results: Array<ApiEntry & { score: number }> }
   findMcp: (q: { query: string; category?: string; limit?: number }) => { indexedAt: number; results: Array<McpEntry & { score: number }> }
   /** Replaces a catalog from the README text (the update pipeline calls this after its checks). */
@@ -31,6 +40,9 @@ export function createToolbox(dir: string, now: () => number = Date.now): Toolbo
   const io = { read: (): string | null => (existsSync(file('settings.json')) ? readFileSync(file('settings.json'), 'utf8') : null), write: (t: string): void => { mkdirSync(dir, { recursive: true }); atomicWriteFileSync(file('settings.json'), t) } }
   return {
     settings: () => readSettings(io), setSettings: (s) => writeSettings(io, s),
+    allowed: (key, cardKey) => toolOn(readSettings(io), key, cardKey),
+    setCardTool(cardKey, key, on) { const s = readSettings(io); return writeSettings(io, { ...s, cards: { ...s.cards, [cardKey]: { ...s.cards?.[cardKey], [key]: on } } }) },
+    view: (cardKey) => { const s = readSettings(io); return { enabled: s.enabled, apis: apis.entries.length, mcps: mcps.entries.length, tools: TOOL_KEYS.map((key) => ({ key, on: toolOn(s, key, cardKey), inherited: typeof (cardKey ? s.cards?.[cardKey]?.[key] : undefined) !== 'boolean' })) } },
     findApi: (q) => ({ indexedAt: apis.indexedAt, results: apiIndex.search(q.query, { category: q.category, limit: q.limit, filter: q.auth ? (e) => e.auth === q.auth : undefined }) }),
     findMcp: (q) => ({ indexedAt: mcps.indexedAt, results: mcpIndex.search(q.query, { category: q.category, limit: q.limit }) }),
     load(kind, markdown, at = now()) {

@@ -22,7 +22,7 @@ const lines = (rs: Array<{ name: string; description: string; link: string; cate
 
 /** The loop's tools for one agent: its own stored facts, the toolbox finders (when switched on), pages, the connector. */
 export function loopDepsFor(p: ModePorts, ctx: ResearchCtx): LoopDeps {
-  const tb = (key: 'findApi' | 'findMcp'): Toolbox => { const t = p.toolbox(); const s = t?.settings(); if (!t || !s?.enabled || !s.tools[key]) throw new Error('The toolbox is switched off.'); return t }
+  const tb = (key: 'findApi' | 'findMcp'): Toolbox => { const t = p.toolbox(); if (!t || !t.allowed(key, ctx.id)) throw new Error('The toolbox is switched off.'); return t }
   return {
     model: p.chat, now: p.now,
     searchRag: async (q) => (await p.evidence(ctx.scope as AgentScope, ctx.id, q)) || 'Nothing stored matched.',
@@ -42,6 +42,7 @@ export function createModeRunner(p: ModePorts, engine: ReturnType<typeof createR
     async answer(req): Promise<ModeResult> {
       const ctx: ResearchCtx = { scope: req.scope, id: req.id }; const scope = req.scope
       if (req.mode === 'deep' || req.mode === 'timeline') {
+        if (p.toolbox()?.allowed('deep', req.id) === false) return { answer: 'Deep research is switched off for this card (Toolbox in the sidebar).', ai: false }
         const job = engine.start(req.question, req.mode, Math.min(req.budgetSec ?? 180, 1800), ctx); const done = await engine.wait(job.id)
         return { answer: done.answer ?? done.partialReason ?? 'No answer.', ai: true, research: done.id, timeline: done.timeline, partial: done.state === 'partial' ? { reason: done.partialReason ?? 'The time budget ended.', at: done.endedAt ?? now() } : undefined, children: stepsOf(done.steps, scope, req.id) }
       }
