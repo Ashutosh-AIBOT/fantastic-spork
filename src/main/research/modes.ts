@@ -15,6 +15,8 @@ export interface ModePorts {
   /** Research results go into the knowledge store (tag `research`). */
   save?: (o: Observation, question: string, ctx: ResearchCtx) => void
   connector?: LoopDeps['connector']
+  /** The web search of the owner's key (already cleaned and logged by `guarded`), or null with no key. */
+  search?: () => import('./search').SearchProvider | null
   now?: () => number
 }
 const TOOLKIT_ALLOW: Array<Action['action']> = ['search_rag', 'find_public_api', 'find_mcp_server', 'connector_call', 'finish']
@@ -29,6 +31,7 @@ export function loopDepsFor(p: ModePorts, ctx: ResearchCtx): LoopDeps {
     findApi: async (q, category) => lines(tb('findApi').findApi({ query: q, category, limit: 8 }).results),
     findMcp: async (q) => lines(tb('findMcp').findMcp({ query: q, limit: 8 }).results),
     readPage: (url, signal) => readPage(url, p.page, signal),
+    webSearch: p.search?.() && p.toolbox()?.allowed('web', ctx.id) !== false ? async (q, signal) => (await p.search!()!.search(q, 8, signal)).map((r, i) => `${i + 1}. ${r.title} — ${r.url}\n${r.snippet}`).join('\n') || 'No results.' : undefined,
     connector: p.connector, save: p.save ? (o, q) => p.save!(o, q, ctx) : undefined
   }
 }

@@ -4,7 +4,9 @@ import type { DatabaseSync } from 'node:sqlite'
 import { IpcChannels } from '../../shared/ipc-contract'
 import type { AgentScope, ModeRunner } from '../../shared/contracts/collections'
 import { handleInvoke } from '../ipc/handle'
-import { appToolbox, refreshCatalogs } from '../toolbox'
+import { appToolbox, registerToolboxIpc } from '../toolbox'
+import { appKeys } from '../keys'
+import { guarded, pickProvider } from './search'
 import { createResearch, setAppResearch } from './engine'
 import { createModeRunner, loopDepsFor, type ModePorts } from './modes'
 import type { Msg } from './loop'
@@ -25,17 +27,15 @@ const pageDeps: PageDeps = {
 }
 
 /** Builds the research engine for the app's agents: the model through the AI pool, facts from the knowledge store, the toolbox finders, pages. Also answers the cancel call and broadcasts progress to the window. */
-export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: number) => Promise<string | null>; evidence: (scope: AgentScope, id: string, q: string) => Promise<string>; save?: ModePorts['save'] }): ModeRunner {
+export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: number) => Promise<string | null>; evidence: (scope: AgentScope, id: string, q: string) => Promise<string>; save?: ModePorts['save']; privateWords?: () => readonly string[] }): ModeRunner {
   const ports: ModePorts = {
     chat: async (m, signal) => { const t = await Promise.race([o.chat(m, 900), new Promise<never>((_r, rej) => signal.addEventListener('abort', () => rej(new Error('aborted')), { once: true }))]); if (!t) throw new Error('No model answered.'); return t },
-    evidence: o.evidence, toolbox: () => appToolbox(app.getPath('userData')), page: pageDeps, save: o.save
+    evidence: o.evidence, toolbox: () => appToolbox(app.getPath('userData')), page: pageDeps, save: o.save,
+    search: () => { const k = appKeys(); if (!k) return null; const p = pickProvider((n) => { const v = k.listService(n)[0]; return v ? k.serviceSecret(v.id, n) : null }); return p ? guarded(p, () => o.privateWords?.() ?? [], () => undefined) : null }
   }
   const engine = createResearch(o.db, (ctx) => loopDepsFor(ports, ctx)); engine.jobs.markInterrupted(); setAppResearch(engine)
   engine.events.on((e) => { for (const w of BrowserWindow.getAllWindows()) { if (!w.isDestroyed()) w.webContents.send(IpcChannels.CollectionsResearchProgress, e) } })
-  const tb = (): ReturnType<typeof appToolbox> => appToolbox(app.getPath('userData'))
-  handleInvoke(IpcChannels.CollectionsToolboxView, (k: unknown) => ({ ok: true as const, value: tb().view(typeof k === 'string' ? k : undefined) }))
-  handleInvoke(IpcChannels.CollectionsToolboxRefresh, async () => ({ ok: true as const, value: await refreshCatalogs(tb()) }))
-  handleInvoke(IpcChannels.CollectionsToolboxSet, (r: unknown) => { const q = r as { cardKey?: string; key?: string; on?: boolean }; if (!q?.cardKey || !['findApi', 'findMcp', 'connector', 'web', 'deep'].includes(String(q.key))) return { ok: false as const, error: 'Unknown tool.' }; tb().setCardTool(String(q.cardKey).slice(0, 200), q.key as 'findApi', q.on === true); return { ok: true as const, value: tb().view(String(q.cardKey)) } })
+  registerToolboxIpc(() => appToolbox(app.getPath('userData')))
   handleInvoke(IpcChannels.CollectionsResearchCancel, (jobId: unknown) => ({ ok: true as const, value: engine.cancel(String(jobId)) }))
   return createModeRunner(ports, engine)
 }

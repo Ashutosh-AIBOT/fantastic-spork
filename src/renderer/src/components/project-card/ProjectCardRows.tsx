@@ -1,7 +1,6 @@
 import React from 'react'
 import { LevelCardSidebar, SMART_AI_AGENTS, type SidebarGroup, type SidebarRowItem } from '../cards/LevelCardSidebar'
 import { useCardBadges, withCommonRows } from '../smart-ai'
-import { ToolboxDropdown } from '../toolbox'
 
 /** One website, app or link of a project card: what OUR SCOPE lists (an L12 card has no child cards, it holds these). */
 export interface ProjectScopeItem { id: string; icon: React.ReactNode; label: string; tab: string; testId?: string }
@@ -41,5 +40,5 @@ export function ProjectCardRows({ projectId, selected, active, onSelect, scope }
     },
     { id: 'our-scope', title: `Our Scope · Websites & apps (${scope.length})`, items: scope.map((s) => ({ ...row(s.id, s.icon, s.label, s.tab), testId: s.testId ?? `project-scope-${s.id}` })) }
   ]
-  return <><LevelCardSidebar testId={`project-card-rows-${projectId}`} memoryId={projectId} groups={withCommonRows(groups, tab, setTab, badges, 'project')} /><ToolboxDropdown cardKey={projectId} /></>
+  return <><LevelCardSidebar testId={`project-card-rows-${projectId}`} memoryId={projectId} groups={withCommonRows(groups, tab, setTab, badges, 'project')} /></>
 }

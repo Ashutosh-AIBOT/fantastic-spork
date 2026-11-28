@@ -1,3 +1,4 @@
+import { ToolboxDropdown } from '../toolbox'
 import React, { useState } from 'react'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 import { matchesQuery, useCollapsedGroups } from '../../lib/cards/sidebar-memory'
@@ -137,6 +138,7 @@ export function LevelCardSidebar({
           </div>
         )
       })}
+      <ToolboxDropdown cardKey={memoryId ?? currentId} />
     </div>
   )
 }

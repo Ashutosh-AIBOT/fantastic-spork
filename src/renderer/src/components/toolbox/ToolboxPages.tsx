@@ -1,0 +1,78 @@
+import React, { useCallback, useEffect, useState } from 'react'
+import { useCurrentCard } from '../../lib/activity/use-card-activity'
+import type { ConnectorsView, ToolboxEntry, ToolboxView, ToolKey } from '../../../../shared/toolbox'
+
+const box: React.CSSProperties = { padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 12, alignContent: 'start', color: '#e2e8f0' }
+const chip: React.CSSProperties = { fontSize: 10, padding: '1px 7px', borderRadius: 99, background: 'rgba(139,92,246,0.18)', color: '#c4b5fd' }
+
+/** On/off for one tool in the card on screen, shown at the top of each Toolbox page. */
+function CardSwitch({ cardKey, tool, label }: { cardKey: string; tool: ToolKey; label: string }): React.JSX.Element {
+  const [view, setView] = useState<ToolboxView | null>(null)
+  useEffect(() => { void window.api?.collections?.toolboxView?.(cardKey).then((r) => { if (r?.ok) setView(r.value) }).catch(() => undefined) }, [cardKey])
+  const on = Boolean(view?.tools.find((t) => t.key === tool)?.on)
+  return (
+    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+      <input type="checkbox" role="switch" data-testid="toolbox-page-switch" checked={on} disabled={!view?.enabled} onChange={() => void window.api.collections.toolboxSet({ cardKey, key: tool, on: !on }).then((r) => { if (r.ok) setView(r.value) })} />
+      {label}: <b>{on ? 'on for this card' : 'off for this card'}</b>{view && !view.enabled ? ' (the whole Toolbox is switched off)' : ''}
+    </label>
+  )
+}
+
+/** A searchable page of one list: the free public APIs or the MCP servers. Links open in the browser; nothing is installed or called from here. */
+export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' }): React.JSX.Element {
+  const ctx = useCurrentCard((s) => s.ctx)
+  const [q, setQ] = useState(''); const [category, setCategory] = useState(''); const [rows, setRows] = useState<ToolboxEntry[]>([]); const [at, setAt] = useState(0); const [busy, setBusy] = useState(false); const [note, setNote] = useState('')
+  const run = useCallback(() => { void window.api.collections.toolboxSearch({ kind, query: q, category: category || undefined, limit: 40 }).then((r) => { if (r.ok) { setRows(r.value.results); setAt(r.value.indexedAt) } }) }, [kind, q, category])
+  useEffect(() => { const t = setTimeout(run, 150); return () => clearTimeout(t) }, [run])
+  const cats = [...new Set(rows.map((r) => r.category))].sort()
+  const download = (): void => { setBusy(true); void window.api.collections.toolboxRefresh().then((r) => { setNote(r.ok ? (r.value.errors.join(' · ') || 'Lists updated.') : r.error); run() }).finally(() => setBusy(false)) }
+  return (
+    <div data-testid={`toolbox-page-${kind}`} style={box}>
+      <h2 style={{ margin: 0 }}>{kind === 'api' ? '🔌 Free APIs' : '🧩 MCP servers'} · {ctx.label}</h2>
+      <CardSwitch cardKey={ctx.cardId} tool={kind === 'api' ? 'findApi' : 'findMcp'} label={kind === 'api' ? 'Xomni may look up free APIs' : 'Xomni may look up MCP servers'} />
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <input aria-label="Search the list" data-testid="toolbox-search" placeholder={kind === 'api' ? 'weather, cats, currency…' : 'files, github, database…'} value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: '1 1 220px', padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.04)', color: 'inherit' }} />
+        <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)} style={{ padding: '6px 8px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', color: 'inherit' }}><option value="">All categories</option>{cats.map((c) => <option key={c} value={c}>{c}</option>)}</select>
+        <button type="button" data-testid="toolbox-page-download" disabled={busy} onClick={download} className="pa-info-btn">{busy ? 'Updating…' : at ? 'Update the list' : 'Download the list'}</button>
+      </div>
+      <div style={{ fontSize: 11, color: '#94a3b8' }}>{at ? `List downloaded ${new Date(at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })} · ${rows.length} shown` : 'The list is empty: download it first.'} {note}</div>
+      <div style={{ display: 'grid', gap: 6 }}>
+        {rows.map((r) => (
+          <div key={r.id} data-testid="toolbox-entry" style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)' }}>
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}><a href={r.link} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: '#a5b4fc' }}>{r.name}</a><span style={chip}>{r.category}</span>
+              {kind === 'api' ? <><span style={chip}>auth: {r.auth}</span><span style={chip}>{r.https ? 'https' : 'http'}</span></> : <>{r.official ? <span style={chip}>official</span> : null}{(r.languages ?? []).map((l) => <span key={l} style={chip}>{l}</span>)}{(r.scope ?? []).map((l) => <span key={l} style={chip}>{l}</span>)}</>}</div>
+            <div style={{ fontSize: 12, color: '#94a3b8' }}>{r.description}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** The connectors page: GitHub (read-only pilot), what each action may do, and whether it can run yet. */
+export function ToolboxConnectorsPage(): React.JSX.Element {
+  const ctx = useCurrentCard((s) => s.ctx); const [v, setV] = useState<ConnectorsView | null>(null)
+  useEffect(() => { void window.api?.collections?.toolboxConnectors?.().then((r) => { if (r?.ok) setV(r.value) }).catch(() => undefined) }, [])
+  return (
+    <div data-testid="toolbox-page-connectors" style={box}>
+      <h2 style={{ margin: 0 }}>🐙 Connectors · {ctx.label}</h2>
+      <CardSwitch cardKey={ctx.cardId} tool="connector" label="Xomni may use the GitHub connector" />
+      {v ? (
+        <>
+          <div data-testid="connector-status" style={{ fontSize: 13 }}>
+            Gateway: <b>{v.installed ? 'installed' : 'not installed yet'}</b> · GitHub token: <b>{v.tokenSaved ? 'saved (encrypted)' : 'not saved'}</b>
+            {!v.installed ? <div style={{ color: '#fbbf24', fontSize: 12 }}>Calls answer "not installed" until the connector is installed and checked. Nothing is downloaded or run automatically.</div> : null}
+            {!v.tokenSaved ? <div style={{ color: '#fbbf24', fontSize: 12 }}>Add the token in Keys &amp; access (service: github). It is stored encrypted on this computer only.</div> : null}
+          </div>
+          <div style={{ display: 'grid', gap: 4 }}>
+            {v.actions.map((a) => (
+              <div key={`${a.provider}.${a.operation}`} style={{ display: 'flex', gap: 8, fontSize: 12, padding: '4px 8px', borderRadius: 6, background: 'rgba(255,255,255,0.03)' }}>
+                <span style={{ flex: 1 }}>{a.provider} · {a.operation.replace(/_/g, ' ')}</span><span style={{ ...chip, background: a.read ? 'rgba(34,197,94,0.18)' : 'rgba(251,191,36,0.2)', color: a.read ? '#86efac' : '#fde68a' }}>{a.read ? 'read — allowed' : 'write — needs your approval'}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : null}
+    </div>
+  )
+}

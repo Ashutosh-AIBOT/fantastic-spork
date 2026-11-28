@@ -8,11 +8,11 @@ afterEach(cleanup)
 describe('Toolbox dropdown', () => {
   it('lists the tools with list sizes, flips a switch for this card, and keeps its open state', async () => {
     try { localStorage.clear() } catch { /* none */ }
-    const state = { findApi: true, findMcp: true, connector: false, deep: true }
+    const state = { findApi: true, findMcp: true, connector: false, web: false, deep: true }
     const set = vi.fn(async (r: { key: string; on: boolean }) => { (state as Record<string, boolean>)[r.key] = r.on; return { ok: true, value: view(state) } })
     ;(window as unknown as { api: unknown }).api = { collections: { toolboxView: async () => ({ ok: true, value: view(state) }), toolboxSet: set } }
     const a = render(<ToolboxDropdown cardKey="card1" />)
-    await waitFor(() => expect(screen.getByTestId('toolbox-toggle').textContent).toContain('3/4 on'))
+    await waitFor(() => expect(screen.getByTestId('toolbox-toggle').textContent).toContain('3/5 on'))
     fireEvent.click(screen.getByTestId('toolbox-toggle'))
     expect(screen.getByTestId('toolbox-row-findApi').textContent).toContain('1,523'); expect(screen.getByTestId('toolbox-row-findMcp').textContent).toContain('2,210')
     fireEvent.click(screen.getByTestId('toolbox-switch-connector'))

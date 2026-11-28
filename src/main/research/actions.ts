@@ -3,13 +3,14 @@ export type Action =
   | { action: 'find_public_api'; query: string; category?: string }
   | { action: 'find_mcp_server'; query: string }
   | { action: 'read_page'; url: string }
+  | { action: 'web_search'; query: string }
   | { action: 'connector_call'; provider: string; operation: string; input: Record<string, unknown> }
   | { action: 'finish'; answer: string; cites: number[] }
 export interface Observation { id: number; kind: string; text: string; url?: string; sourceDate?: number | null; fetchedAt: number }
-export const ACTION_NAMES = ['search_rag', 'find_public_api', 'find_mcp_server', 'read_page', 'connector_call', 'finish'] as const
+export const ACTION_NAMES = ['search_rag', 'find_public_api', 'find_mcp_server', 'read_page', 'web_search', 'connector_call', 'finish'] as const
 
 const KEYS: Record<string, readonly string[]> = {
-  search_rag: ['action', 'query'], find_public_api: ['action', 'query', 'category'], find_mcp_server: ['action', 'query'], read_page: ['action', 'url'],
+  search_rag: ['action', 'query'], find_public_api: ['action', 'query', 'category'], find_mcp_server: ['action', 'query'], read_page: ['action', 'url'], web_search: ['action', 'query'],
   connector_call: ['action', 'provider', 'operation', 'input'], finish: ['action', 'answer', 'cites']
 }
 /** The first balanced `{ ... }` object in a text (a model that talks before or after its JSON still parses). */
@@ -34,7 +35,7 @@ export function parseAction(raw: string): { ok: true; action: Action } | { ok: f
   const name = String(o.action); const keys = KEYS[name]; if (!keys) return { ok: false, error: `Unknown action "${name.slice(0, 40)}".` }
   const extra = Object.keys(o).filter((k) => !keys.includes(k)); if (extra.length) return { ok: false, error: `Unexpected field: ${extra[0]!.slice(0, 40)}.` }
   switch (name) {
-    case 'search_rag': case 'find_mcp_server': return text(o.query, 500) ? { ok: true, action: { action: name, query: o.query } } : { ok: false, error: 'query is required.' }
+    case 'search_rag': case 'find_mcp_server': case 'web_search': return text(o.query, 500) ? { ok: true, action: { action: name, query: o.query } } : { ok: false, error: 'query is required.' }
     case 'find_public_api': return text(o.query, 500) && (o.category === undefined || text(o.category, 80)) ? { ok: true, action: { action: name, query: o.query, ...(o.category ? { category: o.category as string } : {}) } } : { ok: false, error: 'query is required.' }
     case 'read_page': return http(o.url) ? { ok: true, action: { action: name, url: o.url } } : { ok: false, error: 'url must be http or https.' }
     case 'connector_call': return text(o.provider, 40) && text(o.operation, 80) && o.input && typeof o.input === 'object' && !Array.isArray(o.input) ? { ok: true, action: { action: name, provider: o.provider, operation: o.operation, input: o.input as Record<string, unknown> } } : { ok: false, error: 'provider, operation and input are required.' }

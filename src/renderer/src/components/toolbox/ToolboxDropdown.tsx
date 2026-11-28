@@ -1,16 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { ToolboxView, ToolKey } from '../../../../shared/toolbox'
 
+const PAGES: Array<{ tab: string; icon: string; title: string }> = [{ tab: 'card-toolbox-apis', icon: '🔌', title: 'Free APIs page' }, { tab: 'card-toolbox-mcp', icon: '🧩', title: 'MCP servers page' }, { tab: 'card-toolbox-connectors', icon: '🐙', title: 'Connectors page' }]
 const ROWS: Array<{ key: ToolKey; icon: string; title: string; hint: (v: ToolboxView) => string }> = [
   { key: 'findApi', icon: '🔌', title: 'Free APIs', hint: (v) => `${v.apis.toLocaleString('en-US')} public APIs to find` },
   { key: 'findMcp', icon: '🧩', title: 'MCP servers', hint: (v) => `${v.mcps.toLocaleString('en-US')} servers to find (never installed)` },
   { key: 'connector', icon: '🐙', title: 'GitHub connector', hint: () => 'read-only; writes need your approval' },
+  { key: 'web', icon: '🌐', title: 'Web search', hint: () => 'needs your own Brave or Tavily key; private names are removed' },
   { key: 'deep', icon: '🔬', title: 'Deep research', hint: () => 'Deep and Timeline answers (cloud AI)' }
 ]
 const openKey = (id: string): string => `cosmic:toolbox-open:${id}`
 
 /** The "Toolbox" dropdown of a card sidebar: every tool Xomni of this card may use, each with its own on/off switch. */
-export function ToolboxDropdown({ cardKey }: { cardKey: string }): React.JSX.Element {
+export function ToolboxDropdown({ cardKey, onOpen, active }: { cardKey: string; onOpen?: (tab: string) => void; active?: string | null }): React.JSX.Element {
   const [view, setView] = useState<ToolboxView | null>(null)
   const [open, setOpen] = useState<boolean>(() => { try { return localStorage.getItem(openKey(cardKey)) === '1' } catch { return false } })
   const load = useCallback(() => { void window.api?.collections?.toolboxView?.(cardKey).then((r) => { if (r?.ok) setView(r.value) }).catch(() => undefined) }, [cardKey])
@@ -45,6 +47,9 @@ export function ToolboxDropdown({ cardKey }: { cardKey: string }): React.JSX.Ele
               </div>
             )
           })}
+          {onOpen ? PAGES.map((p) => (
+            <button key={p.tab} type="button" data-testid={`toolbox-page-${p.tab}`} className={`basic-project-tab-btn${active === p.tab ? ' is-active' : ''}`} onClick={() => onOpen(p.tab)}><span aria-hidden>{p.icon}</span><span style={{ flex: 1, textAlign: 'left' }}>{p.title}</span></button>
+          )) : null}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 6px' }}>
             <button type="button" data-testid="toolbox-refresh" disabled={busy} onClick={refresh} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 99, border: '1px solid rgba(255,255,255,0.12)', background: 'transparent', color: '#a5b4fc', cursor: 'pointer' }}>{busy ? 'Updating…' : view.apis + view.mcps === 0 ? 'Download the lists' : 'Update the lists'}</button>
             <span data-testid="toolbox-note" style={{ fontSize: 10, color: '#64748b' }}>{note}</span>

@@ -21,6 +21,8 @@ export const collectionsApi: CollectionsApi = {
   toolboxView: (cardKey) => ipcRenderer.invoke(IpcChannels.CollectionsToolboxView, cardKey),
   toolboxSet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsToolboxSet, req),
   toolboxRefresh: () => ipcRenderer.invoke(IpcChannels.CollectionsToolboxRefresh),
+  toolboxSearch: (req) => ipcRenderer.invoke(IpcChannels.CollectionsToolboxSearch, req),
+  toolboxConnectors: () => ipcRenderer.invoke(IpcChannels.CollectionsToolboxConnectors),
   researchCancel: (jobId) => ipcRenderer.invoke(IpcChannels.CollectionsResearchCancel, jobId),
   onResearchProgress: (callback) => { const l = (_e: Electron.IpcRendererEvent, e: Parameters<typeof callback>[0]): void => callback(e); ipcRenderer.on(IpcChannels.CollectionsResearchProgress, l); return () => ipcRenderer.removeListener(IpcChannels.CollectionsResearchProgress, l) },
   agentInfo: (req) => ipcRenderer.invoke(IpcChannels.CollectionsAgentInfo, req),

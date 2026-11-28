@@ -164,7 +164,9 @@ export function createAgentHub(deps: HubDeps) {
             const t0 = now(); const m = await deps.modes.answer({ scope: req.scope, id, question, mode, budgetSec: req.budgetSec, toolHint: req.toolHint, aiMode: deps.aiMode?.() ?? 'cloud' })
             const step: AgentStep = { scope: req.scope, id, name: nameOf(req.scope, id, x), code: codeOf(req.scope, id), asked: question, knows: '', answer: m.answer, ok: true, ms: now() - t0, ai: m.ai, children: m.children ?? [] }
             const v: AgentAnswer = { answer: m.answer, steps: [step], ai: m.ai, question, mode, research: m.research, timeline: m.timeline, partial: m.partial, weak: false }
-            v.traceId = mem.saveTrace(req.scope, id, question, m.answer, v); mem.prune(); return { ok: true, value: v }
+            v.traceId = mem.saveTrace(req.scope, id, question, m.answer, v); mem.prune()
+            logAgentChatActivity({ cardId: req.scope === 'card' ? id : `${req.scope}:${id}`, level: req.scope === 'planet' ? 'L6' : req.scope === 'workspace' ? 'L9' : req.scope === 'profile' ? 'L10' : 'L12', question: `[${mode}] ${question}`, answer: m.answer })
+            return { ok: true, value: v }
           }
         }
         const step = await run(req.scope, id, question, x)

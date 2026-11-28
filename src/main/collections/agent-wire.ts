@@ -41,9 +41,10 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
   }
   const memory = new AgentMemory(join(deps.userData ?? '.', 'agents', 'agents.sqlite'))
   const k = deps.userData ? createKnowledge(deps.userData) : null
+  const ownerWords = new Set<string>(); void names('profiles').then((m) => { for (const n of m.values()) { ownerWords.add(n); for (const w of n.split(/\s+/)) if (w.length > 2) ownerWords.add(w) } })
   const evidenceOf = async (scope: AgentScope, id: string, q: string): Promise<string> => (await appKnowledge()?.evidence({ scope, id }, q, 10))?.text ?? ''
   const modes = k && deps.aiProvider ? wireResearch({
-    db: k.store.db, evidence: evidenceOf,
+    db: k.store.db, evidence: evidenceOf, privateWords: () => [...ownerWords],
     chat: async (m, maxTokens) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens, temperature: 0.2 })).content : null },
     // research results stay out of every card's sites: they are kept under their own source and read at The Void level only
     save: (o, q) => { try { k.store.ingest('research', [{ title: (o.url ? o.text.split('\n')[0] : `${o.kind}: ${q}`).slice(0, 200), url: o.url ?? `research://${o.kind}/${o.id}`, publishedAt: o.sourceDate ? new Date(o.sourceDate).toISOString() : null, snippet: o.text.slice(0, 600), sourceId: 'research', siteId: 'research', hash: `${o.kind}:${o.url ?? q}:${o.id}`.slice(0, 200), fetchedAt: new Date(o.fetchedAt).toISOString(), tag: 'research' }]) } catch { /* not saved */ } }

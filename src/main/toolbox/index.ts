@@ -11,6 +11,7 @@ export type { ToolboxView }
 
 export type { ApiEntry, McpEntry, ToolboxSettings, ToolKey }
 export { refreshCatalogs } from './refresh'
+export { registerToolboxIpc } from './ipc'
 export { parsePublicApis, parseMcpServers, createIndex, readSettings, writeSettings }
 
 interface Snapshot<T> { indexedAt: number; entries: T[] }
