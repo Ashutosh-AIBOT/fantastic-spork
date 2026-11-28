@@ -10,8 +10,11 @@
   display: inline-grid;
   place-content: center;
   flex: none;
-  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
+.checkbox:hover:not(:disabled) { border-color: var(--text-secondary); }
+.checkbox:active:not(:disabled) { transform: scale(0.94); }
 .checkbox:checked { background: var(--accent); border-color: var(--accent); }
 .checkbox:checked::after {
   content: "";
@@ -21,7 +24,7 @@
   border-width: 0 0 2px 2px;
   transform: rotate(-45deg) translate(1px, -1px);
 }
-.checkbox:disabled { opacity: 0.5; }
+.checkbox:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .toggle {
   appearance: none;
@@ -32,7 +35,8 @@
   flex: none;
   border-radius: var(--radius-pill);
   background: var(--text-muted);
-  transition: background var(--dur-fast) var(--ease);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
 }
 .toggle::after {
   content: "";
@@ -45,7 +49,8 @@
   background: var(--bg);
   transition: transform var(--dur-fast) var(--ease);
 }
+.toggle:hover:not(:disabled) { background: var(--text-secondary); }
 .toggle:checked { background: var(--accent); }
+.toggle:checked:hover:not(:disabled) { background: var(--accent-hover); }
 .toggle:checked::after { transform: translateX(16px); background: var(--accent-label); }
-.toggle:disabled { opacity: 0.5; }
-
+.toggle:disabled { opacity: 0.5; cursor: not-allowed; }

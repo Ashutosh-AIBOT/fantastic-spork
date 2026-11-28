@@ -27,6 +27,12 @@
 .btn-ghost { background: transparent; color: var(--text-secondary); }
 .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
 .btn-ghost:active:not(:disabled) { background: color-mix(in srgb, var(--surface-2) 92%, var(--text)); transform: scale(0.985); }
+.btn[aria-pressed="true"]:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-inset);
+}
 
 .btn-danger { background: var(--danger); color: var(--danger-label); }
 .btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 88%, var(--text)); }

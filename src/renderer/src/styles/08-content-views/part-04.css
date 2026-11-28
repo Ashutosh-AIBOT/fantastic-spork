@@ -40,44 +40,15 @@
   gap: 8px;
 }
 
-/* Controls: 34px tall, one primary per screen. */
-.btn {
+/* Controls in dashboard header inherit canonical 02-components button tokens. */
+.dash-head-actions .btn {
   min-height: 34px;
   padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
 }
 
-.btn-primary {
-  box-shadow: none;
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border);
-}
-
-.btn-secondary:hover {
-  background: var(--hover);
-  border-color: var(--text-faint);
-}
-
-.btn-icon {
+.dash-head-actions .btn-icon {
   width: 34px;
   padding: 0;
-  background: transparent;
-  border-color: var(--border);
-  color: var(--text-muted);
-}
-
-.btn-icon:hover,
-.btn-icon[aria-expanded='true'] {
-  background: var(--hover);
-  border-color: var(--border);
-  color: var(--text);
 }
 
 .segmented button[aria-pressed='true'] {
