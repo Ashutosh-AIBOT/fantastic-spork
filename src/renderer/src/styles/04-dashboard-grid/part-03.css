@@ -123,7 +123,7 @@
 .bg-accent { background-color: var(--accent); }
 .bg-accent/20 { background-color: color-mix(in srgb, var(--accent) 20%, transparent); }
 .bg-background-dark { background-color: var(--bg-page); }
-.bg-black/45 { background-color: rgba(0, 0, 0, 0.45); }
+.bg-black\/45 { background-color: var(--scrim); }
 .bg-border-dark { background-color: color-mix(in srgb, var(--border) 14%, transparent); }
 .bg-green-500/10 { background-color: color-mix(in srgb, var(--success) 10%, transparent); }
 .bg-green-500/15 { background-color: color-mix(in srgb, var(--success) 15%, transparent); }

@@ -40,10 +40,10 @@
   color: var(--muted);
   font-size: 16px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 22%);
+  box-shadow: var(--shadow-sm);
   transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
 }
 .settings-float-btn:hover {
   color: var(--text);
@@ -58,7 +58,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 0 22px 22px;
-  box-shadow: 0 18px 60px rgb(0 0 0 / 45%);
+  box-shadow: var(--shadow-lg);
 }
 .wizard-header {
   position: sticky;
@@ -86,14 +86,14 @@
   color: var(--muted);
 }
 .wizard-dot.is-active {
-  border-color: var(--accent, #7c5cff);
+  border-color: var(--accent);
   color: var(--text);
-  box-shadow: 0 0 0 3px rgb(124 92 255 / 15%);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .wizard-dot.is-done {
   border-color: transparent;
-  background: rgb(94 214 154 / 20%);
-  color: #5ed69a;
+  background: color-mix(in srgb, var(--success) 20%, transparent);
+  color: var(--success);
 }
 .wizard-step-label {
   margin-left: 6px;
@@ -116,12 +116,12 @@
   border-radius: 10px;
 }
 .wizard-warn {
-  color: #d9a35a;
+  color: var(--warning);
   font-size: 12px;
   margin: 4px 0 0;
 }
 .wizard-error {
-  color: #e05757;
+  color: var(--danger);
   font-size: 12px;
   margin: 6px 0;
 }
@@ -142,7 +142,7 @@
   margin-bottom: 10px;
 }
 .wizard-backdash {
-  background: rgb(8 8 14 / 55%);
+  background: var(--scrim);
 }
 .dash-empty-card {
   display: flex;
@@ -181,7 +181,7 @@
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgb(0 0 0 / 25%);
+  background: var(--sidebar);
   font-size: 11px;
   line-height: 1.5;
   white-space: pre;
@@ -239,7 +239,7 @@
   margin: 0;
   color: var(--text);
   font-size: 12.5px;
-  background: rgb(124 92 255 / 8%);
+  background: var(--accent-soft);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 6px 10px;

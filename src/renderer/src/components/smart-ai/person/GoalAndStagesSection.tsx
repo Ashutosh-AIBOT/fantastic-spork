@@ -1,5 +1,5 @@
 import React from 'react'
-import { card, label, primary } from './ui'
+import { label, primary } from './ui'
 
 export interface GoalAndStagesSectionProps {
   goal: { headline: string; lines: readonly string[] }
@@ -15,15 +15,13 @@ export function GoalAndStagesSection({
 }: GoalAndStagesSectionProps): React.JSX.Element {
   return (
     <section
-      style={{
-        ...card,
-        borderColor: 'rgba(250,204,21,.3)',
-        background: 'linear-gradient(180deg, rgba(250,204,21,.09), rgba(250,204,21,.02))'
-      }}
+      className="card"
+      data-tint="gold"
+      style={{ display: 'grid', gap: 14, minWidth: 0 }}
       data-testid="dash-goal"
     >
-      <span style={{ ...label, color: '#b8a24a', letterSpacing: '.24em' }}>The goal</span>
-      <div style={{ fontSize: 'clamp(20px, 2.4vw, 28px)', fontWeight: 700, color: '#fdf3c4' }}>
+      <span style={{ ...label, color: 'var(--warning)', letterSpacing: '.24em' }}>The goal</span>
+      <div style={{ fontFamily: 'var(--font-title)', fontSize: 'clamp(20px, 2.4vw, 28px)', fontWeight: 600, color: 'var(--text)' }}>
         {goal.headline}
       </div>
       {goal.lines.length ? (
@@ -34,7 +32,7 @@ export function GoalAndStagesSection({
             paddingLeft: 22,
             display: 'grid',
             gap: 8,
-            color: '#e9dfb0',
+            color: 'var(--text-secondary)',
             fontSize: 15,
             lineHeight: 1.5
           }}
@@ -62,14 +60,14 @@ export function GoalAndStagesSection({
             style={{
               padding: '10px 12px',
               borderRadius: 12,
-              background: s.n === 1 ? 'rgba(234,179,8,.15)' : 'rgba(0,0,0,.28)',
-              border: s.n === 1 ? '1px solid rgba(234,179,8,.3)' : '1px solid rgba(255,255,255,.05)',
+              background: s.n === 1 ? 'var(--accent-soft)' : 'var(--surface-2)',
+              border: s.n === 1 ? '1px solid var(--accent)' : '1px solid var(--border)',
               fontSize: 13
             }}
           >
-            <b style={{ color: s.n === 1 ? '#facc15' : '#ede9fe' }}>Stage {s.n}</b>
-            <div style={{ color: '#9aa0b8', fontSize: 12, marginTop: 2 }}>{s.t || 'Target not set yet'}</div>
-            <div style={{ color: s.n === 1 ? '#fde047' : '#a78bfa', fontWeight: 600, fontSize: 11, marginTop: 4 }}>
+            <b style={{ color: s.n === 1 ? 'var(--accent-text)' : 'var(--text)' }}>Stage {s.n}</b>
+            <div style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 2 }}>{s.t || 'Target not set yet'}</div>
+            <div style={{ color: s.n === 1 ? 'var(--warning)' : 'var(--accent-text)', fontWeight: 600, fontSize: 11, marginTop: 4 }}>
               {s.s}
             </div>
           </li>
@@ -79,7 +77,7 @@ export function GoalAndStagesSection({
         <button
           type="button"
           onClick={onSetStages}
-          style={{ ...primary, background: 'rgba(255,255,255,.1)' }}
+          style={primary}
         >
           Set my stages and targets
         </button>

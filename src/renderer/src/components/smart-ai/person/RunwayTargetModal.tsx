@@ -46,12 +46,12 @@ export function RunwayTargetModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0,0,0,0.7)',
+        background: 'var(--scrim)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 9999,
+        zIndex: 'var(--z-modal)',
         padding: 16
       }}
       onClick={(e) => {
@@ -61,19 +61,19 @@ export function RunwayTargetModal({
       <div
         style={{
           width: 'min(500px, 100%)',
-          background: '#12141a',
-          border: '1px solid rgba(250,204,21,.3)',
+          background: 'var(--surface-1)',
+          border: '1px solid var(--border)',
           borderRadius: 16,
           padding: 24,
           display: 'grid',
           gap: 16,
-          boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
+          boxShadow: 'var(--shadow-lg)'
         }}
         role="dialog"
         aria-labelledby="runway-modal-title"
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 id="runway-modal-title" style={{ margin: 0, fontSize: 18, color: '#fef08a' }}>
+          <h3 id="runway-modal-title" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 18, color: 'var(--text)' }}>
             🛡️ Stage 1: Family Safety Runway Target
           </h3>
           <button type="button" onClick={onClose} style={ghost}>
@@ -90,7 +90,7 @@ export function RunwayTargetModal({
               step={100}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value) || 0)}
-              style={{ ...input, marginTop: 4, fontSize: 16, fontWeight: 700, color: '#34d399' }}
+              style={{ ...input, marginTop: 4, fontSize: 16, fontWeight: 700, color: 'var(--success)' }}
               required
             />
           </div>
@@ -106,7 +106,7 @@ export function RunwayTargetModal({
               style={{ ...input, marginTop: 4 }}
               required
             />
-            <small style={{ color: '#8b8fa8', fontSize: 11 }}>
+            <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>
               Target emergency fund: ${(amount * months).toLocaleString()}
             </small>
           </div>
@@ -143,7 +143,7 @@ export function RunwayTargetModal({
             <button
               type="submit"
               disabled={saving}
-              style={{ ...primary, background: 'linear-gradient(135deg, #eab308, #ca8a04)', color: '#000' }}
+              style={primary}
             >
               {saving ? 'Saving…' : 'Save Runway Target'}
             </button>

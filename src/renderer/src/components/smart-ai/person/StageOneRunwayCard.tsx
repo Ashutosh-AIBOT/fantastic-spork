@@ -1,6 +1,6 @@
 import React from 'react'
 import { keyOf } from '../../../../../shared/person-pages'
-import { card, ghost, label } from './ui'
+import { ghost, label } from './ui'
 
 export interface StageOneRunwayCardProps {
   values: Record<string, string>
@@ -23,25 +23,22 @@ export function StageOneRunwayCard({
 
   return (
     <section
-      style={{
-        ...card,
-        borderColor: 'rgba(234,179,8,.35)',
-        background: 'linear-gradient(180deg, rgba(234,179,8,.08), rgba(20,22,28,.8))',
-        gap: 12
-      }}
+      className="card"
+      data-tint="gold"
+      style={{ display: 'grid', gap: 12, minWidth: 0 }}
       data-testid="stage1-runway-card"
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontSize: 16 }}>🛡️</span>
-          <span style={{ ...label, color: '#facc15', fontWeight: 700, letterSpacing: '.18em' }}>
+          <span style={{ ...label, color: 'var(--warning)', fontWeight: 700, letterSpacing: '.18em' }}>
             Stage 1: Family Safety Runway
           </span>
         </div>
         <button
           type="button"
           onClick={onEdit}
-          style={{ ...ghost, borderColor: 'rgba(234,179,8,.4)', color: '#fef08a', fontSize: 11 }}
+          style={{ ...ghost, fontSize: 11 }}
         >
           ⚙️ Edit Target
         </button>
@@ -49,46 +46,27 @@ export function StageOneRunwayCard({
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <div>
-          <span style={{ fontSize: 28, fontWeight: 800, color: '#34d399', fontVariantNumeric: 'tabular-nums' }}>
+          <span style={{ fontSize: 28, fontWeight: 800, color: 'var(--success)', fontVariantNumeric: 'tabular-nums' }}>
             ${currentIncome.toLocaleString('en')}
           </span>
-          <span style={{ color: '#9ca3af', fontSize: 14 }}> / ${targetMonthly.toLocaleString('en')} mo</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: 14 }}> / ${targetMonthly.toLocaleString('en')} mo</span>
         </div>
-        <span
-          style={{
-            fontSize: 12,
-            fontWeight: 700,
-            padding: '3px 8px',
-            borderRadius: 6,
-            background: pct >= 100 ? 'rgba(52,211,153,.2)' : 'rgba(234,179,8,.2)',
-            color: pct >= 100 ? '#34d399' : '#fde047'
-          }}
-        >
+        <span className={`badge ${pct >= 100 ? 'badge-success' : 'badge-warning'}`}>
           {pct}% Secured
         </span>
       </div>
 
       {/* Progress Bar */}
-      <div
-        style={{
-          width: '100%',
-          height: 8,
-          borderRadius: 4,
-          background: 'rgba(255,255,255,0.08)',
-          overflow: 'hidden'
-        }}
-      >
-        <div
+      <div className="progress" style={{ height: 8 }}>
+        <span
           style={{
             width: `${pct}%`,
-            height: '100%',
-            background: pct >= 100 ? '#34d399' : 'linear-gradient(90deg, #ca8a04, #facc15)',
-            transition: 'width 0.4s ease'
+            background: pct >= 100 ? 'var(--success)' : 'var(--warning)'
           }}
         />
       </div>
 
-      <div style={{ fontSize: 12, color: gap === 0 ? '#34d399' : '#f87171' }}>
+      <div style={{ fontSize: 12, color: gap === 0 ? 'var(--success)' : 'var(--danger)' }}>
         {gap === 0
           ? '✅ Baseline $5k/mo secured! Family safety runway active.'
           : `⚠️ $${gap.toLocaleString('en')} / mo gap to baseline independence.`}
@@ -102,20 +80,20 @@ export function StageOneRunwayCard({
           gap: 8,
           marginTop: 4,
           paddingTop: 10,
-          borderTop: '1px solid rgba(255,255,255,0.08)'
+          borderTop: '1px solid var(--border)'
         }}
       >
         <div>
-          <small style={{ color: '#8b8fa8', fontSize: 11 }}>Emergency Fortress</small>
-          <div style={{ fontSize: 14, fontWeight: 700, color: '#ede9fe' }}>
+          <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>Emergency Fortress</small>
+          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>
             ${fortressFund.toLocaleString('en')}
           </div>
-          <small style={{ color: '#6b7280', fontSize: 10 }}>({runwayMonths} mo buffer)</small>
+          <small style={{ color: 'var(--text-muted)', fontSize: 10 }}>({runwayMonths} mo buffer)</small>
         </div>
         <div>
-          <small style={{ color: '#8b8fa8', fontSize: 11 }}>Stage 1 Status</small>
-          <div style={{ fontSize: 14, fontWeight: 700, color: '#a78bfa' }}>{status}</div>
-          <small style={{ color: '#6b7280', fontSize: 10 }}>Baseline autonomy</small>
+          <small style={{ color: 'var(--text-muted)', fontSize: 11 }}>Stage 1 Status</small>
+          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-text)' }}>{status}</div>
+          <small style={{ color: 'var(--text-muted)', fontSize: 10 }}>Baseline autonomy</small>
         </div>
       </div>
     </section>
