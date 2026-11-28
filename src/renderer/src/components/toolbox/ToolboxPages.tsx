@@ -22,7 +22,8 @@ function CardSwitch({ cardKey, tool, label }: { cardKey: string; tool: ToolKey; 
 }
 
 /** A searchable page of one list: the free public APIs or the MCP servers. Links open in the browser; nothing is installed or called from here. */
-export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' | 'connector' }): React.JSX.Element {
+/** `embedded`: shown inside another page's scroll area (the connectors page), so it grows to its content instead of scrolling by itself. */
+export function ToolboxListPage({ kind, embedded = false }: { kind: 'api' | 'mcp' | 'connector'; embedded?: boolean }): React.JSX.Element {
   const ctx = useCurrentCard((s) => s.ctx)
   const [q, setQ] = useState(''); const [category, setCategory] = useState(''); const [auth, setAuth] = useState(''); const [official, setOfficial] = useState(false); const [runs, setRuns] = useState(''); const [https, setHttps] = useState(false)
   const [rows, setRows] = useState<ToolboxEntry[]>([]); const [total, setTotal] = useState(0); const [cats, setCats] = useState<Array<{ name: string; count: number }>>([]); const [at, setAt] = useState(0)
@@ -36,7 +37,7 @@ export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' | 'connector' })
   const pageIcon = kind === 'api' ? <PlugIcon size={20} /> : kind === 'mcp' ? <LayersIcon size={20} /> : <LinkIcon size={20} />
   const pageTitle = `${kind === 'api' ? 'Free APIs' : kind === 'mcp' ? 'MCP servers' : 'Connector services'} · ${ctx.label}`
   return (
-    <div data-testid={`toolbox-page-${kind}`} className="u-text" style={box}>
+    <div data-testid={`toolbox-page-${kind}`} className="u-text page-scroll" style={embedded ? { ...box, overflow: 'visible', flex: '0 0 auto' } : box}>
       <PageHeader icon={pageIcon} title={pageTitle} />
       {kind === 'connector' ? null : <CardSwitch cardKey={ctx.cardId} tool={kind === 'api' ? 'findApi' : 'findMcp'} label={kind === 'api' ? 'Xomni may look up free APIs' : 'Xomni may look up MCP servers'} />}
       <SourcePanel name={kind === 'api' ? 'public-apis' : kind === 'mcp' ? 'awesome-mcp-servers' : 'open-connector'} onChanged={run} />
@@ -68,8 +69,8 @@ export function ToolboxConnectorsPage(): React.JSX.Element {
   const saveToken = (clear = false): void => { void window.api.collections.toolboxToken(clear ? { clear: true } : { token: tok }).then((r) => { setMsg(r.ok ? (clear ? 'Token removed.' : 'Token saved (encrypted, this computer only).') : r.error); if (r.ok) { setTok(''); setV((x) => (x ? { ...x, tokenSaved: r.value.tokenSaved } : x)) } }) }
   useEffect(() => { void window.api?.collections?.toolboxConnectors?.().then((r) => { if (r?.ok) setV(r.value) }).catch(() => undefined) }, [])
   return (
-    <>
-    <div data-testid="toolbox-page-connectors" style={{ ...box, flex: '0 0 auto' }}>
+    <div data-testid="toolbox-page-scroll" className="page-scroll" style={{ flex: '1 1 0%', minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+    <div data-testid="toolbox-page-connectors" style={{ ...box, overflow: 'visible', flex: '0 0 auto' }}>
       <PageHeader icon={<LinkIcon size={20} />} title={`Connectors · ${ctx.label}`} />
       <CardSwitch cardKey={ctx.cardId} tool="connector" label="Xomni may use the GitHub connector" />
       {v ? (
@@ -101,7 +102,7 @@ export function ToolboxConnectorsPage(): React.JSX.Element {
         </>
       ) : null}
     </div>
-    <ToolboxListPage kind="connector" />
-    </>
+    <ToolboxListPage kind="connector" embedded />
+    </div>
   )
 }

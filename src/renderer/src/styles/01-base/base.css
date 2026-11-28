@@ -35,3 +35,6 @@ code, pre, kbd { font-family: var(--font-mono); }
 /* Scrollbars: quiet, token coloured */
 * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 
+
+/* Pages that scroll on their own (Toolbox lists, connectors): a bar you can see and grab, not the faint thin default. */
+.page-scroll { overflow-y: auto; scrollbar-width: auto; scrollbar-color: var(--text-muted) var(--surface-1); }
