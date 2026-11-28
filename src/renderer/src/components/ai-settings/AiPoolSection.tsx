@@ -61,7 +61,7 @@ export function AiPoolSection(): React.JSX.Element {
   const setMode = (mode: AiMode): void => { void act(() => api().aiPoolSetMode({ mode })) }
 
   return (
-    <section data-testid="ai-pool" style={{ display: 'grid', gap: 10, margin: '14px 0', paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+    <section data-testid="ai-pool" style={{ display: 'grid', gap: 10, margin: '14px 0', paddingTop: 12, borderTop: '1px solid var(--border)' }}>
       <strong>AI</strong>
       <div role="radiogroup" aria-label="AI mode" style={{ display: 'flex', gap: 6 }}>
         {AI_MODES.map((m) => (

@@ -22,21 +22,21 @@ export function AiModeBar({ refreshKey = 0 }: { refreshKey?: number }): React.JS
   const pick = (mode: AiMode): void => { void api().aiPoolSetMode({ mode }).then(() => load()) }
   return (
     <div data-testid="ai-mode-bar" style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', fontSize: 11, margin: '0 0 6px' }}>
-      <span style={{ color: '#64748b', fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>AI:</span>
+      <span style={{ color: 'var(--text-muted)', fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>AI:</span>
       {AI_MODES.map((m) => {
         const off = m.id === 'local' && !v.local
         const on = v.mode === m.id
         return (
           <button key={m.id} type="button" data-testid={`ai-mode-${m.id}`} aria-pressed={on} disabled={off} title={off ? 'Download the local model first: Settings → AI → Local model' : m.hint} onClick={() => pick(m.id)}
-            style={{ border: on ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.08)', borderRadius: 99, padding: '2px 9px', fontSize: 11, fontWeight: 700, background: on ? 'rgba(56,189,248,0.14)' : 'rgba(255,255,255,0.04)', color: on ? '#38bdf8' : '#94a3b8', opacity: off ? 0.45 : 1, cursor: off ? 'not-allowed' : 'pointer' }}>
+            style={{ border: on ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.08)', borderRadius: 99, padding: '2px 9px', fontSize: 11, fontWeight: 700, background: on ? 'rgba(56,189,248,0.14)' : 'var(--surface-2)', color: on ? 'var(--info)' : 'var(--text-muted)', opacity: off ? 0.45 : 1, cursor: off ? 'not-allowed' : 'pointer' }}>
             {on ? '✓ ' : ''}{m.label}
           </button>
         )
       })}
-      <span data-testid="ai-mode-capacity" style={{ color: '#64748b' }}>
+      <span data-testid="ai-mode-capacity" style={{ color: 'var(--text-muted)' }}>
         {v.stats.capacityRpm ? `${v.stats.capacityRpm}/min · ${v.stats.ready}/${v.keys.length} keys ready` : 'no NVIDIA key'}{v.local ? ` · local: ${v.local}` : ''}
       </span>
-      {v.lastAnswer && <span data-testid="ai-answered-by" style={{ color: '#64748b' }}>· {answeredByLine(v)}</span>}
+      {v.lastAnswer && <span data-testid="ai-answered-by" style={{ color: 'var(--text-muted)' }}>· {answeredByLine(v)}</span>}
     </div>
   )
 }

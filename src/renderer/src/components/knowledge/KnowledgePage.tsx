@@ -4,8 +4,8 @@ import { knowledgeNodeOf, SUMMARY_KINDS, type KnowledgeHit, type KnowledgeStats,
 
 const api = (): Window['api']['collections'] => window.api.collections
 const fmt = (t: number | null | undefined): string => (t ? new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—')
-const box: React.CSSProperties = { background: 'rgba(15,23,42,0.72)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, padding: 14 }
-const muted = '#94a3b8'
+const box: React.CSSProperties = { background: 'rgba(15,23,42,0.72)', border: '1px solid var(--border)', borderRadius: 12, padding: 14 }
+const muted = 'var(--text-muted)'
 
 function Cites({ s }: { s: SummaryView }): React.JSX.Element | null {
   const list = (s.cites as Array<{ n?: number; title?: string; url?: string; source?: string }>).filter((c) => typeof c === 'object' && c.url)

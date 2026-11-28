@@ -45,7 +45,7 @@ export function SmartAiAgentPanel({
             <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>
               {meta.icon} {meta.name} · {entityName}
             </h1>
-            <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: 13 }}>
+            <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: 13 }}>
               {levelLabel} Smart AI — {meta.role}
             </p>
           </div>
@@ -58,7 +58,7 @@ export function SmartAiAgentPanel({
                 borderRadius: 10,
                 border: '1px solid rgba(255,255,255,0.16)',
                 background: 'rgba(15,23,42,0.65)',
-                color: '#cbd5e1',
+                color: 'var(--text-secondary)',
                 fontSize: 12.5,
                 fontWeight: 700,
                 cursor: 'pointer'
@@ -72,16 +72,16 @@ export function SmartAiAgentPanel({
           style={{
             padding: 18,
             borderRadius: 12,
-            border: '1px solid rgba(255,255,255,0.08)',
+            border: '1px solid var(--border)',
             background: 'rgba(15,23,42,0.72)',
             display: 'grid',
             gap: 8
           }}
         >
-          <div style={{ fontSize: 14, fontWeight: 700, color: '#f8fafc' }}>
+          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>
             {meta.icon} {meta.name} Context: {entityName}
           </div>
-          <div style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {meta.role} Open <strong>Xomni</strong> in this card to chat directly or coordinate {meta.name} across child items under {entityName}.
           </div>
         </div>

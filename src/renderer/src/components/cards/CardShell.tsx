@@ -16,7 +16,7 @@ const toggleBtn: React.CSSProperties = {
   border: 0,
   borderRadius: 7,
   background: 'transparent',
-  color: '#94a3b8',
+  color: 'var(--text-muted)',
   width: 26,
   height: 26,
   fontSize: 18,
@@ -100,7 +100,7 @@ export function CardXomniView({
             >
               + New chat
             </button>
-            <div className="cx-sec" style={{ fontSize: 12, color: '#94a3b8', margin: '4px 4px' }}>This card's chats</div>
+            <div className="cx-sec" style={{ fontSize: 12, color: 'var(--text-muted)', margin: '4px 4px' }}>This card's chats</div>
             <RecentChats scope={resolvedScope} id={id} version={version} onOpen={openPast} />
           </>
         ) : null}
@@ -134,7 +134,7 @@ export function CardXomniView({
             type="button"
             onClick={() => set({ r: true })}
             title="Open A2A Bridge & Sources"
-            style={{ border: 0, background: 'rgba(56,189,248,0.12)', color: '#38bdf8', fontSize: 10, fontWeight: 600, borderRadius: 6, padding: '6px 3px', cursor: 'pointer', writingMode: 'vertical-rl', textOrientation: 'mixed', marginTop: 10, letterSpacing: '0.05em' }}
+            style={{ border: 0, background: 'rgba(56,189,248,0.12)', color: 'var(--info)', fontSize: 10, fontWeight: 600, borderRadius: 6, padding: '6px 3px', cursor: 'pointer', writingMode: 'vertical-rl', textOrientation: 'mixed', marginTop: 10, letterSpacing: '0.05em' }}
           >
             ‹ BRIDGE
           </button>
