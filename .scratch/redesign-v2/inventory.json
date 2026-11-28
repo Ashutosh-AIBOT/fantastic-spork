@@ -1,0 +1,2016 @@
+{
+  "generatedAt": "2026-11-28T13:44:15.590Z",
+  "shapes": [
+    "dashboard",
+    "toolbox",
+    "connectors",
+    "xomni",
+    "embedded",
+    "scan",
+    "utility",
+    "form",
+    "computer",
+    "cardpage",
+    "logs",
+    "approvals",
+    "settings",
+    "newtab",
+    "voids",
+    "split",
+    "railpanel",
+    "states",
+    "shared"
+  ],
+  "cssFiles": [
+    {
+      "file": "src/renderer/src/assets/fonts.css",
+      "lines": 37,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/assets/main.css",
+      "lines": 23,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/demo/demo.css",
+      "lines": 37,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/01-base.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/01-base/part-01.css",
+      "lines": 243,
+      "hex": 38,
+      "colorFn": 10,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/01-base/part-02.css",
+      "lines": 243,
+      "hex": 3,
+      "colorFn": 2,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/01-base/part-03.css",
+      "lines": 247,
+      "hex": 3,
+      "colorFn": 7,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/01-base/part-04.css",
+      "lines": 159,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/02-sidebar.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/02-sidebar/part-01.css",
+      "lines": 244,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/02-sidebar/part-02.css",
+      "lines": 242,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/02-sidebar/part-03.css",
+      "lines": 249,
+      "hex": 1,
+      "colorFn": 1,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/02-sidebar/part-04.css",
+      "lines": 292,
+      "hex": 0,
+      "colorFn": 2,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/03-auth-overlays.css",
+      "lines": 7,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/03-auth-overlays/part-01.css",
+      "lines": 244,
+      "hex": 1,
+      "colorFn": 6,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/03-auth-overlays/part-02.css",
+      "lines": 240,
+      "hex": 5,
+      "colorFn": 4,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/03-auth-overlays/part-03.css",
+      "lines": 241,
+      "hex": 0,
+      "colorFn": 13,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/03-auth-overlays/part-04.css",
+      "lines": 241,
+      "hex": 0,
+      "colorFn": 4,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/03-auth-overlays/part-05.css",
+      "lines": 271,
+      "hex": 16,
+      "colorFn": 34,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/04-dashboard-grid.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/styles/04-dashboard-grid/part-01.css",
+      "lines": 247,
+      "hex": 4,
+      "colorFn": 7,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/styles/04-dashboard-grid/part-02.css",
+      "lines": 248,
+      "hex": 2,
+      "colorFn": 2,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/styles/04-dashboard-grid/part-03.css",
+      "lines": 241,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/styles/04-dashboard-grid/part-04.css",
+      "lines": 123,
+      "hex": 0,
+      "colorFn": 5,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/styles/05-cards-compact.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/05-cards-compact/part-01.css",
+      "lines": 249,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/05-cards-compact/part-02.css",
+      "lines": 248,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/05-cards-compact/part-03.css",
+      "lines": 242,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/05-cards-compact/part-04.css",
+      "lines": 240,
+      "hex": 22,
+      "colorFn": 14,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/06-workspace-shell.css",
+      "lines": 7,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/06-workspace-shell/part-01.css",
+      "lines": 244,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/06-workspace-shell/part-02.css",
+      "lines": 244,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/06-workspace-shell/part-03.css",
+      "lines": 246,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/06-workspace-shell/part-04.css",
+      "lines": 242,
+      "hex": 8,
+      "colorFn": 14,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/06-workspace-shell/part-05.css",
+      "lines": 81,
+      "hex": 4,
+      "colorFn": 8,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/07-chat-panels.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/styles/07-chat-panels/part-01.css",
+      "lines": 244,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/styles/07-chat-panels/part-02.css",
+      "lines": 244,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/styles/07-chat-panels/part-03.css",
+      "lines": 244,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/styles/07-chat-panels/part-04.css",
+      "lines": 146,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/styles/08-content-views.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/styles/08-content-views/part-01.css",
+      "lines": 256,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/styles/08-content-views/part-02.css",
+      "lines": 240,
+      "hex": 0,
+      "colorFn": 3,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/styles/08-content-views/part-03.css",
+      "lines": 243,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/styles/08-content-views/part-04.css",
+      "lines": 248,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/styles/09-settings.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/styles/09-settings/part-01.css",
+      "lines": 242,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/styles/09-settings/part-02.css",
+      "lines": 241,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/styles/09-settings/part-03.css",
+      "lines": 246,
+      "hex": 4,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/styles/09-settings/part-04.css",
+      "lines": 144,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/styles/10-add-platform.css",
+      "lines": 6,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/styles/10-add-platform/part-01.css",
+      "lines": 240,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/styles/10-add-platform/part-02.css",
+      "lines": 246,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/styles/10-add-platform/part-03.css",
+      "lines": 250,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/styles/10-add-platform/part-04.css",
+      "lines": 257,
+      "hex": 5,
+      "colorFn": 6,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser.css",
+      "lines": 11,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-01.css",
+      "lines": 242,
+      "hex": 16,
+      "colorFn": 12,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-02.css",
+      "lines": 246,
+      "hex": 27,
+      "colorFn": 9,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-03.css",
+      "lines": 242,
+      "hex": 13,
+      "colorFn": 12,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-04.css",
+      "lines": 242,
+      "hex": 29,
+      "colorFn": 14,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-05.css",
+      "lines": 249,
+      "hex": 36,
+      "colorFn": 2,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-06.css",
+      "lines": 243,
+      "hex": 29,
+      "colorFn": 21,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-07.css",
+      "lines": 242,
+      "hex": 14,
+      "colorFn": 9,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-08.css",
+      "lines": 244,
+      "hex": 16,
+      "colorFn": 15,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/11-cosmic-browser/part-09.css",
+      "lines": 150,
+      "hex": 12,
+      "colorFn": 17,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/12-start-page.css",
+      "lines": 130,
+      "hex": 5,
+      "colorFn": 13,
+      "shape": "newtab"
+    },
+    {
+      "file": "src/renderer/src/styles/13-agentwork.css",
+      "lines": 38,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "embedded"
+    },
+    {
+      "file": "src/renderer/src/styles/14-suite-modal.css",
+      "lines": 12,
+      "hex": 0,
+      "colorFn": 2,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/styles/15-powers.css",
+      "lines": 108,
+      "hex": 25,
+      "colorFn": 13,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/styles/16-hubs.css",
+      "lines": 21,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/17-nav-mode.css",
+      "lines": 123,
+      "hex": 22,
+      "colorFn": 31,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/18-suite-slots.css",
+      "lines": 26,
+      "hex": 8,
+      "colorFn": 7,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/styles/19-avatar-menu.css",
+      "lines": 22,
+      "hex": 14,
+      "colorFn": 3,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/styles/20-welcome.css",
+      "lines": 66,
+      "hex": 18,
+      "colorFn": 25,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/styles/21-cosmos-info.css",
+      "lines": 94,
+      "hex": 12,
+      "colorFn": 7,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/styles/22-naukri.css",
+      "lines": 143,
+      "hex": 58,
+      "colorFn": 30,
+      "shape": "toolbox"
+    }
+  ],
+  "tsxFiles": [
+    {
+      "file": "src/renderer/src/App.tsx",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 3,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/AppIcon.tsx",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 11,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/CardErrorBoundary.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 0,
+      "hex": 2,
+      "colorFn": 4,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/PagedRows.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/ProfileSidebar.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/SettingsPanel.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/SuiteLocked.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 3,
+      "hex": 2,
+      "colorFn": 2,
+      "shape": "embedded"
+    },
+    {
+      "file": "src/renderer/src/components/SystemPick.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/XomniLogo.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/agents/AnswerSources.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/CardKeyField.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/agents/ChatMessageThread.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 1,
+      "hex": 3,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/EngineSwitcher.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 1,
+      "hex": 2,
+      "colorFn": 2,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/FormattedAnswer.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/ModeBar.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 2,
+      "hex": 5,
+      "colorFn": 2,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/ProfileAgentPage.tsx",
+      "inlineStyles": 10,
+      "inlineColorStyles": 3,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/RecentChats.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/ResearchProgress.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/ScopeAgentChat.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 1,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/ScopeChatComposer.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 2,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/SlashCommandPopup.tsx",
+      "inlineStyles": 11,
+      "inlineColorStyles": 1,
+      "hex": 6,
+      "colorFn": 6,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/Timeline.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 3,
+      "hex": 3,
+      "colorFn": 0,
+      "shape": "logs"
+    },
+    {
+      "file": "src/renderer/src/components/agents/TracePage.tsx",
+      "inlineStyles": 7,
+      "inlineColorStyles": 3,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "logs"
+    },
+    {
+      "file": "src/renderer/src/components/agents/agent-answer.css.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 4,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/agent-cx.css.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 8,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/agent-page.css.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 12,
+      "colorFn": 5,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/agent-tools.css.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 2,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/agents/engine-themes.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 5,
+      "colorFn": 15,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/ai-settings/AiModeBar.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 4,
+      "hex": 6,
+      "colorFn": 3,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/ai-settings/AiPoolSection.tsx",
+      "inlineStyles": 22,
+      "inlineColorStyles": 4,
+      "hex": 7,
+      "colorFn": 1,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/ai-settings/ArchiveSection.tsx",
+      "inlineStyles": 10,
+      "inlineColorStyles": 1,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/ai-settings/LocalModelSection.tsx",
+      "inlineStyles": 16,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/ai-settings/OpenSourceSection.tsx",
+      "inlineStyles": 8,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/browser/ChromiumColonMenu.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/browser/ScopeAvatarMenu.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/browser/StartPage.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 1,
+      "hex": 3,
+      "colorFn": 0,
+      "shape": "newtab"
+    },
+    {
+      "file": "src/renderer/src/components/browser/avatar-menu/MenuItem.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/CosmosPath.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/CreateAccount.tsx",
+      "inlineStyles": 15,
+      "inlineColorStyles": 8,
+      "hex": 17,
+      "colorFn": 5,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/CreateCelestialModal.tsx",
+      "inlineStyles": 18,
+      "inlineColorStyles": 14,
+      "hex": 14,
+      "colorFn": 16,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/DomainInfo.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 4,
+      "hex": 6,
+      "colorFn": 2,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/NewWorkspaceWindow.tsx",
+      "inlineStyles": 17,
+      "inlineColorStyles": 10,
+      "hex": 10,
+      "colorFn": 9,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/Observatory.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/PlanetPages.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/browser/nav-mode/WorkspaceInfo.tsx",
+      "inlineStyles": 8,
+      "inlineColorStyles": 1,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/browser/omnibox-bar/CardDropdown.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 1,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/browser/omnibox-bar/OmniboxBarCosmicBookmarksBar3.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/browser/omnibox-bar/OmniboxBarCosmicNavRow2.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/browser/omnibox-bar/parts.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/cards/AgentDownGate.tsx",
+      "inlineStyles": 9,
+      "inlineColorStyles": 4,
+      "hex": 3,
+      "colorFn": 2,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/cards/CardShell.tsx",
+      "inlineStyles": 7,
+      "inlineColorStyles": 4,
+      "hex": 3,
+      "colorFn": 3,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/cards/CardTypeSelect.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 1,
+      "hex": 3,
+      "colorFn": 1,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/cards/LevelCardSidebar.tsx",
+      "inlineStyles": 7,
+      "inlineColorStyles": 2,
+      "hex": 4,
+      "colorFn": 5,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/cards/LiveAgentTabView.tsx",
+      "inlineStyles": 9,
+      "inlineColorStyles": 4,
+      "hex": 5,
+      "colorFn": 5,
+      "shape": "embedded"
+    },
+    {
+      "file": "src/renderer/src/components/cards/NewCardWindow.tsx",
+      "inlineStyles": 24,
+      "inlineColorStyles": 10,
+      "hex": 12,
+      "colorFn": 7,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/cards/SmartAiAgentPanel.tsx",
+      "inlineStyles": 9,
+      "inlineColorStyles": 3,
+      "hex": 4,
+      "colorFn": 7,
+      "shape": "railpanel"
+    },
+    {
+      "file": "src/renderer/src/components/common/RootErrorBoundary.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 2,
+      "hex": 6,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/cosmos-card/CosmosCardContent.tsx",
+      "inlineStyles": 34,
+      "inlineColorStyles": 22,
+      "hex": 13,
+      "colorFn": 17,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/cosmos-card/VoidScopePage.tsx",
+      "inlineStyles": 14,
+      "inlineColorStyles": 3,
+      "hex": 5,
+      "colorFn": 11,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/cosmos-info/AboutPage.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 2,
+      "hex": 3,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/cosmos-info/CosmosInfoHost.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/country/CountryDashboard.tsx",
+      "inlineStyles": 17,
+      "inlineColorStyles": 6,
+      "hex": 7,
+      "colorFn": 2,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/country/CountryInfoPage.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 1,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/dropdown/LevelMenuParts.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/AgentPromptHubModal.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/AgentWorkingHubModal.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/DashboardSettingsHubView.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/ProfileHubView.tsx",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 31,
+      "colorFn": 0,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/ProjectSettingsHubModal.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/TabObservabilityHubModal.tsx",
+      "inlineStyles": 31,
+      "inlineColorStyles": 8,
+      "hex": 28,
+      "colorFn": 29,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/agent-prompt-hub-modal/AgentPromptHubModalAddPlatformPanel1.tsx",
+      "inlineStyles": 55,
+      "inlineColorStyles": 15,
+      "hex": 41,
+      "colorFn": 31,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/agent-working-hub-modal/AgentWorkingHubModalAddPlatformPanel1.tsx",
+      "inlineStyles": 67,
+      "inlineColorStyles": 34,
+      "hex": 61,
+      "colorFn": 46,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/agent-working-hub-modal/parts.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 3,
+      "hex": 3,
+      "colorFn": 1,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/dashboard-settings-hub-view/DashboardSettingsHubViewAddPlatformPanel1.tsx",
+      "inlineStyles": 44,
+      "inlineColorStyles": 11,
+      "hex": 31,
+      "colorFn": 27,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/dashboard-settings-hub-view/parts.tsx",
+      "inlineStyles": 9,
+      "inlineColorStyles": 2,
+      "hex": 9,
+      "colorFn": 10,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/project-settings-hub-modal/ProjectSettingsHubModalAddPlatformPanel1.tsx",
+      "inlineStyles": 83,
+      "inlineColorStyles": 40,
+      "hex": 69,
+      "colorFn": 65,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/project-settings-hub-modal/parts.tsx",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 2,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/tab-observability/TabApisSection.tsx",
+      "inlineStyles": 49,
+      "inlineColorStyles": 12,
+      "hex": 42,
+      "colorFn": 42,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/tab-observability/TabSecurityRadarSection.tsx",
+      "inlineStyles": 63,
+      "inlineColorStyles": 29,
+      "hex": 37,
+      "colorFn": 35,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/hubs/tab-observability/TabStorageSection.tsx",
+      "inlineStyles": 38,
+      "inlineColorStyles": 5,
+      "hex": 20,
+      "colorFn": 34,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/identity-card/IdentityCardContent.tsx",
+      "inlineStyles": 6,
+      "inlineColorStyles": 2,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/identity-card/IdentityOverviewPage.tsx",
+      "inlineStyles": 21,
+      "inlineColorStyles": 10,
+      "hex": 8,
+      "colorFn": 9,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/identity-card/IdentityWorkspacesPage.tsx",
+      "inlineStyles": 8,
+      "inlineColorStyles": 5,
+      "hex": 2,
+      "colorFn": 4,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/knowledge/KnowledgePage.tsx",
+      "inlineStyles": 27,
+      "inlineColorStyles": 10,
+      "hex": 4,
+      "colorFn": 2,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/layout/DualSidebarLayout.tsx",
+      "inlineStyles": 22,
+      "inlineColorStyles": 5,
+      "hex": 8,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/layout/SidebarCardGroup.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/network/UniversalApiMonitorDrawer.tsx",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 62,
+      "colorFn": 0,
+      "shape": "railpanel"
+    },
+    {
+      "file": "src/renderer/src/components/observability/CompanyObservabilityView.tsx",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 44,
+      "colorFn": 0,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/place-card/PlaceCardContent.tsx",
+      "inlineStyles": 23,
+      "inlineColorStyles": 12,
+      "hex": 7,
+      "colorFn": 9,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/planet-card/PlanetCardContent.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/planet-card/PlanetDashboardPage.tsx",
+      "inlineStyles": 26,
+      "inlineColorStyles": 13,
+      "hex": 9,
+      "colorFn": 11,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/planet-card/PlanetInfoPages.tsx",
+      "inlineStyles": 23,
+      "inlineColorStyles": 13,
+      "hex": 5,
+      "colorFn": 9,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/profile-card/ProfileCardContent.tsx",
+      "inlineStyles": 25,
+      "inlineColorStyles": 16,
+      "hex": 9,
+      "colorFn": 17,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/profile-sidebar/GoogleEmailBlock.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/profile-sidebar/ProfileAppsList.tsx",
+      "inlineStyles": 13,
+      "inlineColorStyles": 0,
+      "hex": 2,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/profile-sidebar/ProfileTreeItem.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/components/project-card/ProjectAboutPage.tsx",
+      "inlineStyles": 7,
+      "inlineColorStyles": 2,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/AgentBridgePanel.tsx",
+      "inlineStyles": 38,
+      "inlineColorStyles": 23,
+      "hex": 18,
+      "colorFn": 18,
+      "shape": "xomni"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/ProfileComputerDropdowns.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/SmartAiContent.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/SmartAiDashboard.tsx",
+      "inlineStyles": 14,
+      "inlineColorStyles": 3,
+      "hex": 6,
+      "colorFn": 1,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/SmartAiRows.tsx",
+      "inlineStyles": 16,
+      "inlineColorStyles": 3,
+      "hex": 5,
+      "colorFn": 8,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/SmartAiXomni.tsx",
+      "inlineStyles": 7,
+      "inlineColorStyles": 4,
+      "hex": 3,
+      "colorFn": 3,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/SmartRowsSearch.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/WaysTypeRows.tsx",
+      "inlineStyles": 8,
+      "inlineColorStyles": 3,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/CardKeysPage.tsx",
+      "inlineStyles": 18,
+      "inlineColorStyles": 8,
+      "hex": 1,
+      "colorFn": 1,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/CardLogsPage.tsx",
+      "inlineStyles": 9,
+      "inlineColorStyles": 4,
+      "hex": 2,
+      "colorFn": 1,
+      "shape": "logs"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/CardMcpPage.tsx",
+      "inlineStyles": 17,
+      "inlineColorStyles": 10,
+      "hex": 6,
+      "colorFn": 0,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/CardPassport.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 2,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/CardSchedulesPage.tsx",
+      "inlineStyles": 23,
+      "inlineColorStyles": 12,
+      "hex": 6,
+      "colorFn": 3,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/CardTodayStrip.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 3,
+      "hex": 5,
+      "colorFn": 4,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/ChildCardPage.tsx",
+      "inlineStyles": 12,
+      "inlineColorStyles": 5,
+      "hex": 5,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/card-common/card-common.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/AddForm.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/AgentAccessPage.tsx",
+      "inlineStyles": 11,
+      "inlineColorStyles": 7,
+      "hex": 2,
+      "colorFn": 1,
+      "shape": "form"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/AgentApprovalsPage.tsx",
+      "inlineStyles": 14,
+      "inlineColorStyles": 9,
+      "hex": 4,
+      "colorFn": 2,
+      "shape": "approvals"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/Answer.tsx",
+      "inlineStyles": 6,
+      "inlineColorStyles": 2,
+      "hex": 3,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/BackupCleanupList.tsx",
+      "inlineStyles": 15,
+      "inlineColorStyles": 8,
+      "hex": 5,
+      "colorFn": 6,
+      "shape": "utility"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/BackupCleanupPage.tsx",
+      "inlineStyles": 16,
+      "inlineColorStyles": 13,
+      "hex": 8,
+      "colorFn": 9,
+      "shape": "utility"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/CardActivityCombinedBar.tsx",
+      "inlineStyles": 12,
+      "inlineColorStyles": 1,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "logs"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/CardActivityList.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 3,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "logs"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/CardActivityPage.tsx",
+      "inlineStyles": 22,
+      "inlineColorStyles": 9,
+      "hex": 2,
+      "colorFn": 6,
+      "shape": "logs"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/CardActivityRow.tsx",
+      "inlineStyles": 20,
+      "inlineColorStyles": 12,
+      "hex": 17,
+      "colorFn": 19,
+      "shape": "logs"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/CardTypePage.tsx",
+      "inlineStyles": 25,
+      "inlineColorStyles": 5,
+      "hex": 9,
+      "colorFn": 22,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/CardTypeTile.tsx",
+      "inlineStyles": 15,
+      "inlineColorStyles": 7,
+      "hex": 10,
+      "colorFn": 11,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/CheckIn.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 1,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ComputerOverviewPage.tsx",
+      "inlineStyles": 11,
+      "inlineColorStyles": 7,
+      "hex": 3,
+      "colorFn": 1,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ComputerSecurityPage.tsx",
+      "inlineStyles": 29,
+      "inlineColorStyles": 16,
+      "hex": 20,
+      "colorFn": 15,
+      "shape": "scan"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ComputerStoragePage.tsx",
+      "inlineStyles": 42,
+      "inlineColorStyles": 23,
+      "hex": 13,
+      "colorFn": 18,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/Dashboard.tsx",
+      "inlineStyles": 24,
+      "inlineColorStyles": 11,
+      "hex": 10,
+      "colorFn": 4,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/DataVaultPage.tsx",
+      "inlineStyles": 35,
+      "inlineColorStyles": 8,
+      "hex": 3,
+      "colorFn": 4,
+      "shape": "utility"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/DockerSandboxPage.tsx",
+      "inlineStyles": 21,
+      "inlineColorStyles": 14,
+      "hex": 10,
+      "colorFn": 15,
+      "shape": "scan"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/Entries.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 3,
+      "hex": 1,
+      "colorFn": 1,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/Fields.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 2,
+      "hex": 1,
+      "colorFn": 1,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/GoalAndStagesSection.tsx",
+      "inlineStyles": 10,
+      "inlineColorStyles": 6,
+      "hex": 8,
+      "colorFn": 8,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/InfectedBranchTriagePanel.tsx",
+      "inlineStyles": 12,
+      "inlineColorStyles": 8,
+      "hex": 5,
+      "colorFn": 6,
+      "shape": "scan"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/MalwareAiPanel.tsx",
+      "inlineStyles": 12,
+      "inlineColorStyles": 8,
+      "hex": 4,
+      "colorFn": 7,
+      "shape": "scan"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/MalwareCategoryGrid.tsx",
+      "inlineStyles": 16,
+      "inlineColorStyles": 9,
+      "hex": 8,
+      "colorFn": 8,
+      "shape": "scan"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/MalwareScannerPage.tsx",
+      "inlineStyles": 20,
+      "inlineColorStyles": 14,
+      "hex": 11,
+      "colorFn": 14,
+      "shape": "scan"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/More.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/MorningRoutineBanner.tsx",
+      "inlineStyles": 19,
+      "inlineColorStyles": 15,
+      "hex": 9,
+      "colorFn": 10,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/MorningVerdict.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 3,
+      "hex": 5,
+      "colorFn": 0,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/PersonPage.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 2,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ProfileCardsHubPage.tsx",
+      "inlineStyles": 8,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 4,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ProtectedItemsPage.tsx",
+      "inlineStyles": 17,
+      "inlineColorStyles": 8,
+      "hex": 2,
+      "colorFn": 0,
+      "shape": "utility"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/RunwayTargetModal.tsx",
+      "inlineStyles": 12,
+      "inlineColorStyles": 4,
+      "hex": 7,
+      "colorFn": 3,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/StageOneRunwayCard.tsx",
+      "inlineStyles": 20,
+      "inlineColorStyles": 11,
+      "hex": 17,
+      "colorFn": 8,
+      "shape": "dashboard"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/Targets.tsx",
+      "inlineStyles": 8,
+      "inlineColorStyles": 2,
+      "hex": 1,
+      "colorFn": 1,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ThreatCategoriesGrid.tsx",
+      "inlineStyles": 15,
+      "inlineColorStyles": 7,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "scan"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ToolkitPage.tsx",
+      "inlineStyles": 18,
+      "inlineColorStyles": 11,
+      "hex": 7,
+      "colorFn": 2,
+      "shape": "computer"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/TriesLog.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 1,
+      "hex": 6,
+      "colorFn": 0,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/WayProjectCards.tsx",
+      "inlineStyles": 14,
+      "inlineColorStyles": 3,
+      "hex": 5,
+      "colorFn": 13,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/WorkshopRepoRow.tsx",
+      "inlineStyles": 9,
+      "inlineColorStyles": 7,
+      "hex": 6,
+      "colorFn": 8,
+      "shape": "utility"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/WorkshopSyncPage.tsx",
+      "inlineStyles": 14,
+      "inlineColorStyles": 9,
+      "hex": 5,
+      "colorFn": 12,
+      "shape": "utility"
+    },
+    {
+      "file": "src/renderer/src/components/smart-ai/person/ui.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 7,
+      "colorFn": 5,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/toolbox/SourcePanel.tsx",
+      "inlineStyles": 11,
+      "inlineColorStyles": 7,
+      "hex": 12,
+      "colorFn": 2,
+      "shape": "toolbox"
+    },
+    {
+      "file": "src/renderer/src/components/toolbox/ToolboxDropdown.tsx",
+      "inlineStyles": 15,
+      "inlineColorStyles": 9,
+      "hex": 10,
+      "colorFn": 7,
+      "shape": "toolbox"
+    },
+    {
+      "file": "src/renderer/src/components/toolbox/ToolboxPages.tsx",
+      "inlineStyles": 27,
+      "inlineColorStyles": 13,
+      "hex": 12,
+      "colorFn": 12,
+      "shape": "toolbox"
+    },
+    {
+      "file": "src/renderer/src/components/void/VoidButton.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/void/VoidMark.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 0,
+      "colorFn": 1,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/void/VoidPage.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "voids"
+    },
+    {
+      "file": "src/renderer/src/components/welcome/WelcomePage.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "settings"
+    },
+    {
+      "file": "src/renderer/src/components/workspace-card/ObserverStrip.tsx",
+      "inlineStyles": 9,
+      "inlineColorStyles": 3,
+      "hex": 4,
+      "colorFn": 3,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/workspace-card/WorkspaceCardContent.tsx",
+      "inlineStyles": 7,
+      "inlineColorStyles": 2,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/workspace-card/WorkspaceOverviewPage.tsx",
+      "inlineStyles": 21,
+      "inlineColorStyles": 12,
+      "hex": 8,
+      "colorFn": 11,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/components/workspace-card/WorkspaceProfilePage.tsx",
+      "inlineStyles": 10,
+      "inlineColorStyles": 6,
+      "hex": 2,
+      "colorFn": 4,
+      "shape": "cardpage"
+    },
+    {
+      "file": "src/renderer/src/layout/AppViewRouter.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/layout/EmbedSnapshot.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 0,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "embedded"
+    },
+    {
+      "file": "src/renderer/src/layout/SidebarContainer.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 4,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/layout/SuiteSplit.tsx",
+      "inlineStyles": 8,
+      "inlineColorStyles": 1,
+      "hex": 0,
+      "colorFn": 0,
+      "shape": "embedded"
+    },
+    {
+      "file": "src/renderer/src/layout/WorldSwitchBar.tsx",
+      "inlineStyles": 1,
+      "inlineColorStyles": 1,
+      "hex": 2,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/lib/profile-avatar.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 1,
+      "colorFn": 0,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/lib/workspace-theme.ts",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 20,
+      "colorFn": 6,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/PlatformThinBar.tsx",
+      "inlineStyles": 10,
+      "inlineColorStyles": 2,
+      "hex": 12,
+      "colorFn": 1,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/RightSidebarCollapsedRail.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "railpanel"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/RightTabActionSidebar.tsx",
+      "inlineStyles": 2,
+      "inlineColorStyles": 0,
+      "hex": 1,
+      "colorFn": 1,
+      "shape": "railpanel"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/right-tab-action-sidebar/AgentActionButtons.tsx",
+      "inlineStyles": 3,
+      "inlineColorStyles": 0,
+      "hex": 3,
+      "colorFn": 6,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/right-tab-action-sidebar/RightTabActionSidebarRightSidebarStickyFooter3.tsx",
+      "inlineStyles": 5,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 4,
+      "shape": "railpanel"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/right-tab-action-sidebar/RightTabActionSidebardiv1.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 0,
+      "hex": 1,
+      "colorFn": 2,
+      "shape": "railpanel"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/right-tab-action-sidebar/RightTabActionSidebardiv2.tsx",
+      "inlineStyles": 62,
+      "inlineColorStyles": 30,
+      "hex": 38,
+      "colorFn": 25,
+      "shape": "railpanel"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/right-tab-action-sidebar/SuiteViewButtons.tsx",
+      "inlineStyles": 4,
+      "inlineColorStyles": 2,
+      "hex": 2,
+      "colorFn": 3,
+      "shape": "shared"
+    },
+    {
+      "file": "src/renderer/src/platforms/components/right-tab-action-sidebar/useRightTabActionSidebar.tsx",
+      "inlineStyles": 0,
+      "inlineColorStyles": 0,
+      "hex": 4,
+      "colorFn": 2,
+      "shape": "railpanel"
+    }
+  ]
+}
