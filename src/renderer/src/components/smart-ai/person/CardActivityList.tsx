@@ -30,7 +30,7 @@ export function CardActivityList({ events }: { events: readonly ActivityEvent[] 
     <>
       {groupActivityByDayMinute(events).map((d) => (
         <section key={d.day} data-testid={`activity-day-${d.day}`} style={{ display: 'grid', gap: 4 }}>
-          <div style={{ position: 'sticky', top: 0, zIndex: 1, padding: '4px 8px', background: 'rgba(15,17,23,.96)', borderBottom: '1px solid rgba(255,255,255,.08)', fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94a3b8' }}>
+          <div style={{ position: 'sticky', top: 0, zIndex: 1, padding: '4px 8px', background: 'var(--surface-1)', borderBottom: '1px solid var(--border)', fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: 'var(--text-muted)' }}>
             {d.day} · {d.minutes.reduce((n, m) => n + m.events.length, 0)} events
           </div>
           {d.minutes.map((m) => (

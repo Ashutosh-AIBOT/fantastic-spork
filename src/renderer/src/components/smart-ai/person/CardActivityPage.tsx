@@ -110,21 +110,21 @@ export function CardActivityPage(): React.JSX.Element {
             type="button"
             data-testid="follow-toggle"
             onClick={() => setFollowing((f) => !f)}
-            style={{ ...ghost, borderColor: following ? 'rgba(34,197,94,.6)' : undefined }}
+            style={{ ...ghost, borderColor: following ? 'color-mix(in srgb, var(--success) 60%, transparent)' : undefined }}
           >
             {following ? '● Live' : 'Paused'}
           </button>
-          <button type="button" data-testid="mode-one" onClick={() => setMode('one')} style={{ ...ghost, borderColor: mode === 'one' ? 'rgba(167,139,250,.7)' : undefined }}>One card</button>
-          <button type="button" data-testid="mode-combined" onClick={() => setMode('combined')} style={{ ...ghost, borderColor: mode === 'combined' ? 'rgba(167,139,250,.7)' : undefined }}>Combined</button>
+          <button type="button" data-testid="mode-one" onClick={() => setMode('one')} style={{ ...ghost, borderColor: mode === 'one' ? 'color-mix(in srgb, var(--accent) 70%, transparent)' : undefined }}>One card</button>
+          <button type="button" data-testid="mode-combined" onClick={() => setMode('combined')} style={{ ...ghost, borderColor: mode === 'combined' ? 'color-mix(in srgb, var(--accent) 70%, transparent)' : undefined }}>Combined</button>
         </div>
       </header>
-      {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
+      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: mode === 'one' ? 'minmax(220px, 300px) minmax(0, 1fr)' : 'minmax(0, 1fr)' }}>
         {mode === 'one' ? (
           <section style={{ ...card, alignContent: 'start' }} data-testid="activity-cards">
             <strong>Cards ({cards.length})</strong>
             {cards.map((c) => (
-              <button key={c.cardId} type="button" data-testid={`activity-card-${c.cardId}`} onClick={() => setSel(c.cardId)} style={{ ...ghost, textAlign: 'left', borderColor: c.cardId === sel ? 'rgba(167,139,250,.6)' : undefined }}>
+              <button key={c.cardId} type="button" data-testid={`activity-card-${c.cardId}`} onClick={() => setSel(c.cardId)} style={{ ...ghost, textAlign: 'left', borderColor: c.cardId === sel ? 'color-mix(in srgb, var(--accent) 60%, transparent)' : undefined }}>
                 <div style={{ overflowWrap: 'anywhere' }}>{c.cardId}</div>
                 <div style={{ color: muted, fontSize: 11 }}>{c.events} events · {c.days.length} day(s)</div>
               </button>
@@ -149,7 +149,7 @@ export function CardActivityPage(): React.JSX.Element {
               type="button"
               data-testid="errors-only-btn"
               onClick={() => setErrorsOnly((v) => !v)}
-              style={{ ...ghost, padding: '3px 9px', fontSize: 11, borderColor: errorsOnly ? 'rgba(239,68,68,.8)' : undefined, color: errorsOnly ? '#fca5a5' : undefined }}
+              style={{ ...ghost, padding: '3px 9px', fontSize: 11, borderColor: errorsOnly ? 'color-mix(in srgb, var(--danger) 80%, transparent)' : undefined, color: errorsOnly ? 'var(--danger)' : undefined }}
             >
               Errors only
             </button>
@@ -162,7 +162,7 @@ export function CardActivityPage(): React.JSX.Element {
               style={{ ...input, width: 220, padding: '4px 8px', fontSize: 12 }}
             />
             {ALL_ACTIVITY_KINDS.map(([k, label]) => (
-              <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} style={{ ...ghost, padding: '3px 8px', fontSize: 11, borderColor: kinds.includes(k) ? 'rgba(167,139,250,.7)' : undefined }}>{label}</button>
+              <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} style={{ ...ghost, padding: '3px 8px', fontSize: 11, borderColor: kinds.includes(k) ? 'color-mix(in srgb, var(--accent) 70%, transparent)' : undefined }}>{label}</button>
             ))}
           </div>
           <div data-testid="activity-events" style={{ display: 'grid', gap: 4 }}>

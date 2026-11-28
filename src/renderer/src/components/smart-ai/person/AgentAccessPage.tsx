@@ -30,12 +30,12 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
         <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🔌 Agent Access</h1>
         <p style={{ margin: '4px 0 0', color: muted }}>{tools.length} tools agents can use on this card over MCP. Every call is written to this card’s log.</p>
       </header>
-      {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
+      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
       <section style={card}>
         <strong>Connect an agent</strong>
         <span style={{ color: muted, fontSize: 13 }}>Run from the Cosmic-Browser folder while the app is open. The token in ~/.cosmic-mcp.token is read automatically; never paste it anywhere.</span>
         {['hermes', 'openclaw', 'claude-code'].map((a) => (
-          <code key={a} data-testid={`connect-${a}`} style={{ padding: '8px 10px', borderRadius: 8, background: '#111217', fontSize: 12, overflowWrap: 'anywhere' }}>{connect(a)}</code>
+          <code key={a} data-testid={`connect-${a}`} style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--surface-2)', fontSize: 12, overflowWrap: 'anywhere' }}>{connect(a)}</code>
         ))}
       </section>
       {TIERS.map((tier) => {
@@ -45,7 +45,7 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
             <div><strong>{tier.title} ({list.length})</strong><div style={{ color: muted, fontSize: 12.5 }}>{tier.blurb}</div></div>
             <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
               {list.map((t) => (
-                <div key={t.name} title={t.description} style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid rgba(255,255,255,.08)', fontSize: 12.5, minWidth: 0 }}>
+                <div key={t.name} title={t.description} style={{ padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', fontSize: 12.5, minWidth: 0 }}>
                   <div style={{ fontWeight: 700 }}>{t.title}</div>
                   <code style={{ color: muted, fontSize: 11.5 }}>{t.name}</code>
                 </div>

@@ -43,11 +43,11 @@ export function CardLogsPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}>
           <input type="checkbox" data-testid="logs-include-children" checked={children} disabled={!ctx.path?.length} onChange={(e) => setChildren(e.target.checked)} /> Include the cards inside it
         </label>
-        <button type="button" data-testid="logs-errors-only" style={{ ...ghost, borderColor: errorsOnly ? 'rgba(239,68,68,.8)' : undefined, color: errorsOnly ? '#fca5a5' : undefined }} onClick={() => setErrorsOnly((v) => !v)}>Errors only</button>
+        <button type="button" data-testid="logs-errors-only" style={{ ...ghost, borderColor: errorsOnly ? 'color-mix(in srgb, var(--danger) 80%, transparent)' : undefined, color: errorsOnly ? 'var(--danger)' : undefined }} onClick={() => setErrorsOnly((v) => !v)}>Errors only</button>
         <button type="button" data-testid="logs-follow" style={ghost} onClick={() => setFollowing((f) => !f)}>{following ? '⏸ Pause' : '▶ Follow'}</button>
         <span style={{ color: muted, fontSize: 12 }}>{events.length} event(s)</span>
       </section>
-      {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
+      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
       <section data-testid="card-logs-events" style={{ display: 'grid', gap: 4 }}>
         <CardActivityList events={events} />
       </section>
