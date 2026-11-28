@@ -1,6 +1,5 @@
 import React from 'react'
 import { keyOf } from '../../../../../shared/person-pages'
-import { ghost } from './ui'
 
 export interface StageOneRunwayCardProps {
   values: Record<string, string>
@@ -38,7 +37,7 @@ export function StageOneRunwayCard({
         <button
           type="button"
           onClick={onEdit}
-          style={{ ...ghost, fontSize: 11 }}
+          className="u-ghost" style={{ fontSize: 11 }}
         >
           ⚙️ Edit Target
         </button>

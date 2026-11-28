@@ -256,16 +256,13 @@ export default function DashboardView(): React.ReactElement | null {
   // Render error boundary fallback
   if (renderError) {
     return (
-      <section
-        className="flex flex-col h-full w-full bg-background-dark text-text-dark p-12"
-        data-testid="dashboard-view-error"
-      >
-        <div className="flex flex-col items-center justify-center h-full text-center">
-          <h2 className="text-2xl font-semibold text-red-400 mb-4">Dashboard Error</h2>
-          <p className="text-muted-dark mb-6">{renderError.message}</p>
+      <section className="dash-view-state" data-testid="dashboard-view-error">
+        <div className="dash-view-state-inner">
+          <h2 className="dash-view-state-title">Dashboard Error</h2>
+          <p className="dash-view-state-msg">{renderError.message}</p>
           <button
             type="button"
-            className="px-4 py-2 bg-accent text-accent-on rounded-lg font-medium hover:bg-accent-dim"
+            className="btn btn-primary"
             onClick={() => {
               setRenderError(null)
               void loadSnapshot()
@@ -280,18 +277,11 @@ export default function DashboardView(): React.ReactElement | null {
 
   if (error && !snapshot) {
     return (
-      <section
-        className="flex flex-col h-full w-full bg-background-dark text-text-dark p-12"
-        data-testid="dashboard-view-error"
-      >
-        <div className="flex flex-col items-center justify-center h-full text-center">
-          <h2 className="text-2xl font-semibold text-red-400 mb-4">Failed to load dashboard</h2>
-          <p className="text-muted-dark mb-6">{error}</p>
-          <button
-            type="button"
-            className="px-4 py-2 bg-accent text-accent-on rounded-lg font-medium hover:bg-accent-dim"
-            onClick={() => void loadSnapshot()}
-          >
+      <section className="dash-view-state" data-testid="dashboard-view-error">
+        <div className="dash-view-state-inner">
+          <h2 className="dash-view-state-title">Failed to load dashboard</h2>
+          <p className="dash-view-state-msg">{error}</p>
+          <button type="button" className="btn btn-primary" onClick={() => void loadSnapshot()}>
             Retry
           </button>
         </div>
@@ -301,13 +291,10 @@ export default function DashboardView(): React.ReactElement | null {
 
   if (loading && !snapshot) {
     return (
-      <section
-        className="flex flex-col h-full w-full bg-background-dark text-text-dark p-6"
-        data-testid="dashboard-view-loading"
-      >
-        <div className="flex flex-col items-center justify-center h-full">
-          <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mb-4" />
-          <p className="text-muted-dark">Loading dashboard…</p>
+      <section className="dash-view-state" data-testid="dashboard-view-loading">
+        <div className="dash-view-state-inner">
+          <div className="dash-view-spinner" />
+          <p className="dash-view-state-msg">Loading dashboard…</p>
         </div>
       </section>
     )
@@ -583,21 +570,14 @@ export default function DashboardView(): React.ReactElement | null {
             </p>
           </div>
 
-          <div className="dash-head-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="dash-head-actions">
             {/* Profile Dropdown Filter */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Profile:</span>
+            <div className="dash-profile-filter">
+              <span className="dash-profile-filter-label">Profile:</span>
               <select
                 value={selectedProfileFilter}
                 onChange={(e) => setSelectedProfileFilter(e.target.value)}
-                style={{
-                  background: 'var(--surface-1)',
-                  color: 'var(--text)',
-                  border: '1px solid var(--border)',
-                  borderRadius: '6px',
-                  padding: '5px 10px',
-                  fontSize: '13px'
-                }}
+                className="dash-profile-filter-select"
               >
                 {(() => {
                   const individualProfiles = profiles.filter(isIndividualProfile)
@@ -618,9 +598,8 @@ export default function DashboardView(): React.ReactElement | null {
             {/* + New Profile Button */}
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-secondary btn-sm"
               onClick={() => setNewProfileModalOpen(true)}
-              style={{ fontSize: '13px', padding: '6px 12px' }}
             >
               + New Profile
             </button>
@@ -628,10 +607,9 @@ export default function DashboardView(): React.ReactElement | null {
             {/* + Add Project Button */}
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary btn-sm"
               data-testid="btn-add-project"
               onClick={() => useCreateCardUi.getState().open('freelance')}
-              style={{ fontSize: '13px', padding: '6px 12px' }}
             >
               + Add Project
             </button>
@@ -782,17 +760,8 @@ export default function DashboardView(): React.ReactElement | null {
             <PagedRows items={filteredEntries} from="first" pageSize={30}>{(entry) => renderCard(entry, filteredEntries.indexOf(entry), false)}</PagedRows>
 
             {projects.length === 0 ? (
-              <div
-                className="dash-clean-empty"
-                style={{
-                  padding: '48px 16px',
-                  textAlign: 'center',
-                  color: 'var(--text-muted, #94a3b8)',
-                  fontSize: '13px',
-                  gridColumn: '1 / -1'
-                }}
-              >
-                <p style={{ margin: 0, opacity: 0.85 }}>
+              <div className="dash-clean-empty">
+                <p>
                   No projects added yet. Click <strong>+ Add Project</strong> above to create one.
                 </p>
               </div>

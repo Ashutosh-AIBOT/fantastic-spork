@@ -189,7 +189,7 @@ export default function ScrapedHistoryAuditDrawer({
           maxWidth: '90vw',
           height: '100vh',
           backgroundColor: 'var(--surface-1)',
-          color: '#f9fafb',
+          color: 'var(--text)',
           display: 'flex',
           flexDirection: 'column',
           boxShadow: '-4px 0 24px var(--scrim)',
@@ -205,7 +205,7 @@ export default function ScrapedHistoryAuditDrawer({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            backgroundColor: '#1f2937'
+            backgroundColor: 'var(--surface-2)'
           }}
         >
           <div>
@@ -224,7 +224,7 @@ export default function ScrapedHistoryAuditDrawer({
               style={{
                 background: 'var(--border-strong)',
                 border: 'none',
-                color: '#e5e7eb',
+                color: 'var(--text)',
                 borderRadius: '6px',
                 padding: '6px 12px',
                 cursor: 'pointer',
@@ -257,7 +257,7 @@ export default function ScrapedHistoryAuditDrawer({
             display: 'flex',
             flexDirection: 'column',
             gap: '10px',
-            backgroundColor: '#182234'
+            backgroundColor: 'var(--surface-2)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -270,7 +270,7 @@ export default function ScrapedHistoryAuditDrawer({
                   key={ch.channelId}
                   onClick={() => setActiveChannelId(ch.channelId)}
                   style={{
-                    backgroundColor: ch.channelId === activeChannel?.channelId ? 'var(--info)' : '#283548',
+                    backgroundColor: ch.channelId === activeChannel?.channelId ? 'var(--info)' : 'var(--surface-2)',
                     color: 'var(--text)',
                     border: 'none',
                     borderRadius: '16px',
@@ -299,7 +299,7 @@ export default function ScrapedHistoryAuditDrawer({
                 borderRadius: '6px',
                 padding: '6px 12px',
                 fontSize: '13px',
-                color: '#f9fafb'
+                color: 'var(--text)'
               }}
             />
             {activeChannel ? (
@@ -308,10 +308,10 @@ export default function ScrapedHistoryAuditDrawer({
                   style={{
                     fontSize: '11px',
                     color: 'var(--info)',
-                    backgroundColor: '#1e3a8a33',
+                    backgroundColor: 'color-mix(in srgb, var(--info) 15%, transparent)',
                     padding: '2px 8px',
                     borderRadius: '4px',
-                    border: '1px solid #1e40af55',
+                    border: '1px solid color-mix(in srgb, var(--info) 35%, transparent)',
                     whiteSpace: 'nowrap'
                   }}
                 >
@@ -347,8 +347,8 @@ export default function ScrapedHistoryAuditDrawer({
                         padding: '3px 8px',
                         fontSize: '11px',
                         fontWeight: selectedDays === tab.days ? 600 : 400,
-                        backgroundColor: selectedDays === tab.days ? '#2563eb' : 'transparent',
-                        color: selectedDays === tab.days ? 'var(--text)' : 'var(--text-muted)',
+                        backgroundColor: selectedDays === tab.days ? 'var(--accent)' : 'transparent',
+                        color: selectedDays === tab.days ? 'var(--accent-label)' : 'var(--text-muted)',
                         cursor: reScraping ? 'not-allowed' : 'pointer'
                       }}
                       title={`Select ${tab.label} scraping horizon`}
@@ -363,8 +363,8 @@ export default function ScrapedHistoryAuditDrawer({
                   onClick={() => void handleRescrapeWindow(selectedDays)}
                   disabled={reScraping}
                   style={{
-                    backgroundColor: selectedDays === 0 ? '#4f46e5' : '#1e40af',
-                    color: 'var(--text)',
+                    backgroundColor: selectedDays === 0 ? 'var(--accent)' : 'var(--info)',
+                    color: 'var(--accent-label)',
                     border: '1px solid var(--info)',
                     borderRadius: '4px',
                     padding: '3px 10px',
@@ -407,14 +407,14 @@ export default function ScrapedHistoryAuditDrawer({
                 textAlign: 'center',
                 padding: '60px 20px',
                 color: 'var(--text-muted)',
-                backgroundColor: '#1f2937',
+                backgroundColor: 'var(--surface-2)',
                 borderRadius: '8px',
                 border: '1px dashed var(--border-strong)',
                 margin: '20px 0'
               }}
             >
               <div style={{ fontSize: '32px', marginBottom: '8px' }}>📭</div>
-              <h4 style={{ margin: '0 0 6px', color: '#e5e7eb' }}>No Scraped Messages Yet</h4>
+              <h4 style={{ margin: '0 0 6px', color: 'var(--text)' }}>No Scraped Messages Yet</h4>
               <p style={{ margin: 0, fontSize: '13px' }}>
                 Click <strong>Scrape Now</strong> on this channel in the Sources modal to scrape all messages and documents from genesis.
               </p>
@@ -512,7 +512,7 @@ export default function ScrapedHistoryAuditDrawer({
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '6px',
-                          backgroundColor: isExpanded ? '#1e3a8a' : 'var(--surface-1)',
+                          backgroundColor: isExpanded ? 'var(--accent-soft)' : 'var(--surface-1)',
                           border: '1px solid var(--info)',
                           color: 'var(--info)',
                           borderRadius: '6px',
@@ -593,7 +593,7 @@ export default function ScrapedHistoryAuditDrawer({
                                     marginLeft: '18px',
                                     marginTop: '2px',
                                     padding: '4px 8px',
-                                    backgroundColor: '#020617',
+                                    backgroundColor: 'var(--surface-2)',
                                     borderRadius: '4px',
                                     border: '1px solid var(--info)44',
                                     display: 'flex',
@@ -624,7 +624,7 @@ export default function ScrapedHistoryAuditDrawer({
           style={{
             padding: '12px 20px',
             borderTop: '1px solid var(--border-strong)',
-            backgroundColor: '#1f2937',
+            backgroundColor: 'var(--surface-2)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',

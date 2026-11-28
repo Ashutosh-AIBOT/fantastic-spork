@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { ToolkitItem, ToolkitReport } from '../../../../../shared/toolkit'
-import { card, ghost } from './ui'
 
 type Tier = ToolkitItem['tier']
 const TIERS: ReadonlyArray<{ id: Tier; title: string; blurb: string }> = [
@@ -25,7 +24,7 @@ function ToolRow({ t }: { t: ToolkitItem }): React.JSX.Element {
       {!t.installed && t.install ? (
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <code className="u-s2 u-bd" style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, overflowWrap: 'anywhere' }}>{t.install.command}</code>
-          {t.install.source !== 'manual' ? <button type="button" style={ghost} data-testid={`copy-${t.id}`} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button> : null}
+          {t.install.source !== 'manual' ? <button type="button" className="u-ghost" data-testid={`copy-${t.id}`} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button> : null}
         </div>
       ) : null}
     </div>
@@ -56,7 +55,7 @@ export function ToolkitPage(): React.JSX.Element {
             {r ? `${r.host.name} · ${here.filter((i) => i.installed).length} of ${here.length} tools installed${r.host.primaryPkgManager ? ` · commands use ${r.host.primaryPkgManager}` : ''}` : 'Looking for tools…'}
           </p>
         </div>
-        <button type="button" style={ghost} disabled={busy} onClick={() => void load(true)}>{busy ? 'Checking…' : 'Check again'}</button>
+        <button type="button" className="u-ghost" disabled={busy} onClick={() => void load(true)}>{busy ? 'Checking…' : 'Check again'}</button>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       {missingRecommended.length ? (
@@ -66,7 +65,7 @@ export function ToolkitPage(): React.JSX.Element {
         </section>
       ) : null}
       {r ? (
-        <section style={card} data-testid="toolkit-coverage">
+        <section className="u-card" data-testid="toolkit-coverage">
           <strong>Coverage by threat category</strong>
           <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', fontSize: 12.5 }}>
             {r.coverage.map((c) => <span key={c.category} className="u-dyn-fg" style={{ '--dyn-fg': c.installed === 0 ? 'var(--danger)' : c.installed < c.available / 2 ? 'var(--warning)' : 'var(--success)' }}>{c.category}: {c.installed}/{c.available}</span>)}
@@ -76,7 +75,7 @@ export function ToolkitPage(): React.JSX.Element {
       {TIERS.map((tier) => {
         const list = here.filter((i) => i.tier === tier.id)
         return list.length ? (
-          <section key={tier.id} style={card} data-testid={`toolkit-${tier.id}`}>
+          <section key={tier.id} className="u-card" data-testid={`toolkit-${tier.id}`}>
             <div><strong>{tier.title} ({list.filter((i) => i.installed).length}/{list.length})</strong><div className="u-muted" style={{ fontSize: 12.5 }}>{tier.blurb}</div></div>
             {list.map((t) => <ToolRow key={t.id} t={t} />)}
           </section>

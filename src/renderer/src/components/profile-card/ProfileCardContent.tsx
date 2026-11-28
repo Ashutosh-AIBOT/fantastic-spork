@@ -11,15 +11,6 @@ import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
 import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 
-const card: React.CSSProperties = {
-  background: 'var(--surface-2)',
-  border: '1px solid var(--border)',
-  borderRadius: 14,
-  padding: 18,
-  display: 'grid',
-  gap: 12
-}
-
 interface ProfileCardContentProps {
   activeProfile?: Profile | null
   overrideTab?: string
@@ -83,14 +74,14 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
         </header>
 
         {activeTab === 'about' ? (
-          <section style={card}>
+          <section className="u-card u-s2" style={{ borderRadius: 14, padding: 18, gap: 12 }}>
             <h3 style={{ margin: 0, fontSize: 17 }}>📖 About {name}</h3>
             <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>
               {meta.description} Every L10 Profile houses an L11 Profile Home and L12 Project Cards.
             </p>
           </section>
         ) : activeTab === 'dashboard' ? (
-          <section style={card}>
+          <section className="u-card u-s2" style={{ borderRadius: 14, padding: 18, gap: 12 }}>
             <h3 style={{ margin: 0, fontSize: 17 }}>📊 {name} Dashboard</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
               <div className="u-s2 u-bd" style={{ padding: 12, borderRadius: 10 }}>
@@ -104,7 +95,7 @@ export function ProfileCardContent({ activeProfile, overrideTab }: ProfileCardCo
             </div>
           </section>
         ) : (
-          <section style={card}>
+          <section className="u-card u-s2" style={{ borderRadius: 14, padding: 18, gap: 12 }}>
             <h3 style={{ margin: 0, fontSize: 17 }}>L12 Project Cards ({profileCards.length})</h3>
             {profileCards.length === 0 ? (
               <p className="u-muted" style={{ margin: 0, fontSize: 13 }}>No L12 project cards in this profile yet.</p>

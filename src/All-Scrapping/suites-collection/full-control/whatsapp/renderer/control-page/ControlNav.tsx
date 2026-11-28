@@ -29,7 +29,7 @@ export function ControlNav({ c }: { c: WhatsAppControlCtx }): React.JSX.Element 
       {/* Partition Card */}
       <div style={{ marginTop: 'auto', padding: '10px 12px', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border)', fontSize: 11, color: 'var(--text-muted)' }}>
         <div style={{ fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>Session Partition</div>
-        <div style={{ fontFamily: 'monospace', fontSize: 10, color: '#25d366', wordBreak: 'break-all' }}>
+        <div style={{ fontFamily: 'monospace', fontSize: 10, color: 'var(--success)', wordBreak: 'break-all' }}>
           persist:profile-{source.profileId || 'default'}-whatsapp
         </div>
       </div>

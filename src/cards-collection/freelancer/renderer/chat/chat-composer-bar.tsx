@@ -115,7 +115,7 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
                 <option value="needs_reply" style={{ background: 'var(--surface-1)', color: 'var(--info)' }}>🧠 Smart Needs-Reply</option>
                 <option value="task_only" style={{ background: 'var(--surface-1)', color: 'var(--warning)' }}>📋 Task &amp; Project Only</option>
                 <option value="mention_dm" style={{ background: 'var(--surface-1)', color: 'var(--accent-text)' }}>👤 Mention &amp; DM Only</option>
-                <option value="draft_only" style={{ background: 'var(--surface-1)', color: '#f43f5e' }}>📝 Draft Approval Mode</option>
+                <option value="draft_only" style={{ background: 'var(--surface-1)', color: 'var(--warning)' }}>📝 Draft Approval Mode</option>
               </select>
             </div>
 
@@ -144,7 +144,7 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
                 <option value="professional" style={{ background: 'var(--surface-1)', color: 'var(--text)' }}>👔 Professional</option>
                 <option value="friendly" style={{ background: 'var(--surface-1)', color: 'var(--success)' }}>😊 Friendly &amp; Warm</option>
                 <option value="concise" style={{ background: 'var(--surface-1)', color: 'var(--info)' }}>⚡ Direct &amp; Concise</option>
-                <option value="empathetic" style={{ background: 'var(--surface-1)', color: '#fbcfe8' }}>🤝 Empathetic ("Good Person")</option>
+                <option value="empathetic" style={{ background: 'var(--surface-1)', color: 'var(--accent-text)' }}>🤝 Empathetic ("Good Person")</option>
                 <option value="technical" style={{ background: 'var(--surface-1)', color: 'var(--warning)' }}>🛠️ Technical &amp; Detailed</option>
                 <option value="executive" style={{ background: 'var(--surface-1)', color: 'var(--accent-text)' }}>📊 Executive Summary</option>
               </select>

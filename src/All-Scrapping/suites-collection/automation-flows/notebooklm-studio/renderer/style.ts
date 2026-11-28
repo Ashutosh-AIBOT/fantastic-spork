@@ -35,7 +35,7 @@ export const NL_CSS = `
 .nl-item{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--nl-line);border-radius:10px}
 .nl-code{margin:0;padding:10px 12px;border-radius:8px;background:var(--nl-bg);border:1px solid var(--nl-line);white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
 .nl-steps{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--nl-text)}
-.nl-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.07)}.nl-bar i{display:block}
+.nl-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-2)}.nl-bar i{display:block}
 .nl-empty{color:var(--nl-muted);margin:0}
 @media (max-width:820px){.nl{grid-template-columns:1fr}.nl-side{border-right:0;border-bottom:1px solid var(--nl-line);max-height:190px}}
 `

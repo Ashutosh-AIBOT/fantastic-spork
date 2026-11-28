@@ -35,7 +35,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
           flexDirection: 'column',
           backgroundColor: 'var(--surface-2)',
           borderRadius: '14px',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          border: '1px solid var(--border)',
           boxShadow: '0 25px 60px -15px var(--scrim)',
           overflow: 'hidden'
         }}
@@ -140,7 +140,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
                     position: 'absolute',
                     cursor: 'pointer',
                     inset: 0,
-                    backgroundColor: isAdvanceMode ? 'var(--info)' : 'rgba(255, 255, 255, 0.2)',
+                    backgroundColor: isAdvanceMode ? 'var(--info)' : 'var(--border-strong)',
                     transition: '0.2s',
                     borderRadius: '18px'
                   }}

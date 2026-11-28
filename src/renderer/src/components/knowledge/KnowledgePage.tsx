@@ -4,7 +4,6 @@ import { knowledgeNodeOf, SUMMARY_KINDS, type KnowledgeHit, type KnowledgeStats,
 
 const api = (): Window['api']['collections'] => window.api.collections
 const fmt = (t: number | null | undefined): string => (t ? new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '—')
-const box: React.CSSProperties = { background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 12, padding: 14 }
 
 function Cites({ s }: { s: SummaryView }): React.JSX.Element | null {
   const list = (s.cites as Array<{ n?: number; title?: string; url?: string; source?: string }>).filter((c) => typeof c === 'object' && c.url)
@@ -46,7 +45,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
 
   return (
     <section data-testid="knowledge-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <div style={{ ...box, display: 'grid', gap: 10 }}>
+      <div className="u-card u-s2" style={{ padding: 14, borderRadius: 12, gap: 10 }}>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <strong style={{ fontSize: 18 }}>📚 Knowledge · {node.name ?? key}</strong>
           {stats && <span data-testid="knowledge-stats" className="u-muted" style={{ fontSize: 12 }}>{stats.items} items · {stats.stories} stories · {stats.sources} sites · {stats.versions} versions · since {fmt(stats.firstSeenAt)}</span>}
@@ -68,7 +67,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
       </div>
 
       {hist.length > 1 && (
-        <details style={box}>
+        <details className="u-card u-s2" style={{ padding: 14, borderRadius: 12, display: 'block' }}>
           <summary style={{ cursor: 'pointer', fontSize: 13 }}>History of this summary ({hist.length})</summary>
           <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 12, display: 'grid', gap: 6 }}>
             {hist.map((h) => <li key={h.id}><span className="u-muted">{h.period} {h.start} · {fmt(h.builtAt)}:</span> {h.text.slice(0, 280)}</li>)}
@@ -76,7 +75,7 @@ export function KnowledgePage({ ctx }: { ctx: { cardId: string; level: string; l
         </details>
       )}
 
-      <div style={{ ...box, display: 'grid', gap: 8 }}>
+      <div className="u-card u-s2" style={{ padding: 14, borderRadius: 12, gap: 8 }}>
         <form onSubmit={(e) => { e.preventDefault(); void find() }} style={{ display: 'flex', gap: 6 }}>
           <input aria-label="Search this card's knowledge" placeholder="Search everything under this card…" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1 }} />
           <button type="submit" className="btn secondary">Search</button>

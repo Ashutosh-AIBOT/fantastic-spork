@@ -185,7 +185,7 @@ export function DeleteConfirmNoticeModal({
               {/* Card Meta Box */}
               <div
                 style={{
-                  background: 'rgba(0, 0, 0, 0.35)',
+                  background: 'var(--surface-2)',
                   border: '1px solid var(--border)',
                   borderRadius: '8px',
                   padding: '12px 14px',
@@ -239,7 +239,7 @@ export function DeleteConfirmNoticeModal({
               {/* Profile Details Box */}
               <div
                 style={{
-                  background: 'rgba(0, 0, 0, 0.35)',
+                  background: 'var(--surface-2)',
                   border: '1px solid var(--border)',
                   borderRadius: '8px',
                   padding: '12px 14px',
@@ -291,7 +291,7 @@ export function DeleteConfirmNoticeModal({
                         key={c.id}
                         style={{
                           background: 'var(--border)',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
+                          border: '1px solid var(--border)',
                           padding: '3px 8px',
                           borderRadius: '4px',
                           fontSize: '11px',
@@ -359,7 +359,7 @@ export function DeleteConfirmNoticeModal({
             gap: '10px',
             padding: '14px 22px',
             borderTop: '1px solid var(--border)',
-            background: 'rgba(0, 0, 0, 0.2)'
+            background: 'var(--surface-2)'
           }}
         >
           <button
@@ -393,7 +393,7 @@ export function DeleteConfirmNoticeModal({
               border: '1px solid var(--danger)',
               color: 'var(--text)',
               cursor: busy ? 'wait' : 'pointer',
-              boxShadow: '0 2px 8px rgba(220, 38, 38, 0.4)',
+              boxShadow: '0 2px 8px color-mix(in srgb, var(--danger) 35%, transparent)',
               transition: 'all 0.15s ease'
             }}
           >

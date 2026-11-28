@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { ApprovalsState, PendingApproval } from '../../../../../shared/card-control'
-import { card, ghost, muted, primary } from './ui'
 
 const EMPTY: ApprovalsState = { pending: [], history: [] }
 const when = (iso: string): string => new Date(iso).toLocaleString()
@@ -15,8 +14,8 @@ function PendingRow({ item, busy, onDecide }: { item: PendingApproval; busy: boo
       </div>
       <pre className="u-s2" style={{ margin: 0, padding: 10, borderRadius: 8, fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{item.tool} {JSON.stringify(item.args, null, 2)}</pre>
       <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" data-testid={`approve-${item.id}`} disabled={busy} style={primary} onClick={() => onDecide(item.id, true)}>Approve &amp; run</button>
-        <button type="button" data-testid={`reject-${item.id}`} disabled={busy} style={ghost} onClick={() => onDecide(item.id, false)}>Reject</button>
+        <button type="button" data-testid={`approve-${item.id}`} disabled={busy} className="u-primary" onClick={() => onDecide(item.id, true)}>Approve &amp; run</button>
+        <button type="button" data-testid={`reject-${item.id}`} disabled={busy} className="u-ghost" onClick={() => onDecide(item.id, false)}>Reject</button>
       </div>
     </div>
   )
@@ -67,18 +66,18 @@ export function AgentApprovalsPage({ belongs, title = '✅ Approvals', intro }: 
         <p className="u-muted" style={{ margin: '4px 0 0' }}>{intro ?? 'Agents (Hermes, OpenClaw, Claude Code…) can read and change this card at once. Anything that deletes or promotes something waits here for you.'}</p>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
-      <section style={card}>
+      <section className="u-card">
         <strong>Waiting ({state.pending.length})</strong>
         {state.pending.length === 0 ? <span className="u-muted">Nothing is waiting for you.</span> : null}
         {state.pending.map((p) => <PendingRow key={p.id} item={p} busy={busy} onDecide={(id, ok) => void decide(id, ok)} />)}
       </section>
-      <section style={card}>
+      <section className="u-card">
         <strong>Recent decisions</strong>
         {state.history.length === 0 ? <span className="u-muted">None yet.</span> : null}
         {state.history.slice(0, 30).map((h) => (
           <div key={`${h.id}-${h.decidedAt}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 13, flexWrap: 'wrap' }}>
             <span>{h.title} <span className="u-muted">· {agentOf(h.caller)}</span></span>
-            <span className="u-dyn-fg" style={{ '--dyn-fg': h.decision === 'approved' ? (h.outcome?.ok === false ? 'var(--danger)' : 'var(--success)') : muted }}>
+            <span className="u-dyn-fg" style={{ '--dyn-fg': h.decision === 'approved' ? (h.outcome?.ok === false ? 'var(--danger)' : 'var(--success)') : 'var(--text-muted)' }}>
               {h.decision}{h.outcome?.ok === false ? ` — failed: ${h.outcome.error ?? ''}` : ''} · {when(h.decidedAt)}
             </span>
           </div>

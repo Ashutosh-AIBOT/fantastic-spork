@@ -132,8 +132,8 @@ export const LiveSessionBorder: React.FC<LiveSessionBorderProps> = ({
                 type="button"
                 onClick={() => setShowLiveFeed((v) => !v)}
                 style={{
-                  background: showLiveFeed ? 'color-mix(in srgb, var(--accent) 30%, transparent)' : 'rgba(255, 255, 255, 0.1)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  background: showLiveFeed ? 'color-mix(in srgb, var(--accent) 30%, transparent)' : 'var(--border)',
+                  border: '1px solid var(--border-strong)',
                   color: 'var(--text)',
                   padding: '3px 8px',
                   borderRadius: '4px',
@@ -149,8 +149,8 @@ export const LiveSessionBorder: React.FC<LiveSessionBorderProps> = ({
                   type="button"
                   onClick={onPause}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    background: 'var(--border)',
+                    border: '1px solid var(--border-strong)',
                     color: 'var(--text)',
                     padding: '3px 8px',
                     borderRadius: '4px',
@@ -187,7 +187,7 @@ export const LiveSessionBorder: React.FC<LiveSessionBorderProps> = ({
                   style={{
                     background: 'color-mix(in srgb, var(--accent) 25%, transparent)',
                     border: '1px solid var(--accent)',
-                    color: '#c7d2fe',
+                    color: 'var(--accent-text)',
                     padding: '3px 8px',
                     borderRadius: '4px',
                     cursor: 'pointer',
@@ -242,8 +242,8 @@ export const LiveSessionBorder: React.FC<LiveSessionBorderProps> = ({
             style={{
               maxHeight: '160px',
               overflowY: 'auto',
-              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-              background: 'rgba(2, 6, 23, 0.9)',
+              borderTop: '1px solid var(--border)',
+              background: 'var(--surface-1)',
               padding: '8px 14px',
               display: 'flex',
               flexDirection: 'column',

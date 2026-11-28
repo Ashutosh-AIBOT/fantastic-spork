@@ -133,7 +133,7 @@ export function XomniSection({ d, section }: { d: SidebarData; section: NavSecti
                               borderRadius: 3,
                               background:
                                 platform === 'slack'
-                                  ? 'rgba(168, 85, 247, 0.15)'
+                                  ? 'var(--accent-soft)'
                                   : platform === 'teams'
                                     ? 'color-mix(in srgb, var(--info) 15%, transparent)'
                                     : 'color-mix(in srgb, var(--success) 15%, transparent)',

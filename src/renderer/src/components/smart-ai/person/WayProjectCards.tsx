@@ -4,7 +4,6 @@ import { useDashboardStore } from '../../../hooks/useDashboard'
 import { selectProjectFromNavbar } from '../../../layout/navbar-project'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { cardsForWay, defaultCardTypeForWay } from './way-cards'
-import { card } from './ui'
 
 const EMPTY_ITEMS: never[] = []
 const typeMeta = new Map(CARD_TYPES.map((t) => [t.id, t]))
@@ -23,7 +22,7 @@ export function WayProjectCards({ personId, wayId }: { personId: string; wayId: 
   }
 
   return (
-    <section style={card} data-testid={`way-cards-${wayId}`}>
+    <section className="u-card" data-testid={`way-cards-${wayId}`}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <h3 style={{ margin: 0, fontSize: 17 }}>Project Cards ({matchingCards.length})</h3>

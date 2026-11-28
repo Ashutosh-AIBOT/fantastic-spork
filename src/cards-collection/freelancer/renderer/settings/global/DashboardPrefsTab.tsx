@@ -44,7 +44,7 @@ export function DashboardPrefsTab({ c }: { c: SettingsCtx }): React.JSX.Element 
                   padding: '2px 8px',
                   borderRadius: '6px',
                   background: 'color-mix(in srgb, var(--info) 15%, transparent)',
-                  color: '#7dd3fc',
+                  color: 'var(--info)',
                   border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
                 }}
               >
@@ -161,9 +161,9 @@ export function DashboardPrefsTab({ c }: { c: SettingsCtx }): React.JSX.Element 
                   fontWeight: 650,
                   padding: '2px 8px',
                   borderRadius: '6px',
-                  background: settings.showDashboardAgentControl ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'rgba(148, 163, 184, 0.15)',
+                  background: settings.showDashboardAgentControl ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--surface-2)',
                   color: settings.showDashboardAgentControl ? 'var(--success)' : 'var(--text-muted)',
-                  border: settings.showDashboardAgentControl ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid rgba(148, 163, 184, 0.3)'
+                  border: settings.showDashboardAgentControl ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid var(--border)'
                 }}
               >
                 {settings.showDashboardAgentControl ? 'Visible' : 'Hidden by Default'}

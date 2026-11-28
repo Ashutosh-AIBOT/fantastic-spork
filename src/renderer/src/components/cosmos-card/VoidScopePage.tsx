@@ -1,5 +1,4 @@
 import React from 'react'
-import { card } from '../smart-ai'
 
 interface VoidScopePageProps {
   targetVoidId: string
@@ -59,7 +58,7 @@ export function VoidScopePage({
           </div>
         </header>
 
-        <section style={card}>
+        <section className="u-card">
           <h3 style={{ margin: 0, fontSize: 17 }}>
             Galaxies inside {targetVoid?.name ?? targetVoidId} ({targetGalaxies.length})
           </h3>

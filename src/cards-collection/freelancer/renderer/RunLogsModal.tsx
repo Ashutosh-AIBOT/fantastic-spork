@@ -13,7 +13,7 @@ const STATUS_COLOR: Record<ScrapeRunStatus, { bg: string; fg: string }> = {
   success: { bg: 'color-mix(in srgb, var(--success) 15%, transparent)', fg: 'var(--success)' },
   partial: { bg: 'color-mix(in srgb, var(--warning) 15%, transparent)', fg: 'var(--warning)' },
   error: { bg: 'color-mix(in srgb, var(--danger) 15%, transparent)', fg: 'var(--danger)' },
-  stopped: { bg: 'rgba(148, 163, 184, 0.15)', fg: 'var(--text-muted)' }
+  stopped: { bg: 'var(--surface-2)', fg: 'var(--text-muted)' }
 }
 
 function channelKindLabel(kind: ScrapeRunChannel['kind']): string {
@@ -204,8 +204,8 @@ export function ScrapeLogExplorer({
           }}
           style={{
             background: engineFilter === 'all' ? 'color-mix(in srgb, var(--accent) 25%, transparent)' : 'transparent',
-            border: engineFilter === 'all' ? '1px solid var(--accent)' : '1px solid rgba(255,255,255,0.1)',
-            color: engineFilter === 'all' ? '#c7d2fe' : 'var(--text-muted)',
+            border: engineFilter === 'all' ? '1px solid var(--accent)' : '1px solid var(--border)',
+            color: engineFilter === 'all' ? 'var(--accent-text)' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
             fontSize: 12,
@@ -223,7 +223,7 @@ export function ScrapeLogExplorer({
           }}
           style={{
             background: engineFilter === 'direct_api' ? 'color-mix(in srgb, var(--success) 25%, transparent)' : 'transparent',
-            border: engineFilter === 'direct_api' ? '1px solid var(--success)' : '1px solid rgba(255,255,255,0.1)',
+            border: engineFilter === 'direct_api' ? '1px solid var(--success)' : '1px solid var(--border)',
             color: engineFilter === 'direct_api' ? 'var(--success)' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
@@ -244,7 +244,7 @@ export function ScrapeLogExplorer({
           }}
           style={{
             background: engineFilter === 'browser' ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'transparent',
-            border: engineFilter === 'browser' ? '1px solid var(--info)' : '1px solid rgba(255,255,255,0.1)',
+            border: engineFilter === 'browser' ? '1px solid var(--info)' : '1px solid var(--border)',
             color: engineFilter === 'browser' ? 'var(--info)' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
@@ -564,7 +564,7 @@ export function ScrapeLogExplorer({
                                     ? '🔒'
                                     : '#'}
                               </span>
-                              <span style={{ color: selected ? '#bae6fd' : 'var(--text)' }}>
+                              <span style={{ color: selected ? 'var(--info)' : 'var(--text)' }}>
                                 {channel.channelName}
                               </span>
                             </span>
@@ -646,7 +646,7 @@ export function ScrapeLogExplorer({
                             borderRadius: 12,
                             background: 'color-mix(in srgb, var(--accent) 12%, transparent)',
                             border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
-                            color: '#c7d2fe'
+                            color: 'var(--accent-text)'
                           }}
                         >
                           {person.name} · {person.messages}
@@ -771,7 +771,7 @@ export function RunLogsModal({
           height: '92vh',
           display: 'flex',
           flexDirection: 'column',
-          background: '#0b0f19',
+          background: 'var(--surface-1)',
           borderRadius: 12,
           border: '1px solid var(--border)',
           padding: 16,

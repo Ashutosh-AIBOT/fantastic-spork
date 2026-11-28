@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import type { InfectedBranchTriageItem } from '../../../../../shared/laptop'
-import { muted } from './ui'
 
 export function InfectedBranchTriagePanel(): React.JSX.Element {
   const [items, setItems] = useState<InfectedBranchTriageItem[]>([])
@@ -47,7 +46,7 @@ export function InfectedBranchTriagePanel(): React.JSX.Element {
           <div key={item.repoName} className="u-s2 u-bd" style={{ padding: '8px 10px', borderRadius: 8, fontSize: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
               <strong>{item.repoName}</strong>
-              <span className="u-dyn-fg" style={{ '--dyn-fg': item.status === 'needs-triage' ? 'var(--warning)' : item.status === 'clean' ? 'var(--success)' : muted }}>
+              <span className="u-dyn-fg" style={{ '--dyn-fg': item.status === 'needs-triage' ? 'var(--warning)' : item.status === 'clean' ? 'var(--success)' : 'var(--text-muted)' }}>
                 {item.status === 'needs-triage' ? `${item.infectedBranches.length} branch(es) to review` : item.status === 'clean' ? 'Clean' : 'Not on disk'}
               </span>
             </div>

@@ -172,7 +172,7 @@ export function BasicSidebarProjectTree({
             style={{
               background: 'transparent',
               border: 'none',
-              color: 'var(--accent, #6366f1)',
+              color: 'var(--accent)',
               fontSize: '11px',
               fontWeight: 600,
               cursor: 'pointer',

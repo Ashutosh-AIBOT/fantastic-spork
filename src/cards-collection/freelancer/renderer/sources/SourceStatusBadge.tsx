@@ -34,9 +34,9 @@ export const SourceStatusBadge: React.FC<SourceStatusBadgeProps> = ({ status, la
     },
     paused: {
       label: 'Paused',
-      bg: 'rgba(156, 163, 175, 0.12)',
+      bg: 'var(--surface-2)',
       color: 'var(--text-muted)',
-      border: 'rgba(156, 163, 175, 0.3)'
+      border: 'var(--border)'
     },
     running: {
       label: 'Reading...',

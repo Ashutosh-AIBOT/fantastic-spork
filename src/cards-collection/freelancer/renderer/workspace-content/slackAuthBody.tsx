@@ -12,7 +12,7 @@ export function slackAuthBody(d: ContentData): React.ReactNode {
     body = (
       <div className="ws-agent" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
         <div className="ws-agent-empty" style={{ maxWidth: 440, padding: 24, textAlign: 'center' }}>
-          <span className="ws-agent-empty-icon" style={{ display: 'inline-flex', padding: 12, background: 'rgba(234, 179, 8, 0.15)', borderRadius: 16 }}>
+          <span className="ws-agent-empty-icon" style={{ display: 'inline-flex', padding: 12, background: 'color-mix(in srgb, var(--warning) 15%, transparent)', borderRadius: 16 }}>
             <NavIcon name="slack" />
           </span>
           <h3 style={{ margin: '14px 0 6px', fontSize: 18, color: 'var(--text)', fontWeight: 650 }}>
@@ -38,7 +38,7 @@ export function slackAuthBody(d: ContentData): React.ReactNode {
                 fontSize: 13,
                 fontWeight: 650,
                 borderRadius: 8,
-                background: 'color-mix(in srgb, var(--accent) 30%, #fff 10%)',
+                background: 'color-mix(in srgb, var(--accent) 30%, var(--text) 10%)',
                 border: '1px solid var(--accent)',
                 color: 'var(--text)',
                 cursor: 'pointer',

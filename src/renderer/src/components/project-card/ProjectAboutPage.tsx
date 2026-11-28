@@ -3,7 +3,6 @@ import { cardLabel } from '../../../../shared/card-label'
 import { CARD_TYPES } from '../../../../shared/card-types'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { useProfileStore } from '../../hooks/useProfiles'
-import { card } from '../smart-ai'
 
 /** About of an L12 Project card (the passport above it gives id, path, agents and keys): what the card is, whose it is, what it holds. */
 export function ProjectAboutPage({ project }: { project: DashboardProject | null | undefined }): React.JSX.Element {
@@ -21,7 +20,7 @@ export function ProjectAboutPage({ project }: { project: DashboardProject | null
   ]
   return (
     <section data-testid="project-about" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <div style={{ ...card, display: 'grid', gap: 8 }}>
+      <div className="u-card" style={{ display: 'grid', gap: 8 }}>
         <strong style={{ fontSize: 20 }}>📁 {cardLabel(project) || project.name}</strong>
         <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '6px 16px', fontSize: 13 }}>
           {rows.map(([k, v]) => <React.Fragment key={k}><dt className="u-muted">{k}</dt><dd style={{ margin: 0 }}>{v}</dd></React.Fragment>)}

@@ -1,5 +1,4 @@
 import React from 'react'
-import { primary } from './ui'
 
 export interface GoalAndStagesSectionProps {
   goal: { headline: string; lines: readonly string[] }
@@ -63,7 +62,7 @@ export function GoalAndStagesSection({
         <button
           type="button"
           onClick={onSetStages}
-          style={primary}
+          className="u-primary"
         >
           Set my stages and targets
         </button>

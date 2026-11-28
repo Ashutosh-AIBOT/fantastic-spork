@@ -3,7 +3,6 @@ import type { PersonEntry } from '../../../../../shared/contracts/ipc'
 import { WAYS } from '../../../../../shared/person-pages'
 import { AddForm, type FormField } from './AddForm'
 import { Entries } from './Entries'
-import { card } from './ui'
 import { usePersonStore } from './use-person-data'
 
 export const RESULTS = ['Worked', 'Failed', 'Still learning'] as const
@@ -14,7 +13,7 @@ export function TriesLog({ personId, entries, way }: { personId: string; entries
   const list = entries.filter((e) => e.kind === 'try' && (!way || e.way === way))
   const fields: FormField[] = [...(way ? [] : [{ key: 'way', label: 'Which way to earn', kind: 'select' as const, options: WAYS.map((w) => w.title) }]), { key: 'what', label: 'What I tried', wide: true }, { key: 'result', label: 'What came of it', kind: 'select', options: RESULTS }, { key: 'money', label: 'Money made or lost', kind: 'number' }, { key: 'lesson', label: 'What I learned', kind: 'long' }]
   return (
-    <section style={card} data-testid="tries-log">
+    <section className="u-card" data-testid="tries-log">
       <h3 style={{ margin: 0, fontSize: 17 }}>Tries and failures</h3>
       <AddForm fields={fields} button="Add this try" testId="tries-form" onAdd={(d) => { const { way: w, ...data } = d; void usePersonStore.getState().add(personId, 'try', data as PersonEntry['data'], way ?? (WAYS.find((x) => x.title === w)?.id)) }} />
       <Entries personId={personId} list={list} empty="Nothing tried yet. Write the first try, even a small one." render={(e) => (

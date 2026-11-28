@@ -6,7 +6,7 @@ import { XomniLogo } from '../../../../renderer/src/components/XomniLogo'
 import { parseAnswer, SUGGESTIONS, useAgentChats } from './agent-chat-model'
 
 const NONE: never[] = [] // one empty list for every card without a conversation (a new one each render would loop)
-const bubble = (mine: boolean): React.CSSProperties => ({ maxWidth: 'min(760px, 88%)', alignSelf: mine ? 'flex-end' : 'flex-start', padding: '10px 14px', borderRadius: mine ? '16px 16px 4px 16px' : '16px 16px 16px 4px', background: mine ? 'linear-gradient(135deg,#4f46e5,#7c3aed)' : '#2b2c31', border: mine ? 'none' : '1px solid var(--border)', color: 'var(--text)', fontSize: 14, lineHeight: 1.55, display: 'grid', gap: 4 })
+const bubble = (mine: boolean): React.CSSProperties => ({ maxWidth: 'min(760px, 88%)', alignSelf: mine ? 'flex-end' : 'flex-start', padding: '10px 14px', borderRadius: mine ? '16px 16px 4px 16px' : '16px 16px 16px 4px', background: mine ? 'var(--accent)' : 'var(--surface-2)', border: mine ? 'none' : '1px solid var(--border)', color: 'var(--text)', fontSize: 14, lineHeight: 1.55, display: 'grid', gap: 4 })
 
 /** The agent of a Domain Scrapper card: a chat. It knows what the card follows (new items, failing sources, how many are read) and can read them now. Suggestions start it; Enter sends. */
 export function AgentChat({ project }: { project: DashboardProject }): React.JSX.Element {
@@ -43,7 +43,7 @@ export function AgentChat({ project }: { project: DashboardProject }): React.JSX
         <div ref={end} />
       </div>
       <form onSubmit={(e) => { e.preventDefault(); void send(text) }} style={{ display: 'flex', gap: 10, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
-        <input aria-label="Ask about what you follow" autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder='Ask Xomni: "what is new in physics", "which sites are failing"…' style={{ flex: 1, padding: '12px 16px', borderRadius: 14, background: '#1f2023', border: '1px solid var(--border-strong)', color: 'var(--text)', fontSize: 14 }} />
+        <input aria-label="Ask about what you follow" autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder='Ask Xomni: "what is new in physics", "which sites are failing"…' style={{ flex: 1, padding: '12px 16px', borderRadius: 14, background: 'var(--surface-2)', border: '1px solid var(--border-strong)', color: 'var(--text)', fontSize: 14 }} />
         <button type="submit" className="cosmic-btn-primary" disabled={busy || !text.trim()} style={{ width: 'auto', padding: '0 22px', borderRadius: 14 }}>{busy ? '…' : 'Send ➤'}</button>
       </form>
     </section>

@@ -30,9 +30,9 @@ export function PowerIdleCard({ c }: { c: SettingsCtx }): React.JSX.Element {
               fontWeight: 600,
               padding: '2px 8px',
               borderRadius: '6px',
-              background: 'rgba(168, 85, 247, 0.15)',
-              color: '#e9d5ff',
-              border: '1px solid rgba(168, 85, 247, 0.3)'
+              background: 'var(--accent-soft)',
+              color: 'var(--accent-text)',
+              border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)'
             }}
           >
             Background &amp; Idle

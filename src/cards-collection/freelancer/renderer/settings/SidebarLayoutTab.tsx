@@ -126,7 +126,7 @@ export function SidebarLayoutTab({
                           <div
                             key={p.id}
                             style={{
-                              background: 'rgba(0, 0, 0, 0.25)',
+                              background: 'var(--surface-2)',
                               border: '1px solid var(--border)',
                               borderRadius: 8,
                               padding: '14px'
@@ -508,7 +508,7 @@ export function SidebarLayoutTab({
                               justifyContent: 'space-between',
                               padding: '8px 12px',
                               borderRadius: 6,
-                              background: 'rgba(0, 0, 0, 0.25)',
+                              background: 'var(--surface-2)',
                               border: '1px solid var(--border)'
                             }}
                           >

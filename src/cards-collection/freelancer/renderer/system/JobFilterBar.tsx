@@ -34,9 +34,9 @@ export function JobFilterBar({ value, counts, onChange }: JobFilterBarProps): Re
               onClick={() => set({ track: t.id })}
               style={{
                 padding: '3px 8px', fontSize: 11, borderRadius: 999, cursor: 'pointer',
-                border: active ? '1px solid #38bdf8' : '1px solid var(--border-strong)',
+                border: active ? '1px solid var(--info)' : '1px solid var(--border-strong)',
                 background: active ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'var(--surface-2)',
-                color: active ? '#e0f2fe' : 'inherit', fontWeight: active ? 600 : 400
+                color: active ? 'var(--info)' : 'inherit', fontWeight: active ? 600 : 400
               }}
             >
               {t.icon} {t.label} ({n})
@@ -51,7 +51,7 @@ export function JobFilterBar({ value, counts, onChange }: JobFilterBarProps): Re
           placeholder="Search title, skills, or description…"
           value={value.query}
           onChange={(e) => set({ query: e.target.value })}
-          style={{ flex: '1 1 200px', padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'rgba(0,0,0,0.2)', color: 'inherit' }}
+          style={{ flex: '1 1 200px', padding: '4px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'var(--surface-2)', color: 'inherit' }}
         />
         <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer', fontWeight: 600 }}>
           <input type="checkbox" data-testid="job-filter-fresher-junior" checked={value.fresherJuniorOnly} onChange={(e) => set({ fresherJuniorOnly: e.target.checked })} />
@@ -70,7 +70,7 @@ export function JobFilterBar({ value, counts, onChange }: JobFilterBarProps): Re
           aria-label="Sort jobs"
           value={value.sortBy}
           onChange={(e) => set({ sortBy: e.target.value as 'best' | 'newest' })}
-          style={{ padding: '3px 6px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'rgba(0,0,0,0.25)', color: 'inherit' }}
+          style={{ padding: '3px 6px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'var(--surface-2)', color: 'inherit' }}
         >
           <option value="best">Best match</option>
           <option value="newest">Newest</option>

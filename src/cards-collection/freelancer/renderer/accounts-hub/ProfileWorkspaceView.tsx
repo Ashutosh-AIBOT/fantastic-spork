@@ -44,7 +44,7 @@ export function ProfileWorkspaceView({ c }: { c: AccountsManagementModalCtx }): 
                   style={{
                     display: 'flex',
                     gap: '4px',
-                    background: 'rgba(0,0,0,0.3)',
+                    background: 'var(--surface-2)',
                     padding: '3px',
                     borderRadius: '8px',
                     border: '1px solid var(--border)'

@@ -1,7 +1,6 @@
 import React from 'react'
 import { keyOf, type PageDef, type SectionDef } from '../../../../../shared/person-pages'
 import { Answer } from './Answer'
-import { card } from './ui'
 
 const grid: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px 28px' }
 
@@ -11,13 +10,13 @@ export function Fields({ personId, page, values, only }: { personId: string; pag
   return (
     <>
       {sections.map((s) => (
-        <section key={s.title} style={card}>
+        <section key={s.title} className="u-card">
           <h3 style={{ margin: 0, fontSize: 17 }}>{s.title}</h3>
           <div style={grid}>{s.fields.map((f) => { const k = keyOf(page.id, f.label); return <Answer key={k} personId={personId} def={f} k={k} value={values[k] ?? ''} /> })}</div>
         </section>
       ))}
       {!only && page.slots ? (
-        <section style={card} data-testid="slots">
+        <section className="u-card" data-testid="slots">
           <h3 style={{ margin: 0, fontSize: 17 }}>{page.slots.title}s (at most {page.slots.count})</h3>
           <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             {Array.from({ length: page.slots.count }, (_, i) => i + 1).map((n) => (

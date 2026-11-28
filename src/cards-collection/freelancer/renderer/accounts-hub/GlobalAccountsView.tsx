@@ -74,19 +74,19 @@ export function GlobalAccountsView({ c }: { c: AccountsManagementModalCtx }): Re
 
                 {/* Platforms Pill List */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: 'rgba(0,0,0,0.2)', borderRadius: '6px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: 'var(--surface-2)', borderRadius: '6px' }}>
                     <span style={{ color: 'var(--text-secondary)' }}>💬 Slack Workspace</span>
                     <span style={{ color: profile.apps.slack.sessionStatus === 'signed-in' ? 'var(--success)' : 'var(--text-muted)' }}>
                       {profile.apps.slack.sessionStatus === 'signed-in' ? 'Active Session' : 'Not Connected'}
                     </span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: 'rgba(0,0,0,0.2)', borderRadius: '6px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: 'var(--surface-2)', borderRadius: '6px' }}>
                     <span style={{ color: 'var(--text-secondary)' }}>👥 Teams Workspace</span>
                     <span style={{ color: profile.apps.teams.sessionStatus === 'signed-in' ? 'var(--success)' : 'var(--text-muted)' }}>
                       {profile.apps.teams.sessionStatus === 'signed-in' ? 'Active Session' : 'Not Connected'}
                     </span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: 'rgba(0,0,0,0.2)', borderRadius: '6px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 10px', background: 'var(--surface-2)', borderRadius: '6px' }}>
                     <span style={{ color: 'var(--text-secondary)' }}>📱 WhatsApp</span>
                     <span style={{ color: profile.apps.whatsapp.sessionStatus === 'signed-in' ? 'var(--success)' : 'var(--text-muted)' }}>
                       {profile.apps.whatsapp.sessionStatus === 'signed-in' ? 'Active' : 'Not Connected'}

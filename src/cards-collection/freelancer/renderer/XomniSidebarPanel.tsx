@@ -19,11 +19,10 @@ export const XomniSidebarPanel: React.FC<XomniSidebarPanelProps> = ({
 }) => {
   return (
     <aside
-      className="sidebar xomni-sidebar-panel flex flex-col w-full h-full bg-[#16171d] overflow-hidden"
+      className="sidebar xomni-sidebar-panel"
       aria-label="Xomni Agent Sidebar"
-      style={{ padding: 0 }}
     >
-      <div className="flex-1 w-full min-h-0 overflow-hidden relative">
+      <div className="xomni-sidebar-panel-body">
         {project ? (
           <AgentChatPanel
             key={project.id}

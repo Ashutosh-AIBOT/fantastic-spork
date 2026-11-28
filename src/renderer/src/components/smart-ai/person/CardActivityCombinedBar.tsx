@@ -1,7 +1,6 @@
 import React from 'react'
 import type { ActivityKind, CardActivitySummary } from '../../../../../shared/card-activity'
 import type { CardLevelId } from '../../../../../shared/card-levels'
-import { ghost, input } from './ui'
 
 const LEVELS: ReadonlyArray<CardLevelId | 'app'> = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'app']
 
@@ -33,10 +32,10 @@ export function CardActivityCombinedBar({ cards, selectedCards, levels, from, to
         ))}
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <label style={{ fontSize: 11.5 }}>From <input aria-label="From date" type="date" value={from} onChange={(e) => onFrom(e.target.value)} style={{ ...input, width: 'auto', padding: '3px 6px', fontSize: 11.5 }} /></label>
-        <label style={{ fontSize: 11.5 }}>To <input aria-label="To date" type="date" value={to} onChange={(e) => onTo(e.target.value)} style={{ ...input, width: 'auto', padding: '3px 6px', fontSize: 11.5 }} /></label>
-        <button type="button" data-testid="export-jsonl-btn" onClick={() => onExport('jsonl')} style={{ ...ghost, padding: '3px 9px', fontSize: 11.5 }}>Export JSONL</button>
-        <button type="button" data-testid="export-csv-btn" onClick={() => onExport('csv')} style={{ ...ghost, padding: '3px 9px', fontSize: 11.5 }}>Export CSV</button>
+        <label style={{ fontSize: 11.5 }}>From <input aria-label="From date" type="date" value={from} onChange={(e) => onFrom(e.target.value)} className="u-input" style={{ width: 'auto', padding: '3px 6px', fontSize: 11.5 }} /></label>
+        <label style={{ fontSize: 11.5 }}>To <input aria-label="To date" type="date" value={to} onChange={(e) => onTo(e.target.value)} className="u-input" style={{ width: 'auto', padding: '3px 6px', fontSize: 11.5 }} /></label>
+        <button type="button" data-testid="export-jsonl-btn" onClick={() => onExport('jsonl')} className="u-ghost" style={{ padding: '3px 9px', fontSize: 11.5 }}>Export JSONL</button>
+        <button type="button" data-testid="export-csv-btn" onClick={() => onExport('csv')} className="u-ghost" style={{ padding: '3px 9px', fontSize: 11.5 }}>Export CSV</button>
       </div>
       <div data-testid="combined-card-picks" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         {cards.map((c) => (

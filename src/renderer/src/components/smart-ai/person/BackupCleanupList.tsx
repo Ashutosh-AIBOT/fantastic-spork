@@ -1,6 +1,5 @@
 import React from 'react'
 import type { GitRepoInfo, ReclaimableTarget } from '../../../../../shared/laptop'
-import { card } from './ui'
 
 const fmtSize = (b: number): string => (b >= 1e9 ? `${(b / 1e9).toFixed(2)} GB` : b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${(b / 1e3).toFixed(0)} KB`)
 
@@ -21,7 +20,7 @@ export function BackupCleanupList({
 }): React.JSX.Element {
   return (
     <div style={{ display: 'grid', gap: 16 }}>
-      <section style={{ ...card, display: 'grid', gap: 8 }}>
+      <section className="u-card" style={{ display: 'grid', gap: 8 }}>
         <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>Docker, pacman & Safe Caches ({reclaimable.length})</h2>
         {reclaimable.length === 0 ? <p className="u-muted" style={{ margin: 0, fontSize: 13 }}>No reclaimable caches detected.</p> : reclaimable.map((t) => (
           <label key={t.id} data-testid={`cleanup-target-${t.id}`} className="u-s2 u-bd" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 10px', borderRadius: 8, cursor: 'pointer', fontSize: 12.5 }}>
@@ -35,7 +34,7 @@ export function BackupCleanupList({
         ))}
       </section>
 
-      <section style={{ ...card, display: 'grid', gap: 8 }}>
+      <section className="u-card" style={{ display: 'grid', gap: 8 }}>
         <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>All Laptop Git Repos ({repos.length})</h2>
         {repos.map((r) => (
           <label key={r.path} data-testid={`cleanup-repo-${r.name}`} className="u-s2 u-bd" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 10px', borderRadius: 8, opacity: r.safeToDelete ? 1 : 0.72, fontSize: 12.5 }}>

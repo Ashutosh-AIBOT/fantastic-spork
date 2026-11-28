@@ -8,7 +8,6 @@ import { usePeople } from '../../lib/people'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { CardXomniView } from '../cards/CardShell'
 import { LiveAgentTabView } from '../cards/LiveAgentTabView'
-import { card } from '../smart-ai/person/ui'
 import { placeMetaOf } from './place-pages'
 
 interface PlaceCardContentProps {
@@ -43,7 +42,7 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
     return (
       <section className="ws-content is-bare" data-testid={`place-card-about-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
         <div style={{ width: 'min(1200px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-          <div style={card}>
+          <div className="u-card">
             <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>🪪 About {meta.name}</h1>
             <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>{meta.description}</p>
             <p className="u-muted" style={{ margin: 0, fontSize: 12 }}>Level: L7 · Observatory Place · Identities: {dynamicIdentities.length}</p>
@@ -85,11 +84,11 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
         </header>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-          <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800 }}>{dynamicIdentities.length}</div></div>
-          <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Loaded Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{userCards.length}</div></div>
+          <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800 }}>{dynamicIdentities.length}</div></div>
+          <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Loaded Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{userCards.length}</div></div>
         </div>
 
-        <section style={card}>
+        <section className="u-card">
           <h3 style={{ margin: 0, fontSize: 17 }}>Identities & Accounts ({dynamicIdentities.length})</h3>
           {dynamicIdentities.length === 0 ? (
             <p className="u-muted" style={{ margin: 0 }}>No user accounts created here yet.</p>

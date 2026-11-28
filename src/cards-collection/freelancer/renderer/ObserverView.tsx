@@ -52,7 +52,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
               gap: '6px',
               fontSize: '13px',
               padding: '6px 12px',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              border: '1px solid var(--border)',
               borderRadius: '6px'
             }}
           >
@@ -126,7 +126,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
                 textAlign: 'center',
                 background: 'var(--surface-1)',
                 borderRadius: '8px',
-                border: '1px dashed rgba(255, 255, 255, 0.1)',
+                border: '1px dashed var(--border)',
                 color: 'var(--text-muted)',
                 fontSize: '13px'
               }}

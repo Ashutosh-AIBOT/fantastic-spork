@@ -236,7 +236,7 @@ export function AgentCockpitCard({
                 padding: '6px 14px',
                 borderRadius: 6,
                 background: 'var(--warning)',
-                color: '#000',
+                color: 'var(--accent-label)',
                 border: 'none',
                 cursor: 'pointer'
               }}
@@ -313,7 +313,7 @@ export function AgentCockpitCard({
                 padding: '3px 8px',
                 borderRadius: 4,
                 background: 'var(--surface-2)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                border: '1px solid var(--border)',
                 color: 'var(--text-secondary)',
                 cursor: 'pointer'
               }}
@@ -332,7 +332,7 @@ export function AgentCockpitCard({
                 padding: '3px 8px',
                 borderRadius: 4,
                 background: 'var(--surface-2)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                border: '1px solid var(--border)',
                 color: 'var(--text-secondary)',
                 cursor: 'pointer'
               }}

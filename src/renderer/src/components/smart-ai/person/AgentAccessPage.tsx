@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import type { CardToolInfo } from '../../../../../shared/card-control'
-import { card } from './ui'
 
 type Tier = 'read' | 'change' | 'approval'
 const tierOf = (t: CardToolInfo): Tier => (t.annotations.readOnlyHint ? 'read' : t.annotations.destructiveHint ? 'approval' : 'change')
@@ -31,7 +30,7 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
         <p className="u-muted" style={{ margin: '4px 0 0' }}>{tools.length} tools agents can use on this card over MCP. Every call is written to this card’s log.</p>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
-      <section style={card}>
+      <section className="u-card">
         <strong>Connect an agent</strong>
         <span className="u-muted" style={{ fontSize: 13 }}>Run from the Cosmic-Browser folder while the app is open. The token in ~/.cosmic-mcp.token is read automatically; never paste it anywhere.</span>
         {['hermes', 'openclaw', 'claude-code'].map((a) => (
@@ -41,7 +40,7 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
       {TIERS.map((tier) => {
         const list = tools.filter((t) => tierOf(t) === tier.id)
         return (
-          <section key={tier.id} style={card} data-testid={`tier-${tier.id}`}>
+          <section key={tier.id} className="u-card" data-testid={`tier-${tier.id}`}>
             <div><strong>{tier.title} ({list.length})</strong><div className="u-muted" style={{ fontSize: 12.5 }}>{tier.blurb}</div></div>
             <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
               {list.map((t) => (

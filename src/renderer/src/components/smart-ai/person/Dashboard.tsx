@@ -2,10 +2,10 @@ import React, { useState } from 'react'
 import type { PersonEntry } from '../../../../../shared/contracts/ipc'
 import { STAGES, goalOf } from '../../../../../shared/person-home'
 import { MORE_WAYS, WAYS, keyOf } from '../../../../../shared/person-pages'
-import { card, day, primary } from './ui'
 import { StageOneRunwayCard } from './StageOneRunwayCard'
 import { RunwayTargetModal } from './RunwayTargetModal'
 import { GoalAndStagesSection } from './GoalAndStagesSection'
+const day = (iso: string): string => new Date(iso).toLocaleDateString('en-CA')
 
 const num = (s: string | undefined): number => {
   const n = Number((s ?? '').replace(/,/g, ''))
@@ -13,7 +13,7 @@ const num = (s: string | undefined): number => {
 }
 
 const Stat = ({ name, value, hint }: { name: string; value: React.ReactNode; hint?: string }): React.JSX.Element => (
-  <div style={{ ...card, padding: '16px 18px', gap: 4 }}>
+  <div className="u-card" style={{ padding: '16px 18px', gap: 4 }}>
     <b className="u-text" style={{ fontSize: 26, fontVariantNumeric: 'tabular-nums' }}>{value}</b>
     <span className="u-sec" style={{ fontSize: 13 }}>{name}</span>
     {hint ? <small className="u-muted">{hint}</small> : null}
@@ -97,7 +97,7 @@ export function Dashboard({
           </div>
 
           {/* Ways to Earn Bento Grid */}
-          <section style={card}>
+          <section className="u-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0, fontSize: 17 }}>Ways to earn</h3>
               <small className="u-ok" style={{ fontWeight: 600 }}>${income.toLocaleString('en')} / mo recorded</small>
@@ -134,7 +134,7 @@ export function Dashboard({
           </section>
 
           {/* Latest Tries and Failures */}
-          <section style={card}>
+          <section className="u-card">
             <h3 style={{ margin: 0, fontSize: 17 }}>Latest tries and failures</h3>
             {tries.length === 0 ? (
               <p className="u-muted" style={{ margin: 0, fontStyle: 'italic' }}>Nothing tried yet.</p>
@@ -169,7 +169,7 @@ export function Dashboard({
           />
 
           {/* Today & Next Check-in */}
-          <section style={card} data-testid="dash-today">
+          <section className="u-card" data-testid="dash-today">
             <h3 style={{ margin: 0, fontSize: 17 }}>Today and next</h3>
             {last ? (
               <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
@@ -191,7 +191,7 @@ export function Dashboard({
               </div>
             ))}
             <div>
-              <button type="button" onClick={() => go('checkin')} style={primary}>
+              <button type="button" onClick={() => go('checkin')} className="u-primary">
                 Check in for today
               </button>
             </div>

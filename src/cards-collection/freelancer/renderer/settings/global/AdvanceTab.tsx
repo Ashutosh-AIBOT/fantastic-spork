@@ -44,9 +44,9 @@ export function AdvanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                   fontWeight: 650,
                   padding: '2px 8px',
                   borderRadius: '6px',
-                  background: settings.showDashboardAgentControl ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'rgba(148, 163, 184, 0.15)',
+                  background: settings.showDashboardAgentControl ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--surface-2)',
                   color: settings.showDashboardAgentControl ? 'var(--success)' : 'var(--text-muted)',
-                  border: settings.showDashboardAgentControl ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid rgba(148, 163, 184, 0.3)'
+                  border: settings.showDashboardAgentControl ? '1px solid color-mix(in srgb, var(--success) 30%, transparent)' : '1px solid var(--border)'
                 }}
               >
                 {settings.showDashboardAgentControl ? 'Visible' : 'Hidden by Default'}
@@ -126,7 +126,7 @@ export function AdvanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                   padding: '2px 8px',
                   borderRadius: '6px',
                   background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
-                  color: '#c7d2fe',
+                  color: 'var(--accent-text)',
                   border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)'
                 }}
               >
@@ -195,9 +195,9 @@ export function AdvanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                   fontWeight: 600,
                   padding: '2px 8px',
                   borderRadius: '6px',
-                  background: 'rgba(20, 184, 166, 0.15)',
-                  color: '#99f6e4',
-                  border: '1px solid rgba(20, 184, 166, 0.3)'
+                  background: 'color-mix(in srgb, var(--info) 15%, transparent)',
+                  color: 'var(--info)',
+                  border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
                 }}
               >
                 Freelancer Card Presets

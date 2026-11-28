@@ -105,7 +105,7 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                           ? 'color-mix(in srgb, var(--info) 20%, transparent)'
                           : platform === 'whatsapp'
                             ? 'color-mix(in srgb, var(--success) 20%, transparent)'
-                            : 'rgba(168, 85, 247, 0.2)',
+                            : 'var(--accent-soft)',
                       color:
                         platform === 'teams'
                           ? 'var(--info)'
@@ -156,7 +156,7 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                       fontSize: '12px',
                       color: 'var(--text-muted)',
                       background: 'var(--surface-2)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      border: '1px solid var(--border)',
                       borderRadius: '5px',
                       marginTop: '1px',
                       cursor: 'pointer',
@@ -235,7 +235,7 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                               borderRadius: 4,
                               background:
                                 plat === 'slack'
-                                  ? 'rgba(168, 85, 247, 0.15)'
+                                  ? 'var(--accent-soft)'
                                   : plat === 'teams'
                                     ? 'color-mix(in srgb, var(--info) 15%, transparent)'
                                     : 'color-mix(in srgb, var(--success) 15%, transparent)',
@@ -247,7 +247,7 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                                     : 'var(--success)',
                               border:
                                 plat === 'slack'
-                                  ? '1px solid rgba(168, 85, 247, 0.3)'
+                                  ? '1px solid color-mix(in srgb, var(--accent) 30%, transparent)'
                                   : plat === 'teams'
                                     ? '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
                                     : '1px solid color-mix(in srgb, var(--success) 30%, transparent)'

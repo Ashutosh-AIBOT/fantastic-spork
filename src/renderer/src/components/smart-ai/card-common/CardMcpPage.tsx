@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react'
 import type { McpCardStatus } from '../../../../../shared/card-control'
 import { SCOPE_TABLE } from '../../../../../shared/card-scope'
 import type { CardContext } from '../../../lib/activity/capture'
-import { card, ghost } from '../person/ui'
 
 const TIER: Record<McpCardStatus['tools'][number]['tier'], [string, string]> = {
   read: ['reads', 'var(--success)'], write: ['changes this card', 'var(--info)'], act: ['starts a job', 'var(--warning)'], approve: ['waits for your approval', 'var(--danger)']
@@ -39,7 +38,7 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         <p className="u-muted" style={{ margin: '4px 0 0' }}>Agents (Claude Code, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
-      <section style={card}>
+      <section className="u-card">
         <div style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '6px 14px', fontSize: 13 }}>
           <span className="u-muted">Card id</span><code data-testid="mcp-card-id">{ctx.cardId}</code>
           <span className="u-muted">Type</span><span>{ctx.level}{scope ? ` · ${scope.card}` : ''}</span>
@@ -47,22 +46,22 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
           <span className="u-muted">Card token</span>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <span data-testid="mcp-token-state">{s?.tokenPresent ? 'present (kept in a private file, never shown)' : 'none — agents use your main token'}</span>
-            <button type="button" style={ghost} data-testid="mcp-rotate" onClick={() => void rotate()}>{s?.tokenPresent ? 'Rotate' : 'Make one'}</button>
+            <button type="button" className="u-ghost" data-testid="mcp-rotate" onClick={() => void rotate()}>{s?.tokenPresent ? 'Rotate' : 'Make one'}</button>
           </span>
         </div>
       </section>
-      <section style={card}>
+      <section className="u-card">
         <strong>Connect an agent to this card</strong>
         <span className="u-muted" style={{ fontSize: 12 }}>Copy into the agent's settings; the app does not edit other programs' files.</span>
         {s ? (['claude', 'hermes', 'openclaw'] as const).map((k) => (
           <div key={k} style={{ display: 'grid', gap: 4 }}>
             <span style={{ display: 'flex', justifyContent: 'space-between' }}><span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
-              <button type="button" style={ghost} data-testid={`mcp-copy-${k}`} onClick={() => copy(k, s.connect[k])}>{copied === k ? 'Copied' : 'Copy'}</button></span>
+              <button type="button" className="u-ghost" data-testid={`mcp-copy-${k}`} onClick={() => copy(k, s.connect[k])}>{copied === k ? 'Copied' : 'Copy'}</button></span>
             <pre data-testid={`mcp-connect-${k}`} className="u-s2 u-bd" style={{ margin: 0, padding: 10, borderRadius: 8, fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{s.connect[k]}</pre>
           </div>
         )) : null}
       </section>
-      <section style={card}>
+      <section className="u-card">
         <strong>What agents may do here ({s?.tools.length ?? 0} tools)</strong>
         <div data-testid="mcp-tools" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {s?.tools.map((t) => (

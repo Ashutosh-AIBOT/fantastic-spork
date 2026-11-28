@@ -15,10 +15,10 @@ export function describeActivityEvent(e: ActivityEvent): string {
   return name + (e.x !== undefined ? ` @ ${e.x},${e.y}` : '')
 }
 
-function outcomeStyle(outcome?: ActivityEvent['outcome']): React.CSSProperties {
-  if (outcome === 'error') return { background: 'color-mix(in srgb, var(--danger) 18%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)' }
-  if (outcome === 'warn') return { background: 'color-mix(in srgb, var(--warning) 16%, transparent)', color: 'var(--warning)', border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)' }
-  return { background: 'color-mix(in srgb, var(--success) 14%, transparent)', color: 'var(--success)', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)' }
+function outcomeClass(outcome?: ActivityEvent['outcome']): string {
+  if (outcome === 'error') return 'badge badge-danger'
+  if (outcome === 'warn') return 'badge badge-warning'
+  return 'badge badge-success'
 }
 
 export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX.Element {
@@ -104,7 +104,7 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
         ) : null}
 
         {e.outcome ? (
-          <span data-testid="activity-outcome" style={{ fontSize: 10.5, padding: '1px 6px', borderRadius: 999, ...outcomeStyle(e.outcome) }}>
+          <span data-testid="activity-outcome" className={outcomeClass(e.outcome)}>
             {e.outcome}
           </span>
         ) : null}

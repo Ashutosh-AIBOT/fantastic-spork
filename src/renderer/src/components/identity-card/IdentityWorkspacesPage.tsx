@@ -5,7 +5,6 @@ import type { Profile } from '../../../../shared/types'
 import { useActiveCompanyId } from '../../lib/active-company'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { switchTo } from '../../lib/switch'
-import { card } from '../smart-ai/person/ui'
 
 /** Lists all Working Spaces under the active Planet-User-Identity, each opening its dedicated Workspace Card. */
 export function IdentityWorkspacesPage({
@@ -21,7 +20,7 @@ export function IdentityWorkspacesPage({
 
   return (
     <div data-testid="identity-workspaces-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header style={card}>
+      <header className="u-card">
         <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>🏙️ All Working Spaces ({workspaces.length})</h1>
         <p className="u-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>Click any Working Space to open its dedicated Workspace Card with all nested profiles and cards.</p>
       </header>

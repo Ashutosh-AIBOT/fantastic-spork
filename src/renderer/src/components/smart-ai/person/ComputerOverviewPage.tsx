@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import type { MorningRoutineReport } from '../../../../../shared/laptop-routine'
 import type { HealthSnapshot } from '../../../../../shared/laptop'
 import type { HostInfo } from '../../../../../shared/laptop-host'
-import { card, ghost } from './ui'
 
 interface Overview {
   health: HealthSnapshot | null
@@ -73,7 +72,7 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
         <Tile testId="ov-protected" label="Protected" value={String(o.protectedCount)} sub={`${o.trashCount} item(s) in the trash`} onClick={() => go('protected-items')} />
       </div>
       {h?.notes.length ? (
-        <section style={card} data-testid="ov-notes">
+        <section className="u-card" data-testid="ov-notes">
           <strong>What needs attention</strong>
           {h.notes.map((n, i) => <div key={i} className="u-dyn-fg" style={{ '--dyn-fg': tone(n.level), fontSize: 13 }}>{n.level === 'ok' ? '✓' : n.level === 'bad' ? '✗' : '!'} {n.text}</div>)}
         </section>
@@ -82,7 +81,7 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
         <section className="u-card u-bdc-warn" data-testid="ov-morning-approval">
           <strong>The morning check needs a decision</strong>
           <span className="u-muted" style={{ fontSize: 13 }}>Cleanup proposals, findings or sync conflicts are waiting.</span>
-          <span><button type="button" style={ghost} onClick={() => go('workshop-sync')}>Open Workshop Sync</button></span>
+          <span><button type="button" className="u-ghost" onClick={() => go('workshop-sync')}>Open Workshop Sync</button></span>
         </section>
       ) : null}
     </div>

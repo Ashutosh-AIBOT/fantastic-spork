@@ -15,7 +15,7 @@ export function SchedulesTab({ c }: { c: TeamsControlCtx }): React.JSX.Element {
         </p>
       </div>
 
-      <div style={{ background: '#131b2e', border: '1px solid var(--surface-2)', borderRadius: 8, padding: 18 }}>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--surface-2)', borderRadius: 8, padding: 18 }}>
         <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', marginBottom: 16 }}>
           <input
             type="checkbox"

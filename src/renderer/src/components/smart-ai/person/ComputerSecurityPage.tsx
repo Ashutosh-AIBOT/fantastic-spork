@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import type { LaptopSecurityReport } from '../../../../../shared/laptop'
-import { card } from './ui'
 
 const fmtSize = (b: number): string => (b >= 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${(b / 1e6).toFixed(1)} MB`)
 
@@ -67,14 +66,14 @@ export function ComputerSecurityPage(): React.JSX.Element {
               { label: 'SSH Service', value: report.sshStatus, color: 'var(--text)' },
               { label: 'Git Repos', value: String(report.repos.length), color: 'var(--accent-text)' }
             ].map((s) => (
-              <div key={s.label} style={{ ...card, padding: '12px 16px' }}>
+              <div key={s.label} className="u-card" style={{ padding: '12px 16px' }}>
                 <div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.06em' }}>{s.label}</div>
                 <div className="u-dyn-fg" style={{ fontSize: 18, fontWeight: 800, '--dyn-fg': s.color, marginTop: 4 }}>{s.value}</div>
               </div>
             ))}
           </div>
 
-          <section style={card}>
+          <section className="u-card">
             <h3 style={{ margin: 0, fontSize: 17 }}>Security Findings</h3>
             <div style={{ display: 'grid', gap: 6 }}>
               {report.findings.map((f, i) => (
@@ -86,7 +85,7 @@ export function ComputerSecurityPage(): React.JSX.Element {
           </section>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: 18 }}>
-            <section style={card}>
+            <section className="u-card">
               <h3 style={{ margin: 0, fontSize: 17 }}>Open Listening Ports ({report.ports.length})</h3>
               <div style={{ display: 'grid', gap: 6, maxHeight: 340, overflow: 'auto' }}>
                 {report.ports.map((p) => (
@@ -100,7 +99,7 @@ export function ComputerSecurityPage(): React.JSX.Element {
               </div>
             </section>
 
-            <section style={card}>
+            <section className="u-card">
               <h3 style={{ margin: 0, fontSize: 17 }}>Local Git Repositories ({report.repos.length})</h3>
               <div style={{ display: 'grid', gap: 6, maxHeight: 340, overflow: 'auto' }}>
                 {report.repos.map((r) => (

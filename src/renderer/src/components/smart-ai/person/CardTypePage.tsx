@@ -6,7 +6,6 @@ import { useProfileStore } from '../../../hooks/useProfiles'
 import { useCreateCardUi } from '../../../lib/create-card-ui'
 import { CardTypeTile } from './CardTypeTile'
 import { cardsOfType } from './way-cards'
-import { card } from './ui'
 
 const EMPTY_ITEMS: never[] = []
 const typeMeta = new Map(CARD_TYPES.map((t) => [t.id, t]))
@@ -108,7 +107,7 @@ export function CardTypePage({
         </div>
       </header>
 
-      <section style={card}>
+      <section className="u-card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
           <h3 style={{ margin: 0, fontSize: 17 }}>
             Project Cards ({filtered.length}{filtered.length !== cards.length ? ` of ${cards.length}` : ''})

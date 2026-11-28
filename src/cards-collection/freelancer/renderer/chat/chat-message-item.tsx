@@ -102,8 +102,8 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
             <span
               style={{
                 fontSize: 9,
-                background: 'rgba(168, 85, 247, 0.2)',
-                color: '#e9d5ff',
+                background: 'var(--accent-soft)',
+                color: 'var(--accent-text)',
                 padding: '1px 6px',
                 borderRadius: 3,
                 fontWeight: 700

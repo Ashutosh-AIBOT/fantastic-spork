@@ -28,7 +28,7 @@ export function SlackControlPage(props: SlackControlPageProps): React.JSX.Elemen
           flexDirection: 'column',
           overflow: 'hidden',
           background: 'var(--surface-1)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          border: '1px solid var(--border)',
           borderRadius: 14,
           boxShadow: '0 24px 60px var(--scrim)'
         }}

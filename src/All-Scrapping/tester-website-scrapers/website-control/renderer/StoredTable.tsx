@@ -30,9 +30,9 @@ export function StoredTable({ siteIds, version, names, title = 'All stored data'
                 <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', minWidth: 0, flexWrap: 'wrap' }}>
                   {i.rank ? <b style={{ opacity: 0.5, fontSize: 12, flex: '0 0 auto' }}>#{i.rank}</b> : null}
                   <a href={i.applyUrl ?? i.url} target="_blank" rel="noreferrer noopener" title={i.title} style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>{i.title}</a>
-                  {i.experience ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'color-mix(in srgb, var(--info) 18%, transparent)', color: '#bae6fd' }}>{i.experience}</span> : null}
-                  {i.salaryText ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'color-mix(in srgb, var(--success) 18%, transparent)', color: '#bbf7d0' }}>{i.salaryText}</span> : null}
-                  {i.metric ? <span style={{ flex: '0 0 auto', fontSize: 11, padding: '1px 8px', borderRadius: 999, background: 'color-mix(in srgb, var(--accent) 22%, transparent)', color: '#c7d2fe' }}>{i.metric.value} {i.metric.label}</span> : null}
+                  {i.experience ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'color-mix(in srgb, var(--info) 18%, transparent)', color: 'var(--info)' }}>{i.experience}</span> : null}
+                  {i.salaryText ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'color-mix(in srgb, var(--success) 18%, transparent)', color: 'var(--success)' }}>{i.salaryText}</span> : null}
+                  {i.metric ? <span style={{ flex: '0 0 auto', fontSize: 11, padding: '1px 8px', borderRadius: 999, background: 'color-mix(in srgb, var(--accent) 22%, transparent)', color: 'var(--accent-text)' }}>{i.metric.value} {i.metric.label}</span> : null}
                   {i.snippet ? <button type="button" onClick={() => setOpenKey(open ? null : key)} style={{ fontSize: 10, padding: '0 5px', cursor: 'pointer' }}>{open ? 'Hide' : 'More'}</button> : null}
                 </div>
                 <div style={{ fontSize: 12, opacity: 0.6, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: open ? 'normal' : 'nowrap' }}>

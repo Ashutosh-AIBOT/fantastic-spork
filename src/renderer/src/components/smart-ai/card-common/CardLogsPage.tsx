@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react'
 import type { ActivityEvent } from '../../../../../shared/card-activity'
 import type { CardContext } from '../../../lib/activity/capture'
 import { CardActivityList } from '../person/CardActivityList'
-import { card, ghost } from '../person/ui'
 
 /**
  * LOGS of one card (P13): its own log, or with "Include children" every card below it (read by hierarchy path,
@@ -39,12 +38,12 @@ export function CardLogsPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>📜 Logs · {ctx.label}</h1>
         <p className="u-muted" style={{ margin: '4px 0 0' }}>Everything done on this card, newest first: the real time, where it happened, what was done, by which method, and any error. Only this card{children ? ' and the cards inside it' : ''}; never another card.</p>
       </header>
-      <section style={{ ...card, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+      <section className="u-card" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}>
           <input type="checkbox" data-testid="logs-include-children" checked={children} disabled={!ctx.path?.length} onChange={(e) => setChildren(e.target.checked)} /> Include the cards inside it
         </label>
         <button type="button" data-testid="logs-errors-only" className={['u-ghost', (errorsOnly ? 'u-bdc-bad' : ''), (errorsOnly ? 'u-bad' : '')].filter(Boolean).join(' ')} onClick={() => setErrorsOnly((v) => !v)}>Errors only</button>
-        <button type="button" data-testid="logs-follow" style={ghost} onClick={() => setFollowing((f) => !f)}>{following ? '⏸ Pause' : '▶ Follow'}</button>
+        <button type="button" data-testid="logs-follow" className="u-ghost" onClick={() => setFollowing((f) => !f)}>{following ? '⏸ Pause' : '▶ Follow'}</button>
         <span className="u-muted" style={{ fontSize: 12 }}>{events.length} event(s)</span>
       </section>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}

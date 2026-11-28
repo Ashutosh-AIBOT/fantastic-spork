@@ -3,7 +3,7 @@ import type { ScraperItem, ScraperStats } from '../../../../shared/contracts/ipc
 import type { ScrapingSite } from '../../../../shared/contracts/collections'
 import { useSuiteControlStore } from '../../../../renderer/src/lib/suite-control-store'
 
-const DOT: Record<string, string> = { healthy: 'var(--success)', degraded: 'var(--warning)', broken: 'var(--danger)', blocked: '#fb923c' }
+const DOT: Record<string, string> = { healthy: 'var(--success)', degraded: 'var(--warning)', broken: 'var(--danger)', blocked: 'var(--warning)' }
 const LABEL: Record<string, string> = { custom: 'Own reader', pending: 'Reads its page or feed', blocked: 'Blocked', tool: 'Tool only' }
 const ago = (t: number | null | undefined): string => { if (!t) return 'not read yet'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago` }
 
@@ -24,7 +24,7 @@ export function SiteTiles({ tiles, stats, items, projectName, onRun }: { tiles: 
               <span className={`powers-pill${off ? ' powers-pill--bad' : ''}`} style={{ whiteSpace: 'nowrap' }}>{LABEL[t.first.status] ?? t.first.status}</span>
             </header>
             <small className="powers-hint">{t.host}{t.rows.some((r) => r.on) ? '' : ' · off'}</small>
-            {t.first.reason ? <small style={{ color: '#fb923c' }} data-testid={`reason-${t.host}`}>{t.first.reason}</small> : t.first.note ? <small className="powers-hint">{t.first.note}</small> : null}
+            {t.first.reason ? <small style={{ color: 'var(--warning)' }} data-testid={`reason-${t.host}`}>{t.first.reason}</small> : t.first.note ? <small className="powers-hint">{t.first.note}</small> : null}
             {off ? null : (
               <>
                 <div style={{ display: 'flex', gap: 14, fontSize: 13 }}>

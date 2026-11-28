@@ -257,7 +257,7 @@ export function CosmicSidebarContent({
                     padding: '7px 8px',
                     borderRadius: '6px',
                     background: 'var(--surface-2)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    border: '1px solid var(--border)',
                     color: 'var(--text)',
                     fontSize: '12px',
                     fontWeight: 600,
@@ -293,7 +293,7 @@ export function CosmicSidebarContent({
                     border:
                       cosmicSelectedCardId === null
                         ? '1px solid var(--accent, var(--accent))'
-                        : '1px solid rgba(255, 255, 255, 0.1)',
+                        : '1px solid var(--border)',
                     color: 'var(--text)',
                     fontSize: '12px',
                     fontWeight: 600,
@@ -327,7 +327,7 @@ export function CosmicSidebarContent({
                 alignItems: 'center',
                 padding: '4px 8px',
                 marginBottom: '2px',
-                background: 'rgba(0, 0, 0, 0.25)',
+                background: 'var(--surface-2)',
                 border: '1px solid var(--border)',
                 borderRadius: '6px'
               }}
@@ -395,7 +395,7 @@ export function CosmicSidebarContent({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: 'var(--accent, #6366f1)',
+                    color: 'var(--accent)',
                     fontSize: '11px',
                     fontWeight: 650,
                     cursor: 'pointer',
@@ -518,7 +518,7 @@ export function CosmicSidebarContent({
                         <span
                           style={{
                             fontSize: '10px',
-                            color: 'var(--accent, #6366f1)',
+                            color: 'var(--accent)',
                             fontWeight: 700
                           }}
                         >

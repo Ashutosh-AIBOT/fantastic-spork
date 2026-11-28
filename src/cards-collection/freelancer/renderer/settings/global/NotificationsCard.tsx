@@ -31,7 +31,7 @@ export function NotificationsCard({ c }: { c: SettingsCtx }): React.JSX.Element 
               padding: '2px 8px',
               borderRadius: '6px',
               background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
-              color: '#fde68a',
+              color: 'var(--warning)',
               border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)'
             }}
           >

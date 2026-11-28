@@ -13,10 +13,6 @@ const read = (): { l: boolean; r: boolean } => {
   }
 }
 const toggleBtn: React.CSSProperties = {
-  border: 0,
-  borderRadius: 7,
-  background: 'transparent',
-  color: 'var(--text-muted)',
   width: 26,
   height: 26,
   fontSize: 18,
@@ -86,7 +82,7 @@ export function CardXomniView({
         data-testid="card-xomni-left"
         className="u-br" style={{ padding: 8, overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}
       >
-        <button type="button" style={toggleBtn} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>
+        <button type="button" className="btn-ghost" style={toggleBtn} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>
           {panels.l ? '‹' : '›'}
         </button>
         {panels.l ? (
@@ -126,7 +122,7 @@ export function CardXomniView({
         data-testid="card-xomni-right"
         className="u-bl" style={{ padding: 8, overflow: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: panels.r ? 'stretch' : 'center' }}
       >
-        <button type="button" style={toggleBtn} aria-label={panels.r ? 'Minimise the sources' : 'Open the sources'} data-testid="toggle-right" onClick={() => set({ r: !panels.r })}>
+        <button type="button" className="btn-ghost" style={toggleBtn} aria-label={panels.r ? 'Minimise the sources' : 'Open the sources'} data-testid="toggle-right" onClick={() => set({ r: !panels.r })}>
           {panels.r ? '›' : '‹'}
         </button>
         {!panels.r ? (

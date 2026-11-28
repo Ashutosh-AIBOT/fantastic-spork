@@ -18,7 +18,7 @@ export function GlobalLinksTab({ c }: { c: CardAddModalCtx }): React.JSX.Element
         </div>
 
         {profileGroups.length === 0 ? (
-          <div style={{ padding: '36px', textAlign: 'center', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: '10px', color: 'var(--text-muted)' }}>
+          <div style={{ padding: '36px', textAlign: 'center', border: '1px dashed var(--border)', borderRadius: '10px', color: 'var(--text-muted)' }}>
             No global accounts or workspaces authenticated yet.
           </div>
         ) : (

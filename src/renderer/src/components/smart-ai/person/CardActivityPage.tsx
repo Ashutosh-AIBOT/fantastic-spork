@@ -4,7 +4,6 @@ import type { CardLevelId } from '../../../../../shared/card-levels'
 import { ALL_ACTIVITY_KINDS, CardActivityCombinedBar } from './CardActivityCombinedBar'
 import { describeActivityEvent } from './CardActivityRow'
 import { CardActivityList } from './CardActivityList'
-import { card, input } from './ui'
 
 function downloadBlob(content: string, filename: string, mime: string): void {
   const url = URL.createObjectURL(new Blob([content], { type: mime }))
@@ -121,7 +120,7 @@ export function CardActivityPage(): React.JSX.Element {
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: mode === 'one' ? 'minmax(220px, 300px) minmax(0, 1fr)' : 'minmax(0, 1fr)' }}>
         {mode === 'one' ? (
-          <section style={{ ...card, alignContent: 'start' }} data-testid="activity-cards">
+          <section className="u-card" style={{ alignContent: 'start' }} data-testid="activity-cards">
             <strong>Cards ({cards.length})</strong>
             {cards.map((c) => (
               <button key={c.cardId} type="button" data-testid={`activity-card-${c.cardId}`} onClick={() => setSel(c.cardId)} className={['u-ghost', (c.cardId === sel ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} style={{ textAlign: 'left' }}>
@@ -131,7 +130,7 @@ export function CardActivityPage(): React.JSX.Element {
             ))}
           </section>
         ) : null}
-        <section style={{ ...card, alignContent: 'start', gap: 10 }}>
+        <section className="u-card" style={{ alignContent: 'start', gap: 10 }}>
           {mode === 'combined' ? (
             <CardActivityCombinedBar cards={cards} selectedCards={selectedCards} levels={levels} from={from} to={to} onToggleCard={(id) => toggle(setSelectedCards, id)} onToggleLevel={(lv) => toggle(setLevels, lv)} onFrom={setFrom} onTo={setTo} onExport={(f) => void handleExport(f)} />
           ) : null}
@@ -139,7 +138,7 @@ export function CardActivityPage(): React.JSX.Element {
             {mode === 'one' ? (
               <>
                 <strong style={{ marginRight: 8 }}>{current?.cardId ?? 'No card yet'}</strong>
-                <select aria-label="Day" value={day} onChange={(e) => setDay(e.target.value)} style={{ ...input, width: 'auto', padding: '4px 8px', fontSize: 12 }}>
+                <select aria-label="Day" value={day} onChange={(e) => setDay(e.target.value)} className="u-input" style={{ width: 'auto', padding: '4px 8px', fontSize: 12 }}>
                   <option value="">All days</option>
                   {current?.days.slice().reverse().map((d) => <option key={d} value={d}>{d}</option>)}
                 </select>
@@ -159,7 +158,7 @@ export function CardActivityPage(): React.JSX.Element {
               placeholder="Search method, card, detail..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={{ ...input, width: 220, padding: '4px 8px', fontSize: 12 }}
+              className="u-input" style={{ width: 220, padding: '4px 8px', fontSize: 12 }}
             />
             {ALL_ACTIVITY_KINDS.map(([k, label]) => (
               <button key={k} type="button" data-testid={`kind-${k}`} onClick={() => toggle(setKinds, k)} className={['u-ghost', (kinds.includes(k) ? 'u-bdc-accent' : '')].filter(Boolean).join(' ')} style={{ padding: '3px 8px', fontSize: 11 }}>{label}</button>

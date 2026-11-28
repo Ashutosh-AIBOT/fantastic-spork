@@ -1,6 +1,5 @@
 import React from 'react'
 import type { CategoryCatalogItem, MalwareFinding } from '../../../../../shared/laptop'
-import { card, ghost, primary } from './ui'
 
 export interface ThreatCategoriesGridProps {
   categories: readonly CategoryCatalogItem[]
@@ -27,14 +26,14 @@ export function ThreatCategoriesGrid({
     const catFindings = findings.filter((f) => f.categoryId === selected.id)
     const hasActionable = catFindings.some((f) => f.level === 'HIGH' || f.level === 'CRITICAL' || f.level === 'CHECK')
     return (
-      <section data-testid={`category-subpage-${selected.id}`} style={{ ...card, display: 'grid', gap: 12 }}>
+      <section data-testid={`category-subpage-${selected.id}`} className="u-card" style={{ display: 'grid', gap: 12 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-          <button type="button" style={ghost} onClick={() => onSelect(null)}>← All 20 Categories</button>
+          <button type="button" className="u-ghost" onClick={() => onSelect(null)}>← All 20 Categories</button>
           <div style={{ display: 'flex', gap: 8 }}>
-            <button type="button" style={primary} data-testid={`scan-category-${selected.id}`} onClick={() => onScanCategory(selected.id)}>
+            <button type="button" className="u-primary" data-testid={`scan-category-${selected.id}`} onClick={() => onScanCategory(selected.id)}>
               Scan this category (L2)
             </button>
-            <button type="button" style={ghost} disabled={!hasActionable || !onAskAi} data-testid={`ask-ai-category-${selected.id}`} onClick={() => onAskAi?.(selected.id)}>
+            <button type="button" className="u-ghost" disabled={!hasActionable || !onAskAi} data-testid={`ask-ai-category-${selected.id}`} onClick={() => onAskAi?.(selected.id)}>
               Ask AI about this category
             </button>
           </div>
@@ -66,7 +65,7 @@ export function ThreatCategoriesGrid({
             type="button"
             data-testid={`category-tile-${c.id}`}
             onClick={() => onSelect(c.id)}
-            style={{ ...card, textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}
+            className="u-card" style={{ textAlign: 'left', display: 'grid', gap: 6, cursor: 'pointer' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <strong>{c.num}. {c.title}</strong>

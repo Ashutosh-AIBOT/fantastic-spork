@@ -6,27 +6,8 @@ import { slugOfCard } from '../../../../shared/profile-home'
 import { personBySlug } from '../../../../voidsplan'
 import { useAgentBridge } from './use-agent-bridge'
 
-const cardStyle: React.CSSProperties = {
-  background: 'var(--surface-1)',
-  border: '1px solid var(--border)',
-  borderRadius: 10,
-  padding: '12px 14px',
-  display: 'grid',
-  gap: 8,
-  marginBottom: 10
-}
-
-const pill = (active: boolean, online: boolean): React.CSSProperties => ({
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 4,
-  padding: '2px 8px',
-  borderRadius: 99,
-  fontSize: 11,
-  fontWeight: 600,
-  background: active && online ? 'color-mix(in srgb, var(--success) 16%, transparent)' : online ? 'color-mix(in srgb, var(--warning) 16%, transparent)' : 'var(--surface-2)',
-  color: active && online ? 'var(--success)' : online ? 'var(--warning)' : 'var(--text-muted)'
-})
+const pillClass = (active: boolean, online: boolean): string =>
+  active && online ? 'badge badge-success' : online ? 'badge badge-warning' : 'badge'
 
 export function AgentBridgePanel({
   project,
@@ -86,10 +67,10 @@ export function AgentBridgePanel({
       ) : null}
 
       {/* Hermes */}
-      <div style={cardStyle} data-testid="bridge-hermes-card">
+      <div className="u-card" style={{ padding: '12px 14px', borderRadius: 10, gap: 8, marginBottom: 10 }} data-testid="bridge-hermes-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span className="u-text" style={{ fontSize: 12, fontWeight: 700 }}>Hermes Agent</span>
-          <span style={pill(Boolean(h?.connected), Boolean(h?.online))}>
+          <span className={pillClass(Boolean(h?.connected), Boolean(h?.online))}>
             {hConnected ? '● Connected' : h?.online ? '○ Available (:9119)' : '○ Offline'}
           </span>
         </div>
@@ -108,10 +89,10 @@ export function AgentBridgePanel({
       </div>
 
       {/* OpenClaw */}
-      <div style={cardStyle} data-testid="bridge-openclaw-card">
+      <div className="u-card" style={{ padding: '12px 14px', borderRadius: 10, gap: 8, marginBottom: 10 }} data-testid="bridge-openclaw-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span className="u-text" style={{ fontSize: 12, fontWeight: 700 }}>OpenClaw Gateway</span>
-          <span style={pill(Boolean(o?.connected), Boolean(o?.online))}>
+          <span className={pillClass(Boolean(o?.connected), Boolean(o?.online))}>
             {oConnected ? '● Connected' : o?.online ? '○ Available (:18789)' : '○ Offline'}
           </span>
         </div>
@@ -144,7 +125,7 @@ export function AgentBridgePanel({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="u-sec" style={{ fontSize: 11 }}>OpenClaw MCP</span>
             {mcp?.openclawRegistered ? (
-              <span style={pill(true, true)}>● Registered</span>
+              <span className={pillClass(true, true)}>● Registered</span>
             ) : (
               <button type="button" disabled={busy} className="btn btn-secondary btn-sm" style={{ fontSize: 10, padding: '2px 8px', height: 24, width: 'auto' }} onClick={() => void registerMcp('openclaw')}>
                 Register in OpenClaw
@@ -154,7 +135,7 @@ export function AgentBridgePanel({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="u-sec" style={{ fontSize: 11 }}>Hermes MCP</span>
             {mcp?.hermesRegistered ? (
-              <span style={pill(true, true)}>● Registered</span>
+              <span className={pillClass(true, true)}>● Registered</span>
             ) : (
               <button type="button" disabled={busy} className="btn btn-secondary btn-sm" style={{ fontSize: 10, padding: '2px 8px', height: 24, width: 'auto' }} onClick={() => void registerMcp('hermes')}>
                 Register in Hermes

@@ -22,25 +22,6 @@ export interface SidebarGroup {
   items: SidebarRowItem[]
 }
 
-const groupBtnStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  width: '100%',
-  height: 30,
-  background: 'var(--surface-2)',
-  border: '1px solid var(--border)',
-  borderRadius: 6,
-  color: 'var(--text-muted)',
-  letterSpacing: '.12em',
-  textTransform: 'uppercase',
-  padding: '0 8px',
-  fontSize: 10,
-  fontWeight: 700,
-  cursor: 'pointer',
-  textAlign: 'left'
-}
-
 export const SMART_AI_AGENTS: ReadonlyArray<{ id: 'xomni' | 'hermes' | 'paperclip' | 'openclaw'; icon: string; label: string }> = [
   { id: 'xomni', icon: '🪐', label: 'Xomni' },
   { id: 'hermes', icon: '🪽', label: 'Hermes' },
@@ -110,7 +91,7 @@ export function LevelCardSidebar({
               data-testid={`level-group-${g.id}`}
               onClick={() => toggle(g.id)}
               aria-expanded={isOpen}
-              style={groupBtnStyle}
+              className="side-group"
             >
               <span>{g.title}</span>
               <span aria-hidden>{isOpen ? '▾' : '▸'}</span>
@@ -130,7 +111,7 @@ export function LevelCardSidebar({
                       {item.label}
                     </span>
                     {item.badge !== undefined ? (
-                      <span data-testid={item.testId ? `${item.testId}-badge` : undefined} style={item.badgeTone === 'alert' ? { fontSize: 10, fontWeight: 700, minWidth: 16, textAlign: 'center', padding: '1px 5px', borderRadius: 99, background: 'color-mix(in srgb, var(--danger) 16%, transparent)', color: 'var(--danger)' } : { fontSize: 10, opacity: 0.7 }}>{item.badge}</span>
+                      <span data-testid={item.testId ? `${item.testId}-badge` : undefined} className={item.badgeTone === 'alert' ? 'side-danger-pill' : 'side-count-pill'}>{item.badge}</span>
                     ) : null}
                   </button>
                 ))}

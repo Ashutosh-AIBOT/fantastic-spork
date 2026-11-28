@@ -3,7 +3,6 @@ import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import type { Profile } from '../../../../shared/types'
 import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { card } from '../smart-ai/person/ui'
 
 /** Detail page for one Profile inside the Workspace Card, showing its connection status and all related Project Cards. */
 export function WorkspaceProfilePage({
@@ -20,13 +19,13 @@ export function WorkspaceProfilePage({
 
   return (
     <div data-testid={`workspace-profile-page-${profile.id}`} style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header style={card}>
+      <header className="u-card">
         <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>👤 {profile.displayName}</h1>
         <p className="u-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
           Google: {profile.googleAuthStatus} · Slack: {profile.apps.slack.sessionStatus} · Teams: {profile.apps.teams.sessionStatus} · WhatsApp: {profile.apps.whatsapp.sessionStatus}
         </p>
       </header>
-      <section style={card}>
+      <section className="u-card">
         <h3 style={{ margin: 0, fontSize: 17 }}>Project Cards ({pCards.length})</h3>
         {pCards.length === 0 ? <p className="u-muted" style={{ margin: 0 }}>No project cards under this profile yet.</p> : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>

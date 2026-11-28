@@ -6,7 +6,6 @@ import { dateOf, formatMoney, formatValue } from './format'
 const SECTIONS: ReadonlyArray<{ group: string; icon: string; title: string }> = [
   { group: 'economy', icon: '🏦', title: 'Economy' }, { group: 'health', icon: '🩺', title: 'Health' }, { group: 'society', icon: '👥', title: 'People and technology' }, { group: 'energy', icon: '⚡', title: 'Energy and environment' }
 ]
-const card: React.CSSProperties = { padding: 16, borderRadius: 14, background: 'var(--surface-2)', border: '1px solid var(--border)', display: 'grid', gap: 8, alignContent: 'start' }
 const row: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }
 
 function Line({ label, value, note }: { label: string; value: string; note?: string }): React.JSX.Element {
@@ -30,7 +29,7 @@ export function CountryDashboard({ data, busy, error, onRefresh }: { data: Count
       <small className="u-muted" data-testid="country-updated">{data.updatedAt ? `Read ${dateOf(data.updatedAt)} · once a day` : 'Not read yet: press Read now (it is also read once a day).'}</small>
       {error ? <p role="alert" className="u-bad" style={{ margin: 0 }}>{error}</p> : null}
       <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
-        <div style={card} data-testid="country-money">
+        <div className="u-card u-s2" style={{ padding: 16, borderRadius: 14, gap: 8, alignContent: 'start' }} data-testid="country-money">
           <h4 style={{ margin: 0 }}>💱 Money, gold and silver</h4>
           {world ? null : <><Line label={`1 US dollar`} value={formatMoney(m.perUsd, m.currency)} note={m.ratesAt ? `exchange rates ${dateOf(m.ratesAt)}` : undefined} /><Line label="1 euro" value={formatMoney(m.perEur, m.currency)} /><Line label="1 British pound" value={formatMoney(m.perGbp, m.currency)} /></>}
           <Line label="Gold, world price per ounce" value={m.goldUsdPerOz === null ? 'No price yet' : `$${m.goldUsdPerOz.toLocaleString('en', { maximumFractionDigits: 2 })}`} note={m.metalsAt ? dateOf(m.metalsAt) : undefined} />
@@ -39,7 +38,7 @@ export function CountryDashboard({ data, busy, error, onRefresh }: { data: Count
           <Line label={world ? 'Silver per gram' : 'Silver per gram here'} value={formatMoney(m.silverPerGramLocal, m.currency)} />
         </div>
         {SECTIONS.map((s) => (
-          <div key={s.group} style={card} data-testid={`country-${s.group}`}>
+          <div key={s.group} className="u-card u-s2" style={{ padding: 16, borderRadius: 14, gap: 8, alignContent: 'start' }} data-testid={`country-${s.group}`}>
             <h4 style={{ margin: 0 }}>{s.icon} {s.title}</h4>
             {of(s.group).length === 0 ? <small className="u-muted">No data yet.</small> : of(s.group).map((i) => <Line key={i.id} label={i.label} value={formatValue(i.value, i.unit)} note={`World Bank, ${i.date}`} />)}
           </div>

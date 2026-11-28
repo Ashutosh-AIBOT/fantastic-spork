@@ -398,9 +398,9 @@ export default function ComposerAutocompletePopover({
         overflowY: 'auto',
         background: 'var(--surface-1)',
         backdropFilter: 'blur(16px)',
-        border: '1px solid rgba(168, 85, 247, 0.35)',
+        border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
         borderRadius: 8,
-        boxShadow: '0 12px 30px var(--scrim), 0 0 1px rgba(255, 255, 255, 0.2)',
+        boxShadow: '0 12px 30px var(--scrim), 0 0 1px var(--border-strong)',
         zIndex: 50,
         display: 'flex',
         flexDirection: 'column',
@@ -451,8 +451,8 @@ export default function ComposerAutocompletePopover({
               gap: 8,
               padding: '6px 10px',
               borderRadius: 6,
-              background: isSelected ? 'rgba(168, 85, 247, 0.22)' : 'transparent',
-              border: isSelected ? '1px solid rgba(168, 85, 247, 0.4)' : '1px solid transparent',
+              background: isSelected ? 'var(--accent-soft)' : 'transparent',
+              border: isSelected ? '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' : '1px solid transparent',
               cursor: 'pointer',
               transition: 'background 0.1s ease',
               marginTop: 2
@@ -492,7 +492,7 @@ export default function ComposerAutocompletePopover({
                       fontWeight: 700,
                       padding: '1px 5px',
                       borderRadius: 3,
-                      background: item.badgeColor ? `${item.badgeColor}22` : 'rgba(255,255,255,0.1)',
+                      background: item.badgeColor ? `${item.badgeColor}22` : 'var(--border)',
                       color: item.badgeColor || 'var(--text-muted)',
                       border: `1px solid ${item.badgeColor || 'var(--text-muted)'}44`
                     }}

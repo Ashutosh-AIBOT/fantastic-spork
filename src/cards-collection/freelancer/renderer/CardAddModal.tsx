@@ -45,7 +45,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
           overflow: 'hidden',
           backgroundColor: 'var(--surface-2)',
           borderRadius: '12px',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          border: '1px solid var(--border)',
           boxShadow: '0 25px 50px -12px var(--scrim)'
         }}
       >
@@ -79,7 +79,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 padding: '4px 10px',
                 borderRadius: '6px',
                 background: 'var(--border)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                border: '1px solid var(--border)',
                 color: 'var(--text-secondary)'
               }}
             >

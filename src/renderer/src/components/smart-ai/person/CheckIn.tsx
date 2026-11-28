@@ -2,7 +2,6 @@ import React from 'react'
 import type { PersonEntry } from '../../../../../shared/contracts/ipc'
 import { AddForm, type FormField } from './AddForm'
 import { Entries } from './Entries'
-import { card } from './ui'
 import { usePersonStore } from './use-person-data'
 
 export const FEELINGS = ['5 · Great', '4 · Good', '3 · Okay', '2 · Low', '1 · Very low'] as const
@@ -17,8 +16,8 @@ export function CheckIn({ personId, entries }: { personId: string; entries: Pers
   const row = (e: PersonEntry, k: string, name: string): React.ReactNode => (e.data[k] !== undefined ? <div><span className="u-muted">{name}: </span>{String(e.data[k])}</div> : null)
   return (
     <>
-      <section style={card}><h3 style={{ margin: 0, fontSize: 17 }}>Today</h3><AddForm fields={FIELDS} button="Save today’s check-in" testId="checkin-form" onAdd={(d) => void usePersonStore.getState().add(personId, 'checkin', d)} /></section>
-      <section style={card}><h3 style={{ margin: 0, fontSize: 17 }}>History ({list.length})</h3>
+      <section className="u-card"><h3 style={{ margin: 0, fontSize: 17 }}>Today</h3><AddForm fields={FIELDS} button="Save today’s check-in" testId="checkin-form" onAdd={(d) => void usePersonStore.getState().add(personId, 'checkin', d)} /></section>
+      <section className="u-card"><h3 style={{ margin: 0, fontSize: 17 }}>History ({list.length})</h3>
         <Entries personId={personId} list={list} testId="checkin-history" empty="No check-in yet. The first one starts the history." render={(e) => <>{row(e, 'feeling', 'Feeling')}{row(e, 'energy', 'Energy')}{row(e, 'hours', 'Hours')}{row(e, 'money', 'Money')}{row(e, 'did', 'Did')}{row(e, 'wrong', 'Held me back')}{row(e, 'tomorrow', 'Tomorrow')}{row(e, 'note', 'Note')}</>} />
       </section>
     </>

@@ -227,24 +227,16 @@ export const ProfileHubView: React.FC<ProfileHubViewProps> = ({
                 }`}
               >
                 <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold"
-                  style={
-                    msg.role === 'user'
-                      ? { background: 'var(--accent)', color: 'var(--accent-label)' }
-                      : { background: 'var(--accent-soft)', color: 'var(--accent-text)', border: '1px solid var(--border)' }
-                  }
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
+                    msg.role === 'user' ? 'u-bg-accent u-on-accent' : 'u-accent-soft u-accent u-bd'
+                  }`}
                 >
                   {msg.role === 'user' ? 'U' : 'AI'}
                 </div>
                 <div
                   className={`p-3.5 rounded-2xl text-xs leading-relaxed ${
-                    msg.role === 'user' ? 'rounded-tr-none' : 'rounded-tl-none border'
+                    msg.role === 'user' ? 'rounded-tr-none u-bg-accent u-on-accent' : 'rounded-tl-none border u-s1 u-text u-bdc'
                   }`}
-                  style={
-                    msg.role === 'user'
-                      ? { background: 'var(--accent)', color: 'var(--accent-label)' }
-                      : { background: 'var(--surface-1)', color: 'var(--text)', borderColor: 'var(--border)' }
-                  }
                 >
                   <p>{msg.text}</p>
                   <span

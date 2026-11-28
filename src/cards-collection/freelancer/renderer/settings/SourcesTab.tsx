@@ -108,7 +108,7 @@ export function SourcesTab({
                         <div
                           key={`global-${p.id}`}
                           style={{
-                            background: 'rgba(0, 0, 0, 0.2)',
+                            background: 'var(--surface-2)',
                             border: '1px solid var(--border)',
                             borderRadius: 8,
                             padding: 12,
@@ -179,7 +179,7 @@ export function SourcesTab({
                                           padding: '4px 10px',
                                           borderRadius: 4,
                                           border: `1px solid ${isActive ? 'var(--success)' : 'var(--text-muted)'}`,
-                                          background: isActive ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'rgba(100, 116, 139, 0.15)',
+                                          background: isActive ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--surface-2)',
                                           color: isActive ? 'var(--success)' : 'var(--text-muted)',
                                           fontWeight: 600,
                                           cursor: 'pointer'
@@ -386,7 +386,7 @@ export function SourcesTab({
                                 padding: '4px 10px',
                                 borderRadius: 4,
                                 border: `1px solid ${isActive ? 'var(--success)' : 'var(--text-muted)'}`,
-                                background: isActive ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'rgba(100, 116, 139, 0.15)',
+                                background: isActive ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--surface-2)',
                                 color: isActive ? 'var(--success)' : 'var(--text-muted)',
                                 fontWeight: 600,
                                 cursor: 'pointer'
@@ -625,7 +625,7 @@ export function SourcesTab({
                                         borderRadius: 3,
                                         fontWeight: 600,
                                         cursor: 'pointer',
-                                        border: `1px solid ${ch.enabled !== false ? 'var(--accent)' : 'rgba(255,255,255,0.1)'}`,
+                                        border: `1px solid ${ch.enabled !== false ? 'var(--accent)' : 'var(--border)'}`,
                                         background: ch.enabled !== false ? 'color-mix(in srgb, var(--accent) 25%, transparent)' : 'transparent',
                                         color: ch.enabled !== false ? 'var(--accent-text)' : 'var(--text-muted)'
                                       }}
@@ -642,7 +642,7 @@ export function SourcesTab({
                                         borderRadius: 3,
                                         fontWeight: 600,
                                         cursor: 'pointer',
-                                        border: `1px solid ${ch.agentRead ? 'var(--success)' : 'rgba(255,255,255,0.1)'}`,
+                                        border: `1px solid ${ch.agentRead ? 'var(--success)' : 'var(--border)'}`,
                                         background: ch.agentRead ? 'color-mix(in srgb, var(--success) 25%, transparent)' : 'transparent',
                                         color: ch.agentRead ? 'var(--success)' : 'var(--text-muted)'
                                       }}
@@ -659,7 +659,7 @@ export function SourcesTab({
                                         borderRadius: 3,
                                         fontWeight: 600,
                                         cursor: 'pointer',
-                                        border: `1px solid ${ch.agentWrite ? 'var(--warning)' : 'rgba(255,255,255,0.1)'}`,
+                                        border: `1px solid ${ch.agentWrite ? 'var(--warning)' : 'var(--border)'}`,
                                         background: ch.agentWrite ? 'color-mix(in srgb, var(--warning) 25%, transparent)' : 'transparent',
                                         color: ch.agentWrite ? 'var(--warning)' : 'var(--text-muted)'
                                       }}
@@ -676,7 +676,7 @@ export function SourcesTab({
                                         borderRadius: 3,
                                         fontWeight: 600,
                                         cursor: 'pointer',
-                                        border: `1px solid ${ch.autoReply ? 'var(--info)' : 'rgba(255,255,255,0.1)'}`,
+                                        border: `1px solid ${ch.autoReply ? 'var(--info)' : 'var(--border)'}`,
                                         background: ch.autoReply ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'transparent',
                                         color: ch.autoReply ? 'var(--info)' : 'var(--text-muted)'
                                       }}

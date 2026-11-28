@@ -15,13 +15,13 @@ export function SchedulesTab({ c }: { c: WhatsAppControlCtx }): React.JSX.Elemen
         </p>
       </div>
 
-      <div style={{ background: '#131b2e', border: '1px solid var(--surface-2)', borderRadius: 8, padding: 18 }}>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--surface-2)', borderRadius: 8, padding: 18 }}>
         <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', marginBottom: 16 }}>
           <input
             type="checkbox"
             checked={scheduleEnabled}
             onChange={(e) => void handleUpdateSchedule(e.target.checked, intervalMinutes)}
-            style={{ accentColor: '#25d366' }}
+            style={{ accentColor: 'var(--success)' }}
           />
           <strong style={{ fontSize: 14 }}>Enable Automated Background Scraping</strong>
         </label>
@@ -39,7 +39,7 @@ export function SchedulesTab({ c }: { c: WhatsAppControlCtx }): React.JSX.Elemen
                 borderRadius: 6,
                 fontSize: 12,
                 fontWeight: 600,
-                background: intervalMinutes === interval ? '#25d366' : 'var(--surface-2)',
+                background: intervalMinutes === interval ? 'var(--success)' : 'var(--surface-2)',
                 color: intervalMinutes === interval ? 'var(--surface-1)' : 'var(--text-secondary)',
                 border: '1px solid var(--border-strong)',
                 cursor: 'pointer'

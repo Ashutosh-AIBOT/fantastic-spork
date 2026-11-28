@@ -31,11 +31,10 @@ function formatDateTime(iso?: string): string {
 
 function getStatusClass(status: string): string {
   switch (status) {
-    case 'done': return 'bg-green-500/15 text-green-400 border-green-500/30'
-    case 'in-progress': return 'bg-purple-500/15 text-purple-400 border-purple-500/30'
-    case 'pending': return 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30'
-    case 'not-started': return 'u-s2 u-sec u-bd'
-    default: return 'u-s2 u-sec u-bd'
+    case 'done': return 'is-good'
+    case 'in-progress': return 'dash-sb-chip-accent'
+    case 'pending': return 'is-warn'
+    default: return 'is-neutral'
   }
 }
 
@@ -47,20 +46,6 @@ function getFileTypeIcon(type: string): string {
     case 'image': return '🖼️'
     default: return '📎'
   }
-}
-
-function getFileTypeLabel(type: string): string {
-  return type.toUpperCase()
-}
-
-function getMilestoneStatusLabel(done: boolean): string {
-  return done ? 'Done' : 'Open'
-}
-
-function getMilestoneStatusClass(done: boolean): string {
-  return done
-    ? 'bg-green-500/15 text-green-400 border-green-500/30'
-    : 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30'
 }
 
 export default function LeftSidebar({
@@ -78,38 +63,38 @@ export default function LeftSidebar({
         ? `${formatDate(data.startTimeline.startDate)} → ${formatDate(data.startTimeline.endDate)} (${data.startTimeline.dateBadge})`
         : 'Dates not stated in chat',
       content: (
-        <div className="space-y-4">
-          <div className="space-y-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark block">Project Start</span>
-            <span className="text-sm text-text-dark">
+        <div className="dash-sb-stack-lg">
+          <div className="dash-sb-stack-xs">
+            <span className="dash-sb-label">Project Start</span>
+            <span className="dash-sb-text">
               {data.startTimeline.startDate ? formatDate(data.startTimeline.startDate) : '—'}
-              <span className="text-xs text-muted-dark italic ml-1"> ({data.startTimeline.dateBadge})</span>
+              <span className="dash-sb-muted"> ({data.startTimeline.dateBadge})</span>
             </span>
           </div>
-          <div className="space-y-1 pt-2 border-t border-border-dark/50">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark block">Due Date</span>
-            <span className="text-sm text-text-dark">
+          <div className="dash-sb-stack-xs dash-sb-divider">
+            <span className="dash-sb-label">Due Date</span>
+            <span className="dash-sb-text">
               {data.startTimeline.endDate ? formatDate(data.startTimeline.endDate) : '—'}
-              <span className="text-xs text-muted-dark italic ml-1"> ({data.startTimeline.dateBadge})</span>
+              <span className="dash-sb-muted"> ({data.startTimeline.dateBadge})</span>
             </span>
           </div>
           {data.startTimeline.milestones.length > 0 ? (
-            <div className="pt-2 border-t border-border-dark/50 space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark block">Milestones</span>
-              <ul className="space-y-2">
+            <div className="dash-sb-divider dash-sb-stack-md">
+              <span className="dash-sb-label">Milestones</span>
+              <ul className="dash-sb-list dash-sb-stack-sm">
                 {data.startTimeline.milestones.map((m, i) => (
-                  <li key={i} className="flex items-center gap-3 p-2 bg-surface-2-dark border border-border-dark rounded-lg">
-                    <span className="flex-1 text-sm font-medium text-text-dark">{m.label}</span>
-                    <span className="text-xs text-muted-dark whitespace-nowrap">{formatDate(m.dateIso)}</span>
-                    <span className={`dash-chip px-2 py-0.5 rounded-full text-xs font-medium border ${getMilestoneStatusClass(m.done)}`}>
-                      {getMilestoneStatusLabel(m.done)}
+                  <li key={i} className="dash-sb-row-card">
+                    <span className="dash-sb-flex1 dash-sb-text">{m.label}</span>
+                    <span className="dash-sb-muted">{formatDate(m.dateIso)}</span>
+                    <span className={`dash-chip ${m.done ? 'is-good' : 'is-warn'}`}>
+                      {m.done ? 'Done' : 'Open'}
                     </span>
                   </li>
                 ))}
               </ul>
             </div>
           ) : (
-            <p className="text-sm text-muted-dark italic pt-2 border-t border-border-dark/50">No milestones found in chat</p>
+            <p className="dash-sb-empty dash-sb-divider">No milestones found in chat</p>
           )}
         </div>
       ),
@@ -122,30 +107,24 @@ export default function LeftSidebar({
         ? `${data.requirements.length} requirement${data.requirements.length !== 1 ? 's' : ''}`
         : 'No requirements found in chat',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.requirements.length > 0 ? (
-            <ul className="space-y-3">
+            <ul className="dash-sb-list dash-sb-stack-md">
               {data.requirements.map((r, i) => (
-                <li key={i} className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-2">
-                  <p className="text-sm text-text-dark leading-relaxed">{r.text}</p>
-                  <div className="flex flex-wrap gap-2 text-xs">
+                <li key={i} className="dash-sb-card dash-sb-stack-sm">
+                  <p className="dash-sb-text-lead">{r.text}</p>
+                  <div className="dash-sb-meta">
                     {r.sourceFile && (
-                      <span className="dash-chip px-2 py-0.5 rounded-full text-xs font-medium border bg-purple-500/15 text-purple-400 border-purple-500/30">
-                        📄 {r.sourceFile}
-                      </span>
+                      <span className="dash-chip dash-sb-chip-accent">📄 {r.sourceFile}</span>
                     )}
-                    {r.who && (
-                      <span className="text-muted-dark">by {r.who}</span>
-                    )}
-                    {r.whenIso && (
-                      <span className="text-muted-dark">{formatDateTime(r.whenIso)}</span>
-                    )}
+                    {r.who && <span>by {r.who}</span>}
+                    {r.whenIso && <span>{formatDateTime(r.whenIso)}</span>}
                   </div>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No client requirements explicitly stated in chat or files</p>
+            <p className="dash-sb-empty">No client requirements explicitly stated in chat or files</p>
           )}
         </div>
       ),
@@ -158,39 +137,39 @@ export default function LeftSidebar({
         ? `${data.scopeDeliverables.inScope.length} in • ${data.scopeDeliverables.outOfScope.length} out • ${data.scopeDeliverables.deliverables.length} deliverable${data.scopeDeliverables.deliverables.length !== 1 ? 's' : ''}`
         : 'Scope not discussed in chat',
       content: (
-        <div className="space-y-4">
+        <div className="dash-sb-stack-lg">
           {data.scopeDeliverables.inScope.length > 0 ? (
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark block">In Scope</span>
-              <ul className="space-y-1">
+            <div className="dash-sb-stack-sm">
+              <span className="dash-sb-label">In Scope</span>
+              <ul className="dash-sb-list dash-sb-stack-xs">
                 {data.scopeDeliverables.inScope.map((item, i) => (
-                  <li key={i} className="px-3 py-2 bg-surface-2-dark border border-border-dark rounded text-sm text-text-dark">{item}</li>
+                  <li key={i} className="dash-sb-row-between dash-sb-text">{item}</li>
                 ))}
               </ul>
             </div>
           ) : (
-            <p className="text-sm text-muted-dark italic">No in-scope items stated</p>
+            <p className="dash-sb-empty">No in-scope items stated</p>
           )}
           {data.scopeDeliverables.outOfScope.length > 0 ? (
-            <div className="pt-2 border-t border-border-dark/50 space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark block">Out of Scope</span>
-              <ul className="space-y-1">
+            <div className="dash-sb-divider dash-sb-stack-sm">
+              <span className="dash-sb-label">Out of Scope</span>
+              <ul className="dash-sb-list dash-sb-stack-xs">
                 {data.scopeDeliverables.outOfScope.map((item, i) => (
-                  <li key={i} className="px-3 py-2 bg-surface-2-dark border border-border-dark rounded text-sm text-text-dark">{item}</li>
+                  <li key={i} className="dash-sb-row-between dash-sb-text">{item}</li>
                 ))}
               </ul>
             </div>
           ) : (
-            <p className="text-sm text-muted-dark italic pt-2 border-t border-border-dark/50">No out-of-scope items stated</p>
+            <p className="dash-sb-empty dash-sb-divider">No out-of-scope items stated</p>
           )}
           {data.scopeDeliverables.deliverables.length > 0 ? (
-            <div className="pt-2 border-t border-border-dark/50 space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark block">Deliverables</span>
-              <ul className="space-y-2">
+            <div className="dash-sb-divider dash-sb-stack-sm">
+              <span className="dash-sb-label">Deliverables</span>
+              <ul className="dash-sb-list dash-sb-stack-sm">
                 {data.scopeDeliverables.deliverables.map((d, i) => (
-                  <li key={i} className="flex items-center justify-between p-2 bg-surface-2-dark border border-border-dark rounded">
-                    <span className="text-sm text-text-dark truncate">{d.name}</span>
-                    <span className={`dash-chip px-2 py-0.5 rounded-full text-xs font-medium border ${getStatusClass(d.status)}`}>
+                  <li key={i} className="dash-sb-row-between">
+                    <span className="dash-sb-text u-truncate">{d.name}</span>
+                    <span className={`dash-chip ${getStatusClass(d.status)}`}>
                       {d.status.replace('-', ' ')}
                     </span>
                   </li>
@@ -198,7 +177,7 @@ export default function LeftSidebar({
               </ul>
             </div>
           ) : (
-            <p className="text-sm text-muted-dark italic pt-2 border-t border-border-dark/50">No deliverables listed</p>
+            <p className="dash-sb-empty dash-sb-divider">No deliverables listed</p>
           )}
         </div>
       ),
@@ -213,13 +192,13 @@ export default function LeftSidebar({
         ? `${data.decisions.length} decision${data.decisions.length !== 1 ? 's' : ''}`
         : 'No decisions recorded in chat',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.decisions.length > 0 ? (
-            <ul className="space-y-3">
+            <ul className="dash-sb-list dash-sb-stack-md">
               {data.decisions.map((d, i) => (
-                <li key={i} className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-1">
-                  <p className="text-sm text-text-dark">{d.what}</p>
-                  <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+                <li key={i} className="dash-sb-card dash-sb-stack-xs">
+                  <p className="dash-sb-text">{d.what}</p>
+                  <div className="dash-sb-meta">
                     {d.who && <span>by {d.who}</span>}
                     {d.whenIso && <span>{formatDateTime(d.whenIso)}</span>}
                   </div>
@@ -227,7 +206,7 @@ export default function LeftSidebar({
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No decisions explicitly agreed in chat</p>
+            <p className="dash-sb-empty">No decisions explicitly agreed in chat</p>
           )}
         </div>
       ),
@@ -240,13 +219,13 @@ export default function LeftSidebar({
         ? `${data.commitments.length} commitment${data.commitments.length !== 1 ? 's' : ''}`
         : 'No commitments found in chat',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.commitments.length > 0 ? (
-            <ul className="space-y-3">
+            <ul className="dash-sb-list dash-sb-stack-md">
               {data.commitments.map((c, i) => (
-                <li key={i} className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-1">
-                  <p className="text-sm text-text-dark">{c.what}</p>
-                  <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+                <li key={i} className="dash-sb-card dash-sb-stack-xs">
+                  <p className="dash-sb-text">{c.what}</p>
+                  <div className="dash-sb-meta">
                     {c.who && <span>by {c.who}</span>}
                     {c.dueIso && <span>due {formatDate(c.dueIso)}</span>}
                   </div>
@@ -254,7 +233,7 @@ export default function LeftSidebar({
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No commitments made in chat</p>
+            <p className="dash-sb-empty">No commitments made in chat</p>
           )}
         </div>
       ),
@@ -267,23 +246,21 @@ export default function LeftSidebar({
         ? `${data.files.length} file${data.files.length !== 1 ? 's' : ''}`
         : 'No files shared in this workspace',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.files.length > 0 ? (
-            <ul className="space-y-3">
+            <ul className="dash-sb-list dash-sb-stack-md">
               {data.files.map((f, i) => (
-                <li key={i} className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-2">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xl">{getFileTypeIcon(f.type)}</span>
-                    <span className="flex-1 font-medium text-sm text-text-dark truncate">{f.name}</span>
-                    <span className="px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wider text-muted-dark bg-surface-dark border border-border-dark">
-                      {getFileTypeLabel(f.type)}
-                    </span>
+                <li key={i} className="dash-sb-card dash-sb-stack-sm">
+                  <div className="dash-sb-meta">
+                    <span>{getFileTypeIcon(f.type)}</span>
+                    <span className="dash-sb-flex1 dash-sb-text">{f.name}</span>
+                    <span className="dash-chip is-neutral">{f.type.toUpperCase()}</span>
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+                  <div className="dash-sb-meta">
                     {f.who && <span>shared by {f.who}</span>}
                     {f.whenIso && <span>{formatDateTime(f.whenIso)}</span>}
                     {f.url && (
-                      <a href={f.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-medium">
+                      <a href={f.url} target="_blank" rel="noopener noreferrer" className="u-accent">
                         Open
                       </a>
                     )}
@@ -292,7 +269,7 @@ export default function LeftSidebar({
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No files or links shared in this workspace</p>
+            <p className="dash-sb-empty">No files or links shared in this workspace</p>
           )}
         </div>
       ),
@@ -305,21 +282,17 @@ export default function LeftSidebar({
         ? `${data.peopleChannels.people.length} people • ${data.peopleChannels.channels.length} active channel${data.peopleChannels.channels.length !== 1 ? 's' : ''}${data.peopleChannels.quietChannelCount > 0 ? ` • +${data.peopleChannels.quietChannelCount} quiet` : ''}`
         : 'No people or channels found',
       content: (
-        <div className="space-y-4">
+        <div className="dash-sb-stack-lg">
           {data.peopleChannels.people.length > 0 ? (
-            <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark block">People</span>
-              <ul className="space-y-2">
+            <div className="dash-sb-stack-sm">
+              <span className="dash-sb-label">People</span>
+              <ul className="dash-sb-list dash-sb-stack-sm">
                 {data.peopleChannels.people.map((p, i) => (
-                  <li key={i} className="flex items-center gap-3 p-2 bg-surface-2-dark border border-border-dark rounded">
-                    <span className="text-xl w-6 text-center">{p.side === 'client' ? '👤' : '👥'}</span>
-                    <span className="flex-1 font-medium text-sm text-text-dark truncate">{p.name}</span>
-                    {p.role && <span className="text-xs text-muted-dark">{p.role}</span>}
-                    <span className={`dash-chip px-2 py-0.5 rounded-full text-xs font-medium border ${
-                      p.side === 'client'
-                        ? 'bg-red-500/15 text-red-400 border-red-500/30'
-                        : 'bg-green-500/15 text-green-400 border-green-500/30'
-                    }`}>
+                  <li key={i} className="dash-sb-row-card">
+                    <span>{p.side === 'client' ? '👤' : '👥'}</span>
+                    <span className="dash-sb-flex1 dash-sb-text">{p.name}</span>
+                    {p.role && <span className="dash-sb-muted">{p.role}</span>}
+                    <span className={`dash-chip ${p.side === 'client' ? 'is-danger' : 'is-good'}`}>
                       {p.side === 'client' ? 'Client' : 'Us'}
                     </span>
                   </li>
@@ -327,37 +300,33 @@ export default function LeftSidebar({
               </ul>
             </div>
           ) : (
-            <p className="text-sm text-muted-dark italic">No people identified in chat</p>
+            <p className="dash-sb-empty">No people identified in chat</p>
           )}
 
-          <div className="pt-2 border-t border-border-dark/50 space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-dark">Channels</span>
+          <div className="dash-sb-divider dash-sb-stack-sm">
+            <div className="dash-sb-meta">
+              <span className="dash-sb-label">Channels</span>
               {data.peopleChannels.quietChannelCount > 0 && (
-                <span className="text-xs text-muted-dark">(+{data.peopleChannels.quietChannelCount} quiet)</span>
+                <span className="dash-sb-muted">(+{data.peopleChannels.quietChannelCount} quiet)</span>
               )}
             </div>
             {data.peopleChannels.channels.length > 0 ? (
-              <ul className="space-y-1">
+              <ul className="dash-sb-list dash-sb-stack-xs">
                 {data.peopleChannels.channels.map((c, i) => (
-                  <li key={i} className="flex items-center justify-between px-3 py-2 bg-surface-2-dark border border-border-dark rounded">
-                    <span className="text-sm font-medium text-text-dark">#{c.channelName}</span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-muted-dark">{c.messageCount} msgs</span>
-                      {c.hasNew && (
-                        <span className="dash-chip px-2 py-0.5 rounded-full text-xs font-medium border bg-green-500/15 text-green-400 border-green-500/30">
-                          +{c.hasNew}
-                        </span>
-                      )}
+                  <li key={i} className="dash-sb-row-between">
+                    <span className="dash-sb-text">#{c.channelName}</span>
+                    <div className="dash-sb-meta">
+                      <span className="dash-sb-muted">{c.messageCount} msgs</span>
+                      {c.hasNew && <span className="dash-chip is-good">+{c.hasNew}</span>}
                     </div>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-muted-dark italic">No active channels</p>
+              <p className="dash-sb-empty">No active channels</p>
             )}
             {data.peopleChannels.quietChannelCount > 0 && (
-              <p className="text-xs text-muted-dark italic">+{data.peopleChannels.quietChannelCount} quiet channels (no messages)</p>
+              <p className="dash-sb-empty">+{data.peopleChannels.quietChannelCount} quiet channels (no messages)</p>
             )}
           </div>
         </div>

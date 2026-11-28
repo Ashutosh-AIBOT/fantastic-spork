@@ -3,7 +3,7 @@ import { useCurrentCard } from '../../lib/activity/use-card-activity'
 import { SourcePanel } from './SourcePanel'
 import type { ConnectorsView, ToolboxEntry, ToolboxView, ToolKey } from '../../../../shared/toolbox'
 
-const box: React.CSSProperties = { padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 12, alignContent: 'start', color: 'var(--text)' }
+const box: React.CSSProperties = { padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 12, alignContent: 'start' }
 
 /** On/off for one tool in the card on screen, shown at the top of each Toolbox page. */
 function CardSwitch({ cardKey, tool, label }: { cardKey: string; tool: ToolKey; label: string }): React.JSX.Element {
@@ -30,7 +30,7 @@ export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' | 'connector' })
   const showMore = (): void => { setMore(true); void window.api.collections.toolboxSearch(req(rows.length)).then((r) => { if (r.ok) setRows((x) => [...x, ...r.value.results]) }).finally(() => setMore(false)) }
   const authOptions = kind === 'api' ? [['', 'Any sign-in'], ['none', 'No key needed'], ['apiKey', 'API key'], ['OAuth', 'OAuth']] : kind === 'connector' ? [['', 'Any sign-in'], ['no_auth', 'No sign-in needed'], ['api_key', 'API key'], ['oauth2', 'OAuth']] : []
   return (
-    <div data-testid={`toolbox-page-${kind}`} style={box}>
+    <div data-testid={`toolbox-page-${kind}`} className="u-text" style={box}>
       <h2 style={{ margin: 0, fontFamily: 'var(--font-title)' }}>{kind === 'api' ? '🔌 Free APIs' : kind === 'mcp' ? '🧩 MCP servers' : '🐙 Connector services'} · {ctx.label}</h2>
       {kind === 'connector' ? null : <CardSwitch cardKey={ctx.cardId} tool={kind === 'api' ? 'findApi' : 'findMcp'} label={kind === 'api' ? 'Xomni may look up free APIs' : 'Xomni may look up MCP servers'} />}
       <SourcePanel name={kind === 'api' ? 'public-apis' : kind === 'mcp' ? 'awesome-mcp-servers' : 'open-connector'} onChanged={run} />

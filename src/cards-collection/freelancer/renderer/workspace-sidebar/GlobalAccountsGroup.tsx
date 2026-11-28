@@ -112,7 +112,7 @@ export function GlobalAccountsGroup({ d }: { d: SidebarData }): React.JSX.Elemen
                                 )
                               }}
                               style={{
-                                background: isThisScraping ? 'rgba(168, 85, 247, 0.3)' : 'var(--border)',
+                                background: isThisScraping ? 'color-mix(in srgb, var(--accent) 30%, transparent)' : 'var(--border)',
                                 border: '1px solid var(--border-strong)',
                                 borderRadius: 4,
                                 color: 'var(--text)',

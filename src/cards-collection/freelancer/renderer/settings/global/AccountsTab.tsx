@@ -131,14 +131,14 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                       placeholder="Name (e.g. Jira)"
                       value={customName}
                       onChange={(e) => setCustomName(e.target.value)}
-                      style={{ flex: 1, padding: '6px 10px', fontSize: '12px', background: '#020617', border: '1px solid rgba(255, 255, 255, 0.1)', color: 'var(--text)', borderRadius: 4 }}
+                      style={{ flex: 1, padding: '6px 10px', fontSize: '12px', background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: 4 }}
                     />
                     <input
                       type="text"
                       placeholder="URL (https://...)"
                       value={customUrl}
                       onChange={(e) => setCustomUrl(e.target.value)}
-                      style={{ flex: 2, padding: '6px 10px', fontSize: '12px', background: '#020617', border: '1px solid rgba(255, 255, 255, 0.1)', color: 'var(--text)', borderRadius: 4 }}
+                      style={{ flex: 2, padding: '6px 10px', fontSize: '12px', background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: 4 }}
                     />
                     <button
                       type="button"

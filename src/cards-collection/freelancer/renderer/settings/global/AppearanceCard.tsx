@@ -32,7 +32,7 @@ export function AppearanceCard({ c }: { c: SettingsCtx }): React.JSX.Element {
               padding: '2px 8px',
               borderRadius: '6px',
               background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
-              color: '#c7d2fe',
+              color: 'var(--accent-text)',
               border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)'
             }}
           >

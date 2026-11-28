@@ -41,9 +41,9 @@ function formatTimeAgo(iso?: string): string {
 
 function getMoodClass(mood: string): string {
   switch (mood) {
-    case 'good': return 'bg-green-500/15 text-green-400 border-green-500/30'
-    case 'tense': return 'bg-red-500/15 text-red-400 border-red-500/30'
-    default: return 'u-s2 u-sec u-bd'
+    case 'good': return 'is-good'
+    case 'tense': return 'is-danger'
+    default: return 'is-neutral'
   }
 }
 
@@ -57,9 +57,9 @@ function getMoodLabel(mood: string): string {
 
 function getUrgencyClass(urgency: string): string {
   switch (urgency) {
-    case 'high': return 'bg-red-500/15 text-red-400 border-red-500/30'
-    case 'low': return 'u-s2 u-sec u-bd'
-    default: return 'bg-purple-500/15 text-purple-400 border-purple-500/30'
+    case 'high': return 'is-danger'
+    case 'low': return 'is-neutral'
+    default: return 'dash-sb-chip-accent'
   }
 }
 
@@ -80,24 +80,24 @@ export default function RightSidebar({
         ? `${data.needsReplyOpenQuestions.openQuestions.length} open question${data.needsReplyOpenQuestions.openQuestions.length !== 1 ? 's' : ''}`
         : 'No reply needed, no open questions',
       content: (
-        <div className="space-y-4">
+        <div className="dash-sb-stack-lg">
           {data.needsReplyOpenQuestions.needsReply ? (
-            <div className="flex items-center gap-3 p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
-              <span className={`dash-chip px-2 py-1 rounded-full text-xs font-medium border ${getUrgencyClass(data.needsReplyOpenQuestions.urgency)}`}>
+            <div className="dash-sb-alert-bad">
+              <span className={`dash-chip ${getUrgencyClass(data.needsReplyOpenQuestions.urgency)}`}>
                 Needs my reply
               </span>
-              <span className="text-xs text-muted-dark">{data.needsReplyOpenQuestions.urgency} urgency</span>
+              <span className="dash-sb-muted">{data.needsReplyOpenQuestions.urgency} urgency</span>
             </div>
           ) : (
-            <p className="text-sm text-green-400 p-3 bg-green-500/10 border border-green-500/20 rounded-lg">✓ No reply needed from you</p>
+            <p className="dash-sb-alert-ok">✓ No reply needed from you</p>
           )}
 
           {data.needsReplyOpenQuestions.lastClientMessage && (
-            <div className="pt-2 border-t border-border-dark/50 space-y-2">
-              <span className="text-xs font-semibold text-muted-dark block">Last Client Message</span>
-              <div className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-2">
-                <p className="text-sm text-text-dark italic">"{data.needsReplyOpenQuestions.lastClientMessage.quote}"</p>
-                <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+            <div className="dash-sb-divider dash-sb-stack-sm">
+              <span className="dash-sb-sublabel">Last Client Message</span>
+              <div className="dash-sb-card dash-sb-stack-sm">
+                <p className="dash-sb-text">"{data.needsReplyOpenQuestions.lastClientMessage.quote}"</p>
+                <div className="dash-sb-meta">
                   <span>from {data.needsReplyOpenQuestions.lastClientMessage.who}</span>
                   <span>{formatDateTime(data.needsReplyOpenQuestions.lastClientMessage.whenIso)}</span>
                 </div>
@@ -106,19 +106,19 @@ export default function RightSidebar({
           )}
 
           {data.needsReplyOpenQuestions.openQuestions.length > 0 ? (
-            <div className="pt-2 border-t border-border-dark/50 space-y-2">
-              <span className="text-xs font-semibold text-muted-dark block">Open Questions</span>
-              <ul className="space-y-2">
+            <div className="dash-sb-divider dash-sb-stack-sm">
+              <span className="dash-sb-sublabel">Open Questions</span>
+              <ul className="dash-sb-list dash-sb-stack-sm">
                 {data.needsReplyOpenQuestions.openQuestions.map((q, i) => (
-                  <li key={i} className="flex items-start gap-3 p-2 bg-surface-2-dark border border-border-dark rounded">
-                    <span className="text-yellow-400 font-bold flex-shrink-0">?</span>
-                    <span className="text-sm text-text-dark flex-1 min-w-0">{q}</span>
+                  <li key={i} className="dash-sb-row-start">
+                    <span className="dash-sb-glyph-warn">?</span>
+                    <span className="dash-sb-flex1 dash-sb-text">{q}</span>
                   </li>
                 ))}
               </ul>
             </div>
           ) : (
-            <p className="text-sm text-muted-dark italic pt-2 border-t border-border-dark/50">No open questions</p>
+            <p className="dash-sb-empty dash-sb-divider">No open questions</p>
           )}
         </div>
       ),
@@ -131,13 +131,13 @@ export default function RightSidebar({
         ? `${data.blockers.length} blocker${data.blockers.length !== 1 ? 's' : ''}`
         : 'No blockers',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.blockers.length > 0 ? (
-            <ul className="space-y-3">
+            <ul className="dash-sb-list dash-sb-stack-md">
               {data.blockers.map((b, i) => (
-                <li key={i} className="p-3 bg-surface-2-dark border border-border-dark rounded-lg border-l-3 border-yellow-400 space-y-1">
-                  <p className="text-sm text-text-dark">{b.what}</p>
-                  <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+                <li key={i} className="dash-sb-card dash-sb-card-blocker dash-sb-stack-xs">
+                  <p className="dash-sb-text">{b.what}</p>
+                  <div className="dash-sb-meta">
                     {b.owner && <span>owner: {b.owner}</span>}
                     {b.sinceIso && <span>since {formatDate(b.sinceIso)}</span>}
                   </div>
@@ -145,7 +145,7 @@ export default function RightSidebar({
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No blockers — work can proceed</p>
+            <p className="dash-sb-empty">No blockers — work can proceed</p>
           )}
         </div>
       ),
@@ -158,18 +158,18 @@ export default function RightSidebar({
         ? `${data.risks.length} risk${data.risks.length !== 1 ? 's' : ''}`
         : 'No risks identified',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.risks.length > 0 ? (
-            <ul className="space-y-2">
+            <ul className="dash-sb-list dash-sb-stack-sm">
               {data.risks.map((r, i) => (
-                <li key={i} className="flex items-start gap-3 p-2 bg-surface-2-dark border border-border-dark rounded">
-                  <span className="text-red-400 flex-shrink-0">⚠</span>
-                  <span className="text-sm text-text-dark flex-1 min-w-0">{r}</span>
+                <li key={i} className="dash-sb-row-start">
+                  <span className="dash-sb-glyph-bad">⚠</span>
+                  <span className="dash-sb-flex1 dash-sb-text">{r}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No risks identified in chat</p>
+            <p className="dash-sb-empty">No risks identified in chat</p>
           )}
         </div>
       ),
@@ -182,18 +182,18 @@ export default function RightSidebar({
         ? `${data.nextSteps.length} step${data.nextSteps.length !== 1 ? 's' : ''}`
         : 'No next steps defined',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.nextSteps.length > 0 ? (
-            <ul className="space-y-2">
+            <ul className="dash-sb-list dash-sb-stack-sm">
               {data.nextSteps.map((step, i) => (
-                <li key={i} className="flex items-start gap-3 p-2 bg-surface-2-dark border border-border-dark rounded">
-                  <span className="text-accent font-bold flex-shrink-0">→</span>
-                  <span className="text-sm text-text-dark flex-1 min-w-0">{step}</span>
+                <li key={i} className="dash-sb-row-start">
+                  <span className="dash-sb-glyph-accent">→</span>
+                  <span className="dash-sb-flex1 dash-sb-text">{step}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No next steps — add one in the centre panel</p>
+            <p className="dash-sb-empty">No next steps — add one in the centre panel</p>
           )}
         </div>
       ),
@@ -204,19 +204,17 @@ export default function RightSidebar({
       title: 'Client Mood & Signals',
       hint: `Mood: ${getMoodLabel(data.moodSignals.mood)} — ${data.moodSignals.moodReason || 'no signal'}`,
       content: (
-        <div className="space-y-4">
-          <div className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-2">
-            <span className={`dash-chip px-2 py-1 rounded-full text-xs font-medium border ${getMoodClass(data.moodSignals.mood)}`}>
+        <div className="dash-sb-stack-lg">
+          <div className="dash-sb-card dash-sb-stack-sm">
+            <span className={`dash-chip ${getMoodClass(data.moodSignals.mood)}`}>
               {getMoodLabel(data.moodSignals.mood)}
             </span>
-            <p className="text-sm text-text-dark">{data.moodSignals.moodReason || 'No mood signal detected'}</p>
+            <p className="dash-sb-text">{data.moodSignals.moodReason || 'No mood signal detected'}</p>
           </div>
           {data.moodSignals.moodQuote && (
-            <div className="pt-2 border-t border-border-dark/50 space-y-2">
-              <span className="text-xs font-semibold text-muted-dark block">Client Quote</span>
-              <blockquote className="text-sm text-muted-dark italic border-l-2 border-accent pl-3 py-1 bg-surface-2-dark rounded-r-lg">
-                "{data.moodSignals.moodQuote}"
-              </blockquote>
+            <div className="dash-sb-divider dash-sb-stack-sm">
+              <span className="dash-sb-sublabel">Client Quote</span>
+              <blockquote className="dash-sb-quote">"{data.moodSignals.moodQuote}"</blockquote>
             </div>
           )}
         </div>
@@ -228,36 +226,36 @@ export default function RightSidebar({
       title: 'Activity',
       hint: `24h: ${data.activity.messages24h}, 7d: ${data.activity.messages7d}, last client ${data.activity.lastClientMessage ? formatTimeAgo(data.activity.lastClientMessage.whenIso) : 'never'}, my reply ${data.activity.myLastReply ? formatTimeAgo(data.activity.myLastReply.whenIso) : 'never'}`,
       content: (
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-2">
-            <div className="flex flex-col items-center gap-1 p-3 bg-surface-2-dark border border-border-dark rounded-lg text-center">
-              <span className="text-xs font-semibold text-muted-dark">Messages (24h)</span>
-              <span className="text-xl font-bold text-text-dark">{data.activity.messages24h}</span>
+        <div className="dash-sb-stack-lg">
+          <div className="dash-sb-stats-grid">
+            <div className="dash-sb-stat-box">
+              <span className="dash-sb-sublabel">Messages (24h)</span>
+              <span className="dash-sb-stat-num">{data.activity.messages24h}</span>
             </div>
-            <div className="flex flex-col items-center gap-1 p-3 bg-surface-2-dark border border-border-dark rounded-lg text-center">
-              <span className="text-xs font-semibold text-muted-dark">Messages (7d)</span>
-              <span className="text-xl font-bold text-text-dark">{data.activity.messages7d}</span>
+            <div className="dash-sb-stat-box">
+              <span className="dash-sb-sublabel">Messages (7d)</span>
+              <span className="dash-sb-stat-num">{data.activity.messages7d}</span>
             </div>
-            <div className="flex flex-col items-center gap-1 p-3 bg-surface-2-dark border border-border-dark rounded-lg text-center">
-              <span className="text-xs font-semibold text-muted-dark">Last Client Msg</span>
-              <span className="text-sm font-bold text-text-dark">
+            <div className="dash-sb-stat-box">
+              <span className="dash-sb-sublabel">Last Client Msg</span>
+              <span className="dash-sb-stat-val">
                 {data.activity.lastClientMessage ? formatTimeAgo(data.activity.lastClientMessage.whenIso) : 'never'}
               </span>
             </div>
-            <div className="flex flex-col items-center gap-1 p-3 bg-surface-2-dark border border-border-dark rounded-lg text-center">
-              <span className="text-xs font-semibold text-muted-dark">My Last Reply</span>
-              <span className="text-sm font-bold text-text-dark">
+            <div className="dash-sb-stat-box">
+              <span className="dash-sb-sublabel">My Last Reply</span>
+              <span className="dash-sb-stat-val">
                 {data.activity.myLastReply ? formatTimeAgo(data.activity.myLastReply.whenIso) : 'never'}
               </span>
             </div>
           </div>
 
           {data.activity.lastClientMessage && (
-            <div className="pt-2 border-t border-border-dark/50 space-y-2">
-              <span className="text-xs font-semibold text-muted-dark block">Last Client Message</span>
-              <div className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-2">
-                <p className="text-sm text-text-dark italic">"{data.activity.lastClientMessage.quote}"</p>
-                <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+            <div className="dash-sb-divider dash-sb-stack-sm">
+              <span className="dash-sb-sublabel">Last Client Message</span>
+              <div className="dash-sb-card dash-sb-stack-sm">
+                <p className="dash-sb-text">"{data.activity.lastClientMessage.quote}"</p>
+                <div className="dash-sb-meta">
                   <span>from {data.activity.lastClientMessage.who}</span>
                   <span>{formatDateTime(data.activity.lastClientMessage.whenIso)}</span>
                 </div>
@@ -266,11 +264,11 @@ export default function RightSidebar({
           )}
 
           {data.activity.myLastReply && (
-            <div className="pt-2 border-t border-border-dark/50 space-y-2">
-              <span className="text-xs font-semibold text-muted-dark block">My Last Reply</span>
-              <div className="p-3 bg-surface-2-dark border border-border-dark rounded-lg space-y-2">
-                <p className="text-sm text-text-dark italic">"{data.activity.myLastReply.quote}"</p>
-                <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+            <div className="dash-sb-divider dash-sb-stack-sm">
+              <span className="dash-sb-sublabel">My Last Reply</span>
+              <div className="dash-sb-card dash-sb-stack-sm">
+                <p className="dash-sb-text">"{data.activity.myLastReply.quote}"</p>
+                <div className="dash-sb-meta">
                   <span>from {data.activity.myLastReply.who}</span>
                   <span>{formatDateTime(data.activity.myLastReply.whenIso)}</span>
                 </div>
@@ -288,17 +286,17 @@ export default function RightSidebar({
         ? `${data.history.length} status change${data.history.length !== 1 ? 's' : ''}`
         : 'No status history yet',
       content: (
-        <div className="space-y-3">
+        <div className="dash-sb-stack-md">
           {data.history.length > 0 ? (
-            <ul className="space-y-3">
+            <ul className="dash-sb-list dash-sb-stack-md">
               {data.history.map((h, i) => (
-                <li key={i} className="p-3 bg-surface-2-dark border border-border-dark rounded-lg">
-                  <div className="flex items-center gap-2 text-sm mb-1">
-                    <span className="text-muted-dark">{h.from}</span>
-                    <span className="text-accent font-bold">→</span>
-                    <span className="text-text-dark font-semibold">{h.to}</span>
+                <li key={i} className="dash-sb-card dash-sb-stack-xs">
+                  <div className="dash-sb-meta">
+                    <span>{h.from}</span>
+                    <span className="dash-sb-glyph-accent">→</span>
+                    <span className="dash-sb-text">{h.to}</span>
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs text-muted-dark">
+                  <div className="dash-sb-meta">
                     <span>{formatDateTime(h.dateIso)}</span>
                     <span>+{h.msgCount} msgs</span>
                   </div>
@@ -306,7 +304,7 @@ export default function RightSidebar({
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-dark italic">No status changes recorded yet — history builds as insights refresh</p>
+            <p className="dash-sb-empty">No status changes recorded yet — history builds as insights refresh</p>
           )}
         </div>
       ),

@@ -17,7 +17,6 @@ import { useVoidUi } from '../../lib/void-ui'
 import { CardXomniView } from '../cards/CardShell'
 import { LiveAgentTabView } from '../cards/LiveAgentTabView'
 import { VoidScopePage } from './VoidScopePage'
-import { card } from '../smart-ai/person/ui'
 import { COSMOS_LEVEL_META } from './cosmos-pages'
 
 interface CosmosCardContentProps {
@@ -170,7 +169,7 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
         </header>
 
         {fieldEntries.length > 0 ? (
-          <section style={card} data-testid="cosmos-custom-fields">
+          <section className="u-card" data-testid="cosmos-custom-fields">
             <h3 style={{ margin: 0, fontSize: 15 }}>Custom Fields</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
               {fieldEntries.map(([k, v]) => (
@@ -184,7 +183,7 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
         ) : null}
 
         {activeTab === 'health' || activeTab === 'dashboard' ? (
-          <section style={card}>
+          <section className="u-card">
             <h3 style={{ margin: 0, fontSize: 17 }}>💗 {level === 'void' || level === 'void_instance' ? `${currentName} Health` : `${currentName} Health`}</h3>
             <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>
               {level === 'system'
@@ -210,7 +209,7 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
             </div>
           </section>
         ) : (activeTab === 'details' || activeTab === 'about') && about ? (
-          <section style={card}>
+          <section className="u-card">
             <h3 style={{ margin: 0, fontSize: 17 }}>{about.title}</h3>
             {about.summary.map((line, i) => <p key={i} className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>{line}</p>)}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
@@ -223,7 +222,7 @@ export function CosmosCardContent({ overrideLevel, overrideTab, onNavigateTab }:
             </div>
           </section>
         ) : (
-          <section style={card}>
+          <section className="u-card">
             <h3 style={{ margin: 0, fontSize: 17 }}>Inside {currentName} ({childItems.length})</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
               {childItems.map((item) => (

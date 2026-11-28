@@ -118,15 +118,6 @@
   }
 }
 
-/* Compatibility aliases for legacy Tailwind-ish utility classes used in dashboard */
-.text-text-dark { color: var(--text); }
-.text-muted-dark { color: var(--text-muted); }
-.text-soft-dark { color: var(--text); }
-.bg-background-dark { background: var(--bg); }
-.bg-surface-dark { background: var(--sidebar); }
-.bg-surface-2-dark { background: var(--surface-1); }
-.border-border-dark { border-color: var(--border); }
-
 /* ===== Full-screen expanded project workspace ===== */
 .dash-grid-workspace {
   max-width: none;

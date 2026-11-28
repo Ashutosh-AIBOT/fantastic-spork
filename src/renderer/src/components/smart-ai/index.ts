@@ -1,7 +1,6 @@
 export { SmartAiContent } from './SmartAiContent'
 export { SmartAiRows } from './SmartAiRows'
 export { AgentBridgePanel } from './AgentBridgePanel'
-export { card, muted } from './person/ui'
 export { CardCommonPage, COMMON_TABS, isCommonTab, useCardBadges, usePendingInScope, withCommonRows, type CardBadges } from './card-common/card-common'
 export { previewChild, useChildPreview, type ChildPreview } from './card-common/ChildCardPage'
 export { CardTodayStrip } from './card-common/CardTodayStrip'

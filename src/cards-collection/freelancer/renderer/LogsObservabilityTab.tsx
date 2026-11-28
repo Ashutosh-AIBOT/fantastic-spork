@@ -209,7 +209,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 borderRadius: '20px',
                 background: 'var(--surface-2)',
                 color: 'var(--text-secondary)',
-                border: '1px solid rgba(255, 255, 255, 0.1)'
+                border: '1px solid var(--border)'
               }}
             >
               {logs.length} Live Entries
@@ -266,7 +266,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
             onChange={(e) => setProjectScope(e.target.value)}
             className="logs-select"
             aria-label="Filter by project scope"
-            style={{ fontWeight: 600, color: 'var(--accent-text)', borderColor: 'rgba(168, 85, 247, 0.4)' }}
+            style={{ fontWeight: 600, color: 'var(--accent-text)', borderColor: 'color-mix(in srgb, var(--accent) 40%, transparent)' }}
           >
             <option value="all">🌐 All Projects &amp; System</option>
             {projectList.map((p) => (
@@ -459,9 +459,9 @@ export function LogsObservabilityTab(): React.JSX.Element {
 
                 // Level colors
                 let levelBadgeStyle: React.CSSProperties = {
-                  background: 'rgba(51, 65, 85, 0.6)',
+                  background: 'var(--surface-2)',
                   color: 'var(--text-secondary)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                  border: '1px solid var(--border)'
                 }
                 let msgColor = 'var(--text)'
 
@@ -475,15 +475,15 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 } else if (entry.level === 'warn') {
                   levelBadgeStyle = {
                     background: 'color-mix(in srgb, var(--warning) 20%, transparent)',
-                    color: '#fde68a',
+                    color: 'var(--warning)',
                     border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)'
                   }
                   msgColor = 'var(--warning)'
                 } else if (entry.level === 'security') {
                   levelBadgeStyle = {
-                    background: 'rgba(168, 85, 247, 0.2)',
-                    color: '#e9d5ff',
-                    border: '1px solid rgba(168, 85, 247, 0.4)'
+                    background: 'var(--accent-soft)',
+                    color: 'var(--accent-text)',
+                    border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)'
                   }
                   msgColor = 'var(--accent-text)'
                 }
@@ -498,11 +498,11 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 if (entry.category === 'ui') {
                   catBadgeStyle = { background: 'color-mix(in srgb, var(--info) 15%, transparent)', color: 'var(--info)', border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)' }
                 } else if (entry.category === 'nav') {
-                  catBadgeStyle = { background: 'rgba(147, 51, 234, 0.15)', color: '#d8b4fe', border: '1px solid rgba(147, 51, 234, 0.3)' }
+                  catBadgeStyle = { background: 'var(--accent-soft)', color: 'var(--accent-text)', border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)' }
                 } else if (entry.category === 'sync') {
                   catBadgeStyle = { background: 'color-mix(in srgb, var(--info) 15%, transparent)', color: 'var(--info)', border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)' }
                 } else if (entry.category === 'ipc') {
-                  catBadgeStyle = { background: 'rgba(20, 184, 166, 0.15)', color: '#5eead4', border: '1px solid rgba(20, 184, 166, 0.3)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--info) 15%, transparent)', color: 'var(--info)', border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)' }
                 } else if (entry.category === 'auth') {
                   catBadgeStyle = { background: 'color-mix(in srgb, var(--success) 15%, transparent)', color: 'var(--success)', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)' }
                 } else if (entry.category === 'sec') {
@@ -547,8 +547,8 @@ export function LogsObservabilityTab(): React.JSX.Element {
                             padding: '3px 8px',
                             borderRadius: '4px',
                             background: isExpanded ? 'color-mix(in srgb, var(--accent) 25%, transparent)' : 'var(--surface-2)',
-                            color: isExpanded ? '#c7d2fe' : 'var(--text-muted)',
-                            border: isExpanded ? '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' : '1px solid rgba(255, 255, 255, 0.1)',
+                            color: isExpanded ? 'var(--accent-text)' : 'var(--text-muted)',
+                            border: isExpanded ? '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' : '1px solid var(--border)',
                             cursor: 'pointer',
                             whiteSpace: 'nowrap'
                           }}

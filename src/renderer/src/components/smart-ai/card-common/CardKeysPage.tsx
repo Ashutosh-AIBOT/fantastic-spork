@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { KeyGrant, KeyView } from '../../../../../shared/card-keys'
 import type { CardContext } from '../../../lib/activity/capture'
-import { card, ghost, input, primary } from '../person/ui'
 
 const when = (iso: string | null): string => (iso ? new Date(iso).toLocaleString() : 'never')
 const AGENTS = ['openclaw', 'hermes', 'claude'] as const
@@ -52,18 +51,18 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       {!path?.length ? <div className="u-muted">Open this card once from the top bar so its place is known, then add keys here.</div> : (
-        <section style={card}>
+        <section className="u-card">
           <strong>Add a key</strong>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <input aria-label="Key name" placeholder="Name (e.g. OpenAI for this card)" value={label} onChange={(e) => setLabel(e.target.value)} style={{ ...input, width: 230 }} />
-            <input aria-label="Service" placeholder="Service (e.g. api.openai.com)" value={service} onChange={(e) => setService(e.target.value)} style={{ ...input, width: 200 }} />
-            <input aria-label="Key value" type="password" autoComplete="off" placeholder="Paste the key" value={value} onChange={(e) => setValue(e.target.value)} style={{ ...input, width: 230 }} />
+            <input aria-label="Key name" placeholder="Name (e.g. OpenAI for this card)" value={label} onChange={(e) => setLabel(e.target.value)} className="u-input" style={{ width: 230 }} />
+            <input aria-label="Service" placeholder="Service (e.g. api.openai.com)" value={service} onChange={(e) => setService(e.target.value)} className="u-input" style={{ width: 200 }} />
+            <input aria-label="Key value" type="password" autoComplete="off" placeholder="Paste the key" value={value} onChange={(e) => setValue(e.target.value)} className="u-input" style={{ width: 230 }} />
             <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}><input type="checkbox" checked={children} onChange={(e) => setChildren(e.target.checked)} /> also the cards inside it</label>
-            <button type="button" style={primary} data-testid="keys-add" onClick={() => void add()}>Save key</button>
+            <button type="button" className="u-primary" data-testid="keys-add" onClick={() => void add()}>Save key</button>
           </div>
         </section>
       )}
-      <section style={card} data-testid="keys-list">
+      <section className="u-card" data-testid="keys-list">
         <strong>Keys this card can use ({keys.length})</strong>
         {keys.length === 0 ? <span className="u-muted">None yet.</span> : null}
         {keys.map((k) => {
@@ -83,9 +82,9 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
                 ))}
               </span>
               <span style={{ display: 'flex', gap: 6 }}>
-                <button type="button" style={ghost} onClick={() => void replace(k)}>Replace value</button>
-                {own ? <button type="button" style={ghost} data-testid={`key-revoke-${k.id}`} onClick={() => void revoke(k)}>Stop this card using it</button> : null}
-                <button type="button" style={ghost} onClick={() => void remove(k)}>Delete key</button>
+                <button type="button" className="u-ghost" onClick={() => void replace(k)}>Replace value</button>
+                {own ? <button type="button" className="u-ghost" data-testid={`key-revoke-${k.id}`} onClick={() => void revoke(k)}>Stop this card using it</button> : null}
+                <button type="button" className="u-ghost" onClick={() => void remove(k)}>Delete key</button>
               </span>
             </div>
           )

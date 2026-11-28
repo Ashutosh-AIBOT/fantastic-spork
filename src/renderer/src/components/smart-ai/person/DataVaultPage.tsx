@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { VaultBackendConfig, VaultStatus } from '../../../../../shared/data-vault'
-import { card, ghost, input, primary } from './ui'
 
 export function DataVaultPage(): React.JSX.Element {
   const api = window.api?.collections
@@ -62,7 +61,7 @@ export function DataVaultPage(): React.JSX.Element {
           <h1 style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800 }}>🔐 Encrypted Data Vault</h1>
           <p className="u-muted" style={{ margin: '4px 0 0' }}>Client-side AES-256-GCM backups to yamiclaws GitHub, private Hugging Face dataset, or local folder. `.ssh`, `.env*`, and keys are never read.</p>
         </div>
-        <button type="button" style={primary} disabled={busy || !status?.initialized} data-testid="vault-backup-now" onClick={() => void run(() => api!.vaultBackup('manual'), (r) => setMsg(r.ok ? `Backed up ${r.filesCount} file(s) (${r.uploadedObjects} new objects) -> ${r.snapshotId}` : r.errors.join('; ')))}>
+        <button type="button" className="u-primary" disabled={busy || !status?.initialized} data-testid="vault-backup-now" onClick={() => void run(() => api!.vaultBackup('manual'), (r) => setMsg(r.ok ? `Backed up ${r.filesCount} file(s) (${r.uploadedObjects} new objects) -> ${r.snapshotId}` : r.errors.join('; ')))}>
           {busy ? 'Working…' : 'Back up now'}
         </button>
       </header>
@@ -78,23 +77,23 @@ export function DataVaultPage(): React.JSX.Element {
             <input type="checkbox" checked={wroteItDown} onChange={(e) => setWroteItDown(e.target.checked)} data-testid="vault-wrote-down-check" />
             I wrote it down in a safe place
           </label>
-          <button type="button" style={primary} disabled={!wroteItDown} data-testid="vault-recovery-dismiss" onClick={() => { setRecoveryCode(null); setWroteItDown(false) }}>Continue</button>
+          <button type="button" className="u-primary" disabled={!wroteItDown} data-testid="vault-recovery-dismiss" onClick={() => { setRecoveryCode(null); setWroteItDown(false) }}>Continue</button>
         </section>
       ) : null}
 
       {status && !status.initialized ? (
-        <section style={{ ...card, display: 'grid', gap: 12 }}>
+        <section className="u-card" style={{ display: 'grid', gap: 12 }}>
           <h2 style={{ margin: 0, fontSize: 16 }}>First-time Vault Setup</h2>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button type="button" style={primary} disabled={busy} data-testid="vault-init-btn" onClick={() => void run(() => api!.vaultInit(), (v) => setRecoveryCode(v.recoveryCode))}>Create Vault Key</button>
+            <button type="button" className="u-primary" disabled={busy} data-testid="vault-init-btn" onClick={() => void run(() => api!.vaultInit(), (v) => setRecoveryCode(v.recoveryCode))}>Create Vault Key</button>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <input style={{ ...input, flex: '1 1 280px' }} placeholder="Restore from recovery code (new laptop)" value={recoverInput} onChange={(e) => setRecoverInput(e.target.value)} data-testid="vault-recover-input" />
-            <button type="button" style={ghost} disabled={busy || !recoverInput.trim()} data-testid="vault-recover-btn" onClick={() => void run(() => api!.vaultRecover(recoverInput), (v) => { setRecoverInput(''); setMsg(`Vault key restored (key ${v.keyId}).`) })}>Restore from recovery code</button>
+            <input className="u-input" style={{ flex: '1 1 280px' }} placeholder="Restore from recovery code (new laptop)" value={recoverInput} onChange={(e) => setRecoverInput(e.target.value)} data-testid="vault-recover-input" />
+            <button type="button" className="u-ghost" disabled={busy || !recoverInput.trim()} data-testid="vault-recover-btn" onClick={() => void run(() => api!.vaultRecover(recoverInput), (v) => { setRecoverInput(''); setMsg(`Vault key restored (key ${v.keyId}).`) })}>Restore from recovery code</button>
           </div>
         </section>
       ) : status ? (
-        <section style={{ ...card, display: 'grid', gap: 6 }}>
+        <section className="u-card" style={{ display: 'grid', gap: 6 }}>
           <div><strong>Key ID:</strong> <code data-testid="vault-key-id">{status.keyId}</code></div>
           <div><strong>Last backup:</strong> {status.lastBackupAt ? `${new Date(status.lastBackupAt).toLocaleString()} — ${status.lastBackupOk ? 'OK' : 'Failed'} (${status.lastBackupNote ?? ''})` : 'Never'}</div>
           <div><strong>Hugging Face token:</strong> {status.hasHfToken ? 'Saved in OS secure storage' : 'Not set'}</div>
@@ -102,33 +101,33 @@ export function DataVaultPage(): React.JSX.Element {
       ) : null}
 
       {status ? (
-        <section style={{ ...card, display: 'grid', gap: 12 }}>
+        <section className="u-card" style={{ display: 'grid', gap: 12 }}>
           <h2 style={{ margin: 0, fontSize: 16 }}>Backends (No secrets in config.json)</h2>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input style={{ ...input, flex: '1 1 200px' }} placeholder="GitHub repo (yamiclaws/cosmic-vault)" value={ghRepo} onChange={(e) => setGhRepo(e.target.value)} />
-            <input style={{ ...input, width: 140 }} placeholder="gh account" value={ghAccount} onChange={(e) => setGhAccount(e.target.value)} />
-            <button type="button" style={ghost} disabled={busy} onClick={() => void addGithub()}>Add GitHub</button>
-            <button type="button" style={ghost} disabled={busy} data-testid="vault-create-gh-repo" onClick={() => void run(() => api!.vaultCreateRepo({ type: 'github', repo: ghRepo, account: ghAccount }), (r) => setMsg(`Created private GitHub repo ${r.repo}`))}>Create private repo</button>
+            <input className="u-input" style={{ flex: '1 1 200px' }} placeholder="GitHub repo (yamiclaws/cosmic-vault)" value={ghRepo} onChange={(e) => setGhRepo(e.target.value)} />
+            <input className="u-input" style={{ width: 140 }} placeholder="gh account" value={ghAccount} onChange={(e) => setGhAccount(e.target.value)} />
+            <button type="button" className="u-ghost" disabled={busy} onClick={() => void addGithub()}>Add GitHub</button>
+            <button type="button" className="u-ghost" disabled={busy} data-testid="vault-create-gh-repo" onClick={() => void run(() => api!.vaultCreateRepo({ type: 'github', repo: ghRepo, account: ghAccount }), (r) => setMsg(`Created private GitHub repo ${r.repo}`))}>Create private repo</button>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input style={{ ...input, flex: '1 1 200px' }} placeholder="HF dataset (owner/cosmic-vault)" value={hfRepo} onChange={(e) => setHfRepo(e.target.value)} />
-            <button type="button" style={ghost} disabled={busy || !hfRepo.trim()} onClick={() => void addHf()}>Add Hugging Face</button>
-            <button type="button" style={ghost} disabled={busy || !hfRepo.trim()} data-testid="vault-create-hf-repo" onClick={() => void run(() => api!.vaultCreateRepo({ type: 'huggingface', repo: hfRepo }), (r) => setMsg(`Created private HF dataset ${r.repo}`))}>Create HF dataset</button>
+            <input className="u-input" style={{ flex: '1 1 200px' }} placeholder="HF dataset (owner/cosmic-vault)" value={hfRepo} onChange={(e) => setHfRepo(e.target.value)} />
+            <button type="button" className="u-ghost" disabled={busy || !hfRepo.trim()} onClick={() => void addHf()}>Add Hugging Face</button>
+            <button type="button" className="u-ghost" disabled={busy || !hfRepo.trim()} data-testid="vault-create-hf-repo" onClick={() => void run(() => api!.vaultCreateRepo({ type: 'huggingface', repo: hfRepo }), (r) => setMsg(`Created private HF dataset ${r.repo}`))}>Create HF dataset</button>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input type="password" style={{ ...input, flex: '1 1 240px' }} placeholder="Hugging Face token (saved in OS safeStorage, never shown again)" value={hfToken} onChange={(e) => setHfToken(e.target.value)} data-testid="vault-hf-token-input" />
-            <button type="button" style={ghost} disabled={busy || !hfToken.trim()} data-testid="vault-hf-token-save" onClick={() => void run(() => api!.vaultHfTokenSet(hfToken), () => { setHfToken(''); setMsg('Hugging Face token saved securely.') })}>Save HF token</button>
+            <input type="password" className="u-input" style={{ flex: '1 1 240px' }} placeholder="Hugging Face token (saved in OS safeStorage, never shown again)" value={hfToken} onChange={(e) => setHfToken(e.target.value)} data-testid="vault-hf-token-input" />
+            <button type="button" className="u-ghost" disabled={busy || !hfToken.trim()} data-testid="vault-hf-token-save" onClick={() => void run(() => api!.vaultHfTokenSet(hfToken), () => { setHfToken(''); setMsg('Hugging Face token saved securely.') })}>Save HF token</button>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input style={{ ...input, flex: '1 1 240px' }} placeholder="Local folder path" value={localDir} onChange={(e) => setLocalDir(e.target.value)} />
-            <button type="button" style={ghost} disabled={busy || !localDir.trim()} onClick={() => void addLocal()}>Add Local</button>
+            <input className="u-input" style={{ flex: '1 1 240px' }} placeholder="Local folder path" value={localDir} onChange={(e) => setLocalDir(e.target.value)} />
+            <button type="button" className="u-ghost" disabled={busy || !localDir.trim()} onClick={() => void addLocal()}>Add Local</button>
           </div>
           {status.backends.length > 0 ? (
             <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 4 }}>
               {status.backends.map((b) => (
                 <li key={b.id} style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   <span>{b.type === 'local' ? `local:${b.dir}` : `${b.type}:${b.repo}`}</span>
-                  <button type="button" style={ghost} onClick={() => void saveBackends(status.backends.filter((x) => x.id !== b.id))}>Remove</button>
+                  <button type="button" className="u-ghost" onClick={() => void saveBackends(status.backends.filter((x) => x.id !== b.id))}>Remove</button>
                 </li>
               ))}
             </ul>
@@ -137,7 +136,7 @@ export function DataVaultPage(): React.JSX.Element {
       ) : null}
 
       {status && Object.keys(status.snapshotsByBackend).length > 0 ? (
-        <section style={{ ...card, display: 'grid', gap: 10 }}>
+        <section className="u-card" style={{ display: 'grid', gap: 10 }}>
           <h2 style={{ margin: 0, fontSize: 16 }}>Snapshots per Backend</h2>
           {Object.entries(status.snapshotsByBackend).map(([backend, snaps]) => (
             <div key={backend} style={{ display: 'grid', gap: 6 }}>
@@ -146,8 +145,8 @@ export function DataVaultPage(): React.JSX.Element {
                 <div key={`${backend}:${s.id}`} style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                   <code>{s.id}</code>
                   <span className="u-muted">{new Date(s.createdAt).toLocaleString()} · {s.totalFiles} files</span>
-                  <button type="button" style={ghost} disabled={busy} onClick={() => void run(() => api!.vaultVerify(s.id), (v) => setMsg(v.ok ? `Verified ${s.id}: ${v.checkedObjects} objects OK` : `Verify failed: missing ${v.missing.length}, corrupt ${v.corrupt.length}`))}>Verify</button>
-                  <button type="button" style={ghost} disabled={busy} onClick={() => void (async () => {
+                  <button type="button" className="u-ghost" disabled={busy} onClick={() => void run(() => api!.vaultVerify(s.id), (v) => setMsg(v.ok ? `Verified ${s.id}: ${v.checkedObjects} objects OK` : `Verify failed: missing ${v.missing.length}, corrupt ${v.corrupt.length}`))}>Verify</button>
+                  <button type="button" className="u-ghost" disabled={busy} onClick={() => void (async () => {
                     const dirRes = await api?.vaultChooseEmptyDir?.()
                     if (!dirRes || !dirRes.ok || !dirRes.value) { if (dirRes && !dirRes.ok) setErr(dirRes.error); return }
                     await run(() => api!.vaultRestore({ snapshotId: s.id, targetDir: dirRes.value! }), (r) => setMsg(`Restored ${r.restoredFiles} files into ${r.targetDir}`))

@@ -121,7 +121,6 @@ export function xomniBody(d: ContentData): { body: React.ReactNode; bare: boolea
           primarySource={primarySource}
           effectiveSlackTeamId={effectiveSlackTeamId}
           targetSocialSource={targetSource}
-          backgroundColor={socialAppId === 'whatsapp' ? '#111b21' : undefined}
           isSocialChat={true}
         />
       )

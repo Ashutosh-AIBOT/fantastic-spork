@@ -18,8 +18,6 @@ export interface NewCardWindowProps {
   onAddProfile?: () => void
 }
 
-const field: React.CSSProperties = { width: '100%', padding: '11px 14px', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-strong)', color: 'var(--text)', fontSize: 14, boxSizing: 'border-box' }
-
 /** The one window that creates a card, from every "add card" button. Freelancing Project is chosen; only a name and an optional domain are asked: the card goes into the profile you are in. */
 export function NewCardWindow({ profiles, activeProfileId, companyName, initialCardType, onClose, onCreated, onAddProfile }: NewCardWindowProps): React.JSX.Element {
   const [cardType, setCardType] = useState<ProjectCardType>(initialCardType ?? 'freelance')
@@ -66,16 +64,16 @@ export function NewCardWindow({ profiles, activeProfileId, companyName, initialC
           <form onSubmit={(e) => void submit(e)} style={{ padding: '20px 24px', display: 'grid', gap: 16 }}>
             <CardTypeSelect value={cardType} onChange={setCardType} />
             <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 600 }}>Card name
-              <input autoFocus value={name} maxLength={80} aria-label="Card name" placeholder="e.g. Acme Redesign" onChange={(e) => { setName(e.target.value); setError(null) }} style={field} />
+              <input autoFocus value={name} maxLength={80} aria-label="Card name" placeholder="e.g. Acme Redesign" onChange={(e) => { setName(e.target.value); setError(null) }} className="u-input" />
             </label>
             <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 600 }}>Domain (optional)
-              <select value={domain ?? ''} aria-label="Domain" data-testid="new-card-domain" onChange={(e) => setDomain(e.target.value === '' ? null : Number(e.target.value))} style={field}>
+              <select value={domain ?? ''} aria-label="Domain" data-testid="new-card-domain" onChange={(e) => setDomain(e.target.value === '' ? null : Number(e.target.value))} className="u-input">
                 <option value="">All Domains</option>
                 {KNOWLEDGE_DOMAINS.map((d) => <option key={d.n} value={d.n}>{d.name}</option>)}
               </select>
             </label>
             <label style={{ display: 'grid', gap: 6, fontSize: 13, fontWeight: 600 }}>Country (optional)
-              <select value={country} aria-label="Country" data-testid="new-card-country" onChange={(e) => setCountry(e.target.value)} style={field}>
+              <select value={country} aria-label="Country" data-testid="new-card-country" onChange={(e) => setCountry(e.target.value)} className="u-input">
                 <option value="">World (no country)</option>
                 {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{flagOf(c.code)} {c.name}</option>)}
               </select>

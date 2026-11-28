@@ -70,7 +70,7 @@ export function slackMessagesBody(d: ContentData): React.ReactNode {
               background: 'var(--surface-2)',
               borderBottom: '1px solid var(--border)'
             }}>
-              <div style={{ display: 'flex', background: 'rgba(0,0,0,0.3)', borderRadius: 6, padding: 2 }}>
+              <div style={{ display: 'flex', background: 'var(--surface-2)', borderRadius: 6, padding: 2 }}>
                 <button
                   type="button"
                   onClick={() => setSlackViewMode('live')}

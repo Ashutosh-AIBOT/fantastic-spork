@@ -175,14 +175,14 @@ export default function AccordionSidebar({
   if (!loaded) {
     return (
       <aside
-        className="dash-sidebar dash-sidebar-loading flex flex-col bg-surface-dark border-r border-border-dark"
+        className="dash-sidebar dash-sidebar-loading"
         data-sidebar={sidebarId}
         style={{ width: `${NARROW_WIDTH}px`, minWidth: 0 }}
         role="navigation"
         aria-label={`${sidebarId === 'left' ? 'PROJECT GUIDE' : 'ATTENTION'} (loading)`}
       >
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
+        <div className="dash-sidebar-loading-wrap">
+          <div className="dash-view-spinner-sm" />
         </div>
       </aside>
     )
@@ -191,16 +191,16 @@ export default function AccordionSidebar({
   if (collapsed) {
     return (
       <aside
-        className="dash-sidebar dash-sidebar-collapsed flex flex-col bg-surface-dark border-r border-border-dark"
+        className="dash-sidebar dash-sidebar-collapsed"
         data-sidebar={sidebarId}
         style={{ width: `${COLLAPSED_RAIL_WIDTH}px`, minWidth: 0 }}
         role="navigation"
         aria-label={`${sidebarId === 'left' ? 'PROJECT GUIDE' : 'ATTENTION'} (collapsed)`}
       >
-        <div className="dash-sidebar-rail flex flex-col items-center p-3 gap-3 h-full">
+        <div className="dash-sidebar-rail">
           <button
             type="button"
-            className="dash-sidebar-expand-btn w-8 h-8 rounded-lg border border-border-dark bg-surface-2-dark text-muted-dark hover:bg-accent/10 hover:border-accent hover:text-accent transition-colors flex items-center justify-center"
+            className="dash-sidebar-expand-btn"
             onClick={toggleCollapse}
             aria-label="Expand sidebar"
             title="Expand"
@@ -213,16 +213,12 @@ export default function AccordionSidebar({
               )}
             </svg>
           </button>
-          <div className="dash-sidebar-sections-rail flex flex-col gap-2 flex-1 w-full" role="tablist" aria-label="Sections">
+          <div className="dash-sidebar-sections-rail" role="tablist" aria-label="Sections">
             {sections.map((section) => (
               <button
                 key={section.number}
                 type="button"
-                className={`dash-sidebar-rail-btn w-full h-10 rounded-lg border border-border-dark bg-surface-2-dark font-semibold text-sm transition-colors ${
-                  openSection === section.number
-                    ? 'bg-accent text-accent-on border-accent'
-                    : 'text-muted-dark hover:bg-accent/10 hover:border-accent hover:text-accent'
-                }`}
+                className={`dash-sidebar-rail-btn${openSection === section.number ? ' is-active' : ''}`}
                 role="tab"
                 aria-selected={openSection === section.number}
                 aria-label={`Section ${section.number}: ${section.title}`}
@@ -239,12 +235,10 @@ export default function AccordionSidebar({
               </button>
             ))}
           </div>
-          <div className="dash-sidebar-width-toggle mt-auto pt-3">
+          <div className="dash-sidebar-width-toggle">
             <button
               type="button"
-              className={`dash-sidebar-width-btn w-8 h-8 rounded-lg border border-border-dark bg-surface-2-dark text-muted-dark hover:bg-accent/10 hover:border-accent hover:text-accent transition-colors flex items-center justify-center ${
-                width === WIDE_WIDTH ? 'text-accent' : ''
-              }`}
+              className={`dash-sidebar-width-btn${width === WIDE_WIDTH ? ' is-wide' : ''}`}
               onClick={() => { const nw = width === WIDE_WIDTH ? NARROW_WIDTH : WIDE_WIDTH; setWidth(nw); onWidthChange?.(nw) }}
               aria-label={`Switch to ${width === WIDE_WIDTH ? 'narrow' : 'wide'} width`}
               title={width === WIDE_WIDTH ? 'Narrow (290px)' : 'Wide (380px)'}
@@ -255,7 +249,7 @@ export default function AccordionSidebar({
         </div>
         <div
           ref={dragRef}
-          className="dash-sidebar-resizer absolute top-0 right-[-3px] w-6 h-full cursor-col-resize z-10"
+          className="dash-sidebar-resizer"
           onMouseDown={handleDragStart}
           aria-label="Resize sidebar"
           role="separator"
@@ -267,20 +261,20 @@ export default function AccordionSidebar({
 
   return (
     <aside
-      className="dash-sidebar dash-sidebar-expanded flex flex-col bg-surface-dark border-r border-border-dark"
+      className="dash-sidebar dash-sidebar-expanded"
       data-sidebar={sidebarId}
       style={{ width: `${width}px`, minWidth: 0 }}
       role="navigation"
       aria-label={`${sidebarId === 'left' ? 'PROJECT GUIDE' : 'ATTENTION'} (expanded)`}
     >
-      <div className="dash-sidebar-header flex items-center justify-between p-3 border-b border-border-dark bg-surface-2-dark flex-shrink-0">
-        <h3 className="dash-sidebar-title text-xs font-semibold uppercase tracking-wider text-muted-dark">
+      <div className="dash-sidebar-header">
+        <h3 className="dash-sidebar-title">
           {sidebarId === 'left' ? 'PROJECT GUIDE' : 'ATTENTION'}
         </h3>
-        <div className="dash-sidebar-header-actions flex gap-2">
+        <div className="dash-sidebar-header-actions">
           <button
             type="button"
-            className="dash-sidebar-width-btn w-8 h-8 rounded-lg border border-border-dark bg-surface-2-dark text-muted-dark hover:bg-accent/10 hover:border-accent hover:text-accent transition-colors flex items-center justify-center"
+            className="dash-sidebar-width-btn"
             onClick={() => { const nw = width === WIDE_WIDTH ? NARROW_WIDTH : WIDE_WIDTH; setWidth(nw); onWidthChange?.(nw) }}
             aria-label={`Switch to ${width === WIDE_WIDTH ? 'narrow' : 'wide'} width`}
             title={width === WIDE_WIDTH ? 'Narrow (290px)' : 'Wide (380px)'}
@@ -295,7 +289,7 @@ export default function AccordionSidebar({
           </button>
           <button
             type="button"
-            className="dash-sidebar-collapse-btn w-8 h-8 rounded-lg border border-border-dark bg-surface-2-dark text-muted-dark hover:bg-accent/10 hover:border-accent hover:text-accent transition-colors flex items-center justify-center"
+            className="dash-sidebar-collapse-btn"
             onClick={toggleCollapse}
             aria-label="Collapse sidebar"
             title="Collapse"
@@ -311,7 +305,7 @@ export default function AccordionSidebar({
         </div>
       </div>
 
-      <div className="dash-sidebar-content flex-1 overflow-y-auto p-2" role="tabpanel">
+      <div className="dash-sidebar-content" role="tabpanel">
         {sections.map((section) => (
           <AccordionSectionItem
             key={section.number}
@@ -325,7 +319,7 @@ export default function AccordionSidebar({
 
       <div
         ref={dragRef}
-        className="dash-sidebar-resizer absolute top-0 right-[-3px] w-6 h-full cursor-col-resize z-10"
+        className="dash-sidebar-resizer"
         onMouseDown={handleDragStart}
         aria-label="Resize sidebar"
         role="separator"
@@ -358,12 +352,10 @@ function AccordionSectionItem({
   }, [isOpen])
 
   return (
-    <div className={`dash-sidebar-section rounded-lg overflow-hidden`}>
+    <div className="dash-sidebar-section">
       <button
         type="button"
-        className={`dash-sidebar-section-header w-full flex items-start gap-3 p-3 border border-border-dark rounded-lg bg-surface-2-dark cursor-pointer text-left transition-colors ${
-          isOpen ? 'bg-accent/10 border-accent' : 'hover:bg-accent/5 hover:border-accent'
-        }`}
+        className={`dash-sidebar-section-header${isOpen ? ' is-open' : ''}`}
         role="tab"
         aria-selected={isOpen}
         aria-expanded={isOpen}
@@ -372,18 +364,16 @@ function AccordionSectionItem({
         onClick={onClick}
         onKeyDown={onKeyDown}
       >
-        <span className={`dash-sidebar-section-num w-5 h-5 flex items-center justify-center rounded text-xs font-bold flex-shrink-0 ${
-          isOpen ? 'bg-accent text-accent-on' : 'bg-accent/20 text-accent'
-        }`}>
+        <span className="dash-sidebar-section-num">
           {section.number}
         </span>
-        <div className="flex flex-col min-w-0 flex-1 gap-0.5">
-          <span className="dash-sidebar-section-title text-sm font-semibold" style={{ color: 'var(--text)' }}>{section.title}</span>
-          <span className="dash-sidebar-section-hint text-xs" style={{ color: 'var(--text-muted)' }}>
+        <div className="dash-sidebar-section-copy">
+          <span className="dash-sidebar-section-title">{section.title}</span>
+          <span className="dash-sidebar-section-hint">
             {section.hint}
           </span>
         </div>
-        <span className={`dash-sidebar-section-chevron w-5 h-5 flex items-center justify-center flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} style={{ color: 'var(--text-muted)' }}>
+        <span className={`dash-sidebar-section-chevron${isOpen ? ' is-open' : ''}`}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M6 9l6 6 6-6" />
           </svg>
@@ -394,13 +384,13 @@ function AccordionSectionItem({
         id={`sidebar-content-${section.number}`}
         role="tabpanel"
         aria-labelledby={`sidebar-header-${section.number}`}
-        className="dash-sidebar-section-content overflow-hidden transition-[max-height] duration-250"
+        className="dash-sidebar-section-content"
         style={{ maxHeight: `${contentHeight}px` }}
         hidden={!isOpen}
       >
-        <div className="dash-sidebar-section-inner pt-2 pb-1 px-1">
+        <div className="dash-sidebar-section-inner">
           {section.isEmpty ? (
-            <p className="dash-sidebar-empty text-sm text-muted-dark italic py-2">
+            <p className="dash-sidebar-empty">
               {section.hint || 'Not found in chat'}
             </p>
           ) : (

@@ -1,30 +1,6 @@
 /* Token-backed utility and surface classes replacing inline color styles. Loaded last in main.css. */
 
-/* Base card pattern (mirrors ui.ts card without inline specificity so modifiers override cleanly). */
-.u-card {
-  padding: 20px 24px;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border);
-  background: var(--surface-1);
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-}
-.u-ghost {
-  padding: 6px 10px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-size: 12px;
-}
-.u-label {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+/* Base card/label/ghost primitives live in 02-components/person.css. */
 .u-today-chip {
   display: flex;
   align-items: center;

@@ -17,14 +17,14 @@ export const AutomationNotice: React.FC<AutomationNoticeProps> = ({
       style={{
         padding: 14,
         borderRadius: 8,
-        backgroundColor: 'rgba(234, 179, 8, 0.08)',
-        border: '1px solid rgba(234, 179, 8, 0.25)',
+        backgroundColor: 'color-mix(in srgb, var(--warning) 8%, transparent)',
+        border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
         display: 'flex',
         flexDirection: 'column',
         gap: 10
       }}
     >
-      <div style={{ fontSize: 13, color: '#fef08a', lineHeight: 1.5 }}>
+      <div style={{ fontSize: 13, color: 'var(--warning)', lineHeight: 1.5 }}>
         <strong>Passive Read-Only Automation Notice:</strong>
         <br />
         Cosmic will read visible messages from the selected channels using your local logged-in session in the background. It will <em>never</em> send messages, compose text, or take actions on your behalf.
@@ -35,7 +35,7 @@ export const AutomationNotice: React.FC<AutomationNoticeProps> = ({
           alignItems: 'center',
           gap: 10,
           fontSize: 13,
-          color: '#fef3c7',
+          color: 'var(--warning)',
           cursor: disabled ? 'not-allowed' : 'pointer'
         }}
       >

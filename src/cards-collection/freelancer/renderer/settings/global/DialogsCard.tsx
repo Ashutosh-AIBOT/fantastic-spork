@@ -30,9 +30,9 @@ export function DialogsCard({ c }: { c: SettingsCtx }): React.JSX.Element {
               fontWeight: 600,
               padding: '2px 8px',
               borderRadius: '6px',
-              background: 'rgba(234, 179, 8, 0.15)',
-              color: '#fef08a',
-              border: '1px solid rgba(234, 179, 8, 0.3)'
+              background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+              color: 'var(--warning)',
+              border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)'
             }}
           >
             Popups &amp; Dialogs

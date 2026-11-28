@@ -36,7 +36,6 @@ export function slackWhatsappBody(d: ContentData): React.ReactNode {
         onOpenControl={(sid) => setControlSource(resolveControlSource(project.sources, sid, 'whatsapp') ?? primarySource)}
         onSelect={onSelect}
         primarySource={primarySource}
-        backgroundColor="#111b21"
       />
     )
   return body

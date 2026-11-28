@@ -1,7 +1,6 @@
 import React from 'react'
 import { factsOf } from '../../../../shared/planet-facts'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { card } from '../smart-ai/person/ui'
 
 /** Main dashboard page of the dedicated L6 Celestial Body Card (Planet / Star / Moon). */
 export function PlanetDashboardPage({
@@ -50,7 +49,7 @@ export function PlanetDashboardPage({
       </header>
 
       {fieldEntries.length > 0 ? (
-        <section style={card} data-testid="planet-custom-fields">
+        <section className="u-card" data-testid="planet-custom-fields">
           <h3 style={{ margin: 0, fontSize: 15 }}>Custom Fields</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10 }}>
             {fieldEntries.map(([k, v]) => (
@@ -64,13 +63,13 @@ export function PlanetDashboardPage({
       ) : null}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{identityCount}</div></div>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Workspaces</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{workspaceCount}</div></div>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{profileCount}</div></div>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{cardCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Identities</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{identityCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Workspaces</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{workspaceCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{profileCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{cardCount}</div></div>
       </div>
 
-      <section style={card}>
+      <section className="u-card">
         <h3 style={{ margin: 0, fontSize: 17 }}>Explore {planetName}</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
           {[

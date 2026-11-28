@@ -125,7 +125,7 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
           </div>
         )}
 
-        <div style={{ fontSize: 12, color: 'var(--text)', background: 'rgba(0,0,0,0.2)', padding: '6px 10px', borderRadius: 4 }}>
+        <div style={{ fontSize: 12, color: 'var(--text)', background: 'var(--surface-2)', padding: '6px 10px', borderRadius: 4 }}>
           <span>"{card.data?.text}"</span>
         </div>
 

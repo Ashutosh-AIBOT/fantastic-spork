@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import type { BackupCleanupPlan, BackupCleanupResult } from '../../../../../shared/laptop'
 import { BackupCleanupList } from './BackupCleanupList'
-import { card } from './ui'
 
 const fmtSize = (b: number): string => (b >= 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${(b / 1e6).toFixed(1)} MB`)
 
@@ -103,7 +102,7 @@ export function BackupCleanupPage(): React.JSX.Element {
           </div>
           <BackupCleanupList repos={plan.repos} reclaimable={plan.reclaimable} selectedRepos={selectedRepos} selectedTargets={selectedTargets} onToggleRepo={(p) => toggle(setSelectedRepos, p)} onToggleTarget={(id) => toggle(setSelectedTargets, id)} />
         </>
-      ) : <section style={card}><p className="u-muted" style={{ margin: 0, fontSize: 13 }}>{loading ? 'Scanning all laptop git repos and caches…' : 'Ready to scan.'}</p></section>}
+      ) : <section className="u-card"><p className="u-muted" style={{ margin: 0, fontSize: 13 }}>{loading ? 'Scanning all laptop git repos and caches…' : 'Ready to scan.'}</p></section>}
     </div>
   )
 }

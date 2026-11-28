@@ -17,8 +17,8 @@ export function EngineSwitch({ c }: { c: WhatsAppControlCtx }): React.JSX.Elemen
             gap: 8,
             padding: '8px 10px',
             borderRadius: 6,
-            background: engineMode === 'direct_api' ? 'rgba(37, 211, 102, 0.15)' : 'var(--surface-2)',
-            border: engineMode === 'direct_api' ? '1px solid rgba(37, 211, 102, 0.4)' : '1px solid var(--border)',
+            background: engineMode === 'direct_api' ? 'color-mix(in srgb, var(--success) 14%, transparent)' : 'var(--surface-2)',
+            border: engineMode === 'direct_api' ? '1px solid color-mix(in srgb, var(--success) 40%, transparent)' : '1px solid var(--border)',
             cursor: 'pointer'
           }}
         >
@@ -28,7 +28,7 @@ export function EngineSwitch({ c }: { c: WhatsAppControlCtx }): React.JSX.Elemen
             value="direct_api"
             checked={engineMode === 'direct_api'}
             onChange={() => void handleUpdateEngineMode('direct_api')}
-            style={{ accentColor: '#25d366' }}
+            style={{ accentColor: 'var(--success)' }}
           />
           <div>
             <div style={{ fontSize: 12, fontWeight: 600, color: engineMode === 'direct_api' ? 'var(--success)' : 'var(--text-secondary)' }}>

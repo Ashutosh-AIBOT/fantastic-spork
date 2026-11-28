@@ -2,7 +2,6 @@ import React from 'react'
 import { openProfileHome } from '../../lib/profile-home-open'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
 import { switchTo } from '../../lib/switch'
-import { card } from '../smart-ai/person/ui'
 
 /** Overview page of the dedicated Planet-User-Identity Card. */
 export function IdentityOverviewPage({
@@ -46,13 +45,13 @@ export function IdentityOverviewPage({
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Working Spaces</div><div style={{ fontSize: 22, fontWeight: 800 }}>{workspaceCount}</div></div>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>User Companies</div><div style={{ fontSize: 22, fontWeight: 800 }}>{companyCount}</div></div>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800 }}>{profileCount}</div></div>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{cardCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Working Spaces</div><div style={{ fontSize: 22, fontWeight: 800 }}>{workspaceCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>User Companies</div><div style={{ fontSize: 22, fontWeight: 800 }}>{companyCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800 }}>{profileCount}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{cardCount}</div></div>
       </div>
 
-      <section style={card}>
+      <section className="u-card">
         <h3 style={{ margin: 0, fontSize: 17 }}>Identity Pillars</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
           {[

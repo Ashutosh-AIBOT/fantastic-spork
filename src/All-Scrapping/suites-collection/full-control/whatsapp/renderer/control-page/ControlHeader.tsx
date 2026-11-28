@@ -29,7 +29,7 @@ export function ControlHeader({ c }: { c: WhatsAppControlCtx }): React.JSX.Eleme
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         {syncFeedback && (
-          <span style={{ fontSize: 12, color: '#25d366', background: 'rgba(37, 211, 102, 0.12)', padding: '4px 10px', borderRadius: 6 }}>
+          <span style={{ fontSize: 12, color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 14%, transparent)', padding: '4px 10px', borderRadius: 6 }}>
             {syncFeedback}
           </span>
         )}
@@ -42,7 +42,7 @@ export function ControlHeader({ c }: { c: WhatsAppControlCtx }): React.JSX.Eleme
             fontSize: 12,
             fontWeight: 650,
             padding: '6px 14px',
-            background: '#25d366',
+            background: 'var(--success)',
             color: 'var(--surface-1)',
             border: 'none',
             borderRadius: 8,

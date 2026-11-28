@@ -53,7 +53,7 @@ export const A2ADispatchCard: React.FC<A2ADispatchCardProps> = ({ task }) => {
         <span style={{ color: 'var(--text-muted)' }}>Target:</span>{' '}
         <strong style={{ color: 'var(--info)' }}>#{task.channel || 'general'}</strong> ·{' '}
         <span style={{ color: 'var(--text-muted)' }}>Command:</span>{' '}
-        <code style={{ background: 'rgba(0,0,0,0.3)', padding: '1px 5px', borderRadius: 4, color: 'var(--warning)' }}>
+        <code style={{ background: 'var(--surface-2)', padding: '1px 5px', borderRadius: 4, color: 'var(--warning)' }}>
           /{task.command}
         </code>
       </div>
@@ -63,7 +63,7 @@ export const A2ADispatchCard: React.FC<A2ADispatchCardProps> = ({ task }) => {
           style={{
             fontSize: 11.5,
             color: 'var(--text-secondary)',
-            background: 'rgba(0,0,0,0.25)',
+            background: 'var(--surface-2)',
             padding: '6px 10px',
             borderRadius: 6,
             borderLeft: `3px solid ${platColor}`,
@@ -93,8 +93,8 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
         marginBottom: 8,
         padding: '10px 14px',
         borderRadius: 8,
-        background: 'rgba(51, 65, 85, 0.45)',
-        border: '1px solid rgba(168, 85, 247, 0.35)',
+        background: 'var(--surface-2)',
+        border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
         display: 'flex',
         flexDirection: 'column',
         gap: 6
@@ -113,9 +113,9 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
             fontWeight: 700,
             padding: '1px 6px',
             borderRadius: 4,
-            background: 'rgba(168, 85, 247, 0.15)',
+            background: 'var(--accent-soft)',
             color: 'var(--accent-text)',
-            border: '1px solid rgba(168, 85, 247, 0.4)'
+            border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)'
           }}
         >
           CREWAI MASTER
@@ -126,7 +126,7 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
         <span style={{ color: 'var(--text-muted)' }}>Channel:</span>{' '}
         <strong style={{ color: 'var(--info)' }}>#{task.channel || 'general'}</strong> ·{' '}
         <span style={{ color: 'var(--text-muted)' }}>Task:</span>{' '}
-        <code style={{ background: 'rgba(0,0,0,0.3)', padding: '1px 5px', borderRadius: 4, color: 'var(--warning)' }}>
+        <code style={{ background: 'var(--surface-2)', padding: '1px 5px', borderRadius: 4, color: 'var(--warning)' }}>
           /{task.command}
         </code>
       </div>
@@ -136,7 +136,7 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
           style={{
             fontSize: 11.5,
             color: 'var(--text-secondary)',
-            background: 'rgba(0,0,0,0.25)',
+            background: 'var(--surface-2)',
             padding: '6px 10px',
             borderRadius: 6,
             borderLeft: '3px solid var(--accent)',
@@ -171,7 +171,7 @@ export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
         marginBottom: 8,
         padding: '10px 14px',
         borderRadius: 8,
-        background: isOk ? 'rgba(6, 78, 59, 0.25)' : 'rgba(127, 29, 29, 0.25)',
+        background: isOk ? 'color-mix(in srgb, var(--success) 16%, transparent)' : 'color-mix(in srgb, var(--danger) 16%, transparent)',
         border: isOk ? '1px solid color-mix(in srgb, var(--success) 35%, transparent)' : '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
         display: 'flex',
         flexDirection: 'column',
@@ -216,7 +216,7 @@ export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
           style={{
             fontSize: 11,
             color: 'var(--text-secondary)',
-            background: 'rgba(0,0,0,0.25)',
+            background: 'var(--surface-2)',
             padding: '6px 10px',
             borderRadius: 6,
             borderLeft: `3px solid ${platColor}`

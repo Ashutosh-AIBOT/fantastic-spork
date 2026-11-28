@@ -350,17 +350,25 @@ export const TabApisSection: React.FC<TabApisSectionProps> = ({
               {/* Endpoint Header */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: '2px 8px',
-                      borderRadius: 4,
-                      ...categoryBadgeColor(selectedEndpoint.category)
-                    }}
-                  >
-                    {selectedEndpoint.method}
-                  </span>
+                  {(() => {
+                    const badge = categoryBadgeColor(selectedEndpoint.category)
+                    return (
+                      <span
+                        className="u-dyn-bg u-dyn-fg u-dyn-bd"
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          padding: '2px 8px',
+                          borderRadius: 4,
+                          '--dyn-bg': badge.bg,
+                          '--dyn-fg': badge.text,
+                          '--dyn-bd': `1px solid ${badge.border}`
+                        } as React.CSSProperties}
+                      >
+                        {selectedEndpoint.method}
+                      </span>
+                    )
+                  })()}
                   <span className="u-text" style={{ fontSize: 15, fontWeight: 700 }}>
                     {selectedEndpoint.name}
                   </span>

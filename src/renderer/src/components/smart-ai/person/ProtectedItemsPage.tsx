@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { ProtectedItemView, TrashItemView } from '../../../../../shared/card-control'
-import { card, ghost, input, primary } from './ui'
 
 const lastPart = (p: string): string => p.split(/[\\/]/).filter(Boolean).pop() ?? p
 const when = (iso: string): string => (iso ? new Date(iso).toLocaleString() : '')
@@ -58,36 +57,36 @@ export function ProtectedItemsPage(): React.JSX.Element {
         <p className="u-muted" style={{ margin: '4px 0 0' }}>Nothing here — nothing inside it, and no folder that contains it — can be deleted by any cleanup, by you or by an agent. Cleanups move other things to the trash below first.</p>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
-      <section style={card}>
+      <section className="u-card">
         <strong>Protect something</strong>
         <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) auto' }}>
-          <input data-testid="protect-path" style={input} placeholder="/home/you/Desktop/important-folder" value={path} onChange={(e) => setPath(e.target.value)} />
-          <input data-testid="protect-reason" style={input} placeholder="Why (e.g. client work)" value={reason} onChange={(e) => setReason(e.target.value)} />
-          <button type="button" data-testid="protect-add" style={primary} onClick={() => void add()}>🔒 Protect</button>
+          <input data-testid="protect-path" className="u-input" placeholder="/home/you/Desktop/important-folder" value={path} onChange={(e) => setPath(e.target.value)} />
+          <input data-testid="protect-reason" className="u-input" placeholder="Why (e.g. client work)" value={reason} onChange={(e) => setReason(e.target.value)} />
+          <button type="button" data-testid="protect-add" className="u-primary" onClick={() => void add()}>🔒 Protect</button>
         </div>
       </section>
-      <section style={card} data-testid="protected-mine">
+      <section className="u-card" data-testid="protected-mine">
         <strong>Protected by you ({mine.length})</strong>
         {mine.length === 0 ? <span className="u-muted">Nothing yet. Agents add here too when you tell them “never delete …”.</span> : null}
         {mine.map((i) => (
           <div key={i.path} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontSize: 13 }}>
             <span style={{ overflowWrap: 'anywhere' }}><code>{i.path}</code> <span className="u-muted">· {i.reason} · {when(i.addedAt)}</span></span>
-            <button type="button" style={ghost} data-testid={`unprotect-${lastPart(i.path)}`} onClick={() => void unprotect(i)}>Unprotect</button>
+            <button type="button" className="u-ghost" data-testid={`unprotect-${lastPart(i.path)}`} onClick={() => void unprotect(i)}>Unprotect</button>
           </div>
         ))}
       </section>
-      <section style={card} data-testid="protected-defaults">
+      <section className="u-card" data-testid="protected-defaults">
         <strong>Always protected ({defaults.length})</strong>
         {defaults.map((i) => <div key={i.path} style={{ fontSize: 13, overflowWrap: 'anywhere' }}><code>{i.path}</code> <span className="u-muted">· {i.reason}</span></div>)}
       </section>
-      <section style={card} data-testid="trash-list">
+      <section className="u-card" data-testid="trash-list">
         <strong>Cosmic trash ({trash.length})</strong>
         <span className="u-muted" style={{ fontSize: 12.5 }}>Removed by a cleanup; restorable until the date shown, then emptied.</span>
         {trash.map((e) => (
           <div key={e.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontSize: 13 }}>
             <span style={{ overflowWrap: 'anywhere' }}><code>{e.originalPath}</code> <span className="u-muted">· {e.reason} · by {e.by} · until {when(e.purgeAfter)}</span></span>
             <span style={{ display: 'flex', gap: 6 }}>
-              <button type="button" style={ghost} data-testid={`restore-${e.id}`} onClick={() => void run(api?.trashRestore?.(e.id))}>Restore</button>
+              <button type="button" className="u-ghost" data-testid={`restore-${e.id}`} onClick={() => void run(api?.trashRestore?.(e.id))}>Restore</button>
               <button type="button" className="u-ghost u-bad" data-testid={`purge-${e.id}`} onClick={() => void purge(e)}>Delete for good</button>
             </span>
           </div>

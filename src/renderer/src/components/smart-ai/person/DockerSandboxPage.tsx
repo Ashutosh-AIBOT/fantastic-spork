@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import type { DockerSandboxItem } from '../../../../../shared/laptop'
-import { card } from './ui'
 
 export function DockerSandboxPage(): React.JSX.Element {
   const [repoUrl, setRepoUrl] = useState('')
@@ -71,7 +70,7 @@ export function DockerSandboxPage(): React.JSX.Element {
 
       {error ? <div className="u-card u-bdc-bad u-bad" style={{ fontSize: 13 }}>{error}</div> : null}
 
-      <section style={{ ...card, display: 'grid', gap: 10 }}>
+      <section className="u-card" style={{ display: 'grid', gap: 10 }}>
         <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>Quarantine & Approval Queue ({items.length})</h2>
         {items.length === 0 ? (
           <p className="u-muted" style={{ margin: 0, fontSize: 13 }}>No repos in quarantine. Submit a GitHub URL above to clone into <code>~/.cosmic-security/quarantine/</code>.</p>

@@ -18,11 +18,11 @@ export function ChatRow({ c, channel }: { c: WhatsAppControlCtx; channel: Projec
         padding: '10px 16px',
         borderBottom: '1px solid var(--surface-2)',
         alignItems: 'center',
-        background: isDash || isRead || isWrite || isAutoReply ? 'rgba(37, 211, 102, 0.05)' : 'transparent'
+        background: isDash || isRead || isWrite || isAutoReply ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'transparent'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 13, color: '#25d366' }}>
+        <span style={{ fontSize: 13, color: 'var(--success)' }}>
           {channel.kind === 'group-dm' ? '👥' : '💬'}
         </span>
         <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>
@@ -36,7 +36,7 @@ export function ChatRow({ c, channel }: { c: WhatsAppControlCtx; channel: Projec
           type="checkbox"
           checked={isDash}
           onChange={() => toggleDashboard(channel.id)}
-          style={{ cursor: 'pointer', accentColor: '#25d366' }}
+          style={{ cursor: 'pointer', accentColor: 'var(--success)' }}
         />
       </div>
 

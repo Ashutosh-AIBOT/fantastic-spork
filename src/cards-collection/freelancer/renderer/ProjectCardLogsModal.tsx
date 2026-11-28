@@ -113,8 +113,8 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
           maxWidth: 960,
           height: '85vh',
           maxHeight: 800,
-          backgroundColor: '#121319',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          backgroundColor: 'var(--surface-2)',
+          border: '1px solid var(--border)',
           borderRadius: 12,
           display: 'flex',
           flexDirection: 'column',
@@ -145,9 +145,9 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                     fontSize: 11,
                     padding: '2px 8px',
                     borderRadius: 999,
-                    backgroundColor: 'rgba(168, 85, 247, 0.15)',
+                    backgroundColor: 'var(--accent-soft)',
                     color: 'var(--accent-text)',
-                    border: '1px solid rgba(168, 85, 247, 0.3)',
+                    border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
                     fontWeight: 600
                   }}
                 >
@@ -224,7 +224,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
             flexWrap: 'wrap',
             gap: 8,
             alignItems: 'center',
-            backgroundColor: 'rgba(0, 0, 0, 0.2)'
+            backgroundColor: 'var(--surface-2)'
           }}
         >
           {/* Category Chips */}
@@ -239,13 +239,13 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                   borderRadius: 6,
                   border:
                     selectedCategory === c.key
-                      ? '1px solid #a855f7'
+                      ? '1px solid var(--accent)'
                       : '1px solid var(--border)',
                   backgroundColor:
                     selectedCategory === c.key
-                      ? 'rgba(168, 85, 247, 0.2)'
+                      ? 'var(--accent-soft)'
                       : 'var(--surface-2)',
-                  color: selectedCategory === c.key ? '#f3e8ff' : 'var(--text-muted)',
+                  color: selectedCategory === c.key ? 'var(--accent-text)' : 'var(--text-muted)',
                   fontSize: 11.5,
                   cursor: 'pointer',
                   fontWeight: selectedCategory === c.key ? 600 : 500,
@@ -268,8 +268,8 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
             style={{
               padding: '4px 8px',
               borderRadius: 6,
-              backgroundColor: '#1e2029',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              backgroundColor: 'var(--field)',
+              border: '1px solid var(--border)',
               color: 'var(--text)',
               fontSize: 11.5
             }}
@@ -289,8 +289,8 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
             style={{
               padding: '4px 10px',
               borderRadius: 6,
-              backgroundColor: '#1e2029',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              backgroundColor: 'var(--field)',
+              border: '1px solid var(--border)',
               color: 'var(--text)',
               fontSize: 11.5,
               width: 140
@@ -379,7 +379,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                           margin: '4px 0 0 0',
                           padding: '4px 8px',
                           borderRadius: 4,
-                          backgroundColor: 'rgba(0, 0, 0, 0.3)',
+                          backgroundColor: 'var(--surface-2)',
                           color: 'var(--text-muted)',
                           fontSize: 11,
                           overflowX: 'auto'
@@ -405,7 +405,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
             alignItems: 'center',
             fontSize: 11.5,
             color: 'var(--text-muted)',
-            backgroundColor: 'rgba(0, 0, 0, 0.2)'
+            backgroundColor: 'var(--surface-2)'
           }}
         >
           <span>

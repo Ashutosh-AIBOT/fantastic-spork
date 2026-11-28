@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import type { LaptopStorageReport } from '../../../../../shared/laptop'
-import { card } from './ui'
 
 const fmtSize = (b: number): string => {
   if (b >= 1e9) return `${(b / 1e9).toFixed(2)} GB`
@@ -81,7 +80,7 @@ export function ComputerStoragePage(): React.JSX.Element {
 
       {report ? (
         <>
-          <section style={card}>
+          <section className="u-card">
             <h3 style={{ margin: 0, fontSize: 17 }}>System Disks & Partitions</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
               {report.disks.map((d) => (
@@ -99,7 +98,7 @@ export function ComputerStoragePage(): React.JSX.Element {
             </div>
           </section>
 
-          <section style={card}>
+          <section className="u-card">
             <h3 style={{ margin: 0, fontSize: 17 }}>Top Space Consumers (Agents, Downloads, Caches & Folders)</h3>
             <div style={{ display: 'grid', gap: 10 }}>
               {report.consumers.map((c) => (
@@ -117,7 +116,7 @@ export function ComputerStoragePage(): React.JSX.Element {
           </section>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 18 }}>
-            <section style={card}>
+            <section className="u-card">
               <h3 style={{ margin: 0, fontSize: 17 }}>Downloads ({fmtSize(report.totalDownloadsBytes)})</h3>
               {report.downloads.length === 0 ? <p className="u-muted" style={{ margin: 0 }}>Downloads folder is empty.</p> : (
                 <div style={{ display: 'grid', gap: 8, maxHeight: 320, overflow: 'auto' }}>
@@ -131,7 +130,7 @@ export function ComputerStoragePage(): React.JSX.Element {
               )}
             </section>
 
-            <section style={card}>
+            <section className="u-card">
               <h3 style={{ margin: 0, fontSize: 17 }}>Downloaded Git Repos ({report.repos.length} · {fmtSize(report.totalReposBytes)})</h3>
               {report.repos.length === 0 ? <p className="u-muted" style={{ margin: 0 }}>No Git repositories found.</p> : (
                 <div style={{ display: 'grid', gap: 8, maxHeight: 320, overflow: 'auto' }}>

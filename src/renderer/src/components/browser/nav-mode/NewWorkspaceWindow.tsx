@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { WorkspaceInfo } from './WorkspaceInfo'
 
-const field: React.CSSProperties = { width: '100%', padding: '12px 14px', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-strong)', color: 'var(--text)', fontSize: 15, boxSizing: 'border-box' }
-
 /** The one New Working Space window, opened from the navbar dropdown and the account menu: what a working space is on the left, the name on the right. */
 export function NewWorkspaceWindow({ onCreate, onClose, noun = 'Working Space' }: { onCreate: (name: string) => Promise<void>; onClose: () => void; noun?: string }): React.JSX.Element {
   const nameLabel = `${noun === 'Working Space' ? 'Working space' : noun} name`
@@ -35,7 +33,7 @@ export function NewWorkspaceWindow({ onCreate, onClose, noun = 'Working Space' }
           <section className="u-br u-s1" style={{ padding: '22px 24px' }}><WorkspaceInfo /></section>
           <form onSubmit={(e) => void submit(e)} style={{ padding: '22px 24px', display: 'grid', gap: 14, alignContent: 'start' }} data-testid="new-workspace-form">
             <label style={{ display: 'grid', gap: 7, fontSize: 13, fontWeight: 600 }}>{nameLabel}
-              <input autoFocus value={name} maxLength={80} aria-label={nameLabel} placeholder="e.g. Acme Studio" onChange={(e) => { setName(e.target.value); setError(null) }} style={field} />
+              <input autoFocus value={name} maxLength={80} aria-label={nameLabel} placeholder="e.g. Acme Studio" onChange={(e) => { setName(e.target.value); setError(null) }} className="u-input" />
             </label>
             {error ? <p role="alert" className="u-bad" style={{ margin: 0, fontSize: 13 }}>{error}</p> : null}
             <p className="u-muted" style={{ margin: 0, fontSize: 12 }}>After you create it, it becomes your current working space.</p>

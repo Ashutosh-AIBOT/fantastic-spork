@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import type { WorkshopRepoEntry, WorkshopSyncMode, WorkshopSyncResult } from '../../../../../shared/laptop'
-import { card } from './ui'
 import { MorningRoutineBanner } from './MorningRoutineBanner'
 import { WorkshopRepoRow } from './WorkshopRepoRow'
 
@@ -94,7 +93,7 @@ export function WorkshopSyncPage(): React.JSX.Element {
         </div>
       ) : null}
 
-      <section style={{ ...card, display: 'grid', gap: 10 }}>
+      <section className="u-card" style={{ display: 'grid', gap: 10 }}>
         <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>Creator-Workshop Repositories ({repos.length})</h2>
         {repos.length === 0 ? (
           <p className="u-muted" style={{ margin: 0, fontSize: 13 }}>No git repositories found in ~/Desktop/Creator-Workshop.</p>

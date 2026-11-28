@@ -5,7 +5,6 @@ import { keyOf } from '../../../../../shared/person-pages'
 import { Answer } from './Answer'
 import { AddForm } from './AddForm'
 import { Entries } from './Entries'
-import { card } from './ui'
 import { usePersonStore } from './use-person-data'
 
 const Done = ({ personId, e }: { personId: string; e: PersonEntry }): React.JSX.Element => (
@@ -18,7 +17,7 @@ export function Targets({ personId, entries, values }: { personId: string; entri
   const add = (kind: 'target' | 'wish') => (d: Record<string, string | number>): void => void usePersonStore.getState().add(personId, kind, { ...d, done: false })
   return (
     <>
-      <section style={card} data-testid="stages-editor">
+      <section className="u-card" data-testid="stages-editor">
         <h3 style={{ margin: 0, fontSize: 17 }}>The five stages to Top 1</h3>
         <p className="u-warn" style={{ margin: 0 }}>{TOP_ONE}</p>
         {Array.from({ length: STAGES }, (_, i) => i + 1).map((n) => (
@@ -28,10 +27,10 @@ export function Targets({ personId, entries, values }: { personId: string; entri
           </div>
         ))}
       </section>
-      <section style={card}><h3 style={{ margin: 0, fontSize: 17 }}>My targets</h3>
+      <section className="u-card"><h3 style={{ margin: 0, fontSize: 17 }}>My targets</h3>
         <AddForm testId="target-form" button="Add target" fields={[{ key: 'text', label: 'Target', wide: true }, { key: 'number', label: 'Number', kind: 'number' }, { key: 'unit', label: 'Unit (money, followers, hours...)' }, { key: 'due', label: 'By when', kind: 'date' }]} onAdd={add('target')} />
         <Entries personId={personId} list={of('target')} empty="No target yet." render={(e) => <Done personId={personId} e={e} />} /></section>
-      <section style={card}><h3 style={{ margin: 0, fontSize: 17 }}>My wishes</h3>
+      <section className="u-card"><h3 style={{ margin: 0, fontSize: 17 }}>My wishes</h3>
         <AddForm testId="wish-form" button="Add wish" fields={[{ key: 'text', label: 'A wish', wide: true }]} onAdd={add('wish')} />
         <Entries personId={personId} list={of('wish')} empty="No wish yet. Wishes can be big." render={(e) => <Done personId={personId} e={e} />} /></section>
     </>

@@ -119,7 +119,7 @@ export default function WorkspaceSidebar(props: WorkspaceSidebarProps): React.JS
               fontWeight: 650,
               color: 'var(--text)',
               cursor: 'pointer',
-              boxShadow: '0 2px 5px rgba(0, 0, 0, 0.2)',
+              boxShadow: '0 2px 5px var(--surface-2)',
               transition: 'all 0.15s ease',
               minWidth: 0,
               overflow: 'hidden'

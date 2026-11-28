@@ -61,7 +61,7 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                 type="button"
                 onClick={() => setPlatformFilter(TEAMS)}
                 style={{
-                  background: platformFilter === TEAMS ? '#4f46e5' : 'var(--border)',
+                  background: platformFilter === TEAMS ? 'var(--accent)' : 'var(--border)',
                   color: platformFilter === TEAMS ? 'var(--text)' : 'var(--text-muted)',
                   border: 'none',
                   borderRadius: '12px',
@@ -82,7 +82,7 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                 type="button"
                 onClick={() => setPlatformFilter(WHATSAPP)}
                 style={{
-                  background: platformFilter === WHATSAPP ? '#16a34a' : 'var(--border)',
+                  background: platformFilter === WHATSAPP ? 'var(--success)' : 'var(--border)',
                   color: platformFilter === WHATSAPP ? 'var(--text)' : 'var(--text-muted)',
                   border: 'none',
                   borderRadius: '12px',
@@ -166,9 +166,9 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                             fontWeight: 650,
                             padding: '1px 6px',
                             borderRadius: '4px',
-                            background: 'rgba(234, 179, 8, 0.12)',
+                            background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
                             color: 'var(--warning)',
-                            border: '1px solid rgba(234, 179, 8, 0.25)',
+                            border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '3px'

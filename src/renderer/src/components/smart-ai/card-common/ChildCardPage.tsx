@@ -4,7 +4,6 @@ import type { ActivityEvent } from '../../../../../shared/card-activity'
 import type { CardLevelId } from '../../../../../shared/card-levels'
 import { SCOPE_TABLE } from '../../../../../shared/card-scope'
 import { CardActivityList } from '../person/CardActivityList'
-import { card, primary } from '../person/ui'
 
 /** A child shown inside its parent card (P13): what it is, and how to open it as its own card. */
 export interface ChildPreview {
@@ -47,7 +46,7 @@ export function ChildCardPage(): React.JSX.Element {
   const health = childHealth(events)
   return (
     <div data-testid="child-card-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <section style={{ ...card, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
+      <section className="u-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={{ fontSize: 30 }} aria-hidden>{child.icon}</span>
           <span style={{ display: 'grid' }}>
@@ -55,14 +54,14 @@ export function ChildCardPage(): React.JSX.Element {
             <span className="u-muted" style={{ fontSize: 12.5 }}>{child.level} · {scope.card}{scope.children ? ` · holds ${scope.children.toLowerCase()}` : ''}{child.subtitle ? ` · ${child.subtitle}` : ''}</span>
           </span>
         </span>
-        <button type="button" style={primary} data-testid="child-open-card" onClick={child.open}>Open this card ↗</button>
+        <button type="button" className="u-primary" data-testid="child-open-card" onClick={child.open}>Open this card ↗</button>
       </section>
-      <section style={{ ...card, display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 13 }} data-testid="child-health">
+      <section className="u-card" style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 13 }} data-testid="child-health">
         <span className="u-dyn-fg" style={{ '--dyn-fg': HEALTH_TEXT[health.state][1], fontWeight: 700 }}>● {HEALTH_TEXT[health.state][0]}</span>
         <span className="u-muted">last activity: {health.lastAt ? new Date(health.lastAt).toLocaleString() : '—'}{health.idleDays ? ` (${health.idleDays} day(s) ago)` : ''}</span>
         <span className={[(health.errors ? 'u-bad' : 'u-muted')].filter(Boolean).join(' ')}>{health.errors} error(s) in its recent log</span>
       </section>
-      <section style={card}>
+      <section className="u-card">
         <strong>Recent activity on {child.name}</strong>
         <CardActivityList events={events} />
       </section>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { keyOf } from '../../../../../shared/person-pages'
-import { input, label, primary, ghost } from './ui'
 import { usePersonStore } from './use-person-data'
 
 export interface RunwayTargetModalProps {
@@ -57,34 +56,34 @@ export function RunwayTargetModal({
           <h3 id="runway-modal-title" className="u-text" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 18 }}>
             🛡️ Stage 1: Family Safety Runway Target
           </h3>
-          <button type="button" onClick={onClose} style={ghost}>
+          <button type="button" onClick={onClose} className="u-ghost">
             ✕
           </button>
         </div>
 
         <form onSubmit={(e) => void handleSave(e)} style={{ display: 'grid', gap: 14 }}>
           <div>
-            <label style={label}>Monthly Runway Target ($ USD)</label>
+            <label className="u-label">Monthly Runway Target ($ USD)</label>
             <input
               type="number"
               min={0}
               step={100}
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value) || 0)}
-              className="u-ok" style={{ ...input, marginTop: 4, fontSize: 16, fontWeight: 700 }}
+              className="u-input u-ok" style={{ marginTop: 4, fontSize: 16, fontWeight: 700 }}
               required
             />
           </div>
 
           <div>
-            <label style={label}>Runway Buffer Goal (Months)</label>
+            <label className="u-label">Runway Buffer Goal (Months)</label>
             <input
               type="number"
               min={1}
               max={60}
               value={months}
               onChange={(e) => setMonths(Number(e.target.value) || 1)}
-              style={{ ...input, marginTop: 4 }}
+              className="u-input" style={{ marginTop: 4 }}
               required
             />
             <small className="u-muted" style={{ fontSize: 11 }}>
@@ -93,22 +92,22 @@ export function RunwayTargetModal({
           </div>
 
           <div>
-            <label style={label}>Target Description</label>
+            <label className="u-label">Target Description</label>
             <input
               type="text"
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
-              style={{ ...input, marginTop: 4 }}
+              className="u-input" style={{ marginTop: 4 }}
               required
             />
           </div>
 
           <div>
-            <label style={label}>Current Status</label>
+            <label className="u-label">Current Status</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              style={{ ...input, marginTop: 4 }}
+              className="u-input" style={{ marginTop: 4 }}
             >
               <option value="Not started">Not started</option>
               <option value="In progress">In progress</option>
@@ -118,13 +117,13 @@ export function RunwayTargetModal({
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 10 }}>
-            <button type="button" onClick={onClose} style={ghost}>
+            <button type="button" onClick={onClose} className="u-ghost">
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              style={primary}
+              className="u-primary"
             >
               {saving ? 'Saving…' : 'Save Runway Target'}
             </button>

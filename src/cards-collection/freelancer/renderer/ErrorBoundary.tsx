@@ -19,13 +19,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    // eslint-disable-next-line no-console
     console.error(`[ErrorBoundary:${this.props.label ?? 'unknown'}]`, error, info.componentStack)
-    try {
-      // Log error to console only - pushRecent signature doesn't match
-    } catch {
-      // ignore
-    }
   }
 
   retry = (): void => {
@@ -38,14 +32,10 @@ export default class ErrorBoundary extends Component<Props, State> {
         return this.props.fallback(this.state.error, this.retry)
       }
       return (
-        <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
-          <p className="font-semibold mb-2">This section could not be rendered</p>
-          <p className="text-xs text-muted-dark mb-3">{this.state.error.message}</p>
-          <button
-            type="button"
-            className="px-3 py-1 bg-red-500/20 border border-red-500/30 rounded text-xs hover:bg-red-500/30"
-            onClick={this.retry}
-          >
+        <div className="dash-error-boundary">
+          <p className="dash-error-boundary-title">This section could not be rendered</p>
+          <p className="dash-error-boundary-msg">{this.state.error.message}</p>
+          <button type="button" className="dash-error-boundary-btn" onClick={this.retry}>
             Retry
           </button>
         </div>

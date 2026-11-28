@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { cadenceText, type Cadence, type ScheduleOutcome, type SystemJob, type UserSchedule } from '../../../../../shared/schedules'
 import type { CardContext } from '../../../lib/activity/capture'
-import { card, ghost, input, primary } from '../person/ui'
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const when = (iso: string | null | undefined): string => (iso ? new Date(iso).toLocaleString() : '—')
@@ -29,14 +28,14 @@ function AddForm({ onAdd }: { onAdd: (title: string, cadence: Cadence, note: str
   }
   return (
     <div data-testid="schedule-add" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-      <input aria-label="Schedule name" placeholder="What to do or check" value={title} onChange={(e) => setTitle(e.target.value)} style={{ ...input, width: 220 }} />
-      <select aria-label="How often" value={type} onChange={(e) => setType(e.target.value as Cadence['type'])} style={{ ...input, width: 'auto' }}>
+      <input aria-label="Schedule name" placeholder="What to do or check" value={title} onChange={(e) => setTitle(e.target.value)} className="u-input" style={{ width: 220 }} />
+      <select aria-label="How often" value={type} onChange={(e) => setType(e.target.value as Cadence['type'])} className="u-input" style={{ width: 'auto' }}>
         <option value="daily">Every day</option><option value="weekly">Every week</option><option value="once">Once</option>
       </select>
-      {type === 'weekly' ? <select aria-label="Day" value={day} onChange={(e) => setDay(Number(e.target.value))} style={{ ...input, width: 'auto' }}>{DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}</select> : null}
-      {type === 'once' ? <input aria-label="Date and time" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} style={{ ...input, width: 'auto' }} /> : <input aria-label="Time" type="time" value={time} onChange={(e) => setTime(e.target.value)} style={{ ...input, width: 'auto' }} />}
-      <input aria-label="Note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ ...input, width: 200 }} />
-      <button type="button" style={primary} onClick={() => void submit()}>Add</button>
+      {type === 'weekly' ? <select aria-label="Day" value={day} onChange={(e) => setDay(Number(e.target.value))} className="u-input" style={{ width: 'auto' }}>{DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}</select> : null}
+      {type === 'once' ? <input aria-label="Date and time" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} className="u-input" style={{ width: 'auto' }} /> : <input aria-label="Time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="u-input" style={{ width: 'auto' }} />}
+      <input aria-label="Note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} className="u-input" style={{ width: 200 }} />
+      <button type="button" className="u-primary" onClick={() => void submit()}>Add</button>
       {err ? <span role="alert" className="u-bad" style={{ fontSize: 12 }}>{err}</span> : null}
     </div>
   )
@@ -85,7 +84,7 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
       </div>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       {tab === 'user' ? (
-        <section style={card}>
+        <section className="u-card">
           <AddForm onAdd={add} />
           <label className="u-muted" style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12 }}>
             <input type="checkbox" checked={children} disabled={!path?.length} onChange={(e) => setChildren(e.target.checked)} /> Include the cards inside it
@@ -97,15 +96,15 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
               <span className="u-muted" style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12 }}>
                 last: {when(s.lastFiredAt)}
                 {s.cardId === ctx.cardId ? <>
-                  <button type="button" style={ghost} onClick={() => void setEnabled(s, !s.enabled)}>{s.enabled ? 'Pause' : 'Resume'}</button>
-                  <button type="button" style={ghost} onClick={() => void remove(s)}>Delete</button>
+                  <button type="button" className="u-ghost" onClick={() => void setEnabled(s, !s.enabled)}>{s.enabled ? 'Pause' : 'Resume'}</button>
+                  <button type="button" className="u-ghost" onClick={() => void remove(s)}>Delete</button>
                 </> : null}
               </span>
             </div>
           ))}
         </section>
       ) : (
-        <section style={card} data-testid="system-jobs">
+        <section className="u-card" data-testid="system-jobs">
           {shownJobs.map((j) => (
             <div key={j.id} data-testid={`system-job-${j.id}`} className="u-bd" style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 8 }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}><strong>{j.title}</strong><Outcome o={j.lastOutcome} /></span>

@@ -31,7 +31,7 @@ export function WorkspaceViewCard({ c }: { c: SettingsCtx }): React.JSX.Element 
               padding: '2px 8px',
               borderRadius: '6px',
               background: 'color-mix(in srgb, var(--info) 15%, transparent)',
-              color: '#bae6fd',
+              color: 'var(--info)',
               border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
             }}
           >

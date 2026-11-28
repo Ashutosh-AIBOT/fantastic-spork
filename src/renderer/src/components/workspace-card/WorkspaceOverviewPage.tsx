@@ -3,7 +3,6 @@ import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import type { Profile } from '../../../../shared/types'
 import { selectProjectFromNavbar } from '../../layout/navbar-project'
 import { useSpecialCardUi } from '../../lib/special-card-ui'
-import { card } from '../smart-ai/person/ui'
 
 /** Overview page of the dedicated Workspace Card: shows KPIs, all Profiles in the workspace, and each profile's Project Cards. */
 export function WorkspaceOverviewPage({
@@ -31,11 +30,11 @@ export function WorkspaceOverviewPage({
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800 }}>{profiles.length}</div></div>
-        <div style={card}><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{cards.length}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Profiles</div><div style={{ fontSize: 22, fontWeight: 800 }}>{profiles.length}</div></div>
+        <div className="u-card"><div className="u-muted" style={{ fontSize: 11, textTransform: 'uppercase' }}>Project Cards</div><div style={{ fontSize: 22, fontWeight: 800 }}>{cards.length}</div></div>
       </div>
 
-      <section style={card}>
+      <section className="u-card">
         <h3 style={{ margin: 0, fontSize: 17 }}>Profiles & Related Cards</h3>
         {profiles.length === 0 ? <p className="u-muted" style={{ margin: 0 }}>No profiles in this workspace yet.</p> : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 14 }}>

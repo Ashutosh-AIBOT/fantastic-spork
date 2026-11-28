@@ -38,7 +38,7 @@ export function ChannelsTab({ c }: { c: WhatsAppControlCtx }): React.JSX.Element
             className="btn btn-primary btn-sm"
             onClick={() => void handleSaveChannels()}
             disabled={savingChannels}
-            style={{ fontSize: 12, padding: '6px 14px', background: '#25d366', color: 'var(--surface-1)', fontWeight: 650, borderRadius: 6, border: 'none', cursor: 'pointer' }}
+            style={{ fontSize: 12, padding: '6px 14px', background: 'var(--success)', color: 'var(--surface-1)', fontWeight: 650, borderRadius: 6, border: 'none', cursor: 'pointer' }}
           >
             {savingChannels ? 'Saving…' : 'Save Permissions'}
           </button>

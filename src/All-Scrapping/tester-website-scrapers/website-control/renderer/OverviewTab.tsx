@@ -24,7 +24,7 @@ export function OverviewTab({ d }: { d: ScraperSiteDetail }): React.JSX.Element 
       </div>
       <h4 style={{ margin: '18px 0 8px' }}>New items, last 7 days</h4>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 70 }} aria-label="New items by day">
-        {days.map((n, i) => <div key={i} title={`${n} new ${i === 0 ? 'today' : `${i} d ago`}`} style={{ flex: 1, height: `${Math.max(4, (n / max) * 100)}%`, background: n ? 'var(--accent)' : 'rgba(255,255,255,0.1)', borderRadius: 4 }} />)}
+        {days.map((n, i) => <div key={i} title={`${n} new ${i === 0 ? 'today' : `${i} d ago`}`} style={{ flex: 1, height: `${Math.max(4, (n / max) * 100)}%`, background: n ? 'var(--accent)' : 'var(--border)', borderRadius: 4 }} />)}
       </div>
       <h4 style={{ margin: '18px 0 6px' }}>What the reader learned</h4>
       <p className="nk-note" data-testid="wc-learned">{d.learned.feedUrl ? `Feed: ${d.learned.feedUrl}` : d.learned.noFeed ? `No feed; reads the page itself (${d.learned.rung ?? 'listing'}).` : 'Nothing yet: the first read looks for a feed, structured data and a news sitemap.'}

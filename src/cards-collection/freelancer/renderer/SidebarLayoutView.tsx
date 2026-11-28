@@ -173,8 +173,8 @@ export function SidebarLayoutView({
                     ? 'color-mix(in srgb, var(--accent) 9%, var(--surface-1))'
                     : 'var(--surface-1)',
                   boxShadow: isSelected
-                    ? '0 0 0 1px var(--accent), 0 4px 16px rgba(0, 0, 0, 0.25)'
-                    : '0 2px 8px rgba(0, 0, 0, 0.12)',
+                    ? '0 0 0 1px var(--accent), 0 4px 16px var(--surface-2)'
+                    : '0 2px 8px var(--surface-2)',
                   cursor: 'pointer',
                   textAlign: 'left',
                   transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -333,7 +333,7 @@ export function SidebarLayoutView({
                         background: 'var(--text)',
                         transform: isHidden ? 'translateX(0)' : 'translateX(18px)',
                         transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.3)'
+                        boxShadow: '0 1px 3px var(--surface-2)'
                       }}
                     />
                   </div>
