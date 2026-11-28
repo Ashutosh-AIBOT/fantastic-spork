@@ -1,4 +1,4 @@
-export type EngineType = 'xomni' | 'hermes' | 'paperclip' | 'openclaw' | 'claude'
+export type EngineType = 'xomni' | 'hermes' | 'paperclip' | 'openclaw' | 'claude' | 'agy'
 
 export interface EngineTheme {
   id: EngineType
@@ -73,6 +73,18 @@ export const ENGINE_THEMES: Record<EngineType, EngineTheme> = {
     title: 'Claude Code',
     hint: "Claude Code on this laptop: answers in chat, uses this card's MCP tools, never changes files from here.",
     placeholder: 'Ask Claude Code… (type / for commands)'
+  },
+  agy: {
+    id: 'agy',
+    name: 'AGY',
+    emblem: '🚀',
+    accentColor: 'var(--accent-label)',
+    glowAura: 'var(--shadow-md)',
+    pillBackground: 'color-mix(in srgb, var(--accent-label) 16%, transparent)',
+    borderAccent: 'var(--accent-label)',
+    title: 'AGY (Antigravity)',
+    hint: "Antigravity on this laptop: answers in chat, uses this card's MCP tools, never changes files from here.",
+    placeholder: 'Ask AGY… (type / for commands)'
   }
 }
 

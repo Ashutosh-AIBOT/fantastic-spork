@@ -7,7 +7,7 @@ import type { EngineType } from './engine-themes'
  * through MCP instead of being faked by another engine.
  */
 const KEY = (id: string): string => `cosmic:engine:${id}`
-const ENGINES: readonly EngineType[] = ['xomni', 'hermes', 'openclaw', 'claude', 'paperclip']
+const ENGINES: readonly EngineType[] = ['xomni', 'hermes', 'openclaw', 'claude', 'agy', 'paperclip']
 
 export function readEngine(id: string, fallback: EngineType): EngineType {
   try { const v = localStorage.getItem(KEY(id)); return v && (ENGINES as readonly string[]).includes(v) && !engineUnavailable(v as EngineType) ? (v as EngineType) : fallback } catch { return fallback }
@@ -25,7 +25,7 @@ export function engineUnavailable(engine: EngineType): string | null {
 export interface EngineTurn { t: number; question: string; answer: string }
 
 /** The turns of one engine on one card, oldest first, from that card's `agent` log events (`Q: [engine] … | A: …`). */
-export function engineTurns(events: readonly ActivityEvent[], engine: 'openclaw' | 'hermes' | 'claude'): EngineTurn[] {
+export function engineTurns(events: readonly ActivityEvent[], engine: 'openclaw' | 'hermes' | 'claude' | 'agy'): EngineTurn[] {
   const tag = `Q: [${engine}] `
   const out: EngineTurn[] = []
   for (const e of events) {

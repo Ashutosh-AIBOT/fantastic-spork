@@ -14,7 +14,7 @@ export function EngineSwitcher({
       <span className="u-muted" style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>
         Engine:
       </span>
-      {(['xomni', 'hermes', 'openclaw', 'claude'] as const).map((eng) => {
+      {(['xomni', 'hermes', 'openclaw', 'claude', 'agy'] as const).map((eng) => {
         const itemTheme = ENGINE_THEMES[eng]
         const isActive = currentEngine === eng
         const why = engineUnavailable(eng)

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { agentUiStatus, findBin, PAPERCLIP_VERSION } from '../../src/main/agent-ui'
-import { askClaudeCode } from '../../src/main/laptop/agent-bridge'
+import { askAgy, askClaudeCode } from '../../src/main/laptop/agent-bridge'
 
 describe('agent pages: up or not, and how to start them', () => {
   it('finds programs in ~/.local/bin and nvm bins (the app PATH often lacks them)', () => {
@@ -36,5 +36,21 @@ describe('Claude Code as a chat engine', () => {
   it('a stopped turn says why', async () => {
     const run = vi.fn((_c: string, _a: string[], _o: unknown, cb: (e: Error | null, out: string) => void) => cb(null, JSON.stringify({ subtype: 'error_max_turns' })))
     await expect(askClaudeCode('x', run as never)).rejects.toThrow(/error_max_turns/)
+  })
+})
+
+describe('AGY (Antigravity) as a chat engine', () => {
+  it('runs agy --print=<message> in the home folder, JSON out, never skipping permissions; returns the answer', async () => {
+    const run = vi.fn((_c: string, _a: string[], _o: unknown, cb: (e: Error | null, out: string) => void) => cb(null, JSON.stringify({ response: ' pong\n', status: 'SUCCESS' })))
+    expect(await askAgy('--dangerously-skip-permissions hi', run as never)).toBe('pong')
+    const [cmd, args, opts] = run.mock.calls[0]!
+    expect(cmd).toBe('agy')
+    expect(args).toEqual(['--output-format', 'json', '--print=--dangerously-skip-permissions hi'])
+    expect(args).not.toContain('--dangerously-skip-permissions')
+    expect((opts as { cwd: string }).cwd).not.toMatch(/Cosmic-Browser/)
+  })
+  it('an empty turn says why', async () => {
+    const run = vi.fn((_c: string, _a: string[], _o: unknown, cb: (e: Error | null, out: string) => void) => cb(null, JSON.stringify({ status: 'ERROR' })))
+    await expect(askAgy('x', run as never)).rejects.toThrow(/ERROR/)
   })
 })

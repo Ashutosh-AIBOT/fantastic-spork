@@ -40,6 +40,24 @@ export function askClaudeCode(message: string, run: typeof execFile = execFile):
   })
 }
 
+/**
+ * One turn with AGY (Antigravity CLI): `agy --print` in the home folder, JSON out. Default mode, so anything that
+ * needs a permission (editing files, shell commands) is not approved in a non-interactive run: a chat can answer and
+ * use its MCP tools but never change the laptop. The prompt is attached to `--print=` so it can never be read as an option.
+ */
+export function askAgy(message: string, run: typeof execFile = execFile): Promise<string> {
+  return new Promise((resolve, reject) => {
+    run('agy', ['--output-format', 'json', `--print=${message}`], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000 }, (err, stdout) => {
+      const text = String(stdout ?? '')
+      try {
+        const j = JSON.parse(text) as { response?: string; status?: string }
+        if (j.response?.trim()) return resolve(j.response.trim())
+        return reject(new Error(j.status ? `AGY stopped (${j.status})` : 'AGY gave no answer'))
+      } catch { return err ? reject(err) : resolve(text.trim() || 'AGY gave no answer') }
+    })
+  })
+}
+
 interface BridgeState { hermesConnected: boolean; openclawConnected: boolean; lastSyncedAt: string | null }
 let state: BridgeState = { hermesConnected: true, openclawConnected: true, lastSyncedAt: null }
 
@@ -98,7 +116,7 @@ export interface EngineCardScope { cardId: string; level: CardLevelId | 'app'; l
 export const scopedEngineMessage = (message: string, card?: EngineCardScope): string =>
   card ? `[Cosmic card "${card.label}" (${card.level}, id ${card.cardId}). Answer only about this card and the cards inside it; use the cosmic-card MCP tools for its data.]\n${message}` : message
 
-export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope): Promise<string> {
+export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 'agy', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope): Promise<string> {
   const message = scopedEngineMessage(rawMessage, card)
   let reply = ''
   if (engine === 'openclaw') {
@@ -111,6 +129,8 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude', r
     }
   } else if (engine === 'claude') {
     try { reply = await askClaudeCode(message) } catch (e) { reply = `Claude Code turn error: ${e instanceof Error ? e.message : String(e)}` }
+  } else if (engine === 'agy') {
+    try { reply = await askAgy(message) } catch (e) { reply = `AGY turn error: ${e instanceof Error ? e.message : String(e)}` }
   } else if (engine === 'hermes') {
     try {
       const h = await askHermes(message, { oneshot: async (m) => { const raw = await out('hermes', ['chat', '-q', m, '--oneshot', '-Q'], 60000); return raw.split('\nsession_id:')[0].trim() || raw } })

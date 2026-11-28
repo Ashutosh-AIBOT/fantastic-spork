@@ -222,7 +222,7 @@ export interface CollectionsApi {
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSync: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
-  agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes' | 'claude'; message: string; personId?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string } }) => Promise<CollectionsResult<string>>
+  agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string } }) => Promise<CollectionsResult<string>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>

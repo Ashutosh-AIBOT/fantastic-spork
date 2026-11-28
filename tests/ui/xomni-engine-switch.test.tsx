@@ -57,6 +57,17 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(engineUnavailable('claude')).toBeNull()
   })
 
+  it('AGY is a fifth engine: switchable, answered by its own engine for this card', async () => {
+    render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
+    const agy = screen.getAllByTestId('engine-agy')[0] as HTMLButtonElement
+    expect(agy.disabled).toBe(false)
+    fireEvent.click(agy)
+    expect(readEngine('l6:earth', 'xomni')).toBe('agy')
+    ask('what changed today?', 'AGY')
+    await waitFor(() => expect(askEngine).toHaveBeenCalledWith({ engine: 'agy', message: 'what changed today?', card: { cardId: 'L6:earth', level: 'L6', label: 'Earth' } }))
+    expect(agentAsk).not.toHaveBeenCalled()
+  })
+
   it('parses agent turns per engine, oldest first', () => {
     expect(engineTurns([ev(5, 'Q: [hermes] b | A: 2'), ev(3, 'Q: [hermes] a | A: 1'), ev(4, 'Q: [openclaw] x | A: y'), ev(6, 'from Parent: Q: [hermes] z | A: w')], 'hermes'))
       .toEqual([{ t: 3, question: 'a', answer: '1' }, { t: 5, question: 'b', answer: '2' }])
