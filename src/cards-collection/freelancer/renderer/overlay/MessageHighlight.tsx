@@ -10,7 +10,7 @@ export const MessageHighlight: React.FC<MessageHighlightProps> = ({ bounds, visi
 
   return (
     <div
-      className="absolute pointer-events-none transition-all duration-300 ease-out z-40 rounded border border-indigo-400/80 bg-indigo-500/10 shadow-[0_0_15px_color-mix(in srgb, var(--accent) 35%, transparent)]"
+      className="agent-highlight-box"
       style={{
         left: `${bounds.x}px`,
         top: `${bounds.y}px`,

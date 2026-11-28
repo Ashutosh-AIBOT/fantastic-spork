@@ -145,7 +145,7 @@ export default function CardLiveWebEmbed({
         flex: '1 1 0%',
         minHeight: 0,
         position: 'relative',
-        background: '#0C0D11'
+        background: 'var(--bg)'
       }}
     >
       <div

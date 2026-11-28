@@ -292,7 +292,7 @@ export function CosmicSidebarContent({
                         : 'var(--surface-2)',
                     border:
                       cosmicSelectedCardId === null
-                        ? '1px solid var(--accent, #6366f1)'
+                        ? '1px solid var(--accent, var(--accent))'
                         : '1px solid rgba(255, 255, 255, 0.1)',
                     color: 'var(--text)',
                     fontSize: '12px',
@@ -465,7 +465,7 @@ export function CosmicSidebarContent({
                           ? 'color-mix(in srgb, var(--accent, var(--accent)) 22%, transparent)'
                           : 'var(--surface-2)',
                         border: isSelected
-                          ? '1px solid var(--accent, #6366f1)'
+                          ? '1px solid var(--accent, var(--accent))'
                           : '1px solid var(--border)',
                         color: isSelected ? 'var(--text)' : 'var(--text, var(--text))',
                         cursor: 'pointer',

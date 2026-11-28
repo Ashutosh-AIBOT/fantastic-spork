@@ -595,7 +595,7 @@ export class ProfileStore {
       displayName: 'Global Account',
       customName: 'Global Account',
       createdAt: '1970-01-01T00:00:00.000Z',
-      avatarColor: '#6366f1',
+      avatarColor: AVATAR_COLORS[0],
       googleAuthStatus: 'not-signed-in',
       sortOrder: -1,
       muted: false,

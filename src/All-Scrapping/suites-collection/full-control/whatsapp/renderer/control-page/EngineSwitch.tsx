@@ -59,7 +59,7 @@ export function EngineSwitch({ c }: { c: WhatsAppControlCtx }): React.JSX.Elemen
             style={{ accentColor: 'var(--info)' }}
           />
           <div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: engineMode === 'browser' ? '#bfdbfe' : 'var(--text-secondary)' }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: engineMode === 'browser' ? 'var(--info)' : 'var(--text-secondary)' }}>
               🌐 Browser DOM Engine
             </div>
             <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Headless WebContentsView</div>

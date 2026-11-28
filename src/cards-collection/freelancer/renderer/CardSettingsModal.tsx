@@ -177,16 +177,16 @@ function DangerTab({ projectName, onClose }: { projectName: string; onClose: () 
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>Removing this card will delete the project and all its synced data. This cannot be undone.</p>
       </div>
       {confirmDelete ? (
-        <div style={{ background: '#3d2024', border: '1px solid #5c2a2a', borderRadius: '14px', padding: '16px 20px' }}>
-          <p style={{ fontSize: '13px', color: '#ff9a9a', fontWeight: 600, margin: '0 0 12px' }}>Type "{projectName}" to confirm removal</p>
+        <div style={{ background: 'color-mix(in srgb, var(--danger) 14%, var(--surface-1))', border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)', borderRadius: '14px', padding: '16px 20px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--danger)', fontWeight: 600, margin: '0 0 12px' }}>Type "{projectName}" to confirm removal</p>
           <input type="text" autoFocus style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', background: 'var(--surface-1)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: '13px', fontFamily: 'ui-monospace, monospace' }} />
           <div style={{ marginTop: '12px', display: 'flex', gap: '10px' }}>
             <button type="button" onClick={() => setConfirmDelete(false)} style={{ padding: '8px 16px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer' }}>Cancel</button>
-            <button type="button" onClick={() => onClose()} style={{ padding: '8px 18px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: '#ff7a7a', color: '#1a1426', border: 'none', cursor: 'pointer' }}>Remove project</button>
+            <button type="button" onClick={() => onClose()} style={{ padding: '8px 18px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: 'var(--danger)', color: 'var(--danger-label)', border: 'none', cursor: 'pointer' }}>Remove project</button>
           </div>
         </div>
       ) : (
-        <button type="button" onClick={() => setConfirmDelete(true)} style={{ padding: '8px 18px', fontSize: '13px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid #ff7a7a', color: '#ff7a7a', cursor: 'pointer' }}>Remove project</button>
+        <button type="button" onClick={() => setConfirmDelete(true)} style={{ padding: '8px 18px', fontSize: '13px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer' }}>Remove project</button>
       )}
     </div>
   )

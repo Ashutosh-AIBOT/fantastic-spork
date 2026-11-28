@@ -31,7 +31,7 @@ export function EngineSwitch({ c }: { c: TeamsControlCtx }): React.JSX.Element {
             style={{ accentColor: 'var(--success)' }}
           />
           <div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: engineMode === 'direct_api' ? '#a7f3d0' : 'var(--text-secondary)' }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: engineMode === 'direct_api' ? 'var(--success)' : 'var(--text-secondary)' }}>
               ⚡ Direct API Engine
             </div>
             <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>~120ms rapid sync</div>
@@ -59,7 +59,7 @@ export function EngineSwitch({ c }: { c: TeamsControlCtx }): React.JSX.Element {
             style={{ accentColor: 'var(--info)' }}
           />
           <div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: engineMode === 'browser' ? '#bfdbfe' : 'var(--text-secondary)' }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: engineMode === 'browser' ? 'var(--info)' : 'var(--text-secondary)' }}>
               🌐 Browser DOM Engine
             </div>
             <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Headless WebContentsView</div>

@@ -55,7 +55,7 @@ export function EngineSwitch({ c }: { c: WorkspaceControlModalCtx }): React.JSX.
               style={{
                 fontSize: 12,
                 fontWeight: 600,
-                color: engineMode === 'direct_api' ? '#a7f3d0' : 'var(--text-secondary)'
+                color: engineMode === 'direct_api' ? 'var(--success)' : 'var(--text-secondary)'
               }}
             >
               ⚡ Direct API Engine
@@ -97,7 +97,7 @@ export function EngineSwitch({ c }: { c: WorkspaceControlModalCtx }): React.JSX.
               style={{
                 fontSize: 12,
                 fontWeight: 600,
-                color: engineMode === 'browser' ? '#bfdbfe' : 'var(--text-secondary)'
+                color: engineMode === 'browser' ? 'var(--info)' : 'var(--text-secondary)'
               }}
             >
               🌐 Browser DOM Engine

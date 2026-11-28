@@ -27,7 +27,7 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
           type="button"
           className="btn ghost btn-sm"
           onClick={selectAllDashboard}
-          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--accent-text)', borderColor: 'rgba(129, 140, 248, 0.3)' }}
+          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--accent-text)', borderColor: 'color-mix(in srgb, var(--accent) 30%, transparent)' }}
         >
           All to Dashboard
         </button>
@@ -35,7 +35,7 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
           type="button"
           className="btn ghost btn-sm"
           onClick={selectAllAgentRead}
-          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--success)', borderColor: 'rgba(52, 211, 153, 0.3)' }}
+          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--success)', borderColor: 'color-mix(in srgb, var(--success) 30%, transparent)' }}
         >
           All to Agent Read
         </button>
@@ -51,7 +51,7 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
           type="button"
           className="btn ghost btn-sm"
           onClick={selectAllAutoReply}
-          style={{ fontSize: 11, padding: '5px 10px', color: '#67e8f9', borderColor: 'rgba(6, 182, 212, 0.3)' }}
+          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--info)', borderColor: 'color-mix(in srgb, var(--info) 30%, transparent)' }}
         >
           All to Auto-Reply
         </button>

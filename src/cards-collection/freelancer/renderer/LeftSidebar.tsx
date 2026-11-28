@@ -34,8 +34,8 @@ function getStatusClass(status: string): string {
     case 'done': return 'bg-green-500/15 text-green-400 border-green-500/30'
     case 'in-progress': return 'bg-purple-500/15 text-purple-400 border-purple-500/30'
     case 'pending': return 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30'
-    case 'not-started': return 'bg-gray-500/15 text-gray-400 border-gray-500/30'
-    default: return 'bg-gray-500/15 text-gray-400 border-gray-500/30'
+    case 'not-started': return 'u-s2 u-sec u-bd'
+    default: return 'u-s2 u-sec u-bd'
   }
 }
 

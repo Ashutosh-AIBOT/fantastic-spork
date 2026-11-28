@@ -113,7 +113,7 @@ export function AgentCockpitCard({
       aria-label="Agent Messaging & Dispatcher"
       style={{
         borderRadius: 12,
-        background: 'linear-gradient(180deg, rgba(30, 27, 75, 0.4) 0%, var(--surface-1) 100%)',
+        background: 'linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%)',
         border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)',
         padding: '16px 20px',
         marginBottom: 16
@@ -157,10 +157,10 @@ export function AgentCockpitCard({
                 fontSize: 11,
                 fontWeight: 600,
                 color: 'var(--success)',
-                background: 'rgba(74, 222, 128, 0.12)',
+                background: 'color-mix(in srgb, var(--success) 12%, transparent)',
                 padding: '3px 8px',
                 borderRadius: 6,
-                border: '1px solid rgba(74, 222, 128, 0.3)'
+                border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)'
               }}
             >
               ● {authorizedChannels.length} Channel{authorizedChannels.length > 1 ? 's' : ''} Authorized
@@ -384,8 +384,8 @@ export function AgentCockpitCard({
                     color: feedback.type === 'success' ? 'var(--success)' : 'var(--danger)',
                     background:
                       feedback.type === 'success'
-                        ? 'rgba(74, 222, 128, 0.12)'
-                        : 'rgba(248, 113, 113, 0.12)',
+                        ? 'color-mix(in srgb, var(--success) 12%, transparent)'
+                        : 'color-mix(in srgb, var(--danger) 12%, transparent)',
                     padding: '4px 10px',
                     borderRadius: 6
                   }}

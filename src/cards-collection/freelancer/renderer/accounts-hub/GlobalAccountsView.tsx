@@ -64,7 +64,7 @@ export function GlobalAccountsView({ c }: { c: AccountsManagementModalCtx }): Re
                       fontSize: '11px',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      background: profile.googleAuthStatus === 'signed-in' ? 'rgba(74, 222, 128, 0.15)' : 'color-mix(in srgb, var(--warning) 15%, transparent)',
+                      background: profile.googleAuthStatus === 'signed-in' ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'color-mix(in srgb, var(--warning) 15%, transparent)',
                       color: profile.googleAuthStatus === 'signed-in' ? 'var(--success)' : 'var(--warning)'
                     }}
                   >

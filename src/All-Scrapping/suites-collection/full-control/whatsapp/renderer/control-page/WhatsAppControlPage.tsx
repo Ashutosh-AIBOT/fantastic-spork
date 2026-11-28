@@ -27,7 +27,7 @@ export function WhatsAppControlPage(props: WhatsAppControlPageProps): React.JSX.
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          background: '#090d16',
+          background: 'var(--surface-1)',
           border: '1px solid rgba(255, 255, 255, 0.1)',
           borderRadius: 14,
           boxShadow: '0 24px 60px var(--scrim)'
@@ -46,7 +46,7 @@ export function WhatsAppControlPage(props: WhatsAppControlPageProps): React.JSX.
           <ControlNav c={c} />
 
           {/* Right Main Panel */}
-          <main style={{ flex: 1, overflowY: 'auto', padding: '24px 32px', background: '#090d16', display: 'flex', flexDirection: 'column' }}>
+          <main style={{ flex: 1, overflowY: 'auto', padding: '24px 32px', background: 'var(--surface-1)', display: 'flex', flexDirection: 'column' }}>
             {activeTab === 'channels' && <ChannelsTab c={c} />}
             {activeTab === 'schedules' && <SchedulesTab c={c} />}
             {activeTab === 'logs' && <LogsTab c={c} />}

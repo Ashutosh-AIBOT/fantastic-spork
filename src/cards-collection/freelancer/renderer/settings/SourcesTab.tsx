@@ -197,7 +197,7 @@ export function SourcesTab({
                                         fontSize: 12,
                                         padding: '4px 10px',
                                         color: 'var(--info)',
-                                        border: '1px solid rgba(96, 165, 250, 0.3)',
+                                        border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)',
                                         borderRadius: 4
                                       }}
                                       onClick={() => void handleScrapeWorkspaceDirect(p.id, gw.teamId, gw.teamName, 'client')}
@@ -644,7 +644,7 @@ export function SourcesTab({
                                         cursor: 'pointer',
                                         border: `1px solid ${ch.agentRead ? 'var(--success)' : 'rgba(255,255,255,0.1)'}`,
                                         background: ch.agentRead ? 'color-mix(in srgb, var(--success) 25%, transparent)' : 'transparent',
-                                        color: ch.agentRead ? '#6ee7b7' : 'var(--text-muted)'
+                                        color: ch.agentRead ? 'var(--success)' : 'var(--text-muted)'
                                       }}
                                     >
                                       🤖 Read
@@ -661,7 +661,7 @@ export function SourcesTab({
                                         cursor: 'pointer',
                                         border: `1px solid ${ch.agentWrite ? 'var(--warning)' : 'rgba(255,255,255,0.1)'}`,
                                         background: ch.agentWrite ? 'color-mix(in srgb, var(--warning) 25%, transparent)' : 'transparent',
-                                        color: ch.agentWrite ? '#fcd34d' : 'var(--text-muted)'
+                                        color: ch.agentWrite ? 'var(--warning)' : 'var(--text-muted)'
                                       }}
                                     >
                                       ✍️ Write
@@ -676,9 +676,9 @@ export function SourcesTab({
                                         borderRadius: 3,
                                         fontWeight: 600,
                                         cursor: 'pointer',
-                                        border: `1px solid ${ch.autoReply ? '#06b6d4' : 'rgba(255,255,255,0.1)'}`,
-                                        background: ch.autoReply ? 'rgba(6, 182, 212, 0.25)' : 'transparent',
-                                        color: ch.autoReply ? '#67e8f9' : 'var(--text-muted)'
+                                        border: `1px solid ${ch.autoReply ? 'var(--info)' : 'rgba(255,255,255,0.1)'}`,
+                                        background: ch.autoReply ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'transparent',
+                                        color: ch.autoReply ? 'var(--info)' : 'var(--text-muted)'
                                       }}
                                     >
                                       ⚡ Reply

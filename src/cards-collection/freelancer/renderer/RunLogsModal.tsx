@@ -224,7 +224,7 @@ export function ScrapeLogExplorer({
           style={{
             background: engineFilter === 'direct_api' ? 'color-mix(in srgb, var(--success) 25%, transparent)' : 'transparent',
             border: engineFilter === 'direct_api' ? '1px solid var(--success)' : '1px solid rgba(255,255,255,0.1)',
-            color: engineFilter === 'direct_api' ? '#a7f3d0' : 'var(--text-muted)',
+            color: engineFilter === 'direct_api' ? 'var(--success)' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
             fontSize: 12,
@@ -245,7 +245,7 @@ export function ScrapeLogExplorer({
           style={{
             background: engineFilter === 'browser' ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'transparent',
             border: engineFilter === 'browser' ? '1px solid var(--info)' : '1px solid rgba(255,255,255,0.1)',
-            color: engineFilter === 'browser' ? '#bfdbfe' : 'var(--text-muted)',
+            color: engineFilter === 'browser' ? 'var(--info)' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
             fontSize: 12,
@@ -601,7 +601,7 @@ export function ScrapeLogExplorer({
                                 background: isDirect
                                   ? 'color-mix(in srgb, var(--success) 15%, transparent)'
                                   : 'color-mix(in srgb, var(--info) 15%, transparent)',
-                                color: isDirect ? '#6ee7b7' : 'var(--info)'
+                                color: isDirect ? 'var(--success)' : 'var(--info)'
                               }}
                             >
                               {isDirect ? '⚡ Direct API' : '🌐 Browser DOM'}

@@ -75,7 +75,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
             <span style={{ fontSize: '15px' }}>🌐</span>
             <span>Global Accounts</span>
           </div>
-          <span style={{ fontSize: '10px', color: 'var(--success)', background: 'rgba(74, 222, 128, 0.1)', padding: '2px 6px', borderRadius: '4px' }}>
+          <span style={{ fontSize: '10px', color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 10%, transparent)', padding: '2px 6px', borderRadius: '4px' }}>
             {globalProfiles.length} Connected
           </span>
         </button>

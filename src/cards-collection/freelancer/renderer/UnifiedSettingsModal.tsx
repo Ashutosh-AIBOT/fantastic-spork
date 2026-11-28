@@ -79,7 +79,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
             style={{
               width: '260px',
               borderRight: '1px solid var(--border)',
-              background: 'rgba(10, 15, 29, 0.95)',
+              background: 'var(--surface-2)',
               padding: '16px 12px',
               display: 'flex',
               flexDirection: 'column',

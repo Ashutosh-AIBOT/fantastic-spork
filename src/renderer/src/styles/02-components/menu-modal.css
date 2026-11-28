@@ -108,7 +108,6 @@
 @media (prefers-reduced-motion: reduce) {
   .menu,
   .modal,
-  .toast,
-  .tb-tip { animation: cb-fade var(--dur) var(--ease); }
+  .toast { animation: cb-fade var(--dur) var(--ease); }
 }
 

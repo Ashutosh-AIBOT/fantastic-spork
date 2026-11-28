@@ -29,7 +29,7 @@ export function NavTabs({ c }: { c: TeamsControlCtx }): React.JSX.Element {
           <span style={{ fontSize: 16 }}>📋</span>
           <span>Channels &amp; Chats</span>
         </div>
-        <span style={{ fontSize: 10, color: 'var(--success)', background: 'rgba(74, 222, 128, 0.12)', padding: '2px 6px', borderRadius: 4 }}>
+        <span style={{ fontSize: 10, color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 12%, transparent)', padding: '2px 6px', borderRadius: 4 }}>
           {selectedDashboard.size} Dash
         </span>
       </button>

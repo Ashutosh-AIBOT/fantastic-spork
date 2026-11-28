@@ -37,19 +37,13 @@ export const XomniSidebarPanel: React.FC<XomniSidebarPanelProps> = ({
             onOpenControl={onOpenControl}
           />
         ) : (
-          <div className="flex flex-col items-center justify-center h-full p-6 text-center text-gray-400">
-            <div className="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-2xl mb-3 text-purple-400">
-              🤖
-            </div>
-            <h3 className="text-sm font-semibold text-gray-200 mb-1">No Project Card Selected</h3>
-            <p className="text-xs text-gray-400 max-w-[200px] mb-4">
+          <div className="xomni-panel-empty">
+            <div className="xomni-empty-orb">🤖</div>
+            <h3 className="xomni-empty-title">No Project Card Selected</h3>
+            <p className="xomni-empty-sub">
               Select or open a project card to chat with its Xomni agent.
             </p>
-            <button
-              type="button"
-              className="btn primary text-xs px-3 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-medium"
-              onClick={onClose}
-            >
+            <button type="button" className="btn btn-primary btn-sm" onClick={onClose}>
               Browse Projects
             </button>
           </div>

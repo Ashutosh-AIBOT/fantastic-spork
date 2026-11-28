@@ -500,13 +500,13 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 } else if (entry.category === 'nav') {
                   catBadgeStyle = { background: 'rgba(147, 51, 234, 0.15)', color: '#d8b4fe', border: '1px solid rgba(147, 51, 234, 0.3)' }
                 } else if (entry.category === 'sync') {
-                  catBadgeStyle = { background: 'rgba(6, 182, 212, 0.15)', color: '#67e8f9', border: '1px solid rgba(6, 182, 212, 0.3)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--info) 15%, transparent)', color: 'var(--info)', border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)' }
                 } else if (entry.category === 'ipc') {
                   catBadgeStyle = { background: 'rgba(20, 184, 166, 0.15)', color: '#5eead4', border: '1px solid rgba(20, 184, 166, 0.3)' }
                 } else if (entry.category === 'auth') {
-                  catBadgeStyle = { background: 'color-mix(in srgb, var(--success) 15%, transparent)', color: '#6ee7b7', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--success) 15%, transparent)', color: 'var(--success)', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)' }
                 } else if (entry.category === 'sec') {
-                  catBadgeStyle = { background: 'color-mix(in srgb, var(--warning) 15%, transparent)', color: '#fcd34d', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--warning) 15%, transparent)', color: 'var(--warning)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)' }
                 } else if (entry.category === 'error') {
                   catBadgeStyle = { background: 'color-mix(in srgb, var(--danger) 15%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)' }
                 }

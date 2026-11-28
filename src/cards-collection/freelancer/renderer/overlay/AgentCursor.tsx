@@ -11,32 +11,17 @@ export const AgentCursor: React.FC<AgentCursorProps> = ({ x, y, visible }) => {
 
   return (
     <div
-      className="absolute pointer-events-none transition-all duration-300 ease-out z-50 flex items-center gap-1.5"
+      className="agent-cursor"
       style={{
         transform: `translate3d(${x}px, ${y}px, 0)`,
         left: 0,
         top: 0
       }}
     >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="filter drop-shadow-[0_2px_8px_color-mix(in srgb, var(--accent) 80%, transparent)]"
-      >
-        <path
-          d="M4.5 3L11.5 21L14.5 13.5L22 10.5L4.5 3Z"
-          fill='var(--accent)'
-          stroke='var(--text)'
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4.5 3L11.5 21L14.5 13.5L22 10.5L4.5 3Z" fill="var(--accent)" stroke="var(--text)" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
-      <div className="bg-indigo-600/95 border border-indigo-400 text-white text-[10px] font-semibold px-1.5 py-0.5 rounded shadow-lg backdrop-blur-sm whitespace-nowrap">
-        Cosmic Reader
-      </div>
+      <div className="agent-cursor-tag">Cosmic Reader</div>
     </div>
   )
 }

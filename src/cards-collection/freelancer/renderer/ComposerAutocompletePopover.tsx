@@ -82,7 +82,7 @@ export default function ComposerAutocompletePopover({
 
         const platBadge = plat.toUpperCase()
         const badgeColor =
-          suiteAccent(plat, plat === 'discord' ? '#5865f2' : '#a855f7')
+          suiteAccent(plat, plat === 'discord' ? 'var(--accent)' : 'var(--accent)')
 
         accounts.push({
           id: s.id,
@@ -125,7 +125,7 @@ export default function ComposerAutocompletePopover({
 
         const platBadge = plat.toUpperCase()
         const platColor =
-          suiteAccent(plat, plat === 'discord' ? '#5865f2' : '#a855f7')
+          suiteAccent(plat, plat === 'discord' ? 'var(--accent)' : 'var(--accent)')
         const platIcon = suiteIcon(plat, '⚡')
 
         const symbol = isDm ? '@' : '#'
@@ -171,7 +171,7 @@ export default function ComposerAutocompletePopover({
             label: '/ai-ans',
             sublabel: 'Generate AI response and send directly to this channel: /ai-ans [professional] : <prompt>',
             badge: 'RAG COPILOT',
-            badgeColor: '#a855f7',
+            badgeColor: 'var(--accent)',
             icon: '🤖',
             insertText: '/ai-ans [professional] : ',
             category: 'command'
@@ -233,7 +233,7 @@ export default function ComposerAutocompletePopover({
           label: '/ai-ans',
           sublabel: 'Draft grounded AI answer with persona: /ai-ans #channel [friendly] : <instruction>',
           badge: 'RAG COPILOT',
-          badgeColor: '#a855f7',
+          badgeColor: 'var(--accent)',
           icon: '🤖',
           insertText: '/ai-ans [professional] : ',
           category: 'command'

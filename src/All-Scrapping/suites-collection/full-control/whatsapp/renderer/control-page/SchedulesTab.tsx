@@ -40,7 +40,7 @@ export function SchedulesTab({ c }: { c: WhatsAppControlCtx }): React.JSX.Elemen
                 fontSize: 12,
                 fontWeight: 600,
                 background: intervalMinutes === interval ? '#25d366' : 'var(--surface-2)',
-                color: intervalMinutes === interval ? '#090d16' : 'var(--text-secondary)',
+                color: intervalMinutes === interval ? 'var(--surface-1)' : 'var(--text-secondary)',
                 border: '1px solid var(--border-strong)',
                 cursor: 'pointer'
               }}

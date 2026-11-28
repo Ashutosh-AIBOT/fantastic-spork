@@ -139,7 +139,7 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
             background: 'rgba(0,0,0,0.25)',
             padding: '6px 10px',
             borderRadius: 6,
-            borderLeft: '3px solid #a855f7',
+            borderLeft: '3px solid var(--accent)',
             fontStyle: 'italic'
           }}
         >

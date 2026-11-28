@@ -57,7 +57,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
             justifyContent: 'space-between',
             padding: '16px 24px',
             borderBottom: '1px solid var(--border)',
-            background: 'rgba(12, 17, 33, 0.98)'
+            background: 'var(--surface-2)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -118,7 +118,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
             style={{
               width: '280px',
               borderRight: '1px solid var(--border)',
-              background: 'rgba(10, 15, 29, 0.96)',
+              background: 'var(--surface-2)',
               padding: '18px 14px',
               display: 'flex',
               flexDirection: 'column',
@@ -154,7 +154,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 <span style={{ fontSize: '16px' }}>🌐</span>
                 <span>Global Accounts</span>
               </div>
-              <span style={{ fontSize: '11px', color: 'var(--info)', background: 'rgba(96, 165, 250, 0.1)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
+              <span style={{ fontSize: '11px', color: 'var(--info)', background: 'color-mix(in srgb, var(--info) 10%, transparent)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
                 {totalGlobalItems}
               </span>
             </button>
@@ -183,7 +183,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 <span style={{ fontSize: '16px' }}>👥</span>
                 <span>My Accounts</span>
               </div>
-              <span style={{ fontSize: '11px', color: 'var(--success)', background: 'rgba(74, 222, 128, 0.1)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
+              <span style={{ fontSize: '11px', color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 10%, transparent)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
                 {mySourcesCount}
               </span>
             </button>

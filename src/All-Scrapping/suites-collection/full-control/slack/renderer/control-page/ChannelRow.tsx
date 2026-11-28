@@ -27,9 +27,9 @@ export function ChannelRow({ c, channel }: { c: WorkspaceControlModalCtx; channe
     >
       <ChannelNameCell channel={channel} />
       <ChannelToggle on={isDash} onChange={() => toggleDashboard(channel.id)} label="Enabled" bg="color-mix(in srgb, var(--accent) 18%, transparent)" border="color-mix(in srgb, var(--accent) 50%, transparent)" accent='var(--accent)' color='var(--accent-text)' />
-      <ChannelToggle on={isRead} onChange={() => toggleAgentRead(channel.id)} label="Read" bg="color-mix(in srgb, var(--success) 18%, transparent)" border="color-mix(in srgb, var(--success) 50%, transparent)" accent='var(--success)' color="#6ee7b7" />
-      <ChannelToggle on={isWrite} onChange={() => toggleAgentWrite(channel.id)} label="Write" bg="color-mix(in srgb, var(--warning) 18%, transparent)" border="color-mix(in srgb, var(--warning) 50%, transparent)" accent='var(--warning)' color="#fcd34d" />
-      <ChannelToggle on={isAutoReply} onChange={() => toggleAutoReply(channel.id)} label="Auto" bg="rgba(6, 182, 212, 0.18)" border="rgba(6, 182, 212, 0.5)" accent="#06b6d4" color="#67e8f9" title="Real-time automated reply in 1-on-1 DMs and when mentioned in channels" />
+      <ChannelToggle on={isRead} onChange={() => toggleAgentRead(channel.id)} label="Read" bg="color-mix(in srgb, var(--success) 18%, transparent)" border="color-mix(in srgb, var(--success) 50%, transparent)" accent='var(--success)' color='var(--success)' />
+      <ChannelToggle on={isWrite} onChange={() => toggleAgentWrite(channel.id)} label="Write" bg="color-mix(in srgb, var(--warning) 18%, transparent)" border="color-mix(in srgb, var(--warning) 50%, transparent)" accent='var(--warning)' color='var(--warning)' />
+      <ChannelToggle on={isAutoReply} onChange={() => toggleAutoReply(channel.id)} label="Auto" bg="color-mix(in srgb, var(--info) 18%, transparent)" border="color-mix(in srgb, var(--info) 50%, transparent)" accent='var(--info)' color='var(--info)' title="Real-time automated reply in 1-on-1 DMs and when mentioned in channels" />
     </div>
   )
 }

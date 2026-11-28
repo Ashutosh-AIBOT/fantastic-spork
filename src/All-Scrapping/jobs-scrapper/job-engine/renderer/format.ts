@@ -1,7 +1,7 @@
 import type { ScraperHealth } from '../../../../shared/contracts/ipc'
 
 export const HEALTH_LABEL: Record<ScraperHealth, string> = { healthy: 'Healthy', degraded: 'Degraded', broken: 'Broken', blocked: 'Blocked' }
-export const HEALTH_COLOR: Record<ScraperHealth, string> = { healthy: '#3ecf8e', degraded: '#f5b84b', broken: '#ef5b5b', blocked: '#ef5b5b' }
+export const HEALTH_COLOR: Record<ScraperHealth, string> = { healthy: 'var(--success)', degraded: 'var(--warning)', broken: 'var(--danger)', blocked: 'var(--danger)' }
 
 export function ago(at: number | null | undefined, now = Date.now()): string {
   if (!at) return 'never'

@@ -43,7 +43,7 @@ export function ControlHeader({ c }: { c: WhatsAppControlCtx }): React.JSX.Eleme
             fontWeight: 650,
             padding: '6px 14px',
             background: '#25d366',
-            color: '#090d16',
+            color: 'var(--surface-1)',
             border: 'none',
             borderRadius: 8,
             cursor: manualSyncing ? 'not-allowed' : 'pointer',

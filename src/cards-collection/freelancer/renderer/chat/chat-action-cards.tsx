@@ -25,7 +25,7 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
           gap: 8
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#fcd34d', fontWeight: 600, fontSize: 13 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--warning)', fontWeight: 600, fontSize: 13 }}>
           <span>⚠️</span>
           <span>Agent Write Permission Required</span>
         </div>
@@ -152,7 +152,7 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
               style={{
                 background: 'color-mix(in srgb, var(--warning) 20%, transparent)',
                 border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)',
-                color: '#fcd34d',
+                color: 'var(--warning)',
                 borderRadius: 4,
                 padding: '2px 8px',
                 fontSize: 10,
@@ -202,8 +202,8 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         style={{
           marginTop: 10,
           padding: '10px 14px',
-          background: 'rgba(6, 182, 212, 0.08)',
-          border: '1px solid rgba(6, 182, 212, 0.25)',
+          background: 'color-mix(in srgb, var(--info) 8%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)',
           borderRadius: 8,
           display: 'flex',
           alignItems: 'center',
@@ -213,7 +213,7 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
       >
         <span style={{ fontSize: 16 }}>⏱️</span>
         <div>
-          <strong style={{ color: '#67e8f9' }}>Automated Scrape Schedule: </strong>
+          <strong style={{ color: 'var(--info)' }}>Automated Scrape Schedule: </strong>
           <span style={{ color: 'var(--text)' }}>
             {card.data?.enabled ? `Active · Polling every ${label}` : 'Paused'}
           </span>
@@ -242,7 +242,7 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <span style={{ fontSize: 11, background: 'var(--border)', padding: '3px 8px', borderRadius: 4, color: 'var(--text-secondary)' }}>
-            Type <strong style={{ color: '#a855f7' }}>@</strong> for Accounts
+            Type <strong style={{ color: 'var(--accent)' }}>@</strong> for Accounts
           </span>
           <span style={{ fontSize: 11, background: 'var(--border)', padding: '3px 8px', borderRadius: 4, color: 'var(--text-secondary)' }}>
             Type <strong style={{ color: 'var(--info)' }}>#</strong> for Channels/Contacts

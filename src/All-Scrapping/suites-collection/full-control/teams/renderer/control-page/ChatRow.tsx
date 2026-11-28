@@ -66,7 +66,7 @@ export function ChatRow({ c, channel }: { c: TeamsControlCtx; channel: ProjectSo
           type="checkbox"
           checked={isAutoReply}
           onChange={() => toggleAutoReply(channel.id)}
-          style={{ cursor: 'pointer', accentColor: '#06b6d4' }}
+          style={{ cursor: 'pointer', accentColor: 'var(--info)' }}
         />
       </div>
     </div>

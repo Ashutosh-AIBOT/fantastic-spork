@@ -121,7 +121,7 @@ export default function CentreVisuals({ visuals, only }: CentreVisualsProps): Re
                   ? 'bg-red-500/15 text-red-400 border border-red-500/30'
                   : timeElapsed.pace === 'ahead'
                     ? 'bg-green-500/15 text-green-400 border border-green-500/30'
-                    : 'bg-gray-500/15 text-gray-400 border border-gray-500/30'
+                    : 'u-s2 u-sec u-bd'
               }`}>
                 {timeElapsed.paceLabel}
               </div>

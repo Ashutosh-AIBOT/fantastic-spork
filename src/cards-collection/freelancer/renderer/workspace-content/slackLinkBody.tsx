@@ -66,7 +66,7 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
               gap: 4,
               fontSize: 11,
               color: 'var(--success)',
-              background: 'rgba(74, 222, 128, 0.1)',
+              background: 'color-mix(in srgb, var(--success) 10%, transparent)',
               padding: '2px 7px',
               borderRadius: 12,
               fontWeight: 600

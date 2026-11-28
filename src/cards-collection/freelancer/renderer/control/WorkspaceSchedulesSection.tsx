@@ -100,9 +100,9 @@ export const WorkspaceSchedulesSection: React.FC<WorkspaceSchedulesSectionProps>
               fontSize: 12,
               fontWeight: 650,
               borderRadius: 6,
-              border: `1px solid ${scheduleEnabled ? 'rgba(74, 222, 128, 0.4)' : 'var(--border-strong)'}`,
+              border: `1px solid ${scheduleEnabled ? 'color-mix(in srgb, var(--success) 40%, transparent)' : 'var(--border-strong)'}`,
               background: scheduleEnabled
-                ? 'rgba(74, 222, 128, 0.15)'
+                ? 'color-mix(in srgb, var(--success) 15%, transparent)'
                 : 'var(--surface-2)',
               color: scheduleEnabled ? 'var(--success)' : 'var(--text-muted)',
               cursor: 'pointer'

@@ -31,7 +31,7 @@ const STATE_DOTS: Record<NavbarState, { color: string; label: string }> = {
   paused: { color: 'var(--text-muted)', label: 'Paused' },
   challenge: { color: 'var(--danger)', label: 'Action required' },
   finished: { color: 'var(--success)', label: 'Finished' },
-  queued: { color: '#a855f7', label: 'Queued' },
+  queued: { color: 'var(--accent)', label: 'Queued' },
   idle: { color: 'var(--text-muted)', label: 'Idle' }
 }
 

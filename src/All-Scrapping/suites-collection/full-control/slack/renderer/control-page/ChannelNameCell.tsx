@@ -5,7 +5,7 @@ import { kindLabel } from './helpers'
 export function ChannelNameCell({ channel }: { channel: ProjectSourceChannel }): React.JSX.Element {
   return (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, paddingRight: 12 }}>
-          <span style={{ fontSize: 14, color: channel.isDm ? 'var(--info)' : channel.isPrivate ? 'var(--warning)' : '#a855f7' }}>
+          <span style={{ fontSize: 14, color: channel.isDm ? 'var(--info)' : channel.isPrivate ? 'var(--warning)' : 'var(--accent)' }}>
             {channel.isDm ? '👤' : channel.isPrivate ? '🔒' : '#'}
           </span>
           <div style={{ minWidth: 0, overflow: 'hidden' }}>

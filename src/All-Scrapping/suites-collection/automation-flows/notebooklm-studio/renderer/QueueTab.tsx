@@ -26,7 +26,7 @@ export function QueueTab({ nb, onOpen }: { nb: Notebook; onOpen: (url: string) =
   return (
     <section className="nl-box" aria-label="Queue">
       <div className="nl-row" style={{ justifyContent: 'space-between' }}><div><h3>Queue ({p.total})</h3><p className="nl-sub" style={{ margin: 0 }}>{p.planned} planned · {p.prepared} prepared · {p.generated} generated · {p.published} published</p></div><button type="button" className="nl-btn" onClick={() => copy(briefOf(nb, jobs))}>Copy production brief</button></div>
-      {jobs.length ? <div className="nl-bar" style={{ margin: '10px 0' }} role="img" aria-label="Progress">{STATUSES.map((s, i) => <i key={s} style={{ width: `${(p[s] / p.total) * 100}%`, background: ['#5f6368', '#fdd663', '#81c995', '#f28b50'][i] }} />)}</div> : null}
+      {jobs.length ? <div className="nl-bar" style={{ margin: '10px 0' }} role="img" aria-label="Progress">{STATUSES.map((s, i) => <i key={s} style={{ width: `${(p[s] / p.total) * 100}%`, background: ['var(--text-muted)', 'var(--warning)', 'var(--success)', 'var(--accent)'][i] }} />)}</div> : null}
       {jobs.length === 0 ? <p className="nl-empty" style={{ marginTop: 10 }}>Nothing queued. Pick an output on the Outputs tab and add it.</p> : <ul className="nl-list">{jobs.map((j) => <JobCard key={j.id} nb={nb} job={j} onOpen={onOpen} />)}</ul>}
     </section>
   )

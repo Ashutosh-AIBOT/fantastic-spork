@@ -26,7 +26,7 @@ export const NL_CSS = `
 .nl input:focus,.nl textarea:focus,.nl select:focus{outline:2px solid var(--nl-accent);outline-offset:0}
 .nl label{display:grid;gap:4px;color:var(--nl-muted);font-size:12px}
 .nl-btn{padding:7px 13px;border-radius:8px;border:1px solid var(--nl-line);background:transparent;color:var(--nl-text);font:inherit;font-size:12.5px;cursor:pointer;width:auto}
-.nl-btn:hover{border-color:var(--nl-muted)}.nl-btn.primary{background:var(--nl-accent);border-color:var(--nl-accent);color:#1b1b1b;font-weight:600}.nl-btn:disabled{opacity:.45;cursor:default}
+.nl-btn:hover{border-color:var(--nl-muted)}.nl-btn.primary{background:var(--nl-accent);border-color:var(--nl-accent);color:var(--surface-2);font-weight:600}.nl-btn:disabled{opacity:.45;cursor:default}
 .nl-pick{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--nl-line);border-radius:12px;background:var(--nl-card);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .nl-pick:hover,.nl-pick.on{border-color:var(--nl-accent)}.nl-pick b{font-size:14px}.nl-pick span{color:var(--nl-muted);font-size:12.5px;line-height:1.45}
 .nl-chip{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--nl-line);font-size:11.5px;color:var(--nl-muted)}

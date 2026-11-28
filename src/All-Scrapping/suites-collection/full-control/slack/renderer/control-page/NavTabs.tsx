@@ -28,7 +28,7 @@ export function NavTabs({ c }: { c: WorkspaceControlModalCtx }): React.JSX.Eleme
             <span style={{ fontSize: 16 }}>📋</span>
             <span>Select Channels</span>
           </div>
-          <span style={{ fontSize: 10, color: 'var(--success)', background: 'rgba(74, 222, 128, 0.12)', padding: '2px 6px', borderRadius: 4 }}>
+          <span style={{ fontSize: 10, color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 12%, transparent)', padding: '2px 6px', borderRadius: 4 }}>
             {selectedDashboard.size} Dash · {selectedAgentRead.size} Read · {selectedAgentWrite.size} Write · {selectedAutoReply.size} Auto-Reply
           </span>
         </button>

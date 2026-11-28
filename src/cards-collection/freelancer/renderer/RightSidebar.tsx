@@ -43,7 +43,7 @@ function getMoodClass(mood: string): string {
   switch (mood) {
     case 'good': return 'bg-green-500/15 text-green-400 border-green-500/30'
     case 'tense': return 'bg-red-500/15 text-red-400 border-red-500/30'
-    default: return 'bg-gray-500/15 text-gray-400 border-gray-500/30'
+    default: return 'u-s2 u-sec u-bd'
   }
 }
 
@@ -58,7 +58,7 @@ function getMoodLabel(mood: string): string {
 function getUrgencyClass(urgency: string): string {
   switch (urgency) {
     case 'high': return 'bg-red-500/15 text-red-400 border-red-500/30'
-    case 'low': return 'bg-gray-500/15 text-gray-400 border-gray-500/30'
+    case 'low': return 'u-s2 u-sec u-bd'
     default: return 'bg-purple-500/15 text-purple-400 border-purple-500/30'
   }
 }

@@ -419,7 +419,7 @@ export default function AiSettingsForm({ projectId }: AiSettingsFormProps): Reac
               <button
                 type="button"
                 className="dash-primary"
-                style={{ background: 'var(--danger)', borderColor: '#b91c1c', padding: '4px 8px', fontSize: '11px' }}
+                style={{ background: 'var(--danger)', borderColor: 'var(--danger)', padding: '4px 8px', fontSize: '11px' }}
                 disabled={saving}
                 onClick={() => void clearKey()}
                 data-testid="ai-confirm-delete-key-btn"
