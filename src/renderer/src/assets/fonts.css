@@ -1,36 +1,40 @@
-/* Satoshi — Fontshare (ITF Free Font License). Loaded over HTTPS for Electron. */
+/* Inter (UI) and Source Serif 4 (page titles, New Tab quote). Both are SIL OFL 1.1 and bundled locally so zero network font requests occur. */
 @font-face {
-  font-family: 'Satoshi';
-  src: url('https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2')
-    format('woff2');
+  font-family: 'Inter';
+  font-style: normal;
   font-weight: 400;
   font-display: swap;
-  font-style: normal;
+  src: url('./fonts/inter-400.ttf') format('truetype');
 }
 
 @font-face {
-  font-family: 'Satoshi';
-  src: url('https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2')
-    format('woff2');
+  font-family: 'Inter';
+  font-style: normal;
   font-weight: 500;
   font-display: swap;
-  font-style: normal;
+  src: url('./fonts/inter-500.ttf') format('truetype');
 }
 
 @font-face {
-  font-family: 'Satoshi';
-  src: url('https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2')
-    format('woff2');
+  font-family: 'Inter';
+  font-style: normal;
   font-weight: 600;
   font-display: swap;
-  font-style: normal;
+  src: url('./fonts/inter-600.ttf') format('truetype');
 }
 
 @font-face {
-  font-family: 'Satoshi';
-  src: url('https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2')
-    format('woff2');
-  font-weight: 700;
-  font-display: swap;
+  font-family: 'Source Serif 4';
   font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/source-serif-4-500.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/source-serif-4-600.ttf') format('truetype');
 }

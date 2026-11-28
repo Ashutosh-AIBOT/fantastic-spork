@@ -17,7 +17,7 @@ export function buildInitialAvatarDataUrl(displayName: string, color: string): s
   const letter = profileInitial(displayName).slice(0, 2)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
   <circle cx="36" cy="36" r="36" fill="${color}"/>
-  <text x="36" y="36" dy="0.35em" text-anchor="middle" fill="#fff" font-family="Satoshi, system-ui, sans-serif" font-size="${letter.length > 1 ? 26 : 30}" font-weight="700">${letter}</text>
+  <text x="36" y="36" dy="0.35em" text-anchor="middle" fill="#fff" font-family="Inter, system-ui, sans-serif" font-size="${letter.length > 1 ? 26 : 30}" font-weight="700">${letter}</text>
 </svg>`
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }
