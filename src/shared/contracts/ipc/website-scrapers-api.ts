@@ -15,6 +15,7 @@ export interface ScraperItem {
   title: string; url: string; publishedAt: string | null; snippet: string; fetchedAt: string; company?: string; location?: string
   /** What the website gives with the item: a number ("10000+ searches"), its place in the website's own ranking, a group label ("IN"). */
   metric?: { label: string; value: string }; rank?: number; tag?: string
+  experience?: string; skills?: string[]; remote?: boolean; salaryText?: string | null; applyUrl?: string
 }
 
 export interface ScraperStats { total: number; new7d: number[]; day: string; lastNewAt: number | null; lastRunAt: number | null; rung: string | null; health: ScraperHealth }

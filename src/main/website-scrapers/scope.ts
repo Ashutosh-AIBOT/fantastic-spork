@@ -11,8 +11,13 @@ export async function createGlobalScope(io: { read(k: string): Promise<string | 
   let overrides: Overrides = {}
   let paused = false
   let schedules: Schedules = {}
-  try { const f = JSON.parse((await io.read(FILE)) ?? '{}') as { overrides?: Overrides; paused?: boolean; schedules?: Schedules }; overrides = f.overrides ?? {}; paused = f.paused === true; schedules = f.schedules ?? {} } catch { overrides = {} }
-  const save = (): Promise<void> => io.write(FILE, JSON.stringify({ overrides, paused, schedules }))
+  let weeklyDayNum = 0
+  try {
+    const f = JSON.parse((await io.read(FILE)) ?? '{}') as { overrides?: Overrides; paused?: boolean; schedules?: Schedules; weeklyDay?: number }
+    overrides = f.overrides ?? {}; paused = f.paused === true; schedules = f.schedules ?? {}
+    if (typeof f.weeklyDay === 'number' && Number.isInteger(f.weeklyDay) && f.weeklyDay >= 0 && f.weeklyDay <= 6) weeklyDayNum = f.weeklyDay
+  } catch { overrides = {} }
+  const save = (): Promise<void> => io.write(FILE, JSON.stringify({ overrides, paused, schedules, weeklyDay: weeklyDayNum }))
   const view = (): ScrapingView => ({ projectId: 'global', overrides, paused, schedules, ...summarize(overrides, scopeIndex()) })
   return {
     /** Is this website read? Never while everything is paused. */
@@ -47,6 +52,11 @@ export async function createGlobalScope(io: { read(k: string): Promise<string | 
     /** How many of these websites are switched on for reading (pause not counted). */
     status: (ids: readonly string[]): { on: number; total: number } => ({ on: ids.filter((i) => siteOn(overrides, scopeIndex(), i)).length, total: ids.length }),
     async pause(value: unknown): Promise<ScrapingView> { paused = value === true; await save(); return view() },
+    weeklyDay: (): number => weeklyDayNum,
+    async setWeeklyDay(day: unknown): Promise<void> {
+      if (typeof day !== 'number' || !Number.isInteger(day) || day < 0 || day > 6) throw new Error('Weekday must be an integer between 0 and 6.')
+      weeklyDayNum = day; await save()
+    },
     view,
     async toggle(key: unknown, on: unknown): Promise<ScrapingView> {
       if (typeof key !== 'string' || !KEY.test(key)) throw new Error('That is not a website, domain or group.')

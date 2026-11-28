@@ -5,12 +5,15 @@ import type { StateStore } from '../state/site-state'
 import { createArchive } from './archive'
 import { DEFAULT_SCHEDULE, createLearned } from './learned'
 import type { HistoryStore } from '../store/history'
+import type { HealthLogStore } from '../store/health-log'
 import type { StatsStore } from './stats'
 import type { ScraperStore } from '../store/latest'
 import type { PoliteHttp, ScrapeItem, SiteRecord, SiteScraper, SiteSummaryRecord, SourceRecord } from '../types'
 import { poolViews } from './pool-views'
 import { probeSite } from './probe'
 import { createRunQueue, PARALLEL_SITES } from './queue'
+import { createBudgetClaim } from './budget'
+import { modeOf } from './mode'
 import { tick as runTick } from './tick'
 import { runSite } from './run-site'
 
@@ -39,22 +42,18 @@ export interface ServiceDeps {
   /** The numbers of each site for the dashboards, updated after every run. */
   stats?: StatsStore
   /** Everything every read found, kept by day (what the dashboard shows for a chosen day). */
-  history?: HistoryStore
-  /** Loads a site's own scraper by id (the generated door); throws when the site has none. */
-  load(siteId: string): Promise<SiteScraper>
+  history?: HistoryStore; healthLog?: HealthLogStore
   /** Small saved settings (which sites are switched off). */
+  load(siteId: string): Promise<SiteScraper>
   settings: { read(): Promise<string | null>; write(text: string): Promise<void> }
+  hostOf?: (siteId: string) => string; perMinute?: number; hostCap?: Record<string, number>
 }
 
 /** The read-only engine behind the control page: list sites, run one now, see runs and items, switch a site off. */
 export function createScraperService(deps: ServiceDeps) {
-  const now = deps.now ?? Date.now
-  const startedAt = now()
-  const running = new Set<string>()
-  const byId = new Map([...deps.sites, ...(deps.pool ?? []), ...(deps.idle ?? [])].map((s) => [s.id, s])); const idleIds = new Set((deps.idle ?? []).map((s) => s.id))
-  const learned = createLearned({ state: deps.state, adaptive: deps.adaptive, scheduleOf: deps.scheduleOf, now })
-  const plan = (id: string): Schedule => learned.plan(id)
-  const poolIds = new Set((deps.pool ?? []).map((s) => s.id))
+  const now = deps.now ?? Date.now; const startedAt = now(); const running = new Set<string>()
+  const byId = new Map([...deps.sites, ...(deps.pool ?? []), ...(deps.idle ?? [])].map((s) => [s.id, s])); const idleIds = new Set((deps.idle ?? []).map((s) => s.id)); const budget = createBudgetClaim(deps.perMinute ?? 30, deps.hostCap, deps.hostOf ?? ((id: string) => byId.get(id)?.host || id), now)
+  const learned = createLearned({ state: deps.state, adaptive: deps.adaptive, scheduleOf: deps.scheduleOf, now }); const plan = (id: string): Schedule => learned.plan(id); const poolIds = new Set((deps.pool ?? []).map((s) => s.id))
   const rowOf = async (s: SiteSummaryRecord, enabled: boolean): Promise<SiteRow> => {
     const runs = await deps.store.runs(s.id)
     return { ...s, enabled, running: running.has(s.id), health: deriveHealth(runs), lastRun: runs[0] ?? null,
@@ -74,11 +73,11 @@ export function createScraperService(deps: ServiceDeps) {
       const scraper = await deps.load(siteId)
       const site = { ...s, schedule: plan(s.id), latestN: deps.latestOf?.(s.id) ?? (poolIds.has(s.id) ? 50 : 100), killSwitch: false, sources: [] } as unknown as SiteRecord
       const source = { id: siteId, name: s.name, url: s.url } as unknown as SourceRecord
-      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats, history: deps.history }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
+      const run = await runSite({ http: deps.http, store: deps.store, sink: deps.sink, now, stats: deps.stats, history: deps.history, state: deps.state, healthLog: deps.healthLog }, { site, source, config: { id: siteId, method: 'api' }, scraper, suiteId: deps.suiteId })
       await learned.after(siteId, run)
     } catch (e) {
       await deps.store.addRun(siteId, { at: now(), outcome: 'error', rung: null, items: 0, newItems: 0, durationMs: 0, reason: e instanceof Error ? e.message : String(e) })
-    } finally { running.delete(siteId) }
+    } finally { running.delete(siteId); budget.release(siteId) }
   }
   const queue = createRunQueue(runOne, PARALLEL_SITES)
   return {
@@ -113,7 +112,7 @@ export function createScraperService(deps: ServiceDeps) {
       await deps.settings.write(JSON.stringify([...d]))
     },
     /** One scheduler step (see `tick.ts`). */
-    tick: (): Promise<number> => runTick({ sites: deps.sites, pool: deps.pool ?? [], store: deps.store, scopeOn: deps.scopeOn, followed: deps.followed, loadOff, running, enqueue: (id) => queue.enqueue(id, 'scheduled'), plan, awake: (id) => learned.awake(id), startedAt, now }),
+    tick: (): Promise<number> => runTick({ sites: deps.sites, pool: deps.pool ?? [], store: deps.store, scopeOn: deps.scopeOn, followed: deps.followed, loadOff, running, enqueue: (id) => queue.enqueue(id, 'scheduled'), claim: budget.claim, modeOf: (id) => { const s = byId.get(id); return s ? modeOf(s) : 'daily' }, ladderOf: deps.state ? async (id) => (await deps.state!.get(id)).ladder : undefined, plan, awake: (id) => learned.awake(id), startedAt, now }),
     stop: (): void => queue.stop()
   }
 }

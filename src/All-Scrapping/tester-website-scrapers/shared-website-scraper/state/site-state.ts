@@ -1,3 +1,4 @@
+import type { LadderState } from '../engine/ladder'
 import type { StoreIO } from '../store/latest'
 import type { Rung } from '../types'
 
@@ -11,6 +12,8 @@ export interface SiteState {
   lastNewAt?: number
   /** The adaptive rate: reads a day (1 to 6), and a rest (no reads until this time) for a site that has had nothing new for a long time. */
   times?: number; restUntil?: number
+  /** Repair ladder state for failing sites. */
+  ladder?: LadderState
 }
 export interface SiteMemory { get(): Promise<SiteState>; patch(p: Partial<SiteState>): Promise<void> }
 

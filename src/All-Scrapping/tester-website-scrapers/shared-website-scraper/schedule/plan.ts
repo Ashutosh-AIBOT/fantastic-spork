@@ -32,8 +32,34 @@ export function nextRunAfter(siteId: string, s: Schedule, now: number): number {
   return now + spanMs(s) / runsPerDay(s)
 }
 
+export interface WeeklySchedule {
+  weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6
+  windowStartHour: number
+  windowEndHour: number
+}
+
 /** At app start only a site that has run before and is overdue by more than one interval catches up; a never-run site just waits for its slot (no burst of thousands of fetches). */
 export function isOverdue(lastRunAt: number | null, s: Schedule, now: number): boolean {
   if (lastRunAt === null) return false
   return now - lastRunAt > (spanMs(s) / runsPerDay(s)) * 2
+}
+
+/** Next weekly run slot after `now`, anchored to local calendar date + weekday so DST never shifts the local hour. */
+export function nextWeeklyRunAfter(siteId: string, s: WeeklySchedule, now: number): number {
+  const base = new Date(now)
+  const span = Math.max(1, s.windowEndHour - s.windowStartHour) * 3_600_000
+  const offset = Math.floor(fraction(siteId) * span * 0.8)
+  for (let d = 0; d < 14; d++) {
+    const day = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d, s.windowStartHour, 0, 0, 0)
+    if (day.getDay() !== s.weekday) continue
+    const slot = day.getTime() + offset
+    if (slot > now) return slot
+  }
+  return now + 7 * 86_400_000
+}
+
+/** A previously-run weekly site is overdue if more than 7 days have passed since `lastRunAt`. */
+export function isWeeklyOverdue(lastRunAt: number | null, _s: WeeklySchedule, now: number): boolean {
+  if (lastRunAt === null) return false
+  return now - lastRunAt > 7 * 86_400_000
 }

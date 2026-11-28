@@ -1,12 +1,15 @@
 import { TraceDenied, withTrace, type TraceDeps } from '../../../../shared/trace'
 import { RobotsDenied } from '../http/fetcher'
 import { deriveHealth, type RunRecord } from '../health'
+import type { StateStore } from '../state/site-state'
+import { failureOf, step, type LadderState } from './ladder'
 import type { ScraperStore } from '../store/latest'
+import type { HealthLogStore } from '../store/health-log'
 import type { HistoryStore } from '../store/history'
-import type { StatsStore } from './stats'
+import type { StatsLadder, StatsStore } from './stats'
 import type { PoliteHttp, ScrapeOutcome, SiteConfig, SiteRecord, SiteScraper, SourceRecord } from '../types'
 
-export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number; /** When given, the site's numbers (total, new a day, health) are updated after every run. */ stats?: StatsStore; /** When given, everything a read finds is also kept by day. */ history?: HistoryStore }
+export interface RunDeps { http: PoliteHttp; store: ScraperStore; sink: TraceDeps['sink']; now?: () => number; /** When given, the site's numbers (total, new a day, health) are updated after every run. */ stats?: StatsStore; /** When given, everything a read finds is also kept by day. */ history?: HistoryStore; state?: StateStore; healthLog?: HealthLogStore }
 export interface RunInput {
   site: SiteRecord; source: SourceRecord; config: SiteConfig; scraper: SiteScraper
   /** The power id the run is traced under (e.g. the engine suite id), and the card that asked, if any. */
@@ -51,6 +54,18 @@ export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord
         outcome: outcome!.health === 'blocked' ? 'blocked' : outcome!.items.length === 0 && !outcome!.unchanged && !quiet ? 'empty' : 'ok'
       }
   await deps.store.addRun(site.id, run)
-  if (deps.stats) { const total = (await deps.store.items(source.id)).length; await deps.stats.record(site.id, run, total, deriveHealth(await deps.store.runs(site.id)).health).catch(() => undefined) }
+  let ladderSummary: StatsLadder | undefined
+  if (deps.state) {
+    const prev: LadderState = (await deps.state.get(site.id)).ladder ?? { kind: 'reading' }
+    const fail = failureOf(run)
+    const next = step(prev, fail ? { type: 'read-failed', failure: fail, reason: run.reason ?? fail, at: run.at } : { type: 'read-ok', at: run.at })
+    await deps.state.patch(site.id, { ladder: next }).catch(() => undefined)
+    ladderSummary = { kind: next.kind, reason: 'reason' in next ? next.reason : (run.reason ?? ''), ...(next.kind === 'retrying' ? { round: next.round } : {}), ...(next.kind === 'replaced' ? { by: next.by } : {}) }
+    if (deps.healthLog && prev.kind !== next.kind) {
+      await deps.healthLog.append(site.id, { at: run.at, kind: 'ladder', ok: next.kind === 'reading', from: prev.kind, to: next.kind, reason: run.reason }).catch(() => undefined)
+    }
+  }
+  await deps.healthLog?.append(site.id, { at: run.at, kind: 'read', ok: run.outcome === 'ok', rung: run.rung ?? undefined, count: run.items, reason: run.reason }).catch(() => undefined)
+  if (deps.stats) { const total = (await deps.store.items(source.id)).length; await deps.stats.record(site.id, run, total, deriveHealth(await deps.store.runs(site.id)).health, ladderSummary).catch(() => undefined) }
   return run
 }

@@ -18,18 +18,35 @@ export function validateCustomFolders(sites, idsWithFolder) {
   for (const s of sites) if (s.status === 'custom' && !idsWithFolder.has(s.id)) throw new Error(`${s.id}: custom site needs a folder`)
 }
 const folderIds = (dir) => new Set(existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [])
+const loadRetired = () => {
+  const f = join(ROOT, 'scripts/data/site-retired.json')
+  return existsSync(f) ? new Set(Object.keys(JSON.parse(readFileSync(f, 'utf8')))) : new Set()
+}
 
 export function currentDoors() {
-  const registry = JSON.parse(readFileSync(join(KIT, 'websites.json'), 'utf8'))
+  const registryPath = join(KIT, 'websites.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  const retired = loadRetired()
+  const activeSites = registry.sites.filter((s) => !retired.has(s.id))
   const doors = {}
   for (const [kind, g] of Object.entries(GROUPS)) {
-    validateCustomFolders(registry.sites.filter((s) => s.kind === kind), folderIds(join(ALL, g.base, 'sites')))
-    doors[`src/All-Scrapping/${g.base}/${g.engine}/sites.generated.ts`] = renderSiteDoor(registry.sites, kind)
+    validateCustomFolders(activeSites.filter((s) => s.kind === kind), folderIds(join(ALL, g.base, 'sites')))
+    doors[`src/All-Scrapping/${g.base}/${g.engine}/sites.generated.ts`] = renderSiteDoor(activeSites, kind)
   }
   return doors
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check')
+  const retired = loadRetired()
+  const registryPath = join(KIT, 'websites.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  const retiredHits = registry.sites.filter((s) => retired.has(s.id) && s.status !== 'blocked')
+  if (!check && retiredHits.length > 0) {
+    for (const s of retiredHits) s.status = 'blocked'
+    registry.retired = [...retired]
+    writeFileSync(registryPath, JSON.stringify(registry, null, 2) + '\n')
+    console.log(`marked ${retiredHits.length} retired sites in websites.json`)
+  }
   let stale = 0
   for (const [rel, content] of Object.entries(currentDoors())) {
     const path = join(ROOT, rel)

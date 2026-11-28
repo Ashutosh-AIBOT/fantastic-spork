@@ -5,7 +5,7 @@ import { setPower } from '../../shared/powers'
 import { DOMAINS } from '../../All-Scrapping/catalog.generated'
 import { loadBoard, loadCompanies, loadLeaders } from '../../All-Scrapping/shared-leader-readers'
 import { BOARD_USERS, userById } from '../../shared/system'
-import { hintOf, loadSources, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
+import { hintOf, loadSources, modeOf, registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import type { MonitorStore } from '../dashboard/monitor-store'
 import type { SystemCards } from '../system/system-cards'
 
@@ -82,7 +82,7 @@ export function createScrapingHandlers(store: Store, onChanged: (p: DashboardPro
         // Every row of the sources in this domain is one item with its own switch (a card of the system: the rows of its own section).
         const ids = system?.has(projectId) ? system.siteIds(projectId) : index.rowsOfDomain?.get(domain) ?? []
         const status = new Map(registry.sites.map((s) => [s.id, s.status]))
-        return ok(ids.map((id) => rowMetaOf(id)).filter((r): r is RowMeta => Boolean(r)).map((r) => ({ id: r.id, key: `r:${r.id}`, name: r.name, host: r.host, status: status.get(r.host) ?? 'pending', ...hintFacts(r.host), on: system?.has(projectId) ? o[`r:${r.id}`] === 'on' : rowOn(o, index, r.id), links: 1, india: r.india, url: r.url, section: r.section })))
+        return ok(ids.map((id) => rowMetaOf(id)).filter((r): r is RowMeta => Boolean(r)).map((r) => ({ id: r.id, key: `r:${r.id}`, name: r.name, host: r.host, status: status.get(r.host) ?? 'pending', mode: modeOf({ id: r.host, domain }), ...hintFacts(r.host), on: system?.has(projectId) ? o[`r:${r.id}`] === 'on' : rowOn(o, index, r.id), links: 1, india: r.india, url: r.url, section: r.section })))
       } catch (e) { return fail(e) }
     },
     async links(siteId: string): Promise<CollectionsResult<ScrapingLink[]>> {
