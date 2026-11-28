@@ -28,7 +28,7 @@ export function AiModeBar({ refreshKey = 0 }: { refreshKey?: number }): React.JS
         const on = v.mode === m.id
         return (
           <button key={m.id} type="button" data-testid={`ai-mode-${m.id}`} aria-pressed={on} disabled={off} title={off ? 'Download the local model first: Settings → AI → Local model' : m.hint} onClick={() => pick(m.id)}
-            style={{ border: on ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.08)', borderRadius: 99, padding: '2px 9px', fontSize: 11, fontWeight: 700, background: on ? 'rgba(56,189,248,0.14)' : 'var(--surface-2)', color: on ? 'var(--info)' : 'var(--text-muted)', opacity: off ? 0.45 : 1, cursor: off ? 'not-allowed' : 'pointer' }}>
+            style={{ border: on ? '1px solid var(--info)' : '1px solid var(--border)', borderRadius: 99, padding: '2px 9px', fontSize: 11, fontWeight: 700, background: on ? 'color-mix(in srgb, var(--info) 14%, transparent)' : 'var(--surface-2)', color: on ? 'var(--info)' : 'var(--text-muted)', opacity: off ? 0.45 : 1, cursor: off ? 'not-allowed' : 'pointer' }}>
             {on ? '✓ ' : ''}{m.label}
           </button>
         )

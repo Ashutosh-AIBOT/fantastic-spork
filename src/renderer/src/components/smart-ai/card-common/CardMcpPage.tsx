@@ -5,7 +5,7 @@ import type { CardContext } from '../../../lib/activity/capture'
 import { card, ghost, muted } from '../person/ui'
 
 const TIER: Record<McpCardStatus['tools'][number]['tier'], [string, string]> = {
-  read: ['reads', '#86efac'], write: ['changes this card', '#93c5fd'], act: ['starts a job', '#fcd34d'], approve: ['waits for your approval', '#fca5a5']
+  read: ['reads', 'var(--success)'], write: ['changes this card', 'var(--info)'], act: ['starts a job', 'var(--warning)'], approve: ['waits for your approval', 'var(--danger)']
 }
 
 /**
@@ -38,7 +38,7 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🔌 MCP &amp; access · {ctx.label}</h1>
         <p style={{ margin: '4px 0 0', color: muted }}>Agents (Claude Code, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
       </header>
-      {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
+      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
       <section style={card}>
         <div style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '6px 14px', fontSize: 13 }}>
           <span style={{ color: muted }}>Card id</span><code data-testid="mcp-card-id">{ctx.cardId}</code>
@@ -58,7 +58,7 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
           <div key={k} style={{ display: 'grid', gap: 4 }}>
             <span style={{ display: 'flex', justifyContent: 'space-between' }}><span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
               <button type="button" style={ghost} data-testid={`mcp-copy-${k}`} onClick={() => copy(k, s.connect[k])}>{copied === k ? 'Copied' : 'Copy'}</button></span>
-            <pre data-testid={`mcp-connect-${k}`} style={{ margin: 0, padding: 10, borderRadius: 8, background: '#111217', fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{s.connect[k]}</pre>
+            <pre data-testid={`mcp-connect-${k}`} style={{ margin: 0, padding: 10, borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border)', fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{s.connect[k]}</pre>
           </div>
         )) : null}
       </section>
@@ -66,7 +66,7 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         <strong>What agents may do here ({s?.tools.length ?? 0} tools)</strong>
         <div data-testid="mcp-tools" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {s?.tools.map((t) => (
-            <span key={t.name} title={`${t.title} — ${TIER[t.tier][0]}`} style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 99, border: `1px solid ${TIER[t.tier][1]}55`, color: TIER[t.tier][1] }}>{t.name}</span>
+            <span key={t.name} title={`${t.title} — ${TIER[t.tier][0]}`} style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 99, border: `1px solid color-mix(in srgb, ${TIER[t.tier][1]} 35%, transparent)`, color: TIER[t.tier][1] }}>{t.name}</span>
           ))}
         </div>
         <span style={{ color: muted, fontSize: 12 }}>Green reads · blue changes this card · amber starts a job · red waits for your approval.</span>

@@ -186,7 +186,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md);
   user-select: none;
   width: 100%;
   box-sizing: border-box;
@@ -223,8 +223,8 @@
 }
 
 .ws-settings-section.is-danger {
-  border-color: rgba(248, 113, 113, 0.35);
-  background: rgba(248, 113, 113, 0.04);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
 }
 
 .ws-settings-head {

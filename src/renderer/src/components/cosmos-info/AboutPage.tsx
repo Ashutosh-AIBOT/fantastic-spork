@@ -1,7 +1,7 @@
 import React from 'react'
 import { aboutPage } from '../../../../shared/cosmos-info'
 
-const TONES = ['#e8eaed', '#9aa0a6', '#5f6368']
+const TONES = ['var(--text)', 'var(--text-muted)', 'var(--border-strong)']
 
 /** About a place on the path (the universe, a galaxy, a spiral arm, a star system or a planet): a short summary, key numbers, then the sections. Text comes from shared/cosmos-info.json. */
 export function AboutPage({ scope }: { scope: string }): React.JSX.Element {

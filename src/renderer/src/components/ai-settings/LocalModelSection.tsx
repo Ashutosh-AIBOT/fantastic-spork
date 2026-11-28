@@ -44,7 +44,7 @@ export function LocalModelSection(): React.JSX.Element {
         <input type="checkbox" checked={v.allowOnBattery} onChange={(e) => void run(() => api().localAiAllowBattery({ allow: e.target.checked }))} /> allow on battery
       </label>
       <span className="settings-hint" style={{ margin: 0 }}>Files: {v.folder}. Runs only while used, stops after 5 minutes idle, never more than one, half the CPU threads.</span>
-      {v.lastError && <span style={{ fontSize: 12, color: '#d29922' }}>Last stop: {v.lastError}</span>}
+      {v.lastError && <span style={{ fontSize: 12, color: 'var(--warning)' }}>Last stop: {v.lastError}</span>}
       {msg && <span role="status" style={{ fontSize: 13 }}>{msg}</span>}
     </section>
   )
@@ -64,7 +64,7 @@ export function WorkFolderSection(): React.JSX.Element {
         {v.dirs.map((d) => <li key={d.dir}><code>{d.dir}</code> — {d.about}{d.exists ? ' ✓' : ''}</li>)}
       </ul>
       {!v.dirs.every((d) => d.exists) && <button type="button" className="btn secondary" style={{ justifySelf: 'start' }} onClick={() => void api().workFolderCreate().then((r) => (r.ok ? setV(r.value) : setErr(r.error)))}>Create the folders</button>}
-      {err && <span role="alert" style={{ color: '#f85149', fontSize: 13 }}>{err}</span>}
+      {err && <span role="alert" style={{ color: 'var(--danger)', fontSize: 13 }}>{err}</span>}
     </section>
   )
 }

@@ -208,7 +208,7 @@
   align-items: center;
   justify-content: flex-end;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.05));
+  border-bottom: 1px solid var(--border);
 }
 
 .ws-settings-nav-toggle-btn {

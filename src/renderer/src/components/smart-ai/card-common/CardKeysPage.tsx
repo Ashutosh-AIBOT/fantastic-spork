@@ -50,7 +50,7 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🔑 Keys &amp; access · {ctx.label}</h1>
         <p style={{ margin: '4px 0 0', color: muted }}>Keys are encrypted by your computer's key store and never shown again. Agents use them through the app; the first time an agent uses a key you approve it in Permissions.</p>
       </header>
-      {err ? <div role="alert" style={{ color: '#fca5a5' }}>{err}</div> : null}
+      {err ? <div role="alert" style={{ color: 'var(--danger)' }}>{err}</div> : null}
       {!path?.length ? <div style={{ color: muted }}>Open this card once from the top bar so its place is known, then add keys here.</div> : (
         <section style={card}>
           <strong>Add a key</strong>
@@ -69,7 +69,7 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         {keys.map((k) => {
           const own = k.grants.some((g) => g.cardId === ctx.cardId)
           return (
-            <div key={k.id} data-testid={`key-${k.id}`} style={{ display: 'grid', gap: 6, padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(255,255,255,.08)' }}>
+            <div key={k.id} data-testid={`key-${k.id}`} style={{ display: 'grid', gap: 6, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)' }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                 <span><strong>{k.label}</strong> <span style={{ color: muted }}>· {k.service || 'any service'} · <code>{k.fingerprint}</code>{k.inheritedFrom ? ` · inherited from ${k.inheritedFrom}` : ''}</span></span>
                 <span style={{ color: muted, fontSize: 12 }}>last used {when(k.lastUsedAt)}{k.lastUsedBy ? ` by ${k.lastUsedBy}` : ''}</span>

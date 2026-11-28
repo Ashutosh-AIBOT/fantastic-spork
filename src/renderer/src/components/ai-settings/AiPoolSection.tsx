@@ -4,7 +4,7 @@ import { AI_MODES, type AiMode, type AiPoolKeyStats, type AiPoolView } from '../
 const api = (): Window['api']['collections'] => window.api.collections
 
 const STATE_LABEL: Record<AiPoolKeyStats['state'], string> = { ready: 'ready', cooling: 'cooling', error: 'retrying', drained: 'no credit', invalid: 'rejected' }
-const STATE_COLOR: Record<AiPoolKeyStats['state'], string> = { ready: '#3fb950', cooling: '#d29922', error: '#d29922', drained: '#f85149', invalid: '#f85149' }
+const STATE_COLOR: Record<AiPoolKeyStats['state'], string> = { ready: 'var(--success)', cooling: 'var(--warning)', error: 'var(--warning)', drained: 'var(--danger)', invalid: 'var(--danger)' }
 
 /** "in 12 s" / "at 05:30" for a cooling or drained key. */
 export function untilLabel(until: number | null, now: number): string {
@@ -107,7 +107,7 @@ export function AiPoolSection(): React.JSX.Element {
         <button type="button" className="btn secondary" disabled={!value.trim()} onClick={() => void add()}>Add key</button>
       </div>
       {warn && (
-        <div role="alert" data-testid="ai-pool-warning" style={{ fontSize: 13, padding: 8, border: '1px solid #d29922', borderRadius: 6 }}>
+        <div role="alert" data-testid="ai-pool-warning" style={{ fontSize: 13, padding: 8, border: '1px solid var(--warning)', borderRadius: 6 }}>
           Keys from several NVIDIA accounts: NVIDIA's terms may not allow splitting use over many accounts to raise limits, and a key can be blocked. A blocked key is simply skipped. Your choice.
           <div style={{ marginTop: 6, display: 'flex', gap: 6 }}>
             <button type="button" className="btn secondary" onClick={() => { void api().aiPoolAcknowledge().then(() => { setWarn(false); void load().then(() => add()) }) }}>I understand, add it</button>
@@ -116,7 +116,7 @@ export function AiPoolSection(): React.JSX.Element {
         </div>
       )}
       {note && <span className="settings-hint" style={{ margin: 0 }}>{note}</span>}
-      {error && <span role="alert" style={{ color: '#f85149', fontSize: 13 }}>{error}</span>}
+      {error && <span role="alert" style={{ color: 'var(--danger)', fontSize: 13 }}>{error}</span>}
     </section>
   )
 }
