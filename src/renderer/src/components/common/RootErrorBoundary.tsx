@@ -40,34 +40,24 @@ export class RootErrorBoundary extends Component<Props, State> {
             justifyContent: 'center',
             height: '100vh',
             width: '100vw',
-            backgroundColor: '#0A0B0E',
-            color: '#E2E8F0',
-            fontFamily: 'system-ui, -apple-system, sans-serif',
+            backgroundColor: 'var(--bg)',
+            color: 'var(--text)',
+            fontFamily: 'var(--font-ui)',
             padding: 24,
             textAlign: 'center'
           }}
         >
           <div style={{ fontSize: 36, marginBottom: 12 }}>🛡️</div>
-          <h2 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px 0', color: '#F8FAFC' }}>
+          <h2 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px 0', color: 'var(--text)', fontFamily: 'var(--font-title)' }}>
             {this.props.fallbackTitle ?? 'Screen view recovered safely'}
           </h2>
-          <p style={{ fontSize: 13, color: '#94A3B8', maxWidth: 440, margin: '0 0 16px 0', lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: 'var(--text-muted)', maxWidth: 440, margin: '0 0 16px 0', lineHeight: 1.5 }}>
             A view state transition encountered a render mismatch. The app prevented a blank screen.
           </p>
           <button
             type="button"
+            className="btn btn-primary"
             onClick={this.handleRecover}
-            style={{
-              padding: '8px 18px',
-              fontSize: 13,
-              fontWeight: 500,
-              backgroundColor: '#4F46E5',
-              color: '#FFFFFF',
-              border: 'none',
-              borderRadius: 6,
-              cursor: 'pointer',
-              transition: 'background 0.2s'
-            }}
           >
             Recover View
           </button>

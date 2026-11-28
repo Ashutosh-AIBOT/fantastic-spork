@@ -36,15 +36,15 @@ export function AgentDownGate({ tab }: { tab: string | null | undefined }): Reac
   if (!agent || !s || s.up) return null
   const n = NAME[agent]
   return (
-    <div data-testid={`agent-down-${agent}`} style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: '#111318', zIndex: 5 }}>
-      <div style={{ width: 'min(560px, 92%)', background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 14, padding: 24, display: 'grid', gap: 12, textAlign: 'center' }}>
+    <div data-testid={`agent-down-${agent}`} style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'var(--bg)', zIndex: 'var(--z-sticky)' }}>
+      <div className="state-card" data-state="offline" style={{ width: 'min(560px, 92%)' }}>
         <div style={{ fontSize: 40 }}>{n.icon}</div>
-        <strong style={{ fontSize: 20 }}>{n.name} is {s.installed ? 'not running' : 'not installed'}</strong>
-        <span style={{ color: '#94a3b8', fontSize: 13 }}>{n.what} — its page <code>{s.url}</code> does not answer yet.</span>
+        <strong className="state-card-title">{n.name} is {s.installed ? 'not running' : 'not installed'}</strong>
+        <span className="state-card-desc">{n.what} — its page <code>{s.url}</code> does not answer yet.</span>
         {s.installed ? (
-          <button type="button" className="cosmic-btn-primary" data-testid={`agent-start-${agent}`} style={{ justifySelf: 'center', padding: '8px 18px' }} onClick={() => { setMsg('Starting…'); void window.api.collections.agentUiStart({ agent }).then((r) => setMsg(r.ok ? r.value : r.error)) }}>▶ Start {n.name}</button>
+          <button type="button" className="btn btn-primary" data-testid={`agent-start-${agent}`} onClick={() => { setMsg('Starting…'); void window.api.collections.agentUiStart({ agent }).then((r) => setMsg(r.ok ? r.value : r.error)) }}>▶ Start {n.name}</button>
         ) : null}
-        <span style={{ color: '#64748b', fontSize: 12 }}>{s.installed ? 'Or in a terminal:' : 'Install it once in a terminal:'} <code style={{ userSelect: 'all' }}>{s.how}</code></span>
+        <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>{s.installed ? 'Or in a terminal:' : 'Install it once in a terminal:'} <code style={{ userSelect: 'all' }}>{s.how}</code></span>
         {msg && <span role="status" style={{ fontSize: 13 }}>{msg} The page opens here by itself when it is ready.</span>}
       </div>
     </div>

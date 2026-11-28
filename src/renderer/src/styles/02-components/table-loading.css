@@ -89,4 +89,18 @@
   background: var(--accent);
   transition: width var(--dur-slow) var(--ease);
 }
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.progress-row .progress { flex: 1; }
+.pager-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+  padding: 6px var(--space-3);
+}
 

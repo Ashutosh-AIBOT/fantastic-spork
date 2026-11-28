@@ -91,6 +91,53 @@
   background: color-mix(in srgb, var(--warning) 14%, var(--surface-1));
 }
 
+.state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text);
+  text-align: center;
+}
+.state-card-align-start {
+  align-items: flex-start;
+  text-align: left;
+}
+.state-card-title {
+  margin: 0;
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  color: var(--text);
+}
+.state-card-desc {
+  margin: 0;
+  max-width: 440px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.state-card[data-state="error"] {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface-1));
+}
+.state-card[data-state="offline"] {
+  border-color: color-mix(in srgb, var(--info) 35%, var(--border));
+  background: color-mix(in srgb, var(--info) 8%, var(--surface-1));
+}
+.state-card[data-state="approval"] {
+  border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
+  background: color-mix(in srgb, var(--warning) 10%, var(--surface-1));
+}
+.state-card[data-state="empty"],
+.state-card[data-state="no-results"] {
+  border-style: dashed;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .option-card { transition: none; }
 }

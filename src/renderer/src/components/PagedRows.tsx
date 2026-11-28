@@ -11,11 +11,11 @@ export function PagedRows<T>({ items, children, pageSize = 100, from = 'newest' 
   return (
     <>
       {pages > 1 ? (
-        <nav aria-label="Pages" data-testid="paged-rows-nav" style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '6px 12px', fontSize: 12, position: 'sticky', top: 0, background: 'rgba(15,23,42,0.92)', zIndex: 1 }}>
-          <button type="button" disabled={page <= 1} onClick={() => setAt(page - 1)}>{from === 'first' ? '← Previous' : '← Older'}</button>
+        <nav aria-label="Pages" data-testid="paged-rows-nav" className="pager pager-bar">
+          <button type="button" className="btn btn-secondary btn-sm" disabled={page <= 1} onClick={() => setAt(page - 1)}>{from === 'first' ? '← Previous' : '← Older'}</button>
           <span data-testid="paged-rows-page">Page {page} of {pages} · {items.length} {from === 'first' ? 'items' : 'entries'}</span>
-          <button type="button" disabled={page >= pages} onClick={() => setAt(page + 1 >= pages && from !== 'first' ? null : page + 1)}>{from === 'first' ? 'Next →' : 'Newer →'}</button>
-          <button type="button" disabled={page >= pages} onClick={() => setAt(from === 'first' ? pages : null)}>{from === 'first' ? 'Last' : 'Newest'}</button>
+          <button type="button" className="btn btn-secondary btn-sm" disabled={page >= pages} onClick={() => setAt(page + 1 >= pages && from !== 'first' ? null : page + 1)}>{from === 'first' ? 'Next →' : 'Newer →'}</button>
+          <button type="button" className="btn btn-secondary btn-sm" disabled={page >= pages} onClick={() => setAt(from === 'first' ? pages : null)}>{from === 'first' ? 'Last' : 'Newest'}</button>
         </nav>
       ) : null}
       {rows.map((item, i) => <React.Fragment key={i}>{children(item)}</React.Fragment>)}

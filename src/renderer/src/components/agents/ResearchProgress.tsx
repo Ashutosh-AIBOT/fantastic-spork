@@ -11,7 +11,7 @@ export function ResearchProgress({ scope, id }: { scope: string; id: string }): 
   }), [scope, id])
   if (!job) return null
   return (
-    <div data-testid="research-progress" style={{ fontSize: 12, color: '#94a3b8', display: 'grid', gap: 2, marginTop: 6 }}>
+    <div data-testid="research-progress" style={{ fontSize: 12, color: 'var(--text-muted)', display: 'grid', gap: 2, marginTop: 6 }}>
       {rows.map((r) => (
         <div key={r.n} data-testid="research-step">{formatIstClock(r.startedAt)} · {r.action.replace(/_/g, ' ')} · {r.ok ? 'done' : 'failed'} · {Math.max(0, r.endedAt - r.startedAt)} ms{r.ok ? '' : ` · ${r.note}`}</div>
       ))}
