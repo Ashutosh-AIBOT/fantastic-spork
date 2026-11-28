@@ -93834,6 +93834,14 @@
         "windowEndHour": 24
       }
     },
+    "jb-nexus": {
+      "note": "Open roles at Nexus (22 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
     "jb-agility-robotics": {
       "note": "Open roles at Agility Robotics (73 when checked), straight from its own career page",
       "schedule": {
@@ -93954,16 +93962,16 @@
         "windowEndHour": 24
       }
     },
-    "jb-assemble": {
-      "note": "Open roles at Assemble (1 when checked), straight from its own career page",
+    "jb-assembly": {
+      "note": "Open roles at Assembly (539 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "jb-assembly": {
-      "note": "Open roles at Assembly (539 when checked), straight from its own career page",
+    "jb-assemble": {
+      "note": "Open roles at Assemble (1 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -94394,6 +94402,14 @@
         "windowEndHour": 24
       }
     },
+    "jb-cursor": {
+      "note": "Open roles at Cursor (87 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
     "jb-databricks": {
       "note": "Open roles at Databricks (895 when checked), straight from its own career page",
       "schedule": {
@@ -94756,6 +94772,14 @@
     },
     "jb-glean": {
       "note": "Open roles at Glean (1 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-glean-ai": {
+      "note": "Open roles at Glean AI (121 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -95386,14 +95410,6 @@
         "windowEndHour": 24
       }
     },
-    "jb-nexus": {
-      "note": "Open roles at Nexus (22 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "jb-nimble": {
       "note": "Open roles at Nimble (3 when checked), straight from its own career page",
       "schedule": {
@@ -95434,14 +95450,6 @@
         "windowEndHour": 24
       }
     },
-    "jb-one-robot": {
-      "note": "Open roles at One Robot (3 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "jb-onechronos": {
       "note": "Open roles at OneChronos (1 when checked), straight from its own career page",
       "schedule": {
@@ -95452,6 +95460,14 @@
     },
     "jb-oneleet": {
       "note": "Open roles at Oneleet (11 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-one-robot": {
+      "note": "Open roles at One Robot (3 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -95882,6 +95898,14 @@
         "windowEndHour": 24
       }
     },
+    "jb-trellis-ai": {
+      "note": "Open roles at Trellis AI (17 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
     "jb-runway": {
       "note": "Open roles at Runway (3 when checked), straight from its own career page",
       "schedule": {
@@ -96284,14 +96308,6 @@
     },
     "jb-tolmo": {
       "note": "Open roles at Tolmo (11 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "jb-trellis-ai": {
-      "note": "Open roles at Trellis AI (17 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -97467,7 +97483,7 @@
       }
     },
     "jb-palantir": {
-      "note": "Open roles at Palantir (10 when checked), straight from its own career page",
+      "note": "Open roles at Palantir (305 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -98036,6 +98052,14 @@
     },
     "jb-abacum": {
       "note": "Open roles at Abacum (14 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-abnormal-security": {
+      "note": "Open roles at Abnormal Security (83 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -98842,14 +98866,6 @@
         "windowEndHour": 24
       }
     },
-    "jb-d-model": {
-      "note": "Open roles at d_model (3 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "jb-daybreak-health": {
       "note": "Open roles at Daybreak Health (37 when checked), straight from its own career page",
       "schedule": {
@@ -98892,6 +98908,14 @@
     },
     "jb-ditto": {
       "note": "Open roles at Ditto (6 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-d-model": {
+      "note": "Open roles at d_model (3 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -99210,14 +99234,6 @@
         "windowEndHour": 24
       }
     },
-    "jb-general-astronautics": {
-      "note": "Open roles at General Astronautics (5 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "jb-general-legal": {
       "note": "Open roles at General Legal (1 when checked), straight from its own career page",
       "schedule": {
@@ -99226,8 +99242,24 @@
         "windowEndHour": 24
       }
     },
+    "jb-general-astronautics": {
+      "note": "Open roles at General Astronautics (5 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
     "jb-general-proximity": {
       "note": "Open roles at General Proximity (8 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-squire-technologies": {
+      "note": "Open roles at Squire Technologies (5 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -99260,6 +99292,14 @@
     },
     "jb-golinks": {
       "note": "Open roles at GoLinks (3 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-teleport": {
+      "note": "Open roles at Teleport (25 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -99452,6 +99492,14 @@
     },
     "jb-humanly": {
       "note": "Open roles at Humanly (2 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-huntress": {
+      "note": "Open roles at Huntress (43 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -99706,14 +99754,6 @@
         "windowEndHour": 24
       }
     },
-    "jb-long-term-stock-exchange": {
-      "note": "Open roles at Long Term Stock Exchange (2 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "jb-loop-health": {
       "note": "Open roles at Loop Health (1 when checked), straight from its own career page",
       "schedule": {
@@ -99724,6 +99764,14 @@
     },
     "jb-loula": {
       "note": "Open roles at Loula (122 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
+    "jb-long-term-stock-exchange": {
+      "note": "Open roles at Long Term Stock Exchange (2 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -99804,14 +99852,6 @@
     },
     "jb-maverickx": {
       "note": "Open roles at MaverickX (1 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
-    "jb-mbx": {
-      "note": "Open roles at MBX (1 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -100570,6 +100610,14 @@
         "windowEndHour": 24
       }
     },
+    "jb-semgrep": {
+      "note": "Open roles at Semgrep (16 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
     "jb-sf-tensor": {
       "note": "Open roles at SF Tensor (7 when checked), straight from its own career page",
       "schedule": {
@@ -100754,14 +100802,6 @@
         "windowEndHour": 24
       }
     },
-    "jb-squire-technologies": {
-      "note": "Open roles at Squire Technologies (5 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "jb-stable": {
       "note": "Open roles at Stable (8 when checked), straight from its own career page",
       "schedule": {
@@ -100914,14 +100954,6 @@
         "windowEndHour": 24
       }
     },
-    "jb-teleport": {
-      "note": "Open roles at Teleport (25 when checked), straight from its own career page",
-      "schedule": {
-        "timesPerDay": 8,
-        "windowStartHour": 0,
-        "windowEndHour": 24
-      }
-    },
     "jb-telli": {
       "note": "Open roles at Telli (14 when checked), straight from its own career page",
       "schedule": {
@@ -101058,6 +101090,14 @@
         "windowEndHour": 24
       }
     },
+    "jb-mbx": {
+      "note": "Open roles at MBX (1 when checked), straight from its own career page",
+      "schedule": {
+        "timesPerDay": 8,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      }
+    },
     "jb-usergems": {
       "note": "Open roles at UserGems (4 when checked), straight from its own career page",
       "schedule": {
@@ -101170,16 +101210,16 @@
         "windowEndHour": 24
       }
     },
-    "jb-y-combinator": {
-      "note": "Open roles at Y Combinator (8 when checked), straight from its own career page",
+    "jb-yassir": {
+      "note": "Open roles at Yassir (6 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
         "windowEndHour": 24
       }
     },
-    "jb-yassir": {
-      "note": "Open roles at Yassir (6 when checked), straight from its own career page",
+    "jb-y-combinator": {
+      "note": "Open roles at Y Combinator (8 when checked), straight from its own career page",
       "schedule": {
         "timesPerDay": 8,
         "windowStartHour": 0,
@@ -106381,6 +106421,42 @@
         "windowEndHour": 24
       },
       "feedUrl": "https://www.fossjobs.net/rss/all/"
+    },
+    "jb-real-work-from-anywhere": {
+      "note": "Remote tech and engineering jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://www.realworkfromanywhere.com/rss.xml"
+    },
+    "jb-we-work-remotely-full-stack": {
+      "note": "Remote full-stack programming jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss"
+    },
+    "jb-we-work-remotely-back-end": {
+      "note": "Remote back-end programming jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss"
+    },
+    "jb-cryptojobslist": {
+      "note": "Web3, backend, and security engineering jobs (RSS feed)",
+      "schedule": {
+        "timesPerDay": 24,
+        "windowStartHour": 0,
+        "windowEndHour": 24
+      },
+      "feedUrl": "https://cryptojobslist.com/rss"
     },
     "jb-remote-co": {
       "reason": "Link only: the site does not answer automated requests"

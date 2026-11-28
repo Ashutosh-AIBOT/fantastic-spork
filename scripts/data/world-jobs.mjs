@@ -57,6 +57,10 @@ LaraJobs | https://larajobs.com/ | feed | https://larajobs.com/feed | Laravel an
 Authentic Jobs | https://authenticjobs.com/ | feed | https://authenticjobs.com/feed/ | Design, product, and web engineering jobs (RSS feed)
 WordPress Jobs | https://jobs.wordpress.net/ | feed | https://jobs.wordpress.net/feed/ | WordPress engineering and design jobs (RSS feed)
 FOSS Jobs | https://www.fossjobs.net/ | feed | https://www.fossjobs.net/rss/all/ | Free and open-source software jobs (RSS feed)
+Real Work From Anywhere | https://www.realworkfromanywhere.com/ | feed | https://www.realworkfromanywhere.com/rss.xml | Remote tech and engineering jobs (RSS feed)
+We Work Remotely Full-Stack | https://weworkremotely.com/categories/remote-full-stack-programming-jobs | feed | https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss | Remote full-stack programming jobs (RSS feed)
+We Work Remotely Back-End | https://weworkremotely.com/categories/remote-back-end-programming-jobs | feed | https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss | Remote back-end programming jobs (RSS feed)
+CryptoJobsList | https://cryptojobslist.com/ | feed | https://cryptojobslist.com/rss | Web3, backend, and security engineering jobs (RSS feed)
 Remote.co | https://remote.co/remote-jobs/ | link | blocked | Link only: the site does not answer automated requests
 FlexJobs | https://www.flexjobs.com/ | link | login | Link only: listings need a paid account
 JustRemote | https://justremote.co/ | link | blocked | Link only: no public feed

@@ -4,9 +4,9 @@
   "generatedAt": "2026-11-17T00:00:00.000Z",
   "stats": {
     "domainFiles": 101,
-    "sourceRows": 99647,
-    "uniqueUrls": 23210,
-    "hosts": 27403
+    "sourceRows": 99710,
+    "uniqueUrls": 23219,
+    "hosts": 27412
   },
   "sites": [
     {
@@ -112186,6 +112186,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-abnormal-security",
+      "name": "Abnormal Security",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/abnormalsecurity",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-abridge",
       "name": "Abridge",
       "host": "jobs.ashbyhq.com",
@@ -115777,6 +115786,15 @@
       "status": "tool"
     },
     {
+      "id": "jb-cryptojobslist",
+      "name": "CryptoJobsList",
+      "host": "cryptojobslist.com",
+      "url": "https://cryptojobslist.com/",
+      "kind": "source",
+      "domain": 3014,
+      "status": "pending"
+    },
+    {
       "id": "jb-csir-net",
       "name": "CSIR NET",
       "host": "csirnet.nta.nic.in",
@@ -115844,6 +115862,15 @@
       "name": "Curri",
       "host": "jobs.ashbyhq.com",
       "url": "https://jobs.ashbyhq.com/curri",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-cursor",
+      "name": "Cursor",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/cursor",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -118108,6 +118135,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-glean-ai",
+      "name": "Glean AI",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/gleanwork",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
       "id": "jb-glide",
       "name": "Glide",
       "host": "jobs.ashbyhq.com",
@@ -119129,6 +119165,15 @@
       "name": "Humansignal",
       "host": "boards.greenhouse.io",
       "url": "https://boards.greenhouse.io/humansignal",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-huntress",
+      "name": "Huntress",
+      "host": "boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/huntress",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -123447,8 +123492,8 @@
     {
       "id": "jb-palantir",
       "name": "Palantir",
-      "host": "careers.smartrecruiters.com",
-      "url": "https://careers.smartrecruiters.com/palantir",
+      "host": "jobs.lever.co",
+      "url": "https://jobs.lever.co/palantir",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -124903,6 +124948,15 @@
       "status": "pending"
     },
     {
+      "id": "jb-real-work-from-anywhere",
+      "name": "Real Work From Anywhere",
+      "host": "realworkfromanywhere.com",
+      "url": "https://www.realworkfromanywhere.com/",
+      "kind": "source",
+      "domain": 3014,
+      "status": "pending"
+    },
+    {
       "id": "jb-realmalliance",
       "name": "Realmalliance",
       "host": "jobs.ashbyhq.com",
@@ -126230,6 +126284,15 @@
       "name": "Seesaw",
       "host": "boards.greenhouse.io",
       "url": "https://boards.greenhouse.io/seesaw",
+      "kind": "source",
+      "domain": 3000,
+      "status": "pending"
+    },
+    {
+      "id": "jb-semgrep",
+      "name": "Semgrep",
+      "host": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/semgrep",
       "kind": "source",
       "domain": 3000,
       "status": "pending"
@@ -129137,6 +129200,24 @@
       "name": "We Work Remotely",
       "host": "weworkremotely.com",
       "url": "https://weworkremotely.com/",
+      "kind": "source",
+      "domain": 3014,
+      "status": "pending"
+    },
+    {
+      "id": "jb-we-work-remotely-back-end",
+      "name": "We Work Remotely Back-End",
+      "host": "weworkremotely.com",
+      "url": "https://weworkremotely.com/categories/remote-back-end-programming-jobs",
+      "kind": "source",
+      "domain": 3014,
+      "status": "pending"
+    },
+    {
+      "id": "jb-we-work-remotely-full-stack",
+      "name": "We Work Remotely Full-Stack",
+      "host": "weworkremotely.com",
+      "url": "https://weworkremotely.com/categories/remote-full-stack-programming-jobs",
       "kind": "source",
       "domain": 3014,
       "status": "pending"
