@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import type { ScraperItem } from '../../../../shared/contracts/ipc/website-scrapers-api'
 import { jobLevel, type JobLevel } from '../../../../shared/system/job-levels'
-import { JOB_TRACKS, jobQualityScore, matchJobTracks, type JobTrackId } from '../../../../shared/system/job-tracks'
+import { isFresherOrJunior, JOB_TRACKS, jobQualityScore, matchJobTracks, type JobTrackId } from '../../../../shared/system/job-tracks'
 import { JobFilterBar, type JobFilterState } from './JobFilterBar'
 
 const ageText = (iso: string | null | undefined, now: number): string => {
@@ -16,16 +16,17 @@ export const newestOf = (items: Record<string, ScraperItem[]>, limit = 15, level
   Object.entries(items).filter(([h]) => /^(jb|ld)-/.test(h)).flatMap(([host, list]) => list.map((i) => ({ ...i, host }))).filter((i) => level === null || jobLevel(i.title, `${i.experience ?? ''} ${i.snippet ?? ''}`) === level).sort((a, b) => Date.parse(b.publishedAt ?? b.fetchedAt) - Date.parse(a.publishedAt ?? a.fetchedAt)).slice(0, limit)
 
 const TRACK_LABEL = Object.fromEntries(JOB_TRACKS.map((t) => [t.id, `${t.icon} ${t.label}`])) as Record<JobTrackId, string>
-const INITIAL: JobFilterState = { track: 'all', remoteOnly: false, hasSalary: false, sortBy: 'best', query: '' }
+const makeInitial = (level: JobLevel | null): JobFilterState => ({ track: 'all', fresherJuniorOnly: level === null, remoteOnly: false, hasSalary: false, sortBy: 'best', query: '' })
 
 export function NewestBoard({ items, names, now = Date.now(), level = null }: { items: Record<string, ScraperItem[]>; names: Record<string, string>; now?: number; level?: JobLevel | null }): React.JSX.Element | null {
-  const [filter, setFilter] = useState<JobFilterState>(INITIAL)
+  const [filter, setFilter] = useState<JobFilterState>(() => makeInitial(level))
   const [openKey, setOpenKey] = useState<string | null>(null)
   const allRows = useMemo(() => Object.entries(items).filter(([h]) => /^(jb|ld)-/.test(h)).flatMap(([host, list]) => list.map((i) => ({ ...i, host, match: matchJobTracks(i) }))).filter((i) => level === null || jobLevel(i.title, `${i.experience ?? ''} ${i.snippet ?? ''}`) === level), [items, level])
   const hasJobs = useMemo(() => allRows.some((r) => r.host.startsWith('jb-')), [allRows])
   const counts = useMemo(() => {
-    const c: Record<string, number> = { all: allRows.length, 'target-roles': 0 }
+    const c: Record<string, number> = { all: allRows.length, 'target-roles': 0, 'fresher-junior': 0 }
     for (const r of allRows) {
+      if (isFresherOrJunior(r)) c['fresher-junior'] += 1
       if (r.match.isTargetRole) c['target-roles'] += 1
       for (const t of r.match.tracks) c[t] = (c[t] ?? 0) + 1
     }
@@ -35,6 +36,7 @@ export function NewestBoard({ items, names, now = Date.now(), level = null }: { 
   const visible = useMemo(() => {
     const q = filter.query.trim().toLowerCase()
     const filtered = allRows.filter((i) => {
+      if (hasJobs && filter.fresherJuniorOnly && !isFresherOrJunior(i)) return false
       if (filter.track === 'target-roles' && !i.match.isTargetRole) return false
       if (filter.track !== 'all' && filter.track !== 'target-roles' && !i.match.tracks.includes(filter.track)) return false
       if (filter.remoteOnly && !i.remote && i.tag !== 'Remote' && !/remote/i.test(`${i.title} ${i.snippet ?? ''}`)) return false

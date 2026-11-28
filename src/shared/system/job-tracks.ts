@@ -118,7 +118,12 @@ export function matchJobTracks(job: { title: string; snippet?: string; skills?: 
   }
 }
 
-/** Scores a job for "Best match" ordering (higher = better). */
+/** True when a job is Intern/Fresher (Level 1) or Junior / 0-2 yrs (Level 2). */
+export function isFresherOrJunior(job: { title: string; snippet?: string; experience?: string }): boolean {
+  return jobLevel(job.title, `${job.experience ?? ''} ${job.snippet ?? ''}`) <= 2
+}
+
+/** Scores a job for "Best match" ordering (higher = better; strongly favors Fresher & Junior). */
 export function jobQualityScore(
   job: { title: string; snippet?: string; skills?: readonly string[]; publishedAt?: string | null; fetchedAt?: string; salaryText?: string | null; remote?: boolean; tag?: string; experience?: string },
   opts: { level?: JobLevel | null; track?: JobTrackId; now?: number } = {}
@@ -130,7 +135,13 @@ export function jobQualityScore(
   if (opts.track && opts.track !== 'all' && opts.track !== 'target-roles' && m.tracks.includes(opts.track)) score += 30
 
   const detail = `${job.experience ?? ''} ${job.snippet ?? ''}`
-  if (opts.level && jobLevel(job.title, detail) === opts.level) score += 20
+  const lv = jobLevel(job.title, detail)
+  if (opts.level && lv === opts.level) score += 20
+  if (lv === 1) score += 35
+  else if (lv === 2) score += 25
+  else if (lv === 4) score -= 35
+  else if (lv >= 5) score -= 50
+
   if (job.salaryText) score += 8
   if (job.remote || job.tag === 'Remote') score += 6
 

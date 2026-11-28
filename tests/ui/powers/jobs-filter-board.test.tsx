@@ -41,17 +41,29 @@ const ITEMS: Record<string, ScraperItem[]> = {
       title: 'Account Executive',
       url: 'https://example.com/sales',
       snippet: '0-1 years B2B SaaS quota carrying sales rep.'
+    }),
+    mkJob({
+      title: 'Senior AI Architect',
+      url: 'https://example.com/senior-ai',
+      experience: '8+ years',
+      snippet: '8+ years leading enterprise LLM architecture.'
     })
   ]
 }
 
 describe('NewestBoard + JobFilterBar', () => {
-  it('filters by Target Roles, Cybersecurity, Remote only, and description search', () => {
+  it('defaults to Fresher & Junior, filters by Target Roles, Cybersecurity, Remote only, and description search', () => {
     render(<NewestBoard items={ITEMS} names={{ 'jb-gh-acme': 'Acme' }} now={NOW} />)
 
     expect(screen.getByText('Generative AI Engineer')).toBeTruthy()
     expect(screen.getByText('Junior AppSec Engineer')).toBeTruthy()
     expect(screen.getByText('Account Executive')).toBeTruthy()
+    expect(screen.queryByText('Senior AI Architect')).toBeNull()
+
+    fireEvent.click(screen.getByTestId('job-filter-fresher-junior'))
+    expect(screen.getByText('Senior AI Architect')).toBeTruthy()
+    fireEvent.click(screen.getByTestId('job-filter-fresher-junior'))
+    expect(screen.queryByText('Senior AI Architect')).toBeNull()
 
     fireEvent.click(screen.getByTestId('track-target-roles'))
     expect(screen.getByText('Generative AI Engineer')).toBeTruthy()

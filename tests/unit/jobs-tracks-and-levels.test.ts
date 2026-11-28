@@ -67,9 +67,9 @@ describe('matchJobTracks across all 7 priority groups + Cybersecurity', () => {
 })
 
 describe('jobQualityScore and extractJobContext', () => {
-  it('ranks matching GenAI fresher target roles above unrelated sales roles', () => {
+  it('ranks Fresher and Junior target roles well above Senior/Staff and noise roles', () => {
     const now = Date.parse('2026-11-28T12:00:00Z')
-    const aiScore = jobQualityScore(
+    const fresherScore = jobQualityScore(
       {
         title: 'AI Engineer',
         snippet: '0-1 years experience with LangChain and RAG',
@@ -78,7 +78,18 @@ describe('jobQualityScore and extractJobContext', () => {
         salaryText: '$110k',
         publishedAt: '2026-11-28T10:00:00Z'
       },
-      { level: 1, track: 'ai-genai', now }
+      { track: 'ai-genai', now }
+    )
+    const seniorScore = jobQualityScore(
+      {
+        title: 'Senior Generative AI Engineer',
+        snippet: '5+ years experience with LangChain and RAG',
+        experience: '5+ years',
+        remote: true,
+        salaryText: '$190k',
+        publishedAt: '2026-11-28T10:00:00Z'
+      },
+      { track: 'ai-genai', now }
     )
     const noiseScore = jobQualityScore(
       {
@@ -86,9 +97,10 @@ describe('jobQualityScore and extractJobContext', () => {
         snippet: 'Enterprise SaaS sales',
         publishedAt: '2026-11-28T10:00:00Z'
       },
-      { level: 1, track: 'ai-genai', now }
+      { track: 'ai-genai', now }
     )
-    expect(aiScore).toBeGreaterThan(noiseScore)
+    expect(fresherScore).toBeGreaterThan(seniorScore)
+    expect(seniorScore).toBeGreaterThan(noiseScore)
   })
 
   it('cleans HTML and extracts experience + skills', () => {

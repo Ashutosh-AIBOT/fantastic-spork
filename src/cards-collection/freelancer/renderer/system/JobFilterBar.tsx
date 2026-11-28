@@ -3,6 +3,7 @@ import { JOB_TRACKS, type JobTrackId } from '../../../../shared/system/job-track
 
 export interface JobFilterState {
   track: JobTrackId
+  fresherJuniorOnly: boolean
   remoteOnly: boolean
   hasSalary: boolean
   sortBy: 'best' | 'newest'
@@ -52,6 +53,10 @@ export function JobFilterBar({ value, counts, onChange }: JobFilterBarProps): Re
           onChange={(e) => set({ query: e.target.value })}
           style={{ flex: '1 1 200px', padding: '4px 8px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(0,0,0,0.2)', color: 'inherit' }}
         />
+        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer', fontWeight: 600 }}>
+          <input type="checkbox" data-testid="job-filter-fresher-junior" checked={value.fresherJuniorOnly} onChange={(e) => set({ fresherJuniorOnly: e.target.checked })} />
+          🎓 Fresher &amp; Junior ({counts['fresher-junior'] ?? 0})
+        </label>
         <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
           <input type="checkbox" data-testid="job-filter-remote" checked={value.remoteOnly} onChange={(e) => set({ remoteOnly: e.target.checked })} />
           Remote only
