@@ -6,9 +6,10 @@ import { createRoot } from 'react-dom/client'
 import { DEFAULT_APP_SETTINGS } from '../../shared/ipc-contract'
 import App from './App'
 import { RootErrorBoundary } from './components/common/RootErrorBoundary'
-import { applyDocumentTheme, applySidebarWidth } from './lib/workspace-theme'
+import { initTheme } from './lib/theme'
+import { applySidebarWidth } from './lib/workspace-theme'
 
-applyDocumentTheme('dark')
+initTheme()
 applySidebarWidth(DEFAULT_APP_SETTINGS.sidebarWidth)
 
 const demo = __ORBIT_DEMO__

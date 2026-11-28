@@ -1,4 +1,5 @@
 import type { AppId, WorkspaceThemePayload } from '../../../shared/types'
+import { applyThemeAttribute } from './theme'
 
 const DARK_SIDEBAR = '#121419'
 const LIGHT_SIDEBAR = '#f0f2f5'
@@ -120,12 +121,7 @@ function sanitizeSlackAccent(hex: string | undefined, mode: 'light' | 'dark'): s
 
 export function applyDocumentTheme(preference: 'system' | 'light' | 'dark'): void {
   const root = document.documentElement
-  if (preference === 'system') {
-    const light = window.matchMedia('(prefers-color-scheme: light)').matches
-    root.dataset.theme = light ? 'light' : 'dark'
-  } else {
-    root.dataset.theme = preference
-  }
+  applyThemeAttribute(preference)
   if (!root.dataset.themeApp || root.dataset.themeApp === 'default') {
     lastPaintKey = ''
     root.style.setProperty(
