@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Legacy variable aliases (T-13).
+   Maps the old theme variables to semantic tokens from tokens.css.
+   Deleted in T-29 once grep for every legacy name in src/renderer/src = 0.
+   ========================================================================== */
+:root {
+  /* Surfaces & backgrounds */
+  --surface: var(--surface-1);
+  --surface-3: var(--surface-2);
+  --surface-hover: var(--surface-2);
+  --bg-page: var(--bg);
+  --bg-app-side: var(--sidebar);
+  --bg-card: var(--surface-1);
+  --bg-panel: var(--surface-1);
+  --bg-panel-open: var(--surface-2);
+  --bg-chip: var(--surface-2);
+  --bg-track: var(--surface-2);
+  --content-bg: var(--bg);
+  --nav-bg: var(--sidebar);
+  --nav-hover: var(--surface-2);
+  --nav-selected: var(--accent-soft);
+  --sidebar-tint: var(--sidebar);
+  --code-bg: var(--sidebar);
+  --code-text: var(--text);
+  --overlay: var(--scrim);
+
+  /* Borders */
+  --border-card: var(--border);
+  --border-card-open: var(--border-strong);
+  --border-panel: var(--border);
+  --border-side: var(--border);
+  --border-btn: var(--border-strong);
+  --border-soft: var(--border);
+  --border-subtle: var(--border);
+
+  /* Text & accents */
+  --muted: var(--text-muted);
+  --text-faint: var(--text-muted);
+  --text-label: var(--text-secondary);
+  --text-soft: var(--text);
+  --accent-btn: var(--accent);
+  --accent-btn-hover: var(--accent-hover);
+  --accent-dim: var(--accent-pressed);
+  --accent-on: var(--accent-label);
+  --on-accent: var(--accent-label);
+  --link: var(--accent-text);
+  --warn: var(--warning);
+  --glow-lavender: transparent;
+
+  /* Shadows, typography, radii, layout */
+  --shadow-strong: var(--scrim);
+  --font: var(--font-ui);
+  --radius: var(--radius-lg);
+  --radius-card: var(--radius-xl);
+  --radius-panel: var(--radius-lg);
+  --radius-row: var(--radius-lg);
+  --radius-input: var(--radius-md);
+  --radius-chip: var(--radius-sm);
+  --sidebar-width: var(--w-sidebar);
+  --nav-pad-y: 6px;
+  --nav-gap: 10px;
+}
