@@ -1,32 +1,84 @@
-import React from 'react'
-import type { ScraperItem } from '../../../../shared/contracts/ipc'
-import { jobLevel, JOB_LEVELS, type JobLevel } from '../../../../shared/system/job-levels'
+import React, { useMemo, useState } from 'react'
+import type { ScraperItem } from '../../../../shared/contracts/ipc/website-scrapers-api'
+import { jobLevel, type JobLevel } from '../../../../shared/system/job-levels'
+import { JOB_TRACKS, jobQualityScore, matchJobTracks, type JobTrackId } from '../../../../shared/system/job-tracks'
+import { JobFilterBar, type JobFilterState } from './JobFilterBar'
 
-const when = (iso: string | null, now: number): string => {
-  const t = iso ? Date.parse(iso) : NaN; if (Number.isNaN(t)) return ''
-  const m = Math.max(0, Math.round((now - t) / 60000)); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`
+const ageText = (iso: string | null | undefined, now: number): string => {
+  if (!iso) return ''
+  const mins = Math.max(0, Math.round((now - Date.parse(iso)) / 60_000))
+  if (mins < 60) return `${mins}m ago`
+  if (mins < 1440) return `${Math.round(mins / 60)}h ago`
+  return `${Math.round(mins / 1440)}d ago`
 }
-/** The newest postings of the Jobs or Leads Scrapper across the card's websites, by their own posting time (not the time they were read). */
-export const newestOf = (items: Record<string, ScraperItem[]>, limit = 15, level: JobLevel | null = null): Array<ScraperItem & { host: string }> =>
-  Object.entries(items).filter(([h]) => /^(jb|ld)-/.test(h)).flatMap(([host, list]) => list.map((i) => ({ ...i, host }))).filter((i) => level === null || jobLevel(i.title) === level).sort((a, b) => Date.parse(b.publishedAt ?? b.fetchedAt) - Date.parse(a.publishedAt ?? a.fetchedAt)).slice(0, limit)
 
-/** "Newest jobs" (or leads): who, where, how long ago, and the link to apply or open. Nothing is shown for other cards. */
+export const newestOf = (items: Record<string, ScraperItem[]>, limit = 15, level: JobLevel | null = null): Array<ScraperItem & { host: string }> =>
+  Object.entries(items).filter(([h]) => /^(jb|ld)-/.test(h)).flatMap(([host, list]) => list.map((i) => ({ ...i, host }))).filter((i) => level === null || jobLevel(i.title, `${i.experience ?? ''} ${i.snippet ?? ''}`) === level).sort((a, b) => Date.parse(b.publishedAt ?? b.fetchedAt) - Date.parse(a.publishedAt ?? a.fetchedAt)).slice(0, limit)
+
+const TRACK_LABEL = Object.fromEntries(JOB_TRACKS.map((t) => [t.id, `${t.icon} ${t.label}`])) as Record<JobTrackId, string>
+const INITIAL: JobFilterState = { track: 'all', remoteOnly: false, hasSalary: false, sortBy: 'best', query: '' }
+
 export function NewestBoard({ items, names, now = Date.now(), level = null }: { items: Record<string, ScraperItem[]>; names: Record<string, string>; now?: number; level?: JobLevel | null }): React.JSX.Element | null {
-  const rows = newestOf(items, 15, level); if (rows.length === 0) return null
-  const jobs = rows.some((r) => r.company !== undefined)
+  const [filter, setFilter] = useState<JobFilterState>(INITIAL)
+  const [openKey, setOpenKey] = useState<string | null>(null)
+  const allRows = useMemo(() => Object.entries(items).filter(([h]) => /^(jb|ld)-/.test(h)).flatMap(([host, list]) => list.map((i) => ({ ...i, host, match: matchJobTracks(i) }))).filter((i) => level === null || jobLevel(i.title, `${i.experience ?? ''} ${i.snippet ?? ''}`) === level), [items, level])
+  const hasJobs = useMemo(() => allRows.some((r) => r.host.startsWith('jb-')), [allRows])
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: allRows.length, 'target-roles': 0 }
+    for (const r of allRows) {
+      if (r.match.isTargetRole) c['target-roles'] += 1
+      for (const t of r.match.tracks) c[t] = (c[t] ?? 0) + 1
+    }
+    return c
+  }, [allRows])
+
+  const visible = useMemo(() => {
+    const q = filter.query.trim().toLowerCase()
+    const filtered = allRows.filter((i) => {
+      if (filter.track === 'target-roles' && !i.match.isTargetRole) return false
+      if (filter.track !== 'all' && filter.track !== 'target-roles' && !i.match.tracks.includes(filter.track)) return false
+      if (filter.remoteOnly && !i.remote && i.tag !== 'Remote' && !/remote/i.test(`${i.title} ${i.snippet ?? ''}`)) return false
+      if (filter.hasSalary && !i.salaryText && !/[$€£₹]\s*\d/.test(i.snippet ?? '')) return false
+      if (q && !`${i.title} ${i.company ?? ''} ${i.snippet ?? ''} ${(i.skills ?? []).join(' ')}`.toLowerCase().includes(q)) return false
+      return true
+    })
+    return filtered.sort((a, b) => filter.sortBy === 'newest' ? Date.parse(b.publishedAt ?? b.fetchedAt) - Date.parse(a.publishedAt ?? a.fetchedAt) : jobQualityScore(b, { level, track: filter.track, now }) - jobQualityScore(a, { level, track: filter.track, now })).slice(0, 40)
+  }, [allRows, filter, level, now])
+
+  if (!allRows.length) return null
   return (
-    <section data-testid="newest-board" aria-label={jobs ? 'Newest jobs' : 'Newest leads'} style={{ padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.04)', marginBottom: 18 }}>
-      <h4 style={{ margin: '0 0 10px' }}>{jobs ? '⚡ Newest jobs' : '⚡ Newest leads'} <small style={{ opacity: 0.6 }}>(newest first{level ? `, level ${level}: ${JOB_LEVELS[level - 1].name}` : ''})</small></h4>
-      <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>
-        {rows.map((r) => (
-          <li key={r.host + r.url} data-testid="newest-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', gap: 12, alignItems: 'baseline' }}>
-            <div style={{ minWidth: 0 }}>
-              <a href={r.url} target="_blank" rel="noreferrer noopener" title={r.title} style={{ fontWeight: 600, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</a>
-              <small style={{ opacity: 0.65 }}>{[r.company, r.location, r.tag, names[r.host]].filter(Boolean).join(' · ')}{r.metric ? ` · ${r.metric.value} ${r.metric.label}` : ''}</small>
+    <section className="powers-board" data-testid="newest-board">
+      <h4>Newest &amp; Best Match ({visible.length}/{allRows.length})</h4>
+      {hasJobs ? <JobFilterBar value={filter} counts={counts} onChange={setFilter} /> : null}
+      <div className="newest-list">
+        {visible.map((i, idx) => {
+          const key = `${i.host}:${i.url}:${idx}`
+          const expanded = openKey === key
+          return (
+            <div key={key} className="newest-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 4 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', flex: 1 }}>
+                  <a href={i.applyUrl ?? i.url} target="_blank" rel="noreferrer">{i.title}</a>
+                  {i.match.tracks.slice(0, 2).map((t) => <span key={t} className="powers-badge" style={{ fontSize: 10 }}>{TRACK_LABEL[t]}</span>)}
+                  {i.experience ? <span className="powers-badge" style={{ fontSize: 10 }}>{i.experience}</span> : null}
+                  {i.salaryText ? <span className="powers-badge" style={{ fontSize: 10 }}>{i.salaryText}</span> : null}
+                </div>
+                <span className="powers-muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <span>{i.company ? `${i.company} · ` : ''}{names[i.host] ?? i.host} · {ageText(i.publishedAt ?? i.fetchedAt, now)}</span>
+                  {i.snippet || i.skills?.length ? <button type="button" onClick={() => setOpenKey(expanded ? null : key)} style={{ fontSize: 10, padding: '1px 6px', cursor: 'pointer' }}>{expanded ? 'Hide' : 'Details'}</button> : null}
+                </span>
+              </div>
+              {expanded ? (
+                <div className="powers-muted" style={{ fontSize: 11, paddingLeft: 4 }}>
+                  {i.snippet ? <p style={{ margin: '2px 0' }}>{i.snippet}</p> : null}
+                  {i.skills?.length ? <p style={{ margin: '2px 0' }}>Skills: {i.skills.join(', ')}</p> : null}
+                  <a href={i.applyUrl ?? i.url} target="_blank" rel="noreferrer">Apply directly ↗</a>
+                </div>
+              ) : null}
             </div>
-            <small style={{ opacity: 0.6, whiteSpace: 'nowrap' }}>{when(r.publishedAt, now)}</small>
-          </li>))}
-      </ul>
+          )
+        })}
+      </div>
     </section>
   )
 }
