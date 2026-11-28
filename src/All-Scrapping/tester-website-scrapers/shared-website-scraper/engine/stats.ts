@@ -3,7 +3,7 @@ import type { StoreIO } from '../store/latest'
 import type { Health, Rung } from '../types'
 import type { LadderState } from './ladder'
 
-export interface StatsLadder { kind: LadderState['kind']; reason: string }
+export interface StatsLadder { kind: LadderState['kind']; reason: string; round?: number; by?: string }
 
 /** The few numbers a dashboard needs about one website, kept apart from its items so thousands of sites can be counted without reading them. */
 export interface SiteStats {

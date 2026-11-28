@@ -78,6 +78,8 @@ export interface ScrapingSite {
   rule?: { timesPerDay: number; windowStartHour: number; windowEndHour: number; from: 'default' | 'group' | 'domain' | 'site' }
   /** What the website really gives (one line), or why it is not read (blocked, tool only). */
   note?: string; reason?: string
+  mode?: 'daily' | 'weekly'
+  ladder?: { kind: string; reason: string; round?: number; by?: string }
   run?: { at: number | null; outcome: string | null; items: number; health: string; reason?: string; nextRunAt: number; running: boolean }
 }
 

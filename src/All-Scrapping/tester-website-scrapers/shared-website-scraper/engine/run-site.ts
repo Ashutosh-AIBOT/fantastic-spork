@@ -60,7 +60,7 @@ export async function runSite(deps: RunDeps, input: RunInput): Promise<RunRecord
     const fail = failureOf(run)
     const next = step(prev, fail ? { type: 'read-failed', failure: fail, reason: run.reason ?? fail, at: run.at } : { type: 'read-ok', at: run.at })
     await deps.state.patch(site.id, { ladder: next }).catch(() => undefined)
-    ladderSummary = { kind: next.kind, reason: 'reason' in next ? next.reason : (run.reason ?? '') }
+    ladderSummary = { kind: next.kind, reason: 'reason' in next ? next.reason : (run.reason ?? ''), ...(next.kind === 'retrying' ? { round: next.round } : {}), ...(next.kind === 'replaced' ? { by: next.by } : {}) }
     if (deps.healthLog && prev.kind !== next.kind) {
       await deps.healthLog.append(site.id, { at: run.at, kind: 'ladder', ok: next.kind === 'reading', from: prev.kind, to: next.kind, reason: run.reason }).catch(() => undefined)
     }
