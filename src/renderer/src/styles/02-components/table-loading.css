@@ -1,0 +1,91 @@
+/* Table, list-row, pager, code, and loading indicators. Tokens only. */
+.table {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-1);
+}
+.table-head {
+  display: flex;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  height: 36px;
+  align-items: center;
+  background: var(--surface-2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--h-list-row);
+  padding: 0 var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.list-row.is-compact { height: 40px; font-size: var(--fs-small); }
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.pager .spacer { flex: 1; }
+
+.code {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--sidebar);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface-2),
+    color-mix(in srgb, var(--surface-2) 70%, var(--surface-1)),
+    var(--surface-2)
+  );
+  background-size: 200% 100%;
+  animation: cb-shimmer 1.2s linear infinite;
+}
+@keyframes cb-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; background: var(--surface-2); }
+}
+
+.window-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: var(--progress, 0%);
+  z-index: var(--z-toast);
+  transition: width var(--dur-slow) var(--ease);
+}
+.progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  width: var(--progress, 0%);
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease);
+}

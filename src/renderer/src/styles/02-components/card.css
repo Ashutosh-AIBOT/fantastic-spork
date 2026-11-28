@@ -1,0 +1,90 @@
+/* Cards, page header, option-card, empty state, and banners. Tokens only. */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+}
+.card[data-tint] {
+  background: linear-gradient(var(--tint-soft), var(--tint-soft)), var(--surface-1);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-4) var(--space-5);
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-header .icon-tile {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-content: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.page-header .actions {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.option-card {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.option-card:hover { border-color: var(--border-strong); }
+.option-card[aria-selected="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+  transform: translateY(-3px);
+}
+.option-card[aria-selected="true"]::before {
+  content: "\2713  Current";
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  height: 20px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px var(--space-5);
+  text-align: center;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--warning);
+  background: color-mix(in srgb, var(--warning) 14%, var(--surface-1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-card { transition: none; }
+}

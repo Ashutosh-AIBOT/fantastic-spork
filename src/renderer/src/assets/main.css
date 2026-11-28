@@ -1,5 +1,6 @@
 @import '../styles/00-tokens.css';
 @import '../styles/01-base.css';
+@import '../styles/02-components.css';
 @import '../styles/02-sidebar.css';
 @import '../styles/03-auth-overlays.css';
 @import '../styles/04-dashboard-grid.css';
