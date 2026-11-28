@@ -44,6 +44,7 @@ export type { McpRoute } from './health-server'
 export { getLatestMorningReport, readLastFullScanAt, runMorningCatchUpIfMissing, runMorningRoutine } from './morning-routine'
 export { startScanSchedule } from './scan-schedule'
 export { mcpScriptPath, mcpConnectSnippets } from './mcp-connect'
+export { askAcp } from './acp'
 export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
 
 /**

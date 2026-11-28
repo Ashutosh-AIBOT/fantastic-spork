@@ -1,3 +1,4 @@
+import { askHermes } from './hermes'
 import { execFile } from 'node:child_process'
 import { existsSync, promises as fs } from 'node:fs'
 import { mcpScriptPath } from './mcp-connect'
@@ -112,8 +113,8 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude', r
     try { reply = await askClaudeCode(message) } catch (e) { reply = `Claude Code turn error: ${e instanceof Error ? e.message : String(e)}` }
   } else if (engine === 'hermes') {
     try {
-      const raw = await out('hermes', ['chat', '-q', message, '--oneshot', '-Q'], 60000)
-      reply = raw.split('\nsession_id:')[0].trim() || raw
+      const h = await askHermes(message, { oneshot: async (m) => { const raw = await out('hermes', ['chat', '-q', m, '--oneshot', '-Q'], 60000); return raw.split('\nsession_id:')[0].trim() || raw } })
+      reply = h.note ? `${h.text}\n\n(${h.note})` : h.text
     } catch (e) {
       reply = `Hermes turn error: ${e instanceof Error ? e.message : String(e)}`
     }

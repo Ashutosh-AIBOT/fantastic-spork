@@ -4,13 +4,14 @@ export type Action =
   | { action: 'find_mcp_server'; query: string }
   | { action: 'read_page'; url: string }
   | { action: 'web_search'; query: string }
+  | { action: 'ask_agent'; agent: 'hermes'; question: string }
   | { action: 'connector_call'; provider: string; operation: string; input: Record<string, unknown> }
   | { action: 'finish'; answer: string; cites: number[] }
 export interface Observation { id: number; kind: string; text: string; url?: string; sourceDate?: number | null; fetchedAt: number }
-export const ACTION_NAMES = ['search_rag', 'find_public_api', 'find_mcp_server', 'read_page', 'web_search', 'connector_call', 'finish'] as const
+export const ACTION_NAMES = ['search_rag', 'find_public_api', 'find_mcp_server', 'read_page', 'web_search', 'ask_agent', 'connector_call', 'finish'] as const
 
 const KEYS: Record<string, readonly string[]> = {
-  search_rag: ['action', 'query'], find_public_api: ['action', 'query', 'category'], find_mcp_server: ['action', 'query'], read_page: ['action', 'url'], web_search: ['action', 'query'],
+  search_rag: ['action', 'query'], find_public_api: ['action', 'query', 'category'], find_mcp_server: ['action', 'query'], read_page: ['action', 'url'], web_search: ['action', 'query'], ask_agent: ['action', 'agent', 'question'],
   connector_call: ['action', 'provider', 'operation', 'input'], finish: ['action', 'answer', 'cites']
 }
 /** The first balanced `{ ... }` object in a text (a model that talks before or after its JSON still parses). */
@@ -38,6 +39,7 @@ export function parseAction(raw: string): { ok: true; action: Action } | { ok: f
     case 'search_rag': case 'find_mcp_server': case 'web_search': return text(o.query, 500) ? { ok: true, action: { action: name, query: o.query } } : { ok: false, error: 'query is required.' }
     case 'find_public_api': return text(o.query, 500) && (o.category === undefined || text(o.category, 80)) ? { ok: true, action: { action: name, query: o.query, ...(o.category ? { category: o.category as string } : {}) } } : { ok: false, error: 'query is required.' }
     case 'read_page': return http(o.url) ? { ok: true, action: { action: name, url: o.url } } : { ok: false, error: 'url must be http or https.' }
+    case 'ask_agent': return o.agent === 'hermes' && text(o.question, 1500) ? { ok: true, action: { action: 'ask_agent', agent: o.agent, question: o.question } } : { ok: false, error: 'agent (hermes) and question are required.' }
     case 'connector_call': return text(o.provider, 40) && text(o.operation, 80) && o.input && typeof o.input === 'object' && !Array.isArray(o.input) ? { ok: true, action: { action: name, provider: o.provider, operation: o.operation, input: o.input as Record<string, unknown> } } : { ok: false, error: 'provider, operation and input are required.' }
     default: return text(o.answer, 12_000) && Array.isArray(o.cites) && o.cites.every((n) => Number.isInteger(n)) ? { ok: true, action: { action: 'finish', answer: o.answer, cites: o.cites as number[] } } : { ok: false, error: 'answer and cites are required.' }
   }

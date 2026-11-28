@@ -7,6 +7,7 @@ const ROWS: Array<{ key: ToolKey; icon: string; title: string; hint: (v: Toolbox
   { key: 'findMcp', icon: '🧩', title: 'MCP servers', hint: (v) => `${v.mcps.toLocaleString('en-US')} servers to find (never installed)` },
   { key: 'connector', icon: '🐙', title: 'GitHub connector', hint: () => 'read-only; writes need your approval' },
   { key: 'web', icon: '🌐', title: 'Web search', hint: () => 'needs your own Brave or Tavily key; private names are removed' },
+  { key: 'agents', icon: '🪽', title: 'Ask Hermes', hint: () => 'Xomni may ask Hermes one read-only question (ACP)' },
   { key: 'deep', icon: '🔬', title: 'Deep research', hint: () => 'Deep and Timeline answers (cloud AI)' }
 ]
 const openKey = (id: string): string => `cosmic:toolbox-open:${id}`

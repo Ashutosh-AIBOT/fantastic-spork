@@ -27,10 +27,10 @@ export const pageDeps: PageDeps = {
 }
 
 /** Builds the research engine for the app's agents: the model through the AI pool, facts from the knowledge store, the toolbox finders, pages. Also answers the cancel call and broadcasts progress to the window. */
-export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: number) => Promise<string | null>; evidence: (scope: AgentScope, id: string, q: string) => Promise<string>; save?: ModePorts['save']; privateWords?: () => readonly string[] }): ModeRunner {
+export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: number) => Promise<string | null>; evidence: (scope: AgentScope, id: string, q: string) => Promise<string>; save?: ModePorts['save']; privateWords?: () => readonly string[]; askAgent?: ModePorts['askAgent'] }): ModeRunner {
   const ports: ModePorts = {
     chat: async (m, signal) => { const t = await Promise.race([o.chat(m, 900), new Promise<never>((_r, rej) => signal.addEventListener('abort', () => rej(new Error('aborted')), { once: true }))]); if (!t) throw new Error('No model answered.'); return t },
-    evidence: o.evidence, toolbox: () => appToolbox(app.getPath('userData')), page: pageDeps, save: o.save,
+    evidence: o.evidence, toolbox: () => appToolbox(app.getPath('userData')), page: pageDeps, save: o.save, askAgent: o.askAgent,
     search: () => { const k = appKeys(); if (!k) return null; const p = pickProvider((n) => { const v = k.listService(n)[0]; return v ? k.serviceSecret(v.id, n) : null }); return p ? guarded(p, () => o.privateWords?.() ?? [], () => undefined) : null }
   }
   const engine = createResearch(o.db, (ctx) => loopDepsFor(ports, ctx)); engine.jobs.markInterrupted(); setAppResearch(engine)

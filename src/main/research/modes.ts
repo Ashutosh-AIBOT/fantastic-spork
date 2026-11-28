@@ -15,11 +15,13 @@ export interface ModePorts {
   /** Research results go into the knowledge store (tag `research`). */
   save?: (o: Observation, question: string, ctx: ResearchCtx) => void
   connector?: LoopDeps['connector']
+  /** One read-only question to Hermes or OpenClaw (the laptop bridge). */
+  askAgent?: LoopDeps['askAgent']
   /** The web search of the owner's key (already cleaned and logged by `guarded`), or null with no key. */
   search?: () => import('./search').SearchProvider | null
   now?: () => number
 }
-const TOOLKIT_ALLOW: Array<Action['action']> = ['search_rag', 'find_public_api', 'find_mcp_server', 'connector_call', 'finish']
+const TOOLKIT_ALLOW: Array<Action['action']> = ['search_rag', 'find_public_api', 'find_mcp_server', 'connector_call', 'ask_agent', 'finish']
 const lines = (rs: Array<{ name: string; description: string; link: string; category: string }>): string => rs.map((r) => `- ${r.name} (${r.category}) — ${r.description} · ${r.link}`).join('\n') || 'Nothing matched.'
 
 /** The loop's tools for one agent: its own stored facts, the toolbox finders (when switched on), pages, the connector. */
@@ -32,6 +34,7 @@ export function loopDepsFor(p: ModePorts, ctx: ResearchCtx): LoopDeps {
     findMcp: async (q) => lines(tb('findMcp').findMcp({ query: q, limit: 8 }).results),
     readPage: (url, signal) => readPage(url, p.page, signal),
     webSearch: p.search?.() && p.toolbox()?.allowed('web', ctx.id) !== false ? async (q, signal) => (await p.search!()!.search(q, 8, signal)).map((r, i) => `${i + 1}. ${r.title} — ${r.url}\n${r.snippet}`).join('\n') || 'No results.' : undefined,
+    askAgent: p.askAgent && p.toolbox()?.allowed('agents', ctx.id) ? p.askAgent : undefined,
     connector: p.connector, save: p.save ? (o, q) => p.save!(o, q, ctx) : undefined
   }
 }

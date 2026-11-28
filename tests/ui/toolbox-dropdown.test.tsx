@@ -12,7 +12,7 @@ describe('Toolbox dropdown', () => {
     const set = vi.fn(async (r: { key: string; on: boolean }) => { (state as Record<string, boolean>)[r.key] = r.on; return { ok: true, value: view(state) } })
     ;(window as unknown as { api: unknown }).api = { collections: { toolboxView: async () => ({ ok: true, value: view(state) }), toolboxSet: set } }
     const a = render(<ToolboxDropdown cardKey="card1" />)
-    await waitFor(() => expect(screen.getByTestId('toolbox-toggle').textContent).toContain('3/5 on'))
+    await waitFor(() => expect(screen.getByTestId('toolbox-toggle').textContent).toContain('3/6 on'))
     fireEvent.click(screen.getByTestId('toolbox-toggle'))
     expect(screen.getByTestId('toolbox-row-findApi').textContent).toContain('1,523'); expect(screen.getByTestId('toolbox-row-findMcp').textContent).toContain('2,210')
     fireEvent.click(screen.getByTestId('toolbox-switch-connector'))

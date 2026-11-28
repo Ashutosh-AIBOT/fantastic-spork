@@ -1,6 +1,6 @@
 import type { ToolKey } from '../../shared/toolbox'
 export type { ToolKey }
-export const TOOL_KEYS: readonly ToolKey[] = ['findApi', 'findMcp', 'connector', 'web', 'deep']
+export const TOOL_KEYS: readonly ToolKey[] = ['findApi', 'findMcp', 'connector', 'web', 'deep', 'agents']
 /** Per-card switches: a card may turn a tool on or off for itself (the global master switch still wins when it is off). */
 export type CardSwitches = Partial<Record<ToolKey, boolean>>
 export interface ToolboxSettings { enabled: boolean; tools: { findApi: boolean; findMcp: boolean; connector: boolean }; cards?: Record<string, CardSwitches> }
@@ -9,7 +9,7 @@ export function toolOn(s: ToolboxSettings, key: ToolKey, cardKey?: string): bool
   if (!s.enabled) return false
   const own = cardKey ? s.cards?.[cardKey]?.[key] : undefined
   if (typeof own === 'boolean') return own
-  return key === 'web' || key === 'deep' ? true : s.tools[key]
+  return key === 'agents' ? false : key === 'web' || key === 'deep' ? true : s.tools[key]
 }
 export interface SettingsIo { read: () => string | null; write: (text: string) => void }
 export const DEFAULTS: ToolboxSettings = { enabled: true, tools: { findApi: true, findMcp: true, connector: false } }

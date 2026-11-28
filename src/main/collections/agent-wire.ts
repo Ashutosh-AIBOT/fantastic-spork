@@ -8,7 +8,7 @@ import { appKnowledge, createKnowledge } from '../knowledge'
 import { appAiPool } from '../ai-pool'
 import { wireResearch } from '../research'
 import type { CollectionsIpcDeps } from './ipc'
-import { laptopAnswer, XOMNI_MISSION } from '../laptop'
+import { askAcp, laptopAnswer, XOMNI_MISSION } from '../laptop'
 import { loadBoard } from '../../All-Scrapping/shared-leader-readers'
 import { BOARD_USERS } from '../../shared/system'
 import { registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
@@ -44,7 +44,7 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
   const ownerWords = new Set<string>(); void names('profiles').then((m) => { for (const n of m.values()) { ownerWords.add(n); for (const w of n.split(/\s+/)) if (w.length > 2) ownerWords.add(w) } })
   const evidenceOf = async (scope: AgentScope, id: string, q: string): Promise<string> => (await appKnowledge()?.evidence({ scope, id }, q, 10))?.text ?? ''
   const modes = k && deps.aiProvider ? wireResearch({
-    db: k.store.db, evidence: evidenceOf, privateWords: () => [...ownerWords],
+    db: k.store.db, evidence: evidenceOf, askAgent: async (_agent, q) => { const r = await askAcp(`Answer this question in plain text only. Do not run commands, edit files or use tools.\n${q}`, { timeoutMs: 90_000 }); return r.text || 'Hermes gave no answer.' }, privateWords: () => [...ownerWords],
     chat: async (m, maxTokens) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens, temperature: 0.2 })).content : null },
     // research results stay out of every card's sites: they are kept under their own source and read at The Void level only
     save: (o, q) => { try { k.store.ingest('research', [{ title: (o.url ? o.text.split('\n')[0] : `${o.kind}: ${q}`).slice(0, 200), url: o.url ?? `research://${o.kind}/${o.id}`, publishedAt: o.sourceDate ? new Date(o.sourceDate).toISOString() : null, snippet: o.text.slice(0, 600), sourceId: 'research', siteId: 'research', hash: `${o.kind}:${o.url ?? q}:${o.id}`.slice(0, 200), fetchedAt: new Date(o.fetchedAt).toISOString(), tag: 'research' }]) } catch { /* not saved */ } }
