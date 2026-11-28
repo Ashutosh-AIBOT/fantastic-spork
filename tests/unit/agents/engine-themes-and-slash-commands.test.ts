@@ -13,10 +13,10 @@ describe('Engine Themes', () => {
     expect(ENGINE_THEMES.openclaw.emblem).toBe('🦞')
     expect(ENGINE_THEMES.claude.emblem).toBe('🤖')
 
-    expect(ENGINE_THEMES.xomni.accentColor).toBe('#8b5cf6')
-    expect(ENGINE_THEMES.hermes.accentColor).toBe('#06b6d4')
-    expect(ENGINE_THEMES.openclaw.accentColor).toBe('#ef4444')
-    expect(ENGINE_THEMES.claude.accentColor).toBe('#f59e0b')
+    expect(ENGINE_THEMES.xomni.accentColor).toBe('var(--accent)')
+    expect(ENGINE_THEMES.hermes.accentColor).toBe('var(--info)')
+    expect(ENGINE_THEMES.openclaw.accentColor).toBe('var(--danger)')
+    expect(ENGINE_THEMES.claude.accentColor).toBe('var(--warning)')
   })
 
   it('fallback returns xomni theme for unknown engine', () => {

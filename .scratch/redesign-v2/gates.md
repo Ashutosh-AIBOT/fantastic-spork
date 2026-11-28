@@ -18,3 +18,25 @@
   - Total CSS + TSX/TS hex literals: `1,647` -> `1,333`.
   - Total `rgb`/`hsl` calls: `1,316` -> `1,097`.
 - **Owner Live Check**: Ready for optional live preview of nav/menus/sidebar in light & dark themes; autonomous execution continues into Phase 3 (`T-25..T-28`) & Phase 4 (`T-31..T-39c`), keeping `T-40`/`T-41` gated for owner sign-off.
+
+## Final Verification Gate (T-50 / T-51)
+
+- **Branch**: `feat/redesign-v2`
+- **Completed Phases**:
+  - Phase 3 (`T-25` shared controls, `T-26` tabs/chips/cards, `T-27` modals/toasts/tables/states, `T-28` inline-style codemod).
+  - Phase 4 (`T-31` dashboards, `T-32/T-33` mailbox/naukri, `T-34` Xomni chat & engines, `T-35` embedded views, `T-36` security/malware/sandbox, `T-37` cleanup/vault/workshop, `T-38` powers/keys/MCP/AI settings, `T-39` health/observability, `T-39a` L1–L12 card pages, `T-39b` logs/activity/approvals, `T-39c` welcome/start page/modals/voids/shell).
+  - Phase 5 (`T-29` deleted `aliases.css` with 0 remaining legacy var usages, `T-30` added `stylelint.config.json`, `check:tokens`, & `tests/architecture/design-tokens.test.ts`).
+- **Verification**:
+  - `npm run typecheck` (`tsconfig.node.json` + `tsconfig.web.json`): passed.
+  - `npm run check:tokens` (`check-aliases.mjs` + `contrast-check.mjs`): 130 CSS vars (0 missing), all light & dark WCAG AA contrast pairs pass.
+  - `tests/architecture` (14 files, 122 tests including `design-tokens.test.ts` & `file-size.test.ts`): passed.
+  - `npx vitest run` full suite: **552/553 files** pass (only `tests/unit/all-scrapping.test.ts` fails — pre-existing on `main` unrelated to UI redesign).
+- **Metrics (`node scripts/redesign-metrics.mjs`)**:
+  - Non-token CSS hex literals: `473` (baseline) -> `0`.
+  - Total CSS + TSX/TS hex literals: `1,647` (baseline) -> `59` (tokens + brand SVG icons/engine assets only; `0` in non-icon `.tsx`).
+  - Total `rgb`/`hsl` calls: `1,316` (baseline) -> `17` (tokens + icon/theme assets only; `0` in non-icon `.tsx`).
+  - CSS files / lines: `89` files / `13,899` lines.
+- **Gated (awaiting owner approval)**:
+  - `T-40`: Sidebar item ordering changes.
+  - `T-41`: App logo / icon asset replacement.
+  - `T-52`: Owner interactive walkthrough in the running Electron app.

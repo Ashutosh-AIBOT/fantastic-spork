@@ -18,7 +18,7 @@ export const ENGINE_THEMES: Record<EngineType, EngineTheme> = {
     id: 'xomni',
     name: 'Xomni',
     emblem: '🪐',
-    accentColor: 'var(--accent-text)',
+    accentColor: 'var(--accent)',
     glowAura: 'var(--shadow-md)',
     pillBackground: 'var(--accent-soft)',
     borderAccent: 'var(--accent)',
