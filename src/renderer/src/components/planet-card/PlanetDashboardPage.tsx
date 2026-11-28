@@ -26,24 +26,26 @@ export function PlanetDashboardPage({
   const closeSpecial = useSpecialCardUi((s) => s.closeSpecialCard)
   const facts = factsOf(planetId)
   const kindLabel = kind === 'star' ? 'Star Card' : kind === 'moon' ? 'Moon Card' : 'Planet Card'
-  const kindIcon = kind === 'star' ? '☀️' : kind === 'moon' ? '🌙' : '🪐'
   const fieldEntries = customFields ? Object.entries(customFields) : []
 
   return (
     <div data-testid="planet-dashboard-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header className="card" data-tint="blue" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <div>
-          <h1 data-testid="page-title" className="u-text" style={{ margin: 0, fontFamily: 'var(--font-title)', fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 700 }}>{kindIcon} L6 · {kindLabel}: {planetName}</h1>
-          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>
+      <header className="card page-header" data-tint="blue" style={{ flexWrap: 'wrap', gap: 16 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 15c3 1 15-4 18-6" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 data-testid="page-title" className="u-text" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>L6 · {kindLabel}: {planetName}</h1>
+          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>
             {facts?.stats[0] ? `${facts.stats[0].label}: ${facts.stats[0].value} · ` : ''}Live telemetry, growth, and all identities on {planetName}.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary" onClick={() => setTab('xomni')}>
-            🤖 Open {planetName} Intelligence Xomni
+            Open {planetName} Intelligence Xomni
           </button>
           <button type="button" className="btn btn-secondary" onClick={() => closeSpecial()}>
-            ↩️ Exit
+            Exit
           </button>
         </div>
       </header>

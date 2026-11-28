@@ -20,9 +20,14 @@ export function IdentityWorkspacesPage({
 
   return (
     <div data-testid="identity-workspaces-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header className="u-card">
-        <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>🏙️ All Working Spaces ({workspaces.length})</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0', fontSize: 13 }}>Click any Working Space to open its dedicated Workspace Card with all nested profiles and cards.</p>
+      <header className="u-card page-header">
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h16v11H4zM9 8V5h6v3" /></svg>
+        </span>
+        <div>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>All Working Spaces ({workspaces.length})</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Click any Working Space to open its dedicated Workspace Card with all nested profiles and cards.</p>
+        </div>
       </header>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 14 }}>
         {workspaces.map((ws) => {

@@ -71,7 +71,8 @@ export function LevelCardSidebar({
   const shown = query.trim() ? groups.map((g) => ({ ...g, items: g.items.filter((i) => matchesQuery(i.label, query)) })).filter((g) => g.items.length > 0) : groups
 
   return (
-    <div data-testid={testId} style={{ display: 'grid', gap: 6, padding: '8px 10px' }}>
+    <div data-testid={testId} className="side-shell">
+      <div className="side-stack side-scroll">
       <input
         aria-label="Search this card"
         data-testid={`${testId}-search`}
@@ -79,13 +80,13 @@ export function LevelCardSidebar({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') shown[0]?.items[0]?.onClick(); if (e.key === 'Escape') setQuery('') }}
-        className="u-bd u-field u-text" style={{ width: '100%', boxSizing: 'border-box', padding: '5px 8px', fontSize: 12, borderRadius: 6 }}
+        className="side-search"
       />
-      {query.trim() && shown.length === 0 ? <span className="u-muted" style={{ fontSize: 12, padding: '2px 4px' }}>Nothing in this card matches.</span> : null}
+      {query.trim() && shown.length === 0 ? <span className="side-search-empty">Nothing in this card matches.</span> : null}
       {shown.map((g) => {
         const isOpen = Boolean(query.trim()) || !collapsed[g.id]
         return (
-          <div key={g.id} style={{ display: 'grid', gap: 2 }}>
+          <div key={g.id} className="side-group-block">
             <button
               type="button"
               data-testid={`level-group-${g.id}`}
@@ -94,20 +95,21 @@ export function LevelCardSidebar({
               className="side-group"
             >
               <span>{g.title}</span>
-              <span aria-hidden>{isOpen ? '▾' : '▸'}</span>
+              <span aria-hidden className="side-chevron">{isOpen ? '▾' : '▸'}</span>
             </button>
             {isOpen ? (
-              <div style={{ display: 'grid', gap: 1 }}>
+              <div className="side-items">
                 {g.items.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     data-testid={item.testId}
-                    className={`basic-project-tab-btn${item.active ? ' is-active' : ''}`}
+                    aria-current={item.active ? 'page' : undefined}
+                    className={`basic-project-tab-btn side-row${item.active ? ' is-active' : ''}`}
                     onClick={item.onClick}
                   >
-                    <span style={{ fontSize: 13 }} aria-hidden>{item.icon}</span>
-                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <span className="side-item-icon" aria-hidden>{item.icon}</span>
+                    <span className="side-item-label">
                       {item.label}
                     </span>
                     {item.badge !== undefined ? (
@@ -120,6 +122,7 @@ export function LevelCardSidebar({
           </div>
         )
       })}
+      </div>
       <ToolboxDropdown cardKey={memoryId ?? currentId} />
     </div>
   )

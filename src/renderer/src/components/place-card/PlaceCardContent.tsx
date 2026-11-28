@@ -43,8 +43,15 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
       <section className="ws-content is-bare" data-testid={`place-card-about-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
         <div style={{ width: 'min(1200px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
           <div className="u-card">
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>🪪 About {meta.name}</h1>
-            <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>{meta.description}</p>
+            <div className="page-header">
+              <span className="icon-tile" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z" /></svg>
+              </span>
+              <div>
+                <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>About {meta.name}</h1>
+                <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13.5 }}>{meta.description}</p>
+              </div>
+            </div>
             <p className="u-muted" style={{ margin: 0, fontSize: 12 }}>Level: L7 · Observatory Place · Identities: {dynamicIdentities.length}</p>
           </div>
         </div>
@@ -73,13 +80,16 @@ export function PlaceCardContent({ overridePlaceId, overrideTab }: PlaceCardCont
   return (
     <section className="ws-content is-bare" data-testid={`place-card-page-${placeId}`} style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
       <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-        <header className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-          <div>
-            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>{meta.icon} {meta.name}</h1>
-            <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>{meta.description}</p>
+        <header className="u-card u-wash-accent u-bd-accent-soft page-header" style={{ flexWrap: 'wrap', gap: 16 }}>
+          <span className="icon-tile" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z" /></svg>
+          </span>
+          <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>{meta.name}</h1>
+            <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>{meta.description}</p>
           </div>
-          <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
-            🤖 Open {meta.name} Xomni
+          <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text actions" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+            Open {meta.name} Xomni
           </button>
         </header>
 

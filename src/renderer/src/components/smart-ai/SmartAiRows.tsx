@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useCreateCardUi } from '../../lib/create-card-ui'
 import { cardCountsByType, personCards } from './person/way-cards'
@@ -32,6 +32,8 @@ export function SmartAiRows({
 }): React.JSX.Element {
   const [collapsed, toggleGroup] = useCollapsedGroups(projectId)
   const [query, setQuery] = useState('')
+  const [cardLimit, setCardLimit] = useState(10)
+  useEffect(() => { setCardLimit(10) }, [projectId])
 
   const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
   const personSlug = slugOfCard(projectId) ?? 'ashutosh'
@@ -65,7 +67,8 @@ export function SmartAiRows({
         key={r.id}
         type="button"
         data-testid={`smart-row-${r.id}`}
-        className={`basic-project-tab-btn${on ? ' is-active' : ''}`}
+        aria-current={on ? 'page' : undefined}
+        className={`basic-project-tab-btn side-row${on ? ' is-active' : ''}`}
         onClick={() => {
           if (r.kind === 'tab') {
             void window.api?.profiles?.setEmbedVisible?.(true)
@@ -83,8 +86,12 @@ export function SmartAiRows({
     )
   }
 
+  const visibleHubCards = hubCards.slice(0, cardLimit)
+  const remainingCards = Math.max(0, hubCards.length - visibleHubCards.length)
+
   return (
-    <div data-testid="smart-ai-rows" className="side-stack">
+    <div data-testid="smart-ai-rows" className="side-shell">
+      <div className="side-stack side-scroll">
       <input
         aria-label="Search this card"
         data-testid="smart-ai-search"
@@ -129,30 +136,42 @@ export function SmartAiRows({
                     <button
                       type="button"
                       data-testid="smart-row-profile-cards-hub"
-                      className={`basic-project-tab-btn${selected && active === `${PAGE_KEY}profile-cards-hub` ? ' is-active' : ''}`}
+                      aria-current={selected && active === `${PAGE_KEY}profile-cards-hub` ? 'page' : undefined}
+                      className={`basic-project-tab-btn side-row${selected && active === `${PAGE_KEY}profile-cards-hub` ? ' is-active' : ''}`}
                       onClick={() => onSelect(projectId, `${PAGE_KEY}profile-cards-hub`)}
                     >
                       <span className="side-item-icon" aria-hidden>🗂️</span>
                       <span className="side-item-label">All Profile Cards</span>
                       {hubCards.length > 0 ? <span className="side-count-pill">{hubCards.length}</span> : null}
                     </button>
-                    {hubCards.map((hc) => (
+                    {visibleHubCards.map((hc) => (
                       <button
                         key={hc.id}
                         type="button"
                         data-testid={`smart-hub-card-${hc.id}`}
-                        className="basic-project-tab-btn"
+                        className="basic-project-tab-btn side-row"
                         onClick={previewChild((t) => onSelect(projectId, `${PAGE_KEY}${t}`), { cardId: hc.id, level: 'L12', name: cardLabel(hc) || hc.name, icon: '📁', subtitle: 'project card', open: () => selectProjectFromNavbar(hc.id, hc.profileId) })}
                       >
                         <span className="side-item-icon" aria-hidden>📁</span>
                         <span className="side-item-label">{cardLabel(hc) || hc.name}</span>
                       </button>
                     ))}
+                    {remainingCards > 0 ? (
+                      <button
+                        type="button"
+                        data-testid="smart-cards-show-more"
+                        className="basic-project-tab-btn side-row"
+                        onClick={() => setCardLimit((n) => n + 10)}
+                      >
+                        <span className="side-item-icon" aria-hidden>▾</span>
+                        <span className="side-item-label-muted">Show more ({remainingCards})</span>
+                      </button>
+                    ) : null}
                     {SMART_ROWS.filter((r) => r.group === CARDS_GROUP && r.id !== 'profile-cards-hub').map(renderRow)}
                     <button
                       type="button"
                       data-testid="smart-add-cards-btn"
-                      className="basic-project-tab-btn side-add-cards"
+                      className="basic-project-tab-btn side-row side-add-cards"
                       onClick={() => useCreateCardUi.getState().open('freelance')}
                     >
                       <span className="side-item-icon" aria-hidden>➕</span>
@@ -162,12 +181,15 @@ export function SmartAiRows({
                 ) : (
                   <>
                     {SMART_ROWS.filter((r) => r.group === g).map(renderRow)}
-                    {isSettings && isProfileHomeId(projectId) ? SETTINGS_EXTRA_ROWS.map((item) => (
+                    {isSettings && isProfileHomeId(projectId) ? SETTINGS_EXTRA_ROWS.map((item) => {
+                      const extraActive = selected && active === item.key
+                      return (
                       <button
                         key={item.id}
                         type="button"
                         data-testid={`smart-row-${item.id}`}
-                        className={`basic-project-tab-btn${selected && active === item.key ? ' is-active' : ''}`}
+                        aria-current={extraActive ? 'page' : undefined}
+                        className={`basic-project-tab-btn side-row${extraActive ? ' is-active' : ''}`}
                         onClick={() => {
                           void window.api?.profiles?.setEmbedVisible?.(false)
                           void window.api?.profiles?.clearCardSlackEmbed?.()
@@ -177,7 +199,7 @@ export function SmartAiRows({
                         <span className="side-item-icon" aria-hidden>{item.icon}</span>
                         <span className="side-item-label">{item.title}</span>
                       </button>
-                    )) : null}
+                    )}) : null}
                   </>
                 )}
               </div>
@@ -186,6 +208,7 @@ export function SmartAiRows({
           </React.Fragment>
         )
       })}
+      </div>
       <ToolboxDropdown cardKey={projectId} />
     </div>
   )

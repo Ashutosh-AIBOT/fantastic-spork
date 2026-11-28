@@ -48,11 +48,13 @@ export function GoalAndStagesSection({
         {stages.map((s) => (
           <li
             key={s.n}
-            className={[(s.n === 1 ? 'u-accent-soft' : 'u-s2'), (s.n === 1 ? 'u-bd-accent' : 'u-bd')].filter(Boolean).join(' ')} style={{ padding: '10px 12px', borderRadius: 12, fontSize: 13 }}
+            className="option-card"
+            aria-selected={s.n === 1}
+            style={{ fontSize: 13 }}
           >
-            <b className={[(s.n === 1 ? 'u-accent' : 'u-text')].filter(Boolean).join(' ')}>Stage {s.n}</b>
+            <b className={s.n === 1 ? 'u-accent' : 'u-text'}>Stage {s.n}</b>
             <div className="u-muted" style={{ fontSize: 12, marginTop: 2 }}>{s.t || 'Target not set yet'}</div>
-            <div className={[(s.n === 1 ? 'u-warn' : 'u-accent')].filter(Boolean).join(' ')} style={{ fontWeight: 600, fontSize: 11, marginTop: 4 }}>
+            <div className={s.n === 1 ? 'u-warn' : 'u-accent'} style={{ fontWeight: 600, fontSize: 11, marginTop: 4 }}>
               {s.s}
             </div>
           </li>

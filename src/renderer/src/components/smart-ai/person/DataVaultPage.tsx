@@ -56,10 +56,13 @@ export function DataVaultPage(): React.JSX.Element {
 
   return (
     <div data-testid="data-vault-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800 }}>🔐 Encrypted Data Vault</h1>
-          <p className="u-muted" style={{ margin: '4px 0 0' }}>Client-side AES-256-GCM backups to yamiclaws GitHub, private Hugging Face dataset, or local folder. `.ssh`, `.env*`, and keys are never read.</p>
+      <header className="page-header" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Encrypted Data Vault</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Client-side AES-256-GCM backups to yamiclaws GitHub, private Hugging Face dataset, or local folder. `.ssh`, `.env*`, and keys are never read.</p>
         </div>
         <button type="button" className="u-primary" disabled={busy || !status?.initialized} data-testid="vault-backup-now" onClick={() => void run(() => api!.vaultBackup('manual'), (r) => setMsg(r.ok ? `Backed up ${r.filesCount} file(s) (${r.uploadedObjects} new objects) -> ${r.snapshotId}` : r.errors.join('; ')))}>
           {busy ? 'Working…' : 'Back up now'}

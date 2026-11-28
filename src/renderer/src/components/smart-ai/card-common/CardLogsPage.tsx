@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { ActivityEvent } from '../../../../../shared/card-activity'
 import type { CardContext } from '../../../lib/activity/capture'
+import { PagedRows } from '../../PagedRows'
+import { PageHeader } from '../../common/PageHeader'
+import { LogsIcon } from '../../common/ShellIcons'
 import { CardActivityList } from '../person/CardActivityList'
 
 /**
@@ -34,10 +37,11 @@ export function CardLogsPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
 
   return (
     <div data-testid="card-logs-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>📜 Logs · {ctx.label}</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0' }}>Everything done on this card, newest first: the real time, where it happened, what was done, by which method, and any error. Only this card{children ? ' and the cards inside it' : ''}; never another card.</p>
-      </header>
+      <PageHeader
+        icon={<LogsIcon size={20} />}
+        title={`Logs · ${ctx.label}`}
+        subtitle={<>Everything done on this card, newest first: the real time, where it happened, what was done, by which method, and any error. Only this card{children ? ' and the cards inside it' : ''}; never another card.</>}
+      />
       <section className="u-card" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13 }}>
           <input type="checkbox" data-testid="logs-include-children" checked={children} disabled={!ctx.path?.length} onChange={(e) => setChildren(e.target.checked)} /> Include the cards inside it
@@ -48,7 +52,7 @@ export function CardLogsPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
       </section>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <section data-testid="card-logs-events" style={{ display: 'grid', gap: 4 }}>
-        <CardActivityList events={events} />
+        <PagedRows items={events} pageSize={100} pageSizes={[25, 50, 100]} from="first" renderPage={(pageEvents) => <CardActivityList events={pageEvents} />} />
       </section>
     </div>
   )

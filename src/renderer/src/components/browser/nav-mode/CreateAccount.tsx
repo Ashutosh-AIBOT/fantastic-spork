@@ -5,6 +5,7 @@ import { useCosmos } from '../../../lib/cosmos'
 import { usePeople } from '../../../lib/people'
 import { COUNTRIES, flagOf } from '../../../../../shared/countries'
 import { ModalShell } from '../../../layout/ModalShell'
+import { GlobeIcon, PlanetIcon } from '../../common/ShellIcons'
 
 /** The create-account window. Where life is not possible it says why and sends the person to the planet where it is; otherwise it asks for a name. */
 export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.Element {
@@ -35,12 +36,12 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
   return (
     <ModalShell title="Create account" icon="👤" subtitle={place?.name} label="Create account" bare onClose={onClose}>
       <div style={{ minHeight: '100%', display: 'grid', placeItems: 'center', padding: '24px 0', position: 'relative' }}>
-        <button type="button" aria-label="Close" onClick={onClose} className="u-bd-strong u-clear u-text" style={{ position: 'absolute', top: 6, right: 6, width: 34, height: 34, borderRadius: 10, cursor: 'pointer' }}>✕</button>
+        <button type="button" aria-label="Close" onClick={onClose} className="btn btn-ghost btn-icon" style={{ position: 'absolute', top: 6, right: 6 }}>✕</button>
         {life.possible ? (
           <form onSubmit={(e) => void submit(e)} className="u-card u-bd-strong u-sh-lg" style={{ ...cardStyle, textAlign: 'left', gap: 16 }} data-testid="create-account-form">
             <div style={{ display: 'grid', gap: 8, justifyItems: 'center', textAlign: 'center' }}>
-              <span aria-hidden style={{ fontSize: 44, lineHeight: 1 }}>{place?.icon ?? '🌍'}</span>
-              <h2 style={{ margin: 0, fontSize: 24, fontWeight: 700, fontFamily: 'var(--font-title)' }}>Create your account</h2>
+              <span className="icon-tile u-wash-accent u-accent" aria-hidden style={{ width: 48, height: 48, borderRadius: 12, display: 'grid', placeContent: 'center' }}><GlobeIcon size={24} /></span>
+              <h2 style={{ margin: 0, fontSize: 24, fontWeight: 600, fontFamily: 'var(--font-title)' }}>Create your account</h2>
               <small className="u-accent" style={{ letterSpacing: '.18em', textTransform: 'uppercase' }}>on {where}</small>
               <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.5 }}>{life.reason} Add your name to start living on {where}.</p>
             </div>
@@ -58,7 +59,7 @@ export function CreateAccount({ onClose }: { onClose: () => void }): React.JSX.E
           </form>
         ) : (
           <div className="u-card u-bd-strong u-sh-lg" style={{ ...cardStyle, gap: 16 }} data-testid="no-life-message">
-            <span aria-hidden style={{ fontSize: 44, lineHeight: 1 }}>{place?.icon ?? '🪐'}</span>
+            <span className="icon-tile u-wash-accent u-accent" aria-hidden style={{ width: 48, height: 48, borderRadius: 12, display: 'grid', placeContent: 'center', margin: '0 auto' }}><PlanetIcon size={24} /></span>
             <h2 style={{ margin: 0, fontSize: 22, fontFamily: 'var(--font-title)' }}>Life is not possible on {where} yet</h2>
             <p className="u-sec" style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>{life.reason}</p>
             <p className="u-sec" style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>You can create your account on Earth, the only world where life is possible for now. Once a settlement is established on {where} and life becomes possible, come back and create your account here.</p>

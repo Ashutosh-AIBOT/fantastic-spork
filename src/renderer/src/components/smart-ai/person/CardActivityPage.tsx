@@ -99,12 +99,15 @@ export function CardActivityPage(): React.JSX.Element {
 
   return (
     <div data-testid="card-activity-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🧾 Card Activity</h1>
-          <p className="u-muted" style={{ margin: '4px 0 0' }}>Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls, errors. Kept 30 days.</p>
+      <header className="page-header" style={{ flexWrap: 'wrap', gap: 10 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4" /></svg>
+        </span>
+        <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Card Activity</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Everything done on each card — clicks, cursor stops, keys, edits (never what was typed), opening and leaving, agent calls, errors. Kept 30 days.</p>
         </div>
-        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <div className="actions" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
           <button
             type="button"
             data-testid="follow-toggle"

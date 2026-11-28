@@ -69,12 +69,15 @@ export function BackupCleanupPage(): React.JSX.Element {
 
   return (
     <div data-testid="backup-cleanup-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header className="u-card u-wash-ok u-bd-ok-soft" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🧹 Backup-Aware Cleanup</h1>
-          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>Unlimited repo discovery + Docker/pacman cache reclamation. Zero auto-delete: only checked items are removed.</p>
+      <header className="u-card u-wash-ok u-bd-ok-soft page-header" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Backup-Aware Cleanup</h1>
+          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>Unlimited repo discovery + Docker/pacman cache reclamation. Zero auto-delete: only checked items are removed.</p>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="actions" style={{ display: 'flex', gap: 8 }}>
           <button type="button" data-testid="cleanup-rescan-btn" disabled={loading} onClick={() => void load(true)} className="u-bd-strong u-hover u-text" style={{ padding: '8px 12px', borderRadius: 8, fontSize: 12.5, cursor: 'pointer' }}>
             {loading ? 'Scanning…' : 'Rescan All Repos'}
           </button>

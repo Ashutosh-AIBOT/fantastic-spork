@@ -47,18 +47,21 @@ export function ProfileComputerDropdowns({
             </button>
             {isOpen ? (
               <div className="side-items">
-                {g.items.map((item) => (
+                {g.items.map((item) => {
+                  const isOn = selected && active === item.key
+                  return (
                   <button
                     key={item.id}
                     type="button"
                     data-testid={`smart-row-${item.id}`}
-                    className={`basic-project-tab-btn${selected && active === item.key ? ' is-active' : ''}`}
+                    aria-current={isOn ? 'page' : undefined}
+                    className={`basic-project-tab-btn side-row${isOn ? ' is-active' : ''}`}
                     onClick={() => open(item)}
                   >
                     <span className="side-item-icon" aria-hidden>{item.icon}</span>
                     <span className="side-item-label">{item.title}</span>
                   </button>
-                ))}
+                )})}
               </div>
             ) : null}
           </div>

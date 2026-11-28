@@ -26,7 +26,7 @@ export function WaysTypeRows({ projectId, selected, active, counts, onSelect }: 
       <div key={t.id} className="side-row-wrap"
         draggable={isPinned} onDragStart={() => setDragging(t.id)} onDragEnd={() => setDragging(null)}
         onDragOver={(e) => { if (isPinned && dragging) e.preventDefault() }} onDrop={() => { if (dragging) move(dragging, t.id); setDragging(null) }}>
-        <button type="button" data-testid={`smart-cardtype-${t.id}`} className={`basic-project-tab-btn side-row-flex${selected && active === typeKey ? ' is-active' : ''}`} onClick={() => onSelect(projectId, typeKey)} title={t.description}>
+        <button type="button" data-testid={`smart-cardtype-${t.id}`} aria-current={selected && active === typeKey ? 'page' : undefined} className={`basic-project-tab-btn side-row side-row-flex${selected && active === typeKey ? ' is-active' : ''}`} onClick={() => onSelect(projectId, typeKey)} title={t.description}>
           <span className="side-item-icon" aria-hidden>{icon}</span>
           <span className="side-item-label">{rest.join(' ') || t.label}</span>
           {count > 0 ? <span className="side-count-pill">{count}</span> : null}

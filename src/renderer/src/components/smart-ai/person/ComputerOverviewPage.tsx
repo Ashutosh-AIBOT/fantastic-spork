@@ -59,9 +59,14 @@ export function ComputerOverviewPage({ go }: { go: (page: string) => void }): Re
   const threats = m ? m.miniScan.counts.critical + m.miniScan.counts.high : null
   return (
     <div data-testid="computer-overview-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>📊 Overview</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0' }}>{h ? [o.host ? `${o.host.name} (${o.host.arch})` : null, h.host, `up ${Math.floor(h.uptimeSec / 3600)} h`, `${h.cores} cores`, o.host?.primaryPkgManager ? `installs with ${o.host.primaryPkgManager}` : null].filter(Boolean).join(' · ') : 'Reading this laptop…'}</p>
+      <header className="page-header">
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>
+        </span>
+        <div>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Overview</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>{h ? [o.host ? `${o.host.name} (${o.host.arch})` : null, h.host, `up ${Math.floor(h.uptimeSec / 3600)} h`, `${h.cores} cores`, o.host?.primaryPkgManager ? `installs with ${o.host.primaryPkgManager}` : null].filter(Boolean).join(' · ') : 'Reading this laptop…'}</p>
+        </div>
       </header>
       <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
         <Tile testId="ov-cpu" label="CPU" value={h?.cpuPct == null ? '…' : `${h.cpuPct}%`} sub={h ? `load ${h.load[0].toFixed(2)}` : undefined} />

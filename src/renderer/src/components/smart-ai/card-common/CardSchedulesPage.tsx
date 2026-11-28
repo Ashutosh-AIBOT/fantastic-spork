@@ -71,9 +71,14 @@ export function CardSchedulesPage({ ctx }: { ctx: CardContext }): React.JSX.Elem
 
   return (
     <div data-testid="card-schedules-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>⏰ Schedules &amp; checks · {ctx.label}</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0' }}>Your own reminders and checks for this card, and the jobs the app runs by itself that touch it.</p>
+      <header className="page-header">
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" /></svg>
+        </span>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Schedules &amp; checks · {ctx.label}</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Your own reminders and checks for this card, and the jobs the app runs by itself that touch it.</p>
+        </div>
       </header>
       <div role="tablist" style={{ display: 'flex', gap: 6 }}>
         {(['user', 'system'] as const).map((t) => (

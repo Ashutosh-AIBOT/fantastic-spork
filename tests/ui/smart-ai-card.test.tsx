@@ -91,4 +91,22 @@ describe('Profile Home pages hide the native page of the tab that was open', () 
     expect(hide.mock.calls.length).toBeGreaterThan(first)
     vi.useRealTimers()
   })
+
+  it('sets aria-current="page" on active row, pins toolbox footer outside .side-scroll, and pages hub cards in 10s', () => {
+    const cards = Array.from({ length: 13 }, (_, i) => ({
+      project: { id: `hc-${i}`, name: `Card ${i}`, clientName: `Client ${i}`, profileId: 'p1', cardType: 'freelance', teamId: `t-${i}`, appId: 'slack', tokenSource: 'oauth', monitors: [], createdAt: '' }
+    }))
+    useDashboardStore.setState({ snapshot: { projects: cards } as never })
+    const { container } = render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={() => undefined} />)
+    expect(screen.getByTestId('smart-row-dashboard').getAttribute('aria-current')).toBe('page')
+    expect(screen.getByTestId('smart-row-about').getAttribute('aria-current')).toBeNull()
+    const scroll = container.querySelector('.side-scroll')
+    const footer = screen.getByTestId('toolbox-dropdown')
+    expect(scroll).toBeTruthy()
+    expect(scroll?.contains(footer)).toBe(false)
+    expect(container.querySelectorAll('[data-testid^="smart-hub-card-"]')).toHaveLength(10)
+    fireEvent.click(screen.getByTestId('smart-cards-show-more'))
+    expect(container.querySelectorAll('[data-testid^="smart-hub-card-"]')).toHaveLength(13)
+    expect(screen.queryByTestId('smart-cards-show-more')).toBeNull()
+  })
 })

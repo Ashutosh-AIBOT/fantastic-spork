@@ -28,17 +28,20 @@ export function VoidScopePage({
     >
       <div style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
         <header
-          className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}
+          className="u-card u-wash-accent u-bd-accent-soft page-header" style={{ flexWrap: 'wrap', gap: 16 }}
         >
-          <div>
-            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>
-              ◉ {targetVoid?.name ?? targetVoidId}
+          <span className="icon-tile" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18" /></svg>
+          </span>
+          <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>
+              {targetVoid?.name ?? targetVoidId}
             </h1>
-            <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>
+            <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>
               {targetVoid?.note ?? 'Void instance'} · {targetGalaxies.length} Galaxies inside {targetVoid?.name ?? targetVoidId}.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {targetVoid?.ready !== false ? (
               <button
                 type="button"

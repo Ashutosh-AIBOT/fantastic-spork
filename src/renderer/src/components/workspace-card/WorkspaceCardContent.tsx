@@ -43,7 +43,12 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
     return (
       <section className="ws-content is-bare" data-testid="workspace-card-about" style={{ flex: '1 1 0%', minHeight: 0, overflow: 'auto', padding: 22 }}>
         <div className="u-s2 u-bd" style={{ width: 'min(1200px, 100%)', margin: '0 auto', borderRadius: 14, padding: 20, display: 'grid', gap: 10 }}>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>🪪 About {wsName}</h1>
+          <div className="page-header">
+            <span className="icon-tile" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h16v11H4zM9 8V5h6v3" /></svg>
+            </span>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>About {wsName}</h1>
+          </div>
           <p className="u-sec" style={{ margin: 0, fontSize: 13.5 }}>
             L9 Workspace / Company · {wsProfiles.length} Profile(s) and {wsCards.length} Project Card(s). Workspace Observer lives in Smart AI → Xomni.
           </p>

@@ -52,12 +52,15 @@ export function ComputerStoragePage(): React.JSX.Element {
 
   return (
     <div data-testid="computer-storage-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header className="u-card u-wash-ok u-bd-ok-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>💾 Space & Disk Analysis</h1>
-          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>System disks, Hermes/OpenClaw/agent folders, Downloads, Git repos, caches & NVIDIA NIM insights.</p>
+      <header className="u-card u-wash-ok u-bd-ok-soft page-header" style={{ flexWrap: 'wrap' }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Space & Disk Analysis</h1>
+          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>System disks, Hermes/OpenClaw/agent folders, Downloads, Git repos, caches & NVIDIA NIM insights.</p>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" onClick={() => void load(true)} disabled={loading} className="u-bd-strong u-hover u-text" style={{ padding: '8px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
             {loading ? 'Scanning…' : '🔄 Rescan'}
           </button>

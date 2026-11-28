@@ -25,7 +25,7 @@ export function ToolboxDropdown({ cardKey, onOpen, active }: { cardKey: string; 
   const onCount = view ? ROWS.filter((r) => view.tools.find((t) => t.key === r.key)?.on).length : 0
   return (
     <div data-testid="toolbox-dropdown" className="toolbox-footer">
-      <button type="button" data-testid="toolbox-toggle" aria-expanded={open} onClick={toggleOpen} className="side-group">
+      <button type="button" data-testid="toolbox-toggle" aria-expanded={open} onClick={toggleOpen} className="side-group toolbox-footer-toggle">
         <span>🧰 Toolbox{view ? ` · ${onCount}/${ROWS.length} on` : ''}</span><span aria-hidden className="side-chevron">{open ? '▾' : '▸'}</span>
       </button>
       {open && view ? (

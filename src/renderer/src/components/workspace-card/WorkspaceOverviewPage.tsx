@@ -19,13 +19,16 @@ export function WorkspaceOverviewPage({
 
   return (
     <div data-testid="workspace-overview-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header className="u-card u-wash-info u-bd-info-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🗂️ {workspaceName}</h1>
-          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>All Profiles inside this workspace and every Project Card nested under each profile.</p>
+      <header className="u-card u-wash-info u-bd-info-soft page-header" style={{ flexWrap: 'wrap', gap: 16 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h16v11H4zM9 8V5h6v3" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>{workspaceName}</h1>
+          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>All Profiles inside this workspace and every Project Card nested under each profile.</p>
         </div>
-        <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
-          🪐 Open Workspace Xomni
+        <button type="button" onClick={() => setTab('xomni')} className="u-bd-accent-soft u-wash-accent u-text actions" style={{ padding: '8px 16px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+          Open Workspace Xomni
         </button>
       </header>
 

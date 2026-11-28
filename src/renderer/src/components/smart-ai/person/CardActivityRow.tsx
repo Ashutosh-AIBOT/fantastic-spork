@@ -47,13 +47,14 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
   return (
     <div
       data-testid={isError ? 'activity-row-error' : 'activity-row'}
-      className={['u-dyn-bd', (isError ? 'u-wash-bad' : 'u-s1')].filter(Boolean).join(' ')} style={{ display: 'grid', gap: 4, padding: '6px 8px', borderRadius: 6, '--dyn-bd': `1px solid ${isError ? 'color-mix(in srgb, var(--danger) 35%, transparent)' : 'var(--hover)'}` }}
+      className={['u-dyn-bd', (isError ? 'u-wash-bad' : 'u-s1')].filter(Boolean).join(' ')}
+      style={{ display: 'grid', gap: 0, borderRadius: 6, '--dyn-bd': `1px solid ${isError ? 'color-mix(in srgb, var(--danger) 35%, transparent)' : 'var(--hover)'}` }}
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, fontSize: 12 }}>
+      <div className="list-row is-compact activity-row-line">
         <span
           data-testid="activity-time"
           title={`${ft.timeText} · UTC ${ft.timeUtc}`}
-          style={{ fontFamily: 'ui-monospace, monospace', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}
+          style={{ fontFamily: 'var(--font-mono)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}
         >
           <span>{secPart}</span>
           {msPart ? <span className="u-muted" style={{ fontSize: 11 }}>.{msPart}</span> : null}
@@ -115,7 +116,7 @@ export function CardActivityRow({ event: e, showPath = true }: Props): React.JSX
           </span>
         ) : null}
 
-        <span className={[(isError ? 'u-bad' : 'u-text')].filter(Boolean).join(' ')} style={{ flex: '1 1 200px', overflowWrap: 'anywhere' }}>
+        <span title={describeActivityEvent(e)} className={[(isError ? 'u-bad' : 'u-text')].filter(Boolean).join(' ')} style={{ flex: '1 1 120px', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {describeActivityEvent(e)}
         </span>
 

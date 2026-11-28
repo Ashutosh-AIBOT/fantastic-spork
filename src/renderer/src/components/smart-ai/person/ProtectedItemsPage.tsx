@@ -52,9 +52,14 @@ export function ProtectedItemsPage(): React.JSX.Element {
   const defaults = items.filter((i) => i.source === 'default')
   return (
     <div data-testid="protected-items-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🔒 Protected Items</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0' }}>Nothing here — nothing inside it, and no folder that contains it — can be deleted by any cleanup, by you or by an agent. Cleanups move other things to the trash below first.</p>
+      <header className="page-header">
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" /></svg>
+        </span>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Protected Items</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Nothing here — nothing inside it, and no folder that contains it — can be deleted by any cleanup, by you or by an agent. Cleanups move other things to the trash below first.</p>
+        </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <section className="u-card">

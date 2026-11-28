@@ -33,9 +33,14 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
 
   return (
     <div data-testid="card-mcp-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🔌 MCP &amp; access · {ctx.label}</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0' }}>Agents (Claude Code, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
+      <header className="page-header">
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3" /></svg>
+        </span>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>MCP &amp; access · {ctx.label}</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Agents (Claude Code, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
+        </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <section className="u-card">

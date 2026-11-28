@@ -39,12 +39,15 @@ export function ProfileCardsHubPage({
 
   return (
     <div data-testid="profile-cards-hub-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-        <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.8vw, 32px)', fontWeight: 800 }}>
-            🗂️ Profile cards hub
+      <header className="page-header" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>
+            Profile cards hub
           </h1>
-          <p className="u-muted" style={{ margin: '4px 0 0' }}>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>
             All {cards.length} active project card{cards.length === 1 ? '' : 's'} under this profile.
           </p>
         </div>
@@ -52,9 +55,9 @@ export function ProfileCardsHubPage({
           type="button"
           data-testid="hub-add-card-btn"
           onClick={() => useCreateCardUi.getState().open('freelance')}
-          className="u-bd-accent-soft u-wash-accent u-accent" style={{ padding: '8px 14px', borderRadius: 8, fontWeight: 700, cursor: 'pointer' }}
+          className="btn btn-primary btn-sm"
         >
-          ➕ Add card
+          + Add card
         </button>
       </header>
 

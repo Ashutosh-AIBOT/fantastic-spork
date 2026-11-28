@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
+import { PagedRows } from '../PagedRows'
+import { PageHeader } from '../common/PageHeader'
+import { LayersIcon, LinkIcon, PlugIcon } from '../common/ShellIcons'
 import { SourcePanel } from './SourcePanel'
 import type { ConnectorsView, ToolboxEntry, ToolboxView, ToolKey } from '../../../../shared/toolbox'
 
@@ -22,36 +25,38 @@ function CardSwitch({ cardKey, tool, label }: { cardKey: string; tool: ToolKey; 
 export function ToolboxListPage({ kind }: { kind: 'api' | 'mcp' | 'connector' }): React.JSX.Element {
   const ctx = useCurrentCard((s) => s.ctx)
   const [q, setQ] = useState(''); const [category, setCategory] = useState(''); const [auth, setAuth] = useState(''); const [official, setOfficial] = useState(false); const [runs, setRuns] = useState(''); const [https, setHttps] = useState(false)
-  const [rows, setRows] = useState<ToolboxEntry[]>([]); const [total, setTotal] = useState(0); const [cats, setCats] = useState<Array<{ name: string; count: number }>>([]); const [at, setAt] = useState(0); const [more, setMore] = useState(false)
-  const PAGE = 50
-  const req = useCallback((offset: number) => ({ kind, query: q, category: category || undefined, auth: auth || undefined, official: official || undefined, runs: runs || undefined, https: https || undefined, offset, limit: PAGE }), [kind, q, category, auth, official, runs, https])
-  const run = useCallback(() => { void window.api.collections.toolboxSearch(req(0)).then((r) => { if (r.ok) { setRows(r.value.results); setTotal(r.value.total); setCats(r.value.categories); setAt(r.value.indexedAt) } }) }, [req])
+  const [rows, setRows] = useState<ToolboxEntry[]>([]); const [total, setTotal] = useState(0); const [cats, setCats] = useState<Array<{ name: string; count: number }>>([]); const [at, setAt] = useState(0)
+  const [page, setPage] = useState(1); const [pageSize, setPageSize] = useState(50)
+  const req = useCallback((p: number, limit: number) => ({ kind, query: q, category: category || undefined, auth: auth || undefined, official: official || undefined, runs: runs || undefined, https: https || undefined, offset: (p - 1) * limit, limit }), [kind, q, category, auth, official, runs, https])
+  const run = useCallback(() => { void window.api.collections.toolboxSearch(req(page, pageSize)).then((r) => { if (r.ok) { setRows(r.value.results); setTotal(r.value.total); setCats(r.value.categories); setAt(r.value.indexedAt) } }) }, [req, page, pageSize])
   useEffect(() => { const t = setTimeout(run, 150); return () => clearTimeout(t) }, [run])
-  const showMore = (): void => { setMore(true); void window.api.collections.toolboxSearch(req(rows.length)).then((r) => { if (r.ok) setRows((x) => [...x, ...r.value.results]) }).finally(() => setMore(false)) }
   const authOptions = kind === 'api' ? [['', 'Any sign-in'], ['none', 'No key needed'], ['apiKey', 'API key'], ['OAuth', 'OAuth']] : kind === 'connector' ? [['', 'Any sign-in'], ['no_auth', 'No sign-in needed'], ['api_key', 'API key'], ['oauth2', 'OAuth']] : []
+  const start = total === 0 || rows.length === 0 ? 0 : (page - 1) * pageSize + 1
+  const end = rows.length === 0 ? 0 : start + rows.length - 1
+  const pageIcon = kind === 'api' ? <PlugIcon size={20} /> : kind === 'mcp' ? <LayersIcon size={20} /> : <LinkIcon size={20} />
+  const pageTitle = `${kind === 'api' ? 'Free APIs' : kind === 'mcp' ? 'MCP servers' : 'Connector services'} · ${ctx.label}`
   return (
     <div data-testid={`toolbox-page-${kind}`} className="u-text" style={box}>
-      <h2 style={{ margin: 0, fontFamily: 'var(--font-title)' }}>{kind === 'api' ? '🔌 Free APIs' : kind === 'mcp' ? '🧩 MCP servers' : '🐙 Connector services'} · {ctx.label}</h2>
+      <PageHeader icon={pageIcon} title={pageTitle} />
       {kind === 'connector' ? null : <CardSwitch cardKey={ctx.cardId} tool={kind === 'api' ? 'findApi' : 'findMcp'} label={kind === 'api' ? 'Xomni may look up free APIs' : 'Xomni may look up MCP servers'} />}
       <SourcePanel name={kind === 'api' ? 'public-apis' : kind === 'mcp' ? 'awesome-mcp-servers' : 'open-connector'} onChanged={run} />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <input aria-label="Search the list" data-testid="toolbox-search" className="input" placeholder={kind === 'api' ? 'weather, cats, currency…' : kind === 'mcp' ? 'files, github, database…' : 'slack, stripe, notion…'} value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: '1 1 220px', width: 'auto' }} />
-        <select aria-label="Category" data-testid="toolbox-category" className="select" value={category} onChange={(e) => setCategory(e.target.value)} style={{ width: 'auto' }}><option value="">All categories ({cats.reduce((n, c) => n + c.count, 0).toLocaleString('en-IN')})</option>{cats.map((c) => <option key={c.name} value={c.name}>{c.name} ({c.count})</option>)}</select>
-        {authOptions.length ? <select aria-label="Sign-in" data-testid="toolbox-auth" className="select" value={auth} onChange={(e) => setAuth(e.target.value)} style={{ width: 'auto' }}>{authOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select> : null}
-        {kind === 'api' ? <label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" className="checkbox" checked={https} onChange={(e) => setHttps(e.target.checked)} /> https only</label> : null}
-        {kind === 'mcp' ? <><label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" className="checkbox" data-testid="toolbox-official" checked={official} onChange={(e) => setOfficial(e.target.checked)} /> official only</label><select aria-label="Runs" className="select" value={runs} onChange={(e) => setRuns(e.target.value)} style={{ width: 'auto' }}><option value="">Runs anywhere</option><option value="local">Runs locally</option><option value="cloud">Cloud</option></select></> : null}
+        <input aria-label="Search the list" data-testid="toolbox-search" className="input" placeholder={kind === 'api' ? 'weather, cats, currency…' : kind === 'mcp' ? 'files, github, database…' : 'slack, stripe, notion…'} value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} style={{ flex: '1 1 220px', width: 'auto' }} />
+        <select aria-label="Category" data-testid="toolbox-category" className="select" value={category} onChange={(e) => { setCategory(e.target.value); setPage(1) }} style={{ width: 'auto' }}><option value="">All categories ({cats.reduce((n, c) => n + c.count, 0).toLocaleString('en-IN')})</option>{cats.map((c) => <option key={c.name} value={c.name}>{c.name} ({c.count})</option>)}</select>
+        {authOptions.length ? <select aria-label="Sign-in" data-testid="toolbox-auth" className="select" value={auth} onChange={(e) => { setAuth(e.target.value); setPage(1) }} style={{ width: 'auto' }}>{authOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select> : null}
+        {kind === 'api' ? <label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" className="checkbox" checked={https} onChange={(e) => { setHttps(e.target.checked); setPage(1) }} /> https only</label> : null}
+        {kind === 'mcp' ? <><label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" className="checkbox" data-testid="toolbox-official" checked={official} onChange={(e) => { setOfficial(e.target.checked); setPage(1) }} /> official only</label><select aria-label="Runs" className="select" value={runs} onChange={(e) => { setRuns(e.target.value); setPage(1) }} style={{ width: 'auto' }}><option value="">Runs anywhere</option><option value="local">Runs locally</option><option value="cloud">Cloud</option></select></> : null}
       </div>
-      <div data-testid="toolbox-count" className="u-muted" style={{ fontSize: 11 }}>{at ? `${total.toLocaleString('en-IN')} found · showing ${rows.length.toLocaleString('en-IN')} · list downloaded ${new Date(at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}` : 'The list is empty: use "Download and check" above, then "Approve and use".'}</div>
-      <div style={{ display: 'grid', gap: 6 }}>
-        {rows.map((r) => (
-          <div key={r.id} data-testid="toolbox-entry" className="u-bd u-s1" style={{ padding: '8px 10px', borderRadius: 8 }}>
+      <div data-testid="toolbox-count" className="u-muted" style={{ fontSize: 11 }}>{at ? `${total.toLocaleString('en-IN')} found · showing ${start}–${end} · list downloaded ${new Date(at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}` : 'The list is empty: use "Download and check" above, then "Approve and use".'}</div>
+      <PagedRows items={rows} total={total} page={page} pageSize={pageSize} pageSizes={[25, 50, 100]} onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1) }} from="first" wrapClassName="table">
+        {(r) => (
+          <div key={r.id} data-testid="toolbox-entry" className="list-row" style={{ height: 'auto', minHeight: 56, padding: '8px 14px', flexDirection: 'column', alignItems: 'stretch', justifyContent: 'center', gap: 2 }}>
             <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}><a href={r.link} target="_blank" rel="noreferrer" className="u-accent" style={{ fontWeight: 700 }}>{r.name}</a><span className="chip">{r.category}</span>
               {kind === 'connector' ? <><span className="chip">{r.actions ?? 0} actions ({r.reads ?? 0} read)</span>{r.id === 'github' ? <span className="badge badge-success">built in · usable</span> : <span className="chip">{Array.isArray(r.auth) ? r.auth.join(' / ') : 'listed'}</span>}</> : kind === 'api' ? <><span className="chip">{r.auth === 'none' ? 'no key needed' : `auth: ${r.auth}`}</span><span className="chip">{r.https ? 'https' : 'http'}</span></> : <>{r.official ? <span className="chip">official</span> : null}{(r.languages ?? []).map((l) => <span key={l} className="chip">{l}</span>)}{(r.scope ?? []).map((l) => <span key={l} className="chip">{l}</span>)}</>}</div>
             <div className="u-muted" style={{ fontSize: 12 }}>{r.description}</div>
           </div>
-        ))}
-      </div>
-      {rows.length < total ? <button type="button" className="btn btn-secondary btn-sm" data-testid="toolbox-more" disabled={more} onClick={showMore} style={{ justifySelf: 'start' }}>{more ? 'Loading…' : `Show more (${(total - rows.length).toLocaleString('en-IN')} left)`}</button> : null}
+        )}
+      </PagedRows>
     </div>
   )
 }
@@ -65,7 +70,7 @@ export function ToolboxConnectorsPage(): React.JSX.Element {
   return (
     <>
     <div data-testid="toolbox-page-connectors" style={{ ...box, flex: '0 0 auto' }}>
-      <h2 style={{ margin: 0, fontFamily: 'var(--font-title)' }}>🐙 Connectors · {ctx.label}</h2>
+      <PageHeader icon={<LinkIcon size={20} />} title={`Connectors · ${ctx.label}`} />
       <CardSwitch cardKey={ctx.cardId} tool="connector" label="Xomni may use the GitHub connector" />
       {v ? (
         <>

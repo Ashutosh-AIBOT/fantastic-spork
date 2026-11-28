@@ -34,12 +34,15 @@ export function ComputerSecurityPage(): React.JSX.Element {
 
   return (
     <div data-testid="computer-security-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 18 }}>
-      <header className="u-card u-wash-bad u-bd-bad-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-        <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🛡️ Security & Repos</h1>
-          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>Open listening ports, firewall & SSH status, running/failed services, and local Git repositories.</p>
+      <header className="u-card u-wash-bad u-bd-bad-soft page-header" style={{ flexWrap: 'wrap' }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Security & Repos</h1>
+          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>Open listening ports, firewall & SSH status, running/failed services, and local Git repositories.</p>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" onClick={() => void load()} disabled={loading} className="u-bd-strong u-hover u-text" style={{ padding: '8px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
             {loading ? 'Checking…' : '🔄 Refresh'}
           </button>

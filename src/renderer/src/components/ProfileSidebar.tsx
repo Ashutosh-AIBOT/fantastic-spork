@@ -17,16 +17,14 @@ export const ProfileSidebar = memo(function ProfileSidebar(props: ProfileSidebar
   const isHome = Boolean(selectedCardId && isProfileHomeId(selectedCardId))
   const system = view === 'system' || isHome // Profile Home is open: no Google sign-in, only that card
   return (
-    <aside className="sidebar" aria-label="Profiles" style={{ paddingTop: '8px' }}>
+    <aside className={`sidebar${isHome && selectedCardId ? ' is-smart-home' : ''}`} aria-label="Profiles" style={isHome && selectedCardId ? undefined : { paddingTop: '8px' }}>
       {isHome && selectedCardId ? (
-        <div style={{ padding: '4px 8px' }}>
-          <SmartAiRows
-            projectId={selectedCardId}
-            selected={true}
-            active={basicActiveTab}
-            onSelect={(id, tab) => useDashboardStore.getState().setBasicNavigation(id, tab)}
-          />
-        </div>
+        <SmartAiRows
+          projectId={selectedCardId}
+          selected={true}
+          active={basicActiveTab}
+          onSelect={(id, tab) => useDashboardStore.getState().setBasicNavigation(id, tab)}
+        />
       ) : (
         <>
           {system ? null : <GoogleEmailBlock c={c} />}

@@ -82,42 +82,45 @@
 }
 
 .cosmic-tab {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  width: 32px;
   height: 32px;
-  flex: 0 1 180px;
-  min-width: 38px;
-  max-width: 180px;
-  padding: 0 10px;
-  background: transparent;
+  min-width: 32px;
+  max-width: 32px;
+  flex: none;
+  padding: 0;
+  background: var(--circle);
   border: none;
-  border-top-left-radius: var(--radius-md);
-  border-top-right-radius: var(--radius-md);
-  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: flex var(--dur-fast) var(--ease), min-width var(--dur-fast) var(--ease), max-width var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  position: relative;
-  overflow: hidden;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  overflow: visible;
   -webkit-app-region: no-drag;
 }
 .cosmic-tab:hover {
   background: var(--topbar-item-hover);
   color: var(--text);
 }
-.cosmic-tab.is-active {
-  background: var(--topbar-item-active);
+.cosmic-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--win), 0 0 0 4px var(--accent-soft);
+}
+.cosmic-tab.is-active,
+.cosmic-tab.is-card-tab.is-active {
+  background: var(--topbar-bg);
   color: var(--text);
   font-weight: 600;
+  box-shadow: 0 0 0 2px var(--win), 0 0 0 4px var(--accent);
 }
 .cosmic-tab.is-card-tab {
   border-top: none;
-}
-.cosmic-tab.is-card-tab.is-active {
-  background: var(--topbar-item-active);
-  color: var(--text);
 }
 
 .cosmic-tab-pinned-settings {
@@ -129,22 +132,12 @@
   -webkit-app-region: no-drag;
 }
 
-.cosmic-tab:not(.is-active) + .cosmic-tab:not(.is-active)::before {
-  content: "";
-  position: absolute;
-  left: -2px;
-  top: 9px;
-  bottom: 9px;
-  width: 1px;
-  background: var(--border);
-}
-
 .cosmic-tab-divider {
   width: 1px;
   height: 18px;
   background: var(--border);
-  margin: 0 4px 6px 4px;
-  flex-shrink: 0;
+  margin: 0 2px;
+  flex: none;
 }
 
 .cosmic-tab-add-website {
@@ -171,44 +164,67 @@
   color: var(--text);
 }
 .cosmic-tab-favicon {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
 }
 .cosmic-tab.is-active .cosmic-tab-favicon {
-  color: var(--accent-text);
+  color: var(--text);
 }
 .cosmic-tab-title {
-  flex: 1;
-  white-space: nowrap;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: left;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  pointer-events: none;
 }
+.cosmic-tab-status-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--success);
+  box-shadow: 0 0 0 2px var(--win);
+  pointer-events: none;
+}
+.cosmic-tab-status-dot[data-status="warn"] { background: var(--warning); }
+.cosmic-tab-status-dot[data-status="bad"] { background: var(--danger); }
 .cosmic-tab-close {
-  width: 18px;
-  height: 18px;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 15px;
+  height: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-pill);
-  border: none;
-  background: transparent;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 11px;
   line-height: 1;
   cursor: pointer;
   padding: 0;
-  opacity: 0.75;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
-}
-.cosmic-tab:not(.is-active):not(:hover) .cosmic-tab-close {
   opacity: 0;
   pointer-events: none;
+  z-index: 2;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+.cosmic-tab:hover .cosmic-tab-close,
+.cosmic-tab:focus-within .cosmic-tab-close {
+  opacity: 1;
+  pointer-events: auto;
 }
 .cosmic-tab-close:hover {
   background: var(--hover);
@@ -217,25 +233,60 @@
 }
 
 .cosmic-tab-new {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-bottom: 3px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
   border-radius: var(--radius-pill);
-  border: none;
+  border: 1px dashed var(--border-strong);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 16px;
   cursor: pointer;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  flex-shrink: 0;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  flex: none;
   -webkit-app-region: no-drag;
 }
 .cosmic-tab-new:hover {
   background: var(--topbar-item-hover);
+  border-color: var(--accent);
   color: var(--text);
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-2px);
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--menu-bg);
+  border: 1px solid var(--menu-border);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--z-tooltip);
+  transition: opacity var(--dur-fast) var(--ease) 0ms, transform var(--dur-fast) var(--ease) 0ms;
+}
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  transition-delay: 250ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tooltip]:hover::after,
+  [data-tooltip]:focus-visible::after {
+    transition-delay: 0ms;
+  }
 }
 
 /* Row 2: Omnibox Navigation Row */

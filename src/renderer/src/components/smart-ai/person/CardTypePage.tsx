@@ -57,34 +57,29 @@ export function CardTypePage({
       <header
         className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'grid', gap: 16 }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, maxWidth: 820 }}>
-            <div
-              aria-hidden
-              className="u-wash-accent u-bd-accent-soft u-sh-sm" style={{ width: 52, height: 52, borderRadius: 14, display: 'grid', placeItems: 'center', fontSize: 26 }}
-            >
-              {icon}
+        <div className="page-header" style={{ flexWrap: 'wrap', gap: 16 }}>
+          <span className="icon-tile" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>
+          </span>
+          <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: 820, display: 'grid', gap: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>
+                {cleanTitle}
+              </h1>
+              <span
+                className={[(meta.ready ? 'u-wash-accent' : 'u-hover'), (meta.ready ? 'u-accent' : 'u-muted'), (meta.ready ? 'u-bd-accent-soft' : 'u-bd')].filter(Boolean).join(' ')} style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 99 }}
+              >
+                {meta.ready ? 'Ready' : 'Coming soon'}
+              </span>
             </div>
-            <div style={{ display: 'grid', gap: 4 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>
-                  {cleanTitle}
-                </h1>
-                <span
-                  className={[(meta.ready ? 'u-wash-accent' : 'u-hover'), (meta.ready ? 'u-accent' : 'u-muted'), (meta.ready ? 'u-bd-accent-soft' : 'u-bd')].filter(Boolean).join(' ')} style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 99 }}
-                >
-                  {meta.ready ? 'Ready' : 'Coming soon'}
-                </span>
-              </div>
-              <p className="u-sec" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>{meta.description}</p>
-            </div>
+            <p className="u-sec" style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>{meta.description}</p>
           </div>
 
           <button
             type="button"
             data-testid={`card-type-add-${meta.id}`}
             onClick={() => useCreateCardUi.getState().open(meta.ready ? meta.id : 'freelance')}
-            className="u-bd-accent-soft u-wash-accent u-text" style={{ padding: '10px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
+            className="u-bd-accent-soft u-wash-accent u-text actions" style={{ padding: '10px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
           >
             + Add Card
           </button>

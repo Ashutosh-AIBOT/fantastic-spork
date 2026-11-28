@@ -25,9 +25,14 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
 
   return (
     <div data-testid="agent-access-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🔌 Agent Access</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0' }}>{tools.length} tools agents can use on this card over MCP. Every call is written to this card’s log.</p>
+      <header className="page-header">
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3" /></svg>
+        </span>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Agent Access</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>{tools.length} tools agents can use on this card over MCP. Every call is written to this card’s log.</p>
+        </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       <section className="u-card">

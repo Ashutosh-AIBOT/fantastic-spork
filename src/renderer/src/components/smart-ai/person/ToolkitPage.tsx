@@ -48,10 +48,13 @@ export function ToolkitPage(): React.JSX.Element {
   const missingRecommended = here.filter((i) => i.tier === 'recommended' && !i.installed)
   return (
     <div data-testid="toolkit-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'end' }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 800 }}>🧰 Toolkit</h1>
-          <p className="u-muted" style={{ margin: '4px 0 0' }} data-testid="toolkit-summary">
+      <header className="page-header" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h16v11H4zM9 8V5h6v3" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Toolkit</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }} data-testid="toolkit-summary">
             {r ? `${r.host.name} · ${here.filter((i) => i.installed).length} of ${here.length} tools installed${r.host.primaryPkgManager ? ` · commands use ${r.host.primaryPkgManager}` : ''}` : 'Looking for tools…'}
           </p>
         </div>

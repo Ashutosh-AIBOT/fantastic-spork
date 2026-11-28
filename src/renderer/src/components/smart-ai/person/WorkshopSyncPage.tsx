@@ -67,12 +67,15 @@ export function WorkshopSyncPage(): React.JSX.Element {
 
   return (
     <div data-testid="workshop-sync-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
-      <header className="u-card u-wash-accent u-bd-accent-soft" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🔄 Workshop & GitHub Sync</h1>
-          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>yamilogic (yami branch) & upstream sync across Creator-Workshop with pre-pull/push mini scan (gh keyring auth only).</p>
+      <header className="u-card u-wash-accent u-bd-accent-soft page-header" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" /></svg>
+        </span>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Workshop & GitHub Sync</h1>
+          <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>yamilogic (yami branch) & upstream sync across Creator-Workshop with pre-pull/push mini scan (gh keyring auth only).</p>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="actions" style={{ display: 'flex', gap: 8 }}>
           <button type="button" data-testid="workshop-discover-btn" disabled={discoverBusy} onClick={() => void discover()} className="u-bd-info-soft u-wash-info u-info" style={{ padding: '8px 12px', borderRadius: 8, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
             {discoverBusy ? 'Discovering…' : 'Discover Upstreams'}
           </button>

@@ -56,9 +56,14 @@ export function DockerSandboxPage(): React.JSX.Element {
   return (
     <div data-testid="docker-sandbox-page" style={{ width: 'min(1600px, 100%)', margin: '0 auto', display: 'grid', gap: 16 }}>
       <header className="u-card u-wash-info u-bd-info-soft" style={{ display: 'grid', gap: 10 }}>
-        <div>
-          <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🐳 Docker Sandbox</h1>
-          <p className="u-sec" style={{ margin: '4px 0 0', fontSize: 13 }}>Isolated quarantine (<code>--network none --cap-drop=ALL --read-only --memory=1536m --cpus=2.0 --pids-limit=128 --user 1000:1000</code>). Explicit approval required to promote.</p>
+        <div className="page-header">
+          <span className="icon-tile" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg>
+          </span>
+          <div style={{ flex: '1 1 0', minWidth: 0 }}>
+            <h1 data-testid="page-title" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Docker Sandbox</h1>
+            <p className="u-sec" style={{ margin: '2px 0 0', fontSize: 13 }}>Isolated quarantine (<code>--network none --cap-drop=ALL --read-only --memory=1536m --cpus=2.0 --pids-limit=128 --user 1000:1000</code>). Explicit approval required to promote.</p>
+          </div>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <input type="text" data-testid="sandbox-url-input" value={repoUrl} onChange={(e) => setRepoUrl(e.target.value)} placeholder="https://github.com/owner/repo" className="u-bd-strong u-field u-text" style={{ flex: 1, padding: '8px 10px', borderRadius: 8, fontSize: 12.5 }} />

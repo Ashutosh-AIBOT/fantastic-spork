@@ -136,13 +136,23 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                     <div
                       key={ct.id}
                       role="tab"
+                      tabIndex={0}
                       aria-selected={isCtActive}
+                      aria-label={ct.title}
                       className={`cosmic-tab is-card-tab ${isCtActive ? 'is-active' : ''}`}
                       onClick={ct.onClick}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          ct.onClick()
+                        }
+                      }}
                       title={ct.title}
+                      data-tooltip={ct.title}
                     >
-                      <span className="cosmic-tab-favicon">{ct.icon}</span>
+                      <span className="cosmic-tab-favicon" aria-hidden="true">{ct.icon}</span>
                       <span className="cosmic-tab-title">{ct.title}</span>
+                      {isCtActive ? <span className="cosmic-tab-status-dot" data-status="ok" aria-hidden="true" /> : null}
                     </div>
                   )
                 })}
@@ -154,18 +164,32 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
             {/* Standard Browser Tabs */}
             {tabs.map((tab) => {
               const isActive = activeMode === 'browser' && tab.id === activeTabId
+              const tabTitle = home && tab.id === 'tab_start' && !tab.url ? homeTabTitle() : tab.title || 'New Tab'
               return (
                 <div
                   key={tab.id}
                   role="tab"
+                  tabIndex={0}
                   aria-selected={isActive}
+                  aria-label={tabTitle}
                   className={`cosmic-tab ${isActive ? 'is-active' : ''}`}
                   onClick={() => onSelectTab?.(tab.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      onSelectTab?.(tab.id)
+                    }
+                  }}
+                  title={tabTitle}
+                  data-tooltip={tabTitle}
                 >
                   <span className="cosmic-tab-favicon" aria-hidden="true">
-                    {tab.url.includes('claude') ? <SparkIcon size={14} /> : tab.url.includes('whatsapp') ? <MessageCircleIcon size={14} /> : <GlobeIcon size={14} />}
+                    {tab.url.includes('claude') ? <SparkIcon size={15} /> : tab.url.includes('whatsapp') ? <MessageCircleIcon size={15} /> : <GlobeIcon size={15} />}
                   </span>
-                  <span className="cosmic-tab-title">{home && tab.id === 'tab_start' && !tab.url ? homeTabTitle() : tab.title || 'New Tab'}</span>
+                  <span className="cosmic-tab-title">{tabTitle}</span>
+                  {tab.url && !tab.url.startsWith('cosmic://') ? (
+                    <span className="cosmic-tab-status-dot" data-status="ok" aria-hidden="true" />
+                  ) : null}
                   {tabs.length > 1 && (
                     <button
                       type="button"
@@ -175,6 +199,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                         onCloseTab?.(tab.id)
                       }}
                       title="Close tab"
+                      aria-label={`Close ${tabTitle}`}
                     >
                       ×
                     </button>
@@ -190,6 +215,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
               onClick={onNewTab}
               title="New tab"
               aria-label="Open new tab"
+              data-tooltip="New tab"
             >
               +
             </button>

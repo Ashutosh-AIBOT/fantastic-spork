@@ -45,9 +45,14 @@ export function CardKeysPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
 
   return (
     <div data-testid="card-keys-page" style={{ padding: 22, overflow: 'auto', minHeight: 0, flex: '1 1 0%', display: 'grid', gap: 14, alignContent: 'start' }}>
-      <header>
-        <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 800 }}>🔑 Keys &amp; access · {ctx.label}</h1>
-        <p className="u-muted" style={{ margin: '4px 0 0' }}>Keys are encrypted by your computer's key store and never shown again. Agents use them through the app; the first time an agent uses a key you approve it in Permissions.</p>
+      <header className="page-header">
+        <span className="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 10a4 4 0 1 0-3.5 4L21 14v3h-3v3h-3" /></svg>
+        </span>
+        <div style={{ flex: '1 1 0', minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)', fontWeight: 600 }}>Keys &amp; access · {ctx.label}</h1>
+          <p className="u-muted" style={{ margin: '2px 0 0', fontSize: 13 }}>Keys are encrypted by your computer's key store and never shown again. Agents use them through the app; the first time an agent uses a key you approve it in Permissions.</p>
+        </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
       {!path?.length ? <div className="u-muted">Open this card once from the top bar so its place is known, then add keys here.</div> : (

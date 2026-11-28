@@ -70,13 +70,30 @@ describe('Gateway box', () => {
 })
 
 describe('List page shows everything', () => {
-  it('shows the total, category counts, filters and loads more pages', async () => {
+  it('shows the total, category counts, filters and pages cleanly with 25/50/100 page sizes', async () => {
     const entry = (i: number) => ({ id: `a/${i}`, name: `Api ${i}`, description: 'd', category: 'Animals', link: `https://a${i}.com`, score: 0, auth: 'none', https: true })
-    const search = vi.fn(async (r: { offset?: number }) => ({ ok: true, value: { indexedAt: 1, total: 120, categories: [{ name: 'Animals', count: 100 }, { name: 'Weather', count: 20 }], results: Array.from({ length: Math.min(50, 120 - (r.offset ?? 0)) }, (_v, i) => entry((r.offset ?? 0) + i)) } }))
+    const search = vi.fn(async (r: { offset?: number; limit?: number }) => {
+      const off = r.offset ?? 0
+      const lim = r.limit ?? 50
+      return {
+        ok: true,
+        value: {
+          indexedAt: 1,
+          total: 120,
+          categories: [{ name: 'Animals', count: 100 }, { name: 'Weather', count: 20 }],
+          results: Array.from({ length: Math.max(0, Math.min(lim, 120 - off)) }, (_v, i) => entry(off + i))
+        }
+      }
+    })
     mockApi({ toolboxSearch: search }); render(<ToolboxListPage kind="api" />)
-    await waitFor(() => expect(screen.getByTestId('toolbox-count').textContent).toContain('120 found · showing 50'))
+    await waitFor(() => expect(screen.getByTestId('toolbox-count').textContent).toContain('120 found · showing 1–50'))
     expect((screen.getByTestId('toolbox-category') as HTMLSelectElement).textContent).toContain('Weather (20)'); expect(screen.getAllByTestId('toolbox-entry')).toHaveLength(50)
-    fireEvent.click(screen.getByTestId('toolbox-more')); await waitFor(() => expect(screen.getAllByTestId('toolbox-entry')).toHaveLength(100)); fireEvent.click(screen.getByTestId('toolbox-more')); await waitFor(() => expect(screen.getAllByTestId('toolbox-entry')).toHaveLength(120)); expect(screen.queryByTestId('toolbox-more')).toBeNull()
+    expect(screen.getByTestId('paged-rows-page').textContent).toBe('Page 1 of 3 · 120 items')
+    fireEvent.click(screen.getByText('Next →'))
+    await waitFor(() => expect(screen.getByTestId('toolbox-count').textContent).toContain('120 found · showing 51–100'))
+    fireEvent.change(screen.getByTestId('paged-rows-size'), { target: { value: '25' } })
+    await waitFor(() => expect(screen.getAllByTestId('toolbox-entry')).toHaveLength(25))
+    expect(screen.getByTestId('paged-rows-page').textContent).toBe('Page 1 of 5 · 120 items')
     fireEvent.change(screen.getByTestId('toolbox-auth'), { target: { value: 'none' } }); await waitFor(() => expect(search).toHaveBeenLastCalledWith(expect.objectContaining({ kind: 'api', auth: 'none', offset: 0 })))
   })
 })
