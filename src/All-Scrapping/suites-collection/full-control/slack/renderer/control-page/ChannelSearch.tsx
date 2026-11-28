@@ -4,8 +4,8 @@ import type { WorkspaceControlModalCtx } from './useControlModal'
 export function ChannelSearch({ c }: { c: WorkspaceControlModalCtx }): React.JSX.Element {
   const { channelSearch, setChannelSearch } = c
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 8, padding: '6px 12px' }}>
-      <span style={{ fontSize: 13, color: '#94a3b8' }}>🔍</span>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 8, padding: '6px 12px' }}>
+      <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>🔍</span>
       <input
         type="text"
         value={channelSearch}
@@ -15,7 +15,7 @@ export function ChannelSearch({ c }: { c: WorkspaceControlModalCtx }): React.JSX
           flex: 1,
           background: 'transparent',
           border: 'none',
-          color: '#f8fafc',
+          color: 'var(--text)',
           fontSize: 13,
           outline: 'none'
         }}
@@ -24,7 +24,7 @@ export function ChannelSearch({ c }: { c: WorkspaceControlModalCtx }): React.JSX
         <button
           type="button"
           onClick={() => setChannelSearch('')}
-          style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: 12 }}
+          style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}
         >
           ✕
         </button>

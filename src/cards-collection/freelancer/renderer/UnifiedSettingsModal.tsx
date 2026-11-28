@@ -36,7 +36,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
           backgroundColor: 'var(--surface-2)',
           borderRadius: '14px',
           border: '1px solid rgba(255, 255, 255, 0.1)',
-          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.85)',
+          boxShadow: '0 25px 60px -15px var(--scrim)',
           overflow: 'hidden'
         }}
       >
@@ -44,20 +44,20 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
         <header
           style={{
             padding: '16px 24px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid var(--border)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'rgba(15, 23, 42, 0.6)'
+            background: 'var(--surface-1)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '20px' }}>⚙️</span>
             <div>
-              <h2 style={{ margin: 0, fontSize: '17px', fontWeight: 600, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '17px', fontWeight: 600, color: 'var(--text)' }}>
                 Cosmic Global Settings Hub
               </h2>
-              <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
                 Single source of truth for global preferences, AI keys, team integrations, and accounts.
               </p>
             </div>
@@ -66,7 +66,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
             type="button"
             className="btn ghost"
             onClick={onClose}
-            style={{ color: '#94a3b8', fontSize: '13px' }}
+            style={{ color: 'var(--text-muted)', fontSize: '13px' }}
           >
             ✕ Close
           </button>
@@ -78,7 +78,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
           <aside
             style={{
               width: '260px',
-              borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+              borderRight: '1px solid var(--border)',
               background: 'rgba(10, 15, 29, 0.95)',
               padding: '16px 12px',
               display: 'flex',
@@ -92,8 +92,8 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
                 padding: '10px 12px',
                 marginBottom: '8px',
                 borderRadius: '8px',
-                background: isAdvanceMode ? 'rgba(59, 130, 246, 0.12)' : 'rgba(255, 255, 255, 0.03)',
-                border: isAdvanceMode ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid rgba(255, 255, 255, 0.08)',
+                background: isAdvanceMode ? 'color-mix(in srgb, var(--info) 12%, transparent)' : 'var(--surface-2)',
+                border: isAdvanceMode ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid var(--border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -101,10 +101,10 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
               }}
             >
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: '12px', fontWeight: 600, color: '#f1f5f9' }}>
+                <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text)' }}>
                   ⚡ Advanced Settings
                 </span>
-                <span style={{ fontSize: '10.5px', color: '#64748b' }}>
+                <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
                   {isAdvanceMode ? 'All 9 tabs visible' : 'Basic view (3 tabs)'}
                 </span>
               </div>
@@ -140,7 +140,7 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
                     position: 'absolute',
                     cursor: 'pointer',
                     inset: 0,
-                    backgroundColor: isAdvanceMode ? '#3b82f6' : 'rgba(255, 255, 255, 0.2)',
+                    backgroundColor: isAdvanceMode ? 'var(--info)' : 'rgba(255, 255, 255, 0.2)',
                     transition: '0.2s',
                     borderRadius: '18px'
                   }}
@@ -177,9 +177,9 @@ export function UnifiedSettingsModal(props: UnifiedSettingsModalProps): React.JS
                     gap: '12px',
                     padding: '10px 14px',
                     borderRadius: '8px',
-                    background: active ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-                    color: active ? '#60a5fa' : '#94a3b8',
-                    border: active ? '1px solid rgba(59, 130, 246, 0.3)' : '1px solid transparent',
+                    background: active ? 'color-mix(in srgb, var(--info) 15%, transparent)' : 'transparent',
+                    color: active ? 'var(--info)' : 'var(--text-muted)',
+                    border: active ? '1px solid color-mix(in srgb, var(--info) 30%, transparent)' : '1px solid transparent',
                     cursor: 'pointer',
                     fontSize: '13px',
                     fontWeight: active ? 600 : 500,

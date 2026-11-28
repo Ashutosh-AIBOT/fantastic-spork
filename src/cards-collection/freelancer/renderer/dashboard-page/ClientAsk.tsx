@@ -54,7 +54,7 @@ export function ClientAsk({ d }: { d: DashboardData }): React.ReactElement | nul
             key={doc.id}
             style={{
               fontSize: '11px',
-              background: 'rgba(255, 255, 255, 0.05)',
+              background: 'var(--surface-2)',
               border: '1px solid var(--border)',
               padding: '2px 6px',
               borderRadius: '4px',

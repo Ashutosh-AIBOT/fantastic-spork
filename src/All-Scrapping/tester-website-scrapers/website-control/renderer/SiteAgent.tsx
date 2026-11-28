@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { SUGGESTIONS, useSiteChats } from './use-site-chat'
 
 const NONE: never[] = []
-const bubble = (mine: boolean): React.CSSProperties => ({ maxWidth: '92%', alignSelf: mine ? 'flex-end' : 'flex-start', padding: '9px 13px', borderRadius: mine ? '14px 14px 4px 14px' : '14px 14px 14px 4px', background: mine ? 'rgba(99,102,241,0.28)' : 'rgba(255,255,255,0.06)', fontSize: 13, lineHeight: 1.45, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
+const bubble = (mine: boolean): React.CSSProperties => ({ maxWidth: '92%', alignSelf: mine ? 'flex-end' : 'flex-start', padding: '9px 13px', borderRadius: mine ? '14px 14px 4px 14px' : '14px 14px 14px 4px', background: mine ? 'color-mix(in srgb, var(--accent) 28%, transparent)' : 'var(--border)', fontSize: 13, lineHeight: 1.45, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
 
 /** The agent of ONE website, opened by the Split button of its tab (the page, the page and the agent, or the agent). It answers from what was scraped, tells why a read failed, and can read now, switch on or off, or set how many times a day. */
 export function SiteAgent({ siteId, siteName = '' }: { projectId?: string; siteId: string; siteName?: string }): React.JSX.Element {
@@ -16,10 +16,10 @@ export function SiteAgent({ siteId, siteName = '' }: { projectId?: string; siteI
     try { const r = await window.api.websiteScrapers.ask(siteId, message); add(siteId, 'agent', r.ok ? r.value : `I could not answer: ${r.error}`) } catch (e) { add(siteId, 'agent', `I could not answer: ${e instanceof Error ? e.message : String(e)}`) } finally { setBusy(false) }
   }
   return (
-    <section data-testid="site-agent" aria-label="Website agent" style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, padding: 14, background: 'var(--bg-page)' }}>
-      <header style={{ paddingBottom: 10, borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-        <b style={{ fontSize: 15 }}>🤖 Agent{siteName ? ` · ${siteName}` : ''}</b> <small style={{ color: '#4ade80' }}>● online</small>
-        <div style={{ fontSize: 12, color: '#94a3b8' }}>Knows what was read from this website, why a read failed and when it is read next.</div>
+    <section data-testid="site-agent" aria-label="Website agent" style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, padding: 14, background: 'var(--bg)' }}>
+      <header style={{ paddingBottom: 10, borderBottom: '1px solid var(--border)' }}>
+        <b style={{ fontSize: 15 }}>🤖 Agent{siteName ? ` · ${siteName}` : ''}</b> <small style={{ color: 'var(--success)' }}>● online</small>
+        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Knows what was read from this website, why a read failed and when it is read next.</div>
       </header>
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '12px 2px', display: 'flex', flexDirection: 'column', gap: 10 }} data-testid="site-agent-thread">
         <div style={bubble(false)} data-testid="site-agent-welcome">Hi! Ask me about this website: what is new, how it is doing, when it is read next. You can also say “read it now”, “turn it off” or “3 times a day”.</div>

@@ -31,7 +31,7 @@ export function DangerTab({
                 type="button"
                 style={{
                   background: 'var(--danger)',
-                  color: '#fff',
+                  color: 'var(--text)',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 16px',

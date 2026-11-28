@@ -339,7 +339,7 @@ export default function AiSettingsForm({ projectId }: AiSettingsFormProps): Reac
           onChange={(newVal) => setEmbeddingModel(newVal)}
           data-testid="embedding-model-combobox"
         />
-        <small className="ai-settings-hint" style={{ color: 'var(--warn)' }}>
+        <small className="ai-settings-hint" style={{ color: 'var(--warning)' }}>
           ⚠ Used when the agent indexes this project’s messages. Changing it requires a re-index.
         </small>
       </label>
@@ -415,11 +415,11 @@ export default function AiSettingsForm({ projectId }: AiSettingsFormProps): Reac
         {storedHasKey ? (
           confirmDelete ? (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '12px', color: '#ef4444', fontWeight: 600 }}>Confirm delete?</span>
+              <span style={{ fontSize: '12px', color: 'var(--danger)', fontWeight: 600 }}>Confirm delete?</span>
               <button
                 type="button"
                 className="dash-primary"
-                style={{ background: '#dc2626', borderColor: '#b91c1c', padding: '4px 8px', fontSize: '11px' }}
+                style={{ background: 'var(--danger)', borderColor: '#b91c1c', padding: '4px 8px', fontSize: '11px' }}
                 disabled={saving}
                 onClick={() => void clearKey()}
                 data-testid="ai-confirm-delete-key-btn"
@@ -440,7 +440,7 @@ export default function AiSettingsForm({ projectId }: AiSettingsFormProps): Reac
             <button
               type="button"
               className="dash-subtle"
-              style={{ color: '#ef4444', borderColor: '#f87171' }}
+              style={{ color: 'var(--danger)', borderColor: 'var(--danger)' }}
               disabled={saving}
               onClick={() => setConfirmDelete(true)}
               data-testid="ai-delete-key-btn"

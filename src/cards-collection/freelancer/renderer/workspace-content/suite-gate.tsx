@@ -31,7 +31,7 @@ export function LockedSuiteBody({ project, suiteId }: { project: DashboardProjec
     <div className="ws-agent" data-testid="locked-suite-body" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 560 }}>
       <div>
         <div style={{ fontSize: 15, fontWeight: 650 }}>{name}</div>
-        <div style={{ fontSize: 12, color: '#94a3b8' }}>Card: {project.name}{sources.length ? ` · ${sources.map((s) => s.workspaceName).join(', ')}` : ''}</div>
+        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Card: {project.name}{sources.length ? ` · ${sources.map((s) => s.workspaceName).join(', ')}` : ''}</div>
       </div>
       <SuiteLocked suiteName={name} onAddPower={() => useAddPowerUi.getState().show(project.id)} />
     </div>

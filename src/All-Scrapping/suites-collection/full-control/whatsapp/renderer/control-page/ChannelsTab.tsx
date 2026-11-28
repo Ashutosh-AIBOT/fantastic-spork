@@ -9,10 +9,10 @@ export function ChannelsTab({ c }: { c: WhatsAppControlCtx }): React.JSX.Element
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
             WhatsApp Permissions &amp; Chat Matrix
           </h3>
-          <p style={{ margin: '4px 0 0', fontSize: 12, color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-muted)' }}>
             Configure permissions for Dashboard Analytics, Agent Read Context, and Agent Write Dispatch across WhatsApp chats &amp; contacts.
           </p>
         </div>
@@ -51,23 +51,23 @@ export function ChannelsTab({ c }: { c: WhatsAppControlCtx }): React.JSX.Element
           placeholder="Search WhatsApp chats or contacts…"
           value={channelSearch}
           onChange={(e) => setChannelSearch(e.target.value)}
-          style={{ flex: 1, background: '#1e293b', border: '1px solid #334155', borderRadius: 6, padding: '8px 12px', color: '#f8fafc', fontSize: 13 }}
+          style={{ flex: 1, background: 'var(--surface-2)', border: '1px solid var(--border-strong)', borderRadius: 6, padding: '8px 12px', color: 'var(--text)', fontSize: 13 }}
         />
       </div>
 
       {channelsError && (
-        <div style={{ padding: '8px 12px', background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.4)', borderRadius: 6, color: '#fca5a5', fontSize: 12 }}>
+        <div style={{ padding: '8px 12px', background: 'color-mix(in srgb, var(--danger) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)', borderRadius: 6, color: 'var(--danger)', fontSize: 12 }}>
           ⚠️ {channelsError}
         </div>
       )}
 
       {channelsLoading ? (
-        <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>
+        <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)' }}>
           Discovering WhatsApp chats &amp; contacts…
         </div>
       ) : filteredChannels.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '48px 16px', color: '#94a3b8' }}>
-          <p style={{ fontWeight: 600, fontSize: 14, color: '#e2e8f0', marginBottom: 6 }}>
+        <div style={{ textAlign: 'center', padding: '48px 16px', color: 'var(--text-muted)' }}>
+          <p style={{ fontWeight: 600, fontSize: 14, color: 'var(--text)', marginBottom: 6 }}>
             No active conversations found
           </p>
           <p style={{ fontSize: 12 }}>

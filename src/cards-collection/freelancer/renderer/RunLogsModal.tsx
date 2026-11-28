@@ -10,10 +10,10 @@ const STATUS_LABEL: Record<ScrapeRunStatus, string> = {
 }
 
 const STATUS_COLOR: Record<ScrapeRunStatus, { bg: string; fg: string }> = {
-  success: { bg: 'rgba(34, 197, 94, 0.15)', fg: '#22c55e' },
-  partial: { bg: 'rgba(251, 191, 36, 0.15)', fg: '#fbbf24' },
-  error: { bg: 'rgba(239, 68, 68, 0.15)', fg: '#ef4444' },
-  stopped: { bg: 'rgba(148, 163, 184, 0.15)', fg: '#94a3b8' }
+  success: { bg: 'color-mix(in srgb, var(--success) 15%, transparent)', fg: 'var(--success)' },
+  partial: { bg: 'color-mix(in srgb, var(--warning) 15%, transparent)', fg: 'var(--warning)' },
+  error: { bg: 'color-mix(in srgb, var(--danger) 15%, transparent)', fg: 'var(--danger)' },
+  stopped: { bg: 'rgba(148, 163, 184, 0.15)', fg: 'var(--text-muted)' }
 }
 
 function channelKindLabel(kind: ScrapeRunChannel['kind']): string {
@@ -155,7 +155,7 @@ export function ScrapeLogExplorer({
       style={{ display: 'flex', flexDirection: 'column', gap: 12, height: '100%', minHeight: 0 }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 13, fontWeight: 600, color: '#e2e8f0' }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>
           {projectName ? `${projectName} · ` : ''}Scrape run history ({runs.length})
         </span>
         <select
@@ -195,7 +195,7 @@ export function ScrapeLogExplorer({
       </div>
 
       {/* Engine Filter Sub-Tabs */}
-      <div style={{ display: 'flex', gap: 6, borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 6 }}>
+      <div style={{ display: 'flex', gap: 6, borderBottom: '1px solid var(--border)', paddingBottom: 6 }}>
         <button
           type="button"
           onClick={() => {
@@ -203,9 +203,9 @@ export function ScrapeLogExplorer({
             setSelectedRunId(null)
           }}
           style={{
-            background: engineFilter === 'all' ? 'rgba(99, 102, 241, 0.25)' : 'transparent',
-            border: engineFilter === 'all' ? '1px solid #6366f1' : '1px solid rgba(255,255,255,0.1)',
-            color: engineFilter === 'all' ? '#c7d2fe' : '#94a3b8',
+            background: engineFilter === 'all' ? 'color-mix(in srgb, var(--accent) 25%, transparent)' : 'transparent',
+            border: engineFilter === 'all' ? '1px solid var(--accent)' : '1px solid rgba(255,255,255,0.1)',
+            color: engineFilter === 'all' ? '#c7d2fe' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
             fontSize: 12,
@@ -222,9 +222,9 @@ export function ScrapeLogExplorer({
             setSelectedRunId(null)
           }}
           style={{
-            background: engineFilter === 'direct_api' ? 'rgba(16, 185, 129, 0.25)' : 'transparent',
-            border: engineFilter === 'direct_api' ? '1px solid #10b981' : '1px solid rgba(255,255,255,0.1)',
-            color: engineFilter === 'direct_api' ? '#a7f3d0' : '#94a3b8',
+            background: engineFilter === 'direct_api' ? 'color-mix(in srgb, var(--success) 25%, transparent)' : 'transparent',
+            border: engineFilter === 'direct_api' ? '1px solid var(--success)' : '1px solid rgba(255,255,255,0.1)',
+            color: engineFilter === 'direct_api' ? '#a7f3d0' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
             fontSize: 12,
@@ -243,9 +243,9 @@ export function ScrapeLogExplorer({
             setSelectedRunId(null)
           }}
           style={{
-            background: engineFilter === 'browser' ? 'rgba(59, 130, 246, 0.25)' : 'transparent',
-            border: engineFilter === 'browser' ? '1px solid #3b82f6' : '1px solid rgba(255,255,255,0.1)',
-            color: engineFilter === 'browser' ? '#bfdbfe' : '#94a3b8',
+            background: engineFilter === 'browser' ? 'color-mix(in srgb, var(--info) 25%, transparent)' : 'transparent',
+            border: engineFilter === 'browser' ? '1px solid var(--info)' : '1px solid rgba(255,255,255,0.1)',
+            color: engineFilter === 'browser' ? '#bfdbfe' : 'var(--text-muted)',
             borderRadius: 6,
             padding: '4px 10px',
             fontSize: 12,
@@ -269,9 +269,9 @@ export function ScrapeLogExplorer({
             width: compact ? 260 : 320,
             flexShrink: 0,
             overflowY: 'auto',
-            border: '1px solid rgba(255,255,255,0.08)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
-            background: 'rgba(15, 23, 42, 0.35)',
+            background: 'var(--surface-1)',
             padding: 8,
             display: 'flex',
             flexDirection: 'column',
@@ -279,7 +279,7 @@ export function ScrapeLogExplorer({
           }}
         >
           {displayedRuns.length === 0 ? (
-            <div style={{ padding: 18, fontSize: 12, color: '#64748b', textAlign: 'center' }}>
+            <div style={{ padding: 18, fontSize: 12, color: 'var(--text-muted)', textAlign: 'center' }}>
               No scrape runs matching filter.
             </div>
           ) : (
@@ -298,8 +298,8 @@ export function ScrapeLogExplorer({
                     textAlign: 'left',
                     padding: '8px 10px',
                     borderRadius: 6,
-                    border: `1px solid ${selected ? '#38bdf8' : 'rgba(255,255,255,0.06)'}`,
-                    background: selected ? 'rgba(56,189,248,0.1)' : 'rgba(255,255,255,0.02)',
+                    border: `1px solid ${selected ? 'var(--info)' : 'var(--border)'}`,
+                    background: selected ? 'color-mix(in srgb, var(--info) 10%, transparent)' : 'var(--surface-2)',
                     cursor: 'pointer',
                     display: 'flex',
                     flexDirection: 'column',
@@ -328,12 +328,12 @@ export function ScrapeLogExplorer({
                           borderRadius: 3,
                           background:
                             run.engineMode === 'direct_api' || (run as any).sourceKind === 'token'
-                              ? 'rgba(16, 185, 129, 0.2)'
-                              : 'rgba(59, 130, 246, 0.2)',
+                              ? 'color-mix(in srgb, var(--success) 20%, transparent)'
+                              : 'color-mix(in srgb, var(--info) 20%, transparent)',
                           color:
                             run.engineMode === 'direct_api' || (run as any).sourceKind === 'token'
-                              ? '#34d399'
-                              : '#60a5fa'
+                              ? 'var(--success)'
+                              : 'var(--info)'
                         }}
                       >
                         {run.engineMode === 'direct_api' || (run as any).sourceKind === 'token'
@@ -341,9 +341,9 @@ export function ScrapeLogExplorer({
                           : '🌐 Browser'}
                       </span>
                     </span>
-                    <span style={{ fontSize: 11, color: '#94a3b8' }}>{timeOf(run.ts)}</span>
+                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{timeOf(run.ts)}</span>
                   </span>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: '#f8fafc' }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>
                     {showProjectColumn ? `${run.projectName} · ` : ''}
                     {run.workspaceName}
                   </span>
@@ -357,7 +357,7 @@ export function ScrapeLogExplorer({
                       <span
                         style={{
                           fontSize: 11,
-                          color: '#64748b',
+                          color: 'var(--text-muted)',
                           display: 'flex',
                           justifyContent: 'space-between'
                         }}
@@ -365,7 +365,7 @@ export function ScrapeLogExplorer({
                         <span>
                           {run.trigger} · {run.channelsRead} ch · {totalRead} read
                         </span>
-                        <span style={{ color: run.newMessages > 0 ? '#22c55e' : 'inherit' }}>
+                        <span style={{ color: run.newMessages > 0 ? 'var(--success)' : 'inherit' }}>
                           {run.newMessages > 0 ? `+${run.newMessages}` : '+0'}
                         </span>
                       </span>
@@ -379,7 +379,7 @@ export function ScrapeLogExplorer({
 
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
           {!activeRun ? (
-            <div style={{ padding: 30, color: '#64748b', fontSize: 13, textAlign: 'center' }}>
+            <div style={{ padding: 30, color: 'var(--text-muted)', fontSize: 13, textAlign: 'center' }}>
               Select a run to inspect what was scraped.
             </div>
           ) : (
@@ -391,9 +391,9 @@ export function ScrapeLogExplorer({
                   flexWrap: 'wrap',
                   fontSize: 12,
                   padding: '10px 12px',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid var(--border)',
                   borderRadius: 8,
-                  background: 'rgba(255,255,255,0.02)'
+                  background: 'var(--surface-2)'
                 }}
               >
                 <span>
@@ -427,8 +427,8 @@ export function ScrapeLogExplorer({
                       color:
                         activeRun.engineMode === 'direct_api' ||
                         (activeRun as any).sourceKind === 'token'
-                          ? '#34d399'
-                          : '#60a5fa'
+                          ? 'var(--success)'
+                          : 'var(--info)'
                     }}
                   >
                     {activeRun.engineMode === 'direct_api' ||
@@ -437,18 +437,18 @@ export function ScrapeLogExplorer({
                       : '🌐 Browser DOM (Headless View)'}
                   </b>
                 </span>
-                <span style={{ color: '#64748b' }}>Run {activeRun.runId}</span>
+                <span style={{ color: 'var(--text-muted)' }}>Run {activeRun.runId}</span>
               </div>
 
               {activeRun.error ? (
                 <div
                   style={{
                     fontSize: 12,
-                    color: '#f87171',
-                    background: 'rgba(239,68,68,0.08)',
+                    color: 'var(--danger)',
+                    background: 'color-mix(in srgb, var(--danger) 8%, transparent)',
                     padding: '8px 12px',
                     borderRadius: 6,
-                    borderLeft: '4px solid #ef4444'
+                    borderLeft: '4px solid var(--danger)'
                   }}
                 >
                   {activeRun.error}
@@ -461,7 +461,7 @@ export function ScrapeLogExplorer({
                     width: 260,
                     flexShrink: 0,
                     overflowY: 'auto',
-                    border: '1px solid rgba(255,255,255,0.08)',
+                    border: '1px solid var(--border)',
                     borderRadius: 8,
                     padding: 8,
                     display: 'flex',
@@ -475,14 +475,14 @@ export function ScrapeLogExplorer({
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '2px 4px 6px',
-                      borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+                      borderBottom: '1px solid var(--border)'
                     }}
                   >
                     <span
                       style={{
                         fontSize: 11,
                         fontWeight: 700,
-                        color: '#64748b',
+                        color: 'var(--text-muted)',
                         textTransform: 'uppercase',
                         letterSpacing: '0.04em'
                       }}
@@ -500,14 +500,14 @@ export function ScrapeLogExplorer({
                         }
                         style={{
                           background: hideEmptyChannels
-                            ? 'rgba(99, 102, 241, 0.15)'
-                            : 'rgba(255, 255, 255, 0.08)',
+                            ? 'color-mix(in srgb, var(--accent) 15%, transparent)'
+                            : 'var(--border)',
                           border: `1px solid ${
                             hideEmptyChannels
-                              ? 'rgba(99, 102, 241, 0.35)'
-                              : 'rgba(255, 255, 255, 0.12)'
+                              ? 'color-mix(in srgb, var(--accent) 35%, transparent)'
+                              : 'var(--border)'
                           }`,
-                          color: hideEmptyChannels ? '#a5b4fc' : '#cbd5e1',
+                          color: hideEmptyChannels ? 'var(--accent-text)' : 'var(--text-secondary)',
                           borderRadius: 4,
                           padding: '2px 6px',
                           fontSize: 10,
@@ -521,7 +521,7 @@ export function ScrapeLogExplorer({
                     ) : null}
                   </div>
                   {displayedChannels.length === 0 ? (
-                    <div style={{ fontSize: 12, color: '#64748b', padding: 8 }}>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', padding: 8 }}>
                       No channels with messages in this run.
                     </div>
                   ) : (
@@ -542,10 +542,10 @@ export function ScrapeLogExplorer({
                             textAlign: 'left',
                             padding: '7px 9px',
                             borderRadius: 6,
-                            border: `1px solid ${selected ? '#38bdf8' : 'rgba(255,255,255,0.04)'}`,
-                            background: selected ? 'rgba(56,189,248,0.12)' : 'rgba(255,255,255,0.02)',
+                            border: `1px solid ${selected ? 'var(--info)' : 'var(--surface-2)'}`,
+                            background: selected ? 'color-mix(in srgb, var(--info) 12%, transparent)' : 'var(--surface-2)',
                             cursor: 'pointer',
-                            color: '#e2e8f0',
+                            color: 'var(--text)',
                             fontSize: 12,
                             display: 'flex',
                             flexDirection: 'column',
@@ -564,13 +564,13 @@ export function ScrapeLogExplorer({
                                     ? '🔒'
                                     : '#'}
                               </span>
-                              <span style={{ color: selected ? '#bae6fd' : '#f1f5f9' }}>
+                              <span style={{ color: selected ? '#bae6fd' : 'var(--text)' }}>
                                 {channel.channelName}
                               </span>
                             </span>
                             <span
                               style={{
-                                color: (channel.messagesRead || 0) > 0 ? '#34d399' : '#64748b',
+                                color: (channel.messagesRead || 0) > 0 ? 'var(--success)' : 'var(--text-muted)',
                                 fontSize: 11,
                                 fontWeight: 600
                               }}
@@ -585,7 +585,7 @@ export function ScrapeLogExplorer({
                               justifyContent: 'space-between',
                               alignItems: 'center',
                               fontSize: 10,
-                              color: '#64748b'
+                              color: 'var(--text-muted)'
                             }}
                           >
                             <span>
@@ -599,9 +599,9 @@ export function ScrapeLogExplorer({
                                 padding: '1px 5px',
                                 borderRadius: 3,
                                 background: isDirect
-                                  ? 'rgba(16, 185, 129, 0.15)'
-                                  : 'rgba(59, 130, 246, 0.15)',
-                                color: isDirect ? '#6ee7b7' : '#93c5fd'
+                                  ? 'color-mix(in srgb, var(--success) 15%, transparent)'
+                                  : 'color-mix(in srgb, var(--info) 15%, transparent)',
+                                color: isDirect ? '#6ee7b7' : 'var(--info)'
                               }}
                             >
                               {isDirect ? '⚡ Direct API' : '🌐 Browser DOM'}
@@ -627,7 +627,7 @@ export function ScrapeLogExplorer({
                     style={{
                       fontSize: 11,
                       fontWeight: 600,
-                      color: '#64748b',
+                      color: 'var(--text-muted)',
                       textTransform: 'uppercase'
                     }}
                   >
@@ -635,7 +635,7 @@ export function ScrapeLogExplorer({
                   </div>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                     {activeRun.people.length === 0 ? (
-                      <span style={{ fontSize: 12, color: '#64748b' }}>No messages captured.</span>
+                      <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>No messages captured.</span>
                     ) : (
                       activeRun.people.map((person) => (
                         <span
@@ -644,8 +644,8 @@ export function ScrapeLogExplorer({
                             fontSize: 11,
                             padding: '2px 8px',
                             borderRadius: 12,
-                            background: 'rgba(99,102,241,0.12)',
-                            border: '1px solid rgba(99,102,241,0.3)',
+                            background: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+                            border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
                             color: '#c7d2fe'
                           }}
                         >
@@ -659,7 +659,7 @@ export function ScrapeLogExplorer({
                     style={{
                       fontSize: 11,
                       fontWeight: 600,
-                      color: '#64748b',
+                      color: 'var(--text-muted)',
                       textTransform: 'uppercase',
                       display: 'flex',
                       alignItems: 'center',
@@ -678,12 +678,12 @@ export function ScrapeLogExplorer({
                           borderRadius: 3,
                           background:
                             (activeChannel.engineMode ?? activeRun?.engineMode) === 'direct_api'
-                              ? 'rgba(16, 185, 129, 0.15)'
-                              : 'rgba(59, 130, 246, 0.15)',
+                              ? 'color-mix(in srgb, var(--success) 15%, transparent)'
+                              : 'color-mix(in srgb, var(--info) 15%, transparent)',
                           color:
                             (activeChannel.engineMode ?? activeRun?.engineMode) === 'direct_api'
-                              ? '#34d399'
-                              : '#60a5fa'
+                              ? 'var(--success)'
+                              : 'var(--info)'
                         }}
                       >
                         {(activeChannel.engineMode ?? activeRun?.engineMode) === 'direct_api'
@@ -702,7 +702,7 @@ export function ScrapeLogExplorer({
                     }}
                   >
                     {snippets.length === 0 ? (
-                      <div style={{ fontSize: 12, color: '#64748b' }}>
+                      <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                         No snippets for this channel in this run.
                       </div>
                     ) : (
@@ -712,15 +712,15 @@ export function ScrapeLogExplorer({
                           style={{
                             padding: '8px 10px',
                             borderRadius: 6,
-                            background: 'rgba(255,255,255,0.03)',
-                            border: '1px solid rgba(255,255,255,0.06)'
+                            background: 'var(--surface-2)',
+                            border: '1px solid var(--border)'
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                            <b style={{ fontSize: 12, color: '#f8fafc' }}>{snippet.sender}</b>
-                            <span style={{ fontSize: 10, color: '#64748b' }}>{snippet.ts}</span>
+                            <b style={{ fontSize: 12, color: 'var(--text)' }}>{snippet.sender}</b>
+                            <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>{snippet.ts}</span>
                           </div>
-                          <div style={{ fontSize: 12, color: '#cbd5e1', whiteSpace: 'pre-wrap' }}>
+                          <div style={{ fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'pre-wrap' }}>
                             {snippet.snippet}
                           </div>
                         </div>
@@ -773,15 +773,15 @@ export function RunLogsModal({
           flexDirection: 'column',
           background: '#0b0f19',
           borderRadius: 12,
-          border: '1px solid rgba(255,255,255,0.12)',
+          border: '1px solid var(--border)',
           padding: 16,
           gap: 12
         }}
       >
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: 17, color: '#f8fafc' }}>Scrape logs</h2>
-            <div style={{ fontSize: 12, color: '#94a3b8' }}>{projectName}</div>
+            <h2 style={{ margin: 0, fontSize: 17, color: 'var(--text)' }}>Scrape logs</h2>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{projectName}</div>
           </div>
           <button type="button" className="btn ghost btn-sm" onClick={onClose}>
             ✕ Close

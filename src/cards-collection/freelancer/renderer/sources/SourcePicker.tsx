@@ -18,8 +18,8 @@ export const SourcePicker: React.FC<SourcePickerProps> = ({ value, onChange, dis
           gap: 12,
           padding: 12,
           borderRadius: 8,
-          border: `1px solid ${value === 'browser' ? 'var(--color-primary, #6366f1)' : 'var(--color-border, #333)'}`,
-          backgroundColor: value === 'browser' ? 'rgba(99, 102, 241, 0.08)' : 'transparent',
+          border: `1px solid ${value === 'browser' ? 'var(--accent)' : 'var(--border)'}`,
+          backgroundColor: value === 'browser' ? 'color-mix(in srgb, var(--accent) 8%, transparent)' : 'transparent',
           cursor: disabled ? 'not-allowed' : 'pointer'
         }}
       >
@@ -33,10 +33,10 @@ export const SourcePicker: React.FC<SourcePickerProps> = ({ value, onChange, dis
           style={{ marginTop: 4 }}
         />
         <div>
-          <div style={{ fontWeight: 600, color: 'var(--color-text-main, #f3f4f6)' }}>
+          <div style={{ fontWeight: 600, color: 'var(--text)' }}>
             Logged-in Slack Web Session (Recommended)
           </div>
-          <div style={{ fontSize: 13, color: 'var(--color-text-dim, #9ca3af)', marginTop: 2 }}>
+          <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>
             Passively read messages from your logged-in Slack tab under your profile. No admin bot token or app install required.
           </div>
         </div>
@@ -49,8 +49,8 @@ export const SourcePicker: React.FC<SourcePickerProps> = ({ value, onChange, dis
           gap: 12,
           padding: 12,
           borderRadius: 8,
-          border: `1px solid ${value === 'token' ? 'var(--color-primary, #6366f1)' : 'var(--color-border, #333)'}`,
-          backgroundColor: value === 'token' ? 'rgba(99, 102, 241, 0.08)' : 'transparent',
+          border: `1px solid ${value === 'token' ? 'var(--accent)' : 'var(--border)'}`,
+          backgroundColor: value === 'token' ? 'color-mix(in srgb, var(--accent) 8%, transparent)' : 'transparent',
           cursor: disabled ? 'not-allowed' : 'pointer'
         }}
       >
@@ -64,10 +64,10 @@ export const SourcePicker: React.FC<SourcePickerProps> = ({ value, onChange, dis
           style={{ marginTop: 4 }}
         />
         <div>
-          <div style={{ fontWeight: 600, color: 'var(--color-text-main, #f3f4f6)' }}>
+          <div style={{ fontWeight: 600, color: 'var(--text)' }}>
             Official Slack App Token
           </div>
-          <div style={{ fontSize: 13, color: 'var(--color-text-dim, #9ca3af)', marginTop: 2 }}>
+          <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>
             Connect via OAuth or Bot User OAuth token (xoxb-...) if your workspace administrator allows custom Slack apps.
           </div>
         </div>

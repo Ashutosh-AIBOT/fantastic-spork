@@ -25,7 +25,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
         justifyContent: 'center',
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0, 0, 0, 0.72)',
+        background: 'var(--scrim)',
         backdropFilter: 'blur(8px)'
       }}
     >
@@ -46,7 +46,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
           backgroundColor: 'var(--surface-2)',
           borderRadius: '12px',
           border: '1px solid rgba(255, 255, 255, 0.1)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.85)'
+          boxShadow: '0 25px 50px -12px var(--scrim)'
         }}
       >
         {/* Top Navbar Header */}
@@ -56,17 +56,17 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '16px 24px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid var(--border)',
             background: 'rgba(12, 17, 33, 0.98)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <span style={{ fontSize: '22px' }}>➕</span>
             <div>
-              <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: '#f8fafc' }}>
+              <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: 'var(--text)' }}>
                 Add to {project.name}
               </h2>
-              <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
                 Attach global profiles, configure team accounts, or add client communication channels for this project card.
               </p>
             </div>
@@ -78,9 +78,9 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 fontSize: '11px',
                 padding: '4px 10px',
                 borderRadius: '6px',
-                background: 'rgba(255, 255, 255, 0.06)',
+                background: 'var(--border)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#cbd5e1'
+                color: 'var(--text-secondary)'
               }}
             >
               Card: <b>{project.name}</b>
@@ -90,7 +90,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
               className="btn ghost btn-sm"
               onClick={onClose}
               aria-label="Close"
-              style={{ fontSize: '13px', color: '#94a3b8' }}
+              style={{ fontSize: '13px', color: 'var(--text-muted)' }}
             >
               ✕ Close
             </button>
@@ -101,9 +101,9 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
           <div
             style={{
               padding: '10px 24px',
-              background: 'rgba(239, 68, 68, 0.15)',
-              borderBottom: '1px solid rgba(239, 68, 68, 0.3)',
-              color: '#f87171',
+              background: 'color-mix(in srgb, var(--danger) 15%, transparent)',
+              borderBottom: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+              color: 'var(--danger)',
               fontSize: '13px'
             }}
           >
@@ -117,7 +117,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
           <aside
             style={{
               width: '280px',
-              borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+              borderRight: '1px solid var(--border)',
               background: 'rgba(10, 15, 29, 0.96)',
               padding: '18px 14px',
               display: 'flex',
@@ -126,7 +126,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
               overflowY: 'auto'
             }}
           >
-            <div style={{ fontSize: '11px', fontWeight: 650, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 650, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
               Card Categories
             </div>
 
@@ -140,9 +140,9 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 justifyContent: 'space-between',
                 padding: '10px 12px',
                 borderRadius: '8px',
-                background: tab === 'global' ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-                color: tab === 'global' ? '#60a5fa' : '#cbd5e1',
-                border: tab === 'global' ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid transparent',
+                background: tab === 'global' ? 'color-mix(in srgb, var(--info) 15%, transparent)' : 'transparent',
+                color: tab === 'global' ? 'var(--info)' : 'var(--text-secondary)',
+                border: tab === 'global' ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent',
                 cursor: 'pointer',
                 fontSize: '13px',
                 fontWeight: tab === 'global' ? 600 : 400,
@@ -154,7 +154,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 <span style={{ fontSize: '16px' }}>🌐</span>
                 <span>Global Accounts</span>
               </div>
-              <span style={{ fontSize: '11px', color: '#60a5fa', background: 'rgba(96, 165, 250, 0.1)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
+              <span style={{ fontSize: '11px', color: 'var(--info)', background: 'rgba(96, 165, 250, 0.1)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
                 {totalGlobalItems}
               </span>
             </button>
@@ -169,9 +169,9 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 justifyContent: 'space-between',
                 padding: '10px 12px',
                 borderRadius: '8px',
-                background: tab === 'my' ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-                color: tab === 'my' ? '#60a5fa' : '#cbd5e1',
-                border: tab === 'my' ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid transparent',
+                background: tab === 'my' ? 'color-mix(in srgb, var(--info) 15%, transparent)' : 'transparent',
+                color: tab === 'my' ? 'var(--info)' : 'var(--text-secondary)',
+                border: tab === 'my' ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent',
                 cursor: 'pointer',
                 fontSize: '13px',
                 fontWeight: tab === 'my' ? 600 : 400,
@@ -183,7 +183,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 <span style={{ fontSize: '16px' }}>👥</span>
                 <span>My Accounts</span>
               </div>
-              <span style={{ fontSize: '11px', color: '#4ade80', background: 'rgba(74, 222, 128, 0.1)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
+              <span style={{ fontSize: '11px', color: 'var(--success)', background: 'rgba(74, 222, 128, 0.1)', padding: '2px 7px', borderRadius: '4px', fontWeight: 600 }}>
                 {mySourcesCount}
               </span>
             </button>
@@ -194,23 +194,23 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
                 marginTop: 'auto',
                 padding: '14px',
                 borderRadius: '8px',
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
+                background: 'var(--surface-2)',
+                border: '1px solid var(--border)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px'
               }}
             >
-              <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#94a3b8', fontWeight: 650 }}>
+              <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', fontWeight: 650 }}>
                 Project Overview
               </span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: '#f8fafc' }}>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)' }}>
                 {project.name}
               </span>
-              <span style={{ fontSize: '12px', color: '#64748b' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                 Client: {project.clientName || 'Unassigned'}
               </span>
-              <span style={{ fontSize: '12px', color: '#64748b' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                 Total Sources: {(project.sources ?? []).length}
               </span>
             </div>
@@ -225,7 +225,7 @@ export function CardAddModal(props: CardAddModalProps): React.JSX.Element | null
               display: 'flex',
               flexDirection: 'column',
               gap: '20px',
-              background: 'var(--bg-page)'
+              background: 'var(--bg)'
             }}
           >
             {/* TAB 1: GLOBAL WORKSPACES & LINKS */}

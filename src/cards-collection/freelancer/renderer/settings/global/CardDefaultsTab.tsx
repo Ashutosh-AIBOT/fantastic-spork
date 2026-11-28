@@ -18,19 +18,19 @@ export function CardDefaultsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }} data-testid="card-defaults-tab">
       <header>
-        <h3 style={{ margin: 0, fontSize: 16, color: '#f8fafc' }}>🃏 Card Defaults</h3>
-        <p style={{ margin: '4px 0 0', fontSize: 13, color: '#94a3b8' }}>Pick the starting layout of each kind of card. Option 0 is the smallest, Option 4 a focused set. Other card types appear here when they are ready.</p>
+        <h3 style={{ margin: 0, fontSize: 16, color: 'var(--text)' }}>🃏 Card Defaults</h3>
+        <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--text-muted)' }}>Pick the starting layout of each kind of card. Option 0 is the smallest, Option 4 a focused set. Other card types appear here when they are ready.</p>
       </header>
       {SECTIONS.map((s) => {
         const value = (settings[s.setting] ?? (s.setting === 'jobCardLayout' ? DEFAULT_JOB_LAYOUT : 'extended')) as BaseAppLayoutKey
         return (
-          <section key={s.id} className="nk-section" style={{ padding: '16px 18px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, background: 'rgba(15,23,42,0.6)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div><b style={{ color: '#f8fafc', fontSize: 15 }}>{s.icon} {s.title}</b><div style={{ fontSize: 12, color: '#94a3b8', marginTop: 2 }}>{s.note}</div></div>
-            <select aria-label={`${s.title} layout`} value={value} onChange={(e) => onChangeSettings({ [s.setting]: e.target.value as BaseAppLayoutKey })} style={{ background: '#0f172a', color: '#f8fafc', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 6, padding: '8px 12px', fontSize: 12 }}>
+          <section key={s.id} className="nk-section" style={{ padding: '16px 18px', border: '1px solid var(--border)', borderRadius: 12, background: 'var(--surface-1)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div><b style={{ color: 'var(--text)', fontSize: 15 }}>{s.icon} {s.title}</b><div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{s.note}</div></div>
+            <select aria-label={`${s.title} layout`} value={value} onChange={(e) => onChangeSettings({ [s.setting]: e.target.value as BaseAppLayoutKey })} style={{ background: 'var(--surface-1)', color: 'var(--text)', border: '1px solid var(--border-strong)', borderRadius: 6, padding: '8px 12px', fontSize: 12 }}>
               {s.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }} aria-label={`${s.title} tabs`}>
-              {['📊 Dashboard', '🤖 Agent', ...s.tabs(value)].map((t) => <span key={t} style={{ padding: '2px 10px', borderRadius: 999, fontSize: 11, background: 'rgba(59,130,246,0.14)', color: '#93c5fd' }}>{t.trim()}</span>)}
+              {['📊 Dashboard', '🤖 Agent', ...s.tabs(value)].map((t) => <span key={t} style={{ padding: '2px 10px', borderRadius: 999, fontSize: 11, background: 'color-mix(in srgb, var(--info) 14%, transparent)', color: 'var(--info)' }}>{t.trim()}</span>)}
             </div>
           </section>
         )

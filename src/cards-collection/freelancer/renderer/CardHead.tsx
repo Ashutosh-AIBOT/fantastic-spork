@@ -102,9 +102,9 @@ export default function CardHead({
                 fontSize: 11,
                 padding: '1px 7px',
                 borderRadius: 4,
-                background: 'rgba(56, 189, 248, 0.12)',
-                color: '#38bdf8',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
+                background: 'color-mix(in srgb, var(--info) 12%, transparent)',
+                color: 'var(--info)',
+                border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)',
                 fontWeight: 600,
                 whiteSpace: 'nowrap'
               }}

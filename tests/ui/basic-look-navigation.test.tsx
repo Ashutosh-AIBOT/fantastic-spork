@@ -229,7 +229,7 @@ describe('BasicSidebarProjectTree & Basic Look Navigation', () => {
     // Must not be clamped to 480px or have radius/hardcoded colors
     expect(embedDiv.style.minHeight).toBe('0px')
     expect(embedDiv.style.borderRadius).toBe('0px')
-    expect(embedDiv.style.background).toBe('var(--bg-page)')
+    expect(embedDiv.style.background).toBe('var(--bg)')
   })
 
   it('hides CardLiveSlackEmbed when hidden prop is true, and clears on unmount', () => {

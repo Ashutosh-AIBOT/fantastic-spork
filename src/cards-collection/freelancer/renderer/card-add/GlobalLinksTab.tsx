@@ -9,16 +9,16 @@ export function GlobalLinksTab({ c }: { c: CardAddModalCtx }): React.JSX.Element
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div>
-          <h3 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 600, color: '#f8fafc' }}>
+          <h3 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 600, color: 'var(--text)' }}>
             🌐 Global Accounts &amp; Profiles
           </h3>
-          <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8' }}>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
             Attach any signed-in workspace or custom link directly to <b>{project.name}</b>.
           </p>
         </div>
 
         {profileGroups.length === 0 ? (
-          <div style={{ padding: '36px', textAlign: 'center', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: '10px', color: '#94a3b8' }}>
+          <div style={{ padding: '36px', textAlign: 'center', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: '10px', color: 'var(--text-muted)' }}>
             No global accounts or workspaces authenticated yet.
           </div>
         ) : (
@@ -26,8 +26,8 @@ export function GlobalLinksTab({ c }: { c: CardAddModalCtx }): React.JSX.Element
             <div
               key={group.profileId}
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'var(--surface-2)',
+                border: '1px solid var(--border)',
                 borderRadius: '10px',
                 padding: '18px 20px',
                 display: 'flex',
@@ -38,7 +38,7 @@ export function GlobalLinksTab({ c }: { c: CardAddModalCtx }): React.JSX.Element
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span style={{ fontSize: '18px' }}>👤</span>
-                  <span style={{ fontSize: '15px', fontWeight: 650, color: '#f8fafc' }}>
+                  <span style={{ fontSize: '15px', fontWeight: 650, color: 'var(--text)' }}>
                     {group.profileName}
                   </span>
                 </div>

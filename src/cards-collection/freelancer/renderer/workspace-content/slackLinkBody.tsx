@@ -45,33 +45,33 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
     }
 
     body = (
-      <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', flex: '1 1 0%', minHeight: 0, background: 'var(--bg-page)' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', flex: '1 1 0%', minHeight: 0, background: 'var(--bg)' }}>
         <div style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '6px 14px',
-          background: 'var(--surface)',
+          background: 'var(--surface-1)',
           borderBottom: '1px solid var(--border)',
           fontSize: 12,
           color: 'var(--text)'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span style={{ fontSize: 16 }}>{icon}</span>
-            <span style={{ fontWeight: 650, color: '#f8fafc' }}>{name}</span>
-            <span style={{ color: 'var(--text-faint)', fontSize: 11 }}>· {url}</span>
+            <span style={{ fontWeight: 650, color: 'var(--text)' }}>{name}</span>
+            <span style={{ color: 'var(--text-muted)', fontSize: 11 }}>· {url}</span>
             <span style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 4,
               fontSize: 11,
-              color: '#4ade80',
+              color: 'var(--success)',
               background: 'rgba(74, 222, 128, 0.1)',
               padding: '2px 7px',
               borderRadius: 12,
               fontWeight: 600
             }}>
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80' }} />
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--success)' }} />
               Web Tool
             </span>
           </div>
@@ -80,9 +80,9 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
               type="button"
               onClick={handleReload}
               style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                color: '#cbd5e1',
+                background: 'var(--border)',
+                border: '1px solid var(--border)',
+                color: 'var(--text-secondary)',
                 fontSize: 11,
                 borderRadius: 6,
                 padding: '3px 9px',
@@ -96,9 +96,9 @@ export function slackLinkBody(d: ContentData): React.ReactNode {
               type="button"
               onClick={() => window.open(url, '_blank')}
               style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                color: '#cbd5e1',
+                background: 'var(--border)',
+                border: '1px solid var(--border)',
+                color: 'var(--text-secondary)',
                 fontSize: 11,
                 borderRadius: 6,
                 padding: '3px 9px',

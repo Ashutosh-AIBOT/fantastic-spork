@@ -42,9 +42,11 @@
   - **Final Zero-Inline-Color & T-40 Gate (`feat/redesign-v2`)**:
     - `T-40` approved & implemented (`242d945d1`): 9-group sidebar order (`Home`, `Smart AI`, `Cards`, `Life`, `Toolbox`, `My Computer`, `Safety`, `Maintenance` collapsed, `Settings` collapsed).
     - `T-41` skipped per owner choice (retained existing Cosmic Browser logo).
-    - Migrated all `1,060` TSX `style={{ color|background|border|boxShadow|... }}` blocks across `124` TSX files to `src/renderer/src/styles/23-utilities.css` + `--dyn-*` CSS variables (`Inline color-style lines: 836 -> 0`, `Hex literals (non-token CSS): 0`, `CSS files / lines: 90 files / 14,189 lines`), tightened `tests/architecture/file-size-baseline.json`, and enforced the strict TS-AST `style={{` inline-color guardrail in `tests/architecture/design-tokens.test.ts`.
+    - Migrated all `1,060` TSX `style={{ color|background|border|boxShadow|... }}` blocks across `124` TSX files to `src/renderer/src/styles/23-utilities.css` + `--dyn-*` CSS variables (`Inline color-style lines: 836 -> 0`, `Hex literals (non-token CSS): 0`), tightened `tests/architecture/file-size-baseline.json`, and enforced the strict TS-AST `style={{` inline-color guardrail in `tests/architecture/design-tokens.test.ts`.
+    - Replaced nonexistent/dark-only Tailwind classes in `App.tsx`, `AppViewRouter.tsx`, `CompanyObservabilityView.tsx`, and `UniversalApiMonitorDrawer.tsx` with tokenized `16-hubs/observability-drawer.css` classes (graduating `UniversalApiMonitorDrawer.tsx` down to 273 lines, removed from `file-size-baseline.json`); removed dead `02-components/topbar.css` and dead `agentBtnBaseStyle`.
+    - Tokenized broken legacy CSS variables (`--bg-page`, `--bg-card`, `--bg-panel`, `--surface`, `--border-card`, `--border-panel`, `--text-faint`, `--accent-btn`, `--on-accent`, `--warn`, `--color-*`) and slate/indigo palette literals across `src/cards-collection/` & `src/All-Scrapping/` renderers (including `notebooklm-studio/renderer/style.ts` & `CardLiveSlackEmbed.tsx`).
     - `npm run typecheck`: passed (`tsconfig.node.json` & `tsconfig.web.json`).
-    - `npm run check:tokens`: passed (138 CSS vars, 0 missing; light/dark AA contrast pass).
-    - `npx vitest run`: **552/553 test files passed (4,196/4,197 tests)** (sole failure is pre-existing `tests/unit/all-scrapping.test.ts` on `main`).
+    - `npm run check:tokens`: passed (137 CSS vars, 0 missing; light/dark AA contrast pass).
+    - Pre-baseline-tightening full `npx vitest run` passed all 551/553 test files (4,195 tests; only the expected tightened `file-size.test.ts` on `UniversalApiMonitorDrawer.tsx` & pre-existing `all-scrapping.test.ts`), followed by `15/15` (`138/138` tests) in `tests/architecture` + `tests/ui/basic-look-navigation.test.tsx`.
 - **Remaining Owner Live Check**:
   - `T-52`: Owner interactive walkthrough in the running Electron app (`1280×800` & `1920×1080`, light & dark themes).

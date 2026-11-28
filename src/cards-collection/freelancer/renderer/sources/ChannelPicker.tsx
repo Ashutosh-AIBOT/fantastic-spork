@@ -50,13 +50,13 @@ export const ChannelPicker: React.FC<ChannelPickerProps> = ({
   }
 
   if (loading) {
-    return <div style={{ fontSize: 13, color: 'var(--color-text-dim, #9ca3af)', padding: 12 }}>Loading channels from Slack session...</div>
+    return <div style={{ fontSize: 13, color: 'var(--text-muted)', padding: 12 }}>Loading channels from Slack session...</div>
   }
 
   return (
     <div className="channel-picker" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--color-text-dim, #9ca3af)' }}>
+        <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-muted)' }}>
           Monitored Channels ({selectedChannelIds.length} selected)
         </label>
         <div style={{ display: 'flex', gap: 8, fontSize: 12 }}>
@@ -64,16 +64,16 @@ export const ChannelPicker: React.FC<ChannelPickerProps> = ({
             type="button"
             onClick={selectAll}
             disabled={disabled || filteredChannels.length === 0}
-            style={{ background: 'none', border: 'none', color: 'var(--color-primary, #6366f1)', cursor: 'pointer' }}
+            style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer' }}
           >
             Select All
           </button>
-          <span style={{ color: '#4b5563' }}>|</span>
+          <span style={{ color: 'var(--text-muted)' }}>|</span>
           <button
             type="button"
             onClick={clearSelection}
             disabled={disabled || selectedChannelIds.length === 0}
-            style={{ background: 'none', border: 'none', color: 'var(--color-text-dim, #9ca3af)', cursor: 'pointer' }}
+            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
           >
             Clear
           </button>
@@ -90,9 +90,9 @@ export const ChannelPicker: React.FC<ChannelPickerProps> = ({
           width: '100%',
           padding: '6px 10px',
           borderRadius: 6,
-          backgroundColor: 'var(--color-input-bg, #1f2937)',
-          border: '1px solid var(--color-border, #374151)',
-          color: 'var(--color-text-main, #f3f4f6)',
+          backgroundColor: 'var(--field)',
+          border: '1px solid var(--border-strong)',
+          color: 'var(--text)',
           fontSize: 13,
           outline: 'none'
         }}
@@ -102,13 +102,13 @@ export const ChannelPicker: React.FC<ChannelPickerProps> = ({
         style={{
           maxHeight: 180,
           overflowY: 'auto',
-          border: '1px solid var(--color-border, #374151)',
+          border: '1px solid var(--border-strong)',
           borderRadius: 6,
-          backgroundColor: 'var(--color-bg-subtle, #111827)'
+          backgroundColor: 'var(--surface-1)'
         }}
       >
         {filteredChannels.length === 0 ? (
-          <div style={{ padding: 16, textAlign: 'center', fontSize: 13, color: '#6b7280' }}>
+          <div style={{ padding: 16, textAlign: 'center', fontSize: 13, color: 'var(--text-muted)' }}>
             No channels found.
           </div>
         ) : (
@@ -122,9 +122,9 @@ export const ChannelPicker: React.FC<ChannelPickerProps> = ({
                   alignItems: 'center',
                   gap: 10,
                   padding: '8px 12px',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                  borderBottom: '1px solid var(--surface-2)',
                   cursor: disabled ? 'not-allowed' : 'pointer',
-                  backgroundColor: checked ? 'rgba(99, 102, 241, 0.06)' : 'transparent'
+                  backgroundColor: checked ? 'color-mix(in srgb, var(--accent) 6%, transparent)' : 'transparent'
                 }}
               >
                 <input
@@ -133,7 +133,7 @@ export const ChannelPicker: React.FC<ChannelPickerProps> = ({
                   onChange={() => toggleChannel(ch.id)}
                   disabled={disabled}
                 />
-                <span style={{ fontSize: 13, color: checked ? '#fff' : '#d1d5db' }}>
+                <span style={{ fontSize: 13, color: checked ? 'var(--text)' : 'var(--text-secondary)' }}>
                   {ch.isPrivate ? '🔒' : '#'} {ch.name}
                 </span>
               </label>

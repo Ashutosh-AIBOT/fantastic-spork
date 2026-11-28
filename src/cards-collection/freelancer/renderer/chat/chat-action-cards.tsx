@@ -17,8 +17,8 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         style={{
           marginTop: 10,
           padding: '12px 14px',
-          background: 'rgba(245, 158, 11, 0.1)',
-          border: '1px solid rgba(245, 158, 11, 0.35)',
+          background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
           borderRadius: 8,
           display: 'flex',
           flexDirection: 'column',
@@ -41,9 +41,9 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              background: 'rgba(245, 158, 11, 0.2)',
-              border: '1px solid rgba(245, 158, 11, 0.5)',
-              color: '#fbbf24',
+              background: 'color-mix(in srgb, var(--warning) 20%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--warning) 50%, transparent)',
+              color: 'var(--warning)',
               borderRadius: 6,
               padding: '6px 12px',
               fontSize: 12,
@@ -73,8 +73,8 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         style={{
           marginTop: 10,
           padding: '10px 14px',
-          background: 'rgba(34, 197, 94, 0.08)',
-          border: '1px solid rgba(34, 197, 94, 0.25)',
+          background: 'color-mix(in srgb, var(--success) 8%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
           borderRadius: 8,
           display: 'flex',
           flexDirection: 'column',
@@ -82,14 +82,14 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#4ade80', fontWeight: 600, fontSize: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--success)', fontWeight: 600, fontSize: 12 }}>
             <span>⚡</span>
             <span>{suiteShortName(card.data?.platform ?? '', suiteShortName('slack'))} Message Dispatched</span>
             <span
               style={{
                 fontSize: 10,
-                background: 'rgba(34, 197, 94, 0.2)',
-                color: '#86efac',
+                background: 'color-mix(in srgb, var(--success) 20%, transparent)',
+                color: 'var(--success)',
                 padding: '1px 6px',
                 borderRadius: 4,
                 fontWeight: 600
@@ -111,8 +111,8 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
                   alignItems: 'center',
                   gap: 4,
                   fontSize: 11,
-                  background: 'rgba(59, 130, 246, 0.2)',
-                  color: '#93c5fd',
+                  background: 'color-mix(in srgb, var(--info) 20%, transparent)',
+                  color: 'var(--info)',
                   padding: '2px 8px',
                   borderRadius: 4,
                   fontWeight: 600
@@ -138,20 +138,20 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
               gap: 8,
               padding: '6px 10px',
               borderRadius: 4,
-              background: 'rgba(245, 158, 11, 0.1)',
-              border: '1px solid rgba(245, 158, 11, 0.25)',
+              background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
               fontSize: 11
             }}
           >
-            <span style={{ color: '#fbbf24' }}>
+            <span style={{ color: 'var(--warning)' }}>
               ⚠️ Write locked for {lockedList.map((c) => `#${c.name}`).join(', ')}
             </span>
             <button
               type="button"
               onClick={onOpenControl}
               style={{
-                background: 'rgba(245, 158, 11, 0.2)',
-                border: '1px solid rgba(245, 158, 11, 0.4)',
+                background: 'color-mix(in srgb, var(--warning) 20%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)',
                 color: '#fcd34d',
                 borderRadius: 4,
                 padding: '2px 8px',
@@ -174,8 +174,8 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         style={{
           marginTop: 10,
           padding: '10px 14px',
-          background: 'rgba(139, 92, 246, 0.08)',
-          border: '1px solid rgba(139, 92, 246, 0.25)',
+          background: 'color-mix(in srgb, var(--accent) 8%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)',
           borderRadius: 8,
           display: 'flex',
           alignItems: 'center',
@@ -185,7 +185,7 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
       >
         <span style={{ fontSize: 16 }}>🕷️</span>
         <div>
-          <strong style={{ color: '#c4b5fd' }}>Scrape &amp; Delta Sync Complete: </strong>
+          <strong style={{ color: 'var(--accent-text)' }}>Scrape &amp; Delta Sync Complete: </strong>
           <span style={{ color: 'var(--text)' }}>
             Captured {card.data?.newMessagesCount ?? 0} new message(s) across monitored channels.
           </span>
@@ -228,27 +228,27 @@ export function ActionCard({ card, onOpenControl }: ActionCardProps): React.Reac
         style={{
           marginTop: 10,
           padding: '12px 16px',
-          background: 'rgba(99, 102, 241, 0.08)',
-          border: '1px solid rgba(99, 102, 241, 0.3)',
+          background: 'color-mix(in srgb, var(--accent) 8%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
           borderRadius: 8,
           display: 'flex',
           flexDirection: 'column',
           gap: 10
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#818cf8', fontWeight: 700, fontSize: 13 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--accent-text)', fontWeight: 700, fontSize: 13 }}>
           <span>💡</span>
           <span>Cosmic Command &amp; Mentions Guide</span>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 11, background: 'rgba(255,255,255,0.06)', padding: '3px 8px', borderRadius: 4, color: '#cbd5e1' }}>
+          <span style={{ fontSize: 11, background: 'var(--border)', padding: '3px 8px', borderRadius: 4, color: 'var(--text-secondary)' }}>
             Type <strong style={{ color: '#a855f7' }}>@</strong> for Accounts
           </span>
-          <span style={{ fontSize: 11, background: 'rgba(255,255,255,0.06)', padding: '3px 8px', borderRadius: 4, color: '#cbd5e1' }}>
-            Type <strong style={{ color: '#3b82f6' }}>#</strong> for Channels/Contacts
+          <span style={{ fontSize: 11, background: 'var(--border)', padding: '3px 8px', borderRadius: 4, color: 'var(--text-secondary)' }}>
+            Type <strong style={{ color: 'var(--info)' }}>#</strong> for Channels/Contacts
           </span>
-          <span style={{ fontSize: 11, background: 'rgba(255,255,255,0.06)', padding: '3px 8px', borderRadius: 4, color: '#22c55e' }}>
-            Type <strong style={{ color: '#22c55e' }}>/</strong> for Slash Commands
+          <span style={{ fontSize: 11, background: 'var(--border)', padding: '3px 8px', borderRadius: 4, color: 'var(--success)' }}>
+            Type <strong style={{ color: 'var(--success)' }}>/</strong> for Slash Commands
           </span>
         </div>
       </div>

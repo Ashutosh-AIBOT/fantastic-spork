@@ -96,7 +96,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
         position: 'fixed',
         inset: 0,
         zIndex: 10000,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'var(--scrim)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
@@ -118,7 +118,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
           borderRadius: 12,
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+          boxShadow: '0 25px 50px -12px var(--scrim)',
           overflow: 'hidden'
         }}
       >
@@ -126,18 +126,18 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
         <div
           style={{
             padding: '16px 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid var(--border)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%)'
+            background: 'linear-gradient(180deg, var(--surface-2) 0%, transparent 100%)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 22 }}>📜</span>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <h2 style={{ fontSize: 16, fontWeight: 700, color: '#f8fafc', margin: 0 }}>
+                <h2 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', margin: 0 }}>
                   Project Card Logs
                 </h2>
                 <span
@@ -146,7 +146,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                     padding: '2px 8px',
                     borderRadius: 999,
                     backgroundColor: 'rgba(168, 85, 247, 0.15)',
-                    color: '#c084fc',
+                    color: 'var(--accent-text)',
                     border: '1px solid rgba(168, 85, 247, 0.3)',
                     fontWeight: 600
                   }}
@@ -158,16 +158,16 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                     fontSize: 10.5,
                     padding: '2px 8px',
                     borderRadius: 999,
-                    backgroundColor: 'rgba(56, 189, 248, 0.1)',
-                    color: '#38bdf8',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
+                    backgroundColor: 'color-mix(in srgb, var(--info) 10%, transparent)',
+                    color: 'var(--info)',
+                    border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)',
                     fontWeight: 500
                   }}
                 >
                   ⏳ 15m Sliding Window
                 </span>
               </div>
-              <p style={{ fontSize: 12, color: '#94a3b8', margin: '4px 0 0 0' }}>
+              <p style={{ fontSize: 12, color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
                 Ephemeral in-memory telemetry for rate limits, schedules, scrape cycles, AI
                 auto-replies, and dispatches.
               </p>
@@ -181,9 +181,9 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
               style={{
                 padding: '6px 12px',
                 borderRadius: 6,
-                backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                color: '#f87171',
+                backgroundColor: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+                color: 'var(--danger)',
                 fontSize: 12,
                 cursor: 'pointer',
                 fontWeight: 600
@@ -200,8 +200,8 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                 height: 32,
                 borderRadius: 6,
                 border: 'none',
-                background: 'rgba(255, 255, 255, 0.05)',
-                color: '#94a3b8',
+                background: 'var(--surface-2)',
+                color: 'var(--text-muted)',
                 fontSize: 18,
                 cursor: 'pointer',
                 display: 'flex',
@@ -219,7 +219,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
         <div
           style={{
             padding: '10px 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+            borderBottom: '1px solid var(--border)',
             display: 'flex',
             flexWrap: 'wrap',
             gap: 8,
@@ -240,12 +240,12 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                   border:
                     selectedCategory === c.key
                       ? '1px solid #a855f7'
-                      : '1px solid rgba(255, 255, 255, 0.08)',
+                      : '1px solid var(--border)',
                   backgroundColor:
                     selectedCategory === c.key
                       ? 'rgba(168, 85, 247, 0.2)'
-                      : 'rgba(255, 255, 255, 0.03)',
-                  color: selectedCategory === c.key ? '#f3e8ff' : '#94a3b8',
+                      : 'var(--surface-2)',
+                  color: selectedCategory === c.key ? '#f3e8ff' : 'var(--text-muted)',
                   fontSize: 11.5,
                   cursor: 'pointer',
                   fontWeight: selectedCategory === c.key ? 600 : 500,
@@ -270,7 +270,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
               borderRadius: 6,
               backgroundColor: '#1e2029',
               border: '1px solid rgba(255, 255, 255, 0.1)',
-              color: '#e2e8f0',
+              color: 'var(--text)',
               fontSize: 11.5
             }}
           >
@@ -291,7 +291,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
               borderRadius: 6,
               backgroundColor: '#1e2029',
               border: '1px solid rgba(255, 255, 255, 0.1)',
-              color: '#f8fafc',
+              color: 'var(--text)',
               fontSize: 11.5,
               width: 140
             }}
@@ -304,7 +304,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
               alignItems: 'center',
               gap: 4,
               fontSize: 11,
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               cursor: 'pointer'
             }}
           >
@@ -330,7 +330,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
           }}
         >
           {filteredLogs.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: '#64748b' }}>
+            <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-muted)' }}>
               <span style={{ fontSize: 32 }}>📜</span>
               <p style={{ marginTop: 8 }}>
                 No logs found for this project card in the last 15 minutes.
@@ -339,7 +339,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
           ) : (
             <PagedRows items={filteredLogs}>{(entry) => {
               const levelColor =
-                entry.level === 'error' ? '#ef4444' : entry.level === 'warn' ? '#f59e0b' : '#38bdf8'
+                entry.level === 'error' ? 'var(--danger)' : entry.level === 'warn' ? 'var(--warning)' : 'var(--info)'
               const timeStr = new Date(entry.ts).toLocaleTimeString()
 
               return (
@@ -349,14 +349,14 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                     padding: '6px 8px',
                     borderRadius: 4,
                     marginBottom: 4,
-                    backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                    backgroundColor: 'var(--surface-2)',
                     borderLeft: `3px solid ${levelColor}`,
                     display: 'flex',
                     alignItems: 'flex-start',
                     gap: 10
                   }}
                 >
-                  <span style={{ color: '#64748b', fontSize: 11, flexShrink: 0 }}>{timeStr}</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: 11, flexShrink: 0 }}>{timeStr}</span>
                   <span
                     style={{
                       fontSize: 10,
@@ -371,7 +371,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                   >
                     {entry.category}
                   </span>
-                  <div style={{ flex: 1, minWidth: 0, wordBreak: 'break-word', color: '#e2e8f0' }}>
+                  <div style={{ flex: 1, minWidth: 0, wordBreak: 'break-word', color: 'var(--text)' }}>
                     <span>{entry.message}</span>
                     {entry.meta ? (
                       <pre
@@ -380,7 +380,7 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
                           padding: '4px 8px',
                           borderRadius: 4,
                           backgroundColor: 'rgba(0, 0, 0, 0.3)',
-                          color: '#94a3b8',
+                          color: 'var(--text-muted)',
                           fontSize: 11,
                           overflowX: 'auto'
                         }}
@@ -399,18 +399,18 @@ export const ProjectCardLogsModal: React.FC<ProjectCardLogsModalProps> = ({
         <div
           style={{
             padding: '8px 20px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+            borderTop: '1px solid var(--border)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             fontSize: 11.5,
-            color: '#64748b',
+            color: 'var(--text-muted)',
             backgroundColor: 'rgba(0, 0, 0, 0.2)'
           }}
         >
           <span>
-            Showing <strong style={{ color: '#cbd5e1' }}>{filteredLogs.length}</strong> of{' '}
-            <strong style={{ color: '#cbd5e1' }}>{logs.length}</strong> entries
+            Showing <strong style={{ color: 'var(--text-secondary)' }}>{filteredLogs.length}</strong> of{' '}
+            <strong style={{ color: 'var(--text-secondary)' }}>{logs.length}</strong> entries
           </span>
           <span>⚡ Ephemeral 15m in-memory sliding buffer</span>
         </div>

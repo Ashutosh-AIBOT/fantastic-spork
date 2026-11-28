@@ -43,8 +43,8 @@ export function GeneralTab({
               style={{
                 width: '100%',
                 padding: '10px 12px',
-                borderRadius: 'var(--radius-input)',
-                background: 'var(--surface)',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--surface-1)',
                 border: '1px solid var(--border)',
                 color: 'var(--text)',
                 fontSize: '14px'
@@ -62,8 +62,8 @@ export function GeneralTab({
               style={{
                 width: '100%',
                 padding: '10px 12px',
-                borderRadius: 'var(--radius-input)',
-                background: 'var(--surface)',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--surface-1)',
                 border: '1px solid var(--border)',
                 color: 'var(--text)',
                 fontSize: '14px'
@@ -78,8 +78,8 @@ export function GeneralTab({
               style={{
                 display: 'inline-block',
                 padding: '6px 10px',
-                borderRadius: 'var(--radius-chip)',
-                background: 'var(--surface)',
+                borderRadius: 'var(--radius-pill)',
+                background: 'var(--surface-1)',
                 border: '1px solid var(--border)',
                 color: 'var(--text-muted)',
                 fontSize: '12px'
@@ -104,8 +104,8 @@ export function GeneralTab({
             type="button"
             onClick={() => void handleToggleAdvanceControl()}
             style={{
-              background: project.advanceDashboardControl ? '#10b981' : 'var(--surface)',
-              color: project.advanceDashboardControl ? '#fff' : 'var(--text-muted)',
+              background: project.advanceDashboardControl ? 'var(--success)' : 'var(--surface-1)',
+              color: project.advanceDashboardControl ? 'var(--text)' : 'var(--text-muted)',
               border: '1px solid var(--border)',
               borderRadius: '16px',
               padding: '6px 14px',
@@ -123,7 +123,7 @@ export function GeneralTab({
 
         {project.advanceDashboardControl ? (
           <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', background: 'var(--surface)', padding: '10px 14px', borderRadius: 'var(--radius-chip)', border: '1px solid var(--border)' }}>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', background: 'var(--surface-1)', padding: '10px 14px', borderRadius: 'var(--radius-pill)', border: '1px solid var(--border)' }}>
               Tag each participant with their role. The AI uses these roles to distinguish the client asks, response times, and team deliverables. Bots are excluded from sentiment.
             </div>
 
@@ -157,8 +157,8 @@ export function GeneralTab({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '8px 12px',
-                        background: 'var(--surface)',
-                        borderRadius: 'var(--radius-chip)',
+                        background: 'var(--surface-1)',
+                        borderRadius: 'var(--radius-pill)',
                         border: '1px solid var(--border)'
                       }}
                     >
@@ -182,14 +182,14 @@ export function GeneralTab({
                               style={{
                                 background: isActive
                                   ? r === 'client'
-                                    ? '#10b981'
+                                    ? 'var(--success)'
                                     : r === 'me'
-                                      ? '#3b82f6'
+                                      ? 'var(--info)'
                                       : r === 'team'
-                                        ? '#8b5cf6'
-                                        : '#64748b'
+                                        ? 'var(--accent)'
+                                        : 'var(--text-muted)'
                                   : 'transparent',
-                                color: isActive ? '#fff' : 'var(--text-muted)',
+                                color: isActive ? 'var(--text)' : 'var(--text-muted)',
                                 border: `1px solid ${isActive ? 'transparent' : 'var(--border)'}`,
                                 borderRadius: '12px',
                                 padding: '3px 10px',
@@ -242,8 +242,8 @@ export function GeneralTab({
                 style={{
                   flex: 1,
                   padding: '6px 10px',
-                  borderRadius: 'var(--radius-input)',
-                  background: 'var(--surface)',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--surface-1)',
                   border: '1px solid var(--border)',
                   color: 'var(--text)',
                   fontSize: '13px'
@@ -254,8 +254,8 @@ export function GeneralTab({
                 onChange={(e) => setManualPersonRole(e.target.value as PersonRole)}
                 style={{
                   padding: '6px 10px',
-                  borderRadius: 'var(--radius-input)',
-                  background: 'var(--surface)',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--surface-1)',
                   border: '1px solid var(--border)',
                   color: 'var(--text)',
                   fontSize: '13px'
@@ -277,9 +277,9 @@ export function GeneralTab({
                 }}
                 style={{
                   padding: '6px 14px',
-                  borderRadius: 'var(--radius-input)',
-                  background: '#3b82f6',
-                  color: '#fff',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--info)',
+                  color: 'var(--text)',
                   border: 'none',
                   fontSize: '13px',
                   cursor: 'pointer'

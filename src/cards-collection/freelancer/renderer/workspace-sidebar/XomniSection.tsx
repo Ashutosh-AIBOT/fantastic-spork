@@ -67,7 +67,7 @@ export function XomniSection({ d, section }: { d: SidebarData; section: NavSecti
               {socialsDropdownOpen && (
                 <div className="ws-nav-sublist" style={{ paddingLeft: 6, marginTop: 2 }}>
                   {effectiveSocialSources.length === 0 ? (
-                    <p className="ws-nav-note" style={{ paddingLeft: 22, fontStyle: 'italic', color: '#64748b' }}>
+                    <p className="ws-nav-note" style={{ paddingLeft: 22, fontStyle: 'italic', color: 'var(--text-muted)' }}>
                       No active social sessions. Connect {suiteName('slack')}, {suiteShortName('teams')} or {suiteName('whatsapp')} in Settings.
                     </p>
                   ) : (
@@ -100,8 +100,8 @@ export function XomniSection({ d, section }: { d: SidebarData; section: NavSecti
                             width: '100%',
                             textAlign: 'left',
                             border: 'none',
-                            background: isSelected ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
-                            color: isSelected ? '#a5b4fc' : 'inherit',
+                            background: isSelected ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'transparent',
+                            color: isSelected ? 'var(--accent-text)' : 'inherit',
                             cursor: 'pointer',
                             borderRadius: 6,
                             fontSize: 12
@@ -135,14 +135,14 @@ export function XomniSection({ d, section }: { d: SidebarData; section: NavSecti
                                 platform === 'slack'
                                   ? 'rgba(168, 85, 247, 0.15)'
                                   : platform === 'teams'
-                                    ? 'rgba(59, 130, 246, 0.15)'
-                                    : 'rgba(34, 197, 94, 0.15)',
+                                    ? 'color-mix(in srgb, var(--info) 15%, transparent)'
+                                    : 'color-mix(in srgb, var(--success) 15%, transparent)',
                               color:
                                 platform === 'slack'
-                                  ? '#c084fc'
+                                  ? 'var(--accent-text)'
                                   : platform === 'teams'
-                                    ? '#93c5fd'
-                                    : '#86efac',
+                                    ? 'var(--info)'
+                                    : 'var(--success)',
                               textTransform: 'uppercase',
                               flexShrink: 0
                             }}

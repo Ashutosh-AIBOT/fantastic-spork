@@ -160,10 +160,10 @@ export function ConnectorGroup({ d, connector }: { d: SidebarData; connector: (t
                               )
                             }}
                             style={{
-                              background: isThisScraping ? 'rgba(168, 85, 247, 0.3)' : 'rgba(255, 255, 255, 0.08)',
-                              border: '1px solid rgba(255, 255, 255, 0.15)',
+                              background: isThisScraping ? 'rgba(168, 85, 247, 0.3)' : 'var(--border)',
+                              border: '1px solid var(--border-strong)',
                               borderRadius: 4,
-                              color: '#e2e8f0',
+                              color: 'var(--text)',
                               cursor: scrapingWorkspaceId ? 'not-allowed' : 'pointer',
                               fontSize: 10,
                               padding: '2px 6px',
@@ -268,10 +268,10 @@ export function ConnectorGroup({ d, connector }: { d: SidebarData; connector: (t
                               )
                             }}
                             style={{
-                              background: isThisScraping ? 'rgba(168, 85, 247, 0.3)' : 'rgba(255, 255, 255, 0.08)',
-                              border: '1px solid rgba(255, 255, 255, 0.15)',
+                              background: isThisScraping ? 'rgba(168, 85, 247, 0.3)' : 'var(--border)',
+                              border: '1px solid var(--border-strong)',
                               borderRadius: 4,
-                              color: '#e2e8f0',
+                              color: 'var(--text)',
                               cursor: scrapingWorkspaceId ? 'not-allowed' : 'pointer',
                               fontSize: 10,
                               padding: '2px 6px',

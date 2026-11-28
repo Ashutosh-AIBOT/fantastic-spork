@@ -9,8 +9,8 @@ export function ProfileIdentityBar({ c }: { c: AccountsManagementModalCtx }): Re
     <>
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.45)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'var(--surface-1)',
+          border: '1px solid var(--border)',
           borderRadius: '10px',
           padding: '16px 20px',
           display: 'flex',
@@ -24,29 +24,29 @@ export function ProfileIdentityBar({ c }: { c: AccountsManagementModalCtx }): Re
               width: '40px',
               height: '40px',
               borderRadius: '50%',
-              background: currentProfile.avatarColor || '#3b82f6',
+              background: currentProfile.avatarColor || 'var(--info)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: 700,
               fontSize: '16px',
-              color: '#fff'
+              color: 'var(--text)'
             }}
           >
             {currentProfile.displayName.charAt(0).toUpperCase()}
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: '#f8fafc' }}>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--text)' }}>
                 {profileDisplayLabel(currentProfile)}
               </h3>
               {currentProfile.id === activeProfileId && (
-                <span style={{ fontSize: '10px', fontWeight: 650, color: '#60a5fa', background: 'rgba(59, 130, 246, 0.15)', padding: '2px 6px', borderRadius: '4px' }}>
+                <span style={{ fontSize: '10px', fontWeight: 650, color: 'var(--info)', background: 'color-mix(in srgb, var(--info) 15%, transparent)', padding: '2px 6px', borderRadius: '4px' }}>
                   CURRENT ACTIVE
                 </span>
               )}
             </div>
-            <div style={{ fontSize: '12px', color: '#94a3b8' }}>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               {currentProfile.displayName} • Google {currentProfile.googleAuthStatus}
             </div>
           </div>
@@ -78,9 +78,9 @@ export function ProfileIdentityBar({ c }: { c: AccountsManagementModalCtx }): Re
             style={{
               fontSize: '12px',
               padding: '6px 12px',
-              color: '#f87171',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
-              background: 'rgba(239, 68, 68, 0.08)',
+              color: 'var(--danger)',
+              border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+              background: 'color-mix(in srgb, var(--danger) 8%, transparent)',
               cursor: 'pointer'
             }}
             onClick={() => {

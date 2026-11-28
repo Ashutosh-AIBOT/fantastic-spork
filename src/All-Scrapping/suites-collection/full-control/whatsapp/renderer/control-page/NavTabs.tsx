@@ -17,7 +17,7 @@ export function NavTabs({ c }: { c: WhatsAppControlCtx }): React.JSX.Element {
           padding: '10px 14px',
           borderRadius: 8,
           background: activeTab === 'channels' ? 'rgba(37, 211, 102, 0.15)' : 'transparent',
-          color: activeTab === 'channels' ? '#86efac' : '#cbd5e1',
+          color: activeTab === 'channels' ? 'var(--success)' : 'var(--text-secondary)',
           border: activeTab === 'channels' ? '1px solid rgba(37, 211, 102, 0.4)' : '1px solid transparent',
           cursor: 'pointer',
           fontSize: 13,
@@ -45,7 +45,7 @@ export function NavTabs({ c }: { c: WhatsAppControlCtx }): React.JSX.Element {
           padding: '10px 14px',
           borderRadius: 8,
           background: activeTab === 'schedules' ? 'rgba(37, 211, 102, 0.15)' : 'transparent',
-          color: activeTab === 'schedules' ? '#86efac' : '#cbd5e1',
+          color: activeTab === 'schedules' ? 'var(--success)' : 'var(--text-secondary)',
           border: activeTab === 'schedules' ? '1px solid rgba(37, 211, 102, 0.4)' : '1px solid transparent',
           cursor: 'pointer',
           fontSize: 13,
@@ -57,7 +57,7 @@ export function NavTabs({ c }: { c: WhatsAppControlCtx }): React.JSX.Element {
           <span style={{ fontSize: 16 }}>⏱️</span>
           <span>Schedules &amp; Trigger</span>
         </div>
-        <span style={{ fontSize: 11, color: scheduleEnabled ? '#4ade80' : '#94a3b8', background: 'rgba(255, 255, 255, 0.06)', padding: '2px 6px', borderRadius: 4 }}>
+        <span style={{ fontSize: 11, color: scheduleEnabled ? 'var(--success)' : 'var(--text-muted)', background: 'var(--border)', padding: '2px 6px', borderRadius: 4 }}>
           {scheduleEnabled ? `${intervalMinutes}m` : 'Paused'}
         </span>
       </button>
@@ -73,7 +73,7 @@ export function NavTabs({ c }: { c: WhatsAppControlCtx }): React.JSX.Element {
           padding: '10px 14px',
           borderRadius: 8,
           background: activeTab === 'logs' ? 'rgba(37, 211, 102, 0.15)' : 'transparent',
-          color: activeTab === 'logs' ? '#86efac' : '#cbd5e1',
+          color: activeTab === 'logs' ? 'var(--success)' : 'var(--text-secondary)',
           border: activeTab === 'logs' ? '1px solid rgba(37, 211, 102, 0.4)' : '1px solid transparent',
           cursor: 'pointer',
           fontSize: 13,

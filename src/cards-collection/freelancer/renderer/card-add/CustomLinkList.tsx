@@ -5,7 +5,7 @@ export function CustomLinkList({ c, group }: { c: CardAddModalCtx; group: CardAd
   const { profiles, layout, handleToggleActiveGlobalItem, handleToggleAllowedGlobalLink } = c
   return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <span style={{ fontSize: '12px', fontWeight: 600, color: '#94a3b8' }}>
+        <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
           Custom Tabs &amp; AI Agents
         </span>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 10 }}>
@@ -27,8 +27,8 @@ export function CustomLinkList({ c, group }: { c: CardAddModalCtx; group: CardAd
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '10px 14px',
-                  background: !isActive ? 'rgba(0, 0, 0, 0.4)' : isShown ? 'rgba(99, 102, 241, 0.12)' : 'rgba(255, 255, 255, 0.03)',
-                  border: `1px solid ${!isActive ? 'rgba(255, 255, 255, 0.04)' : isShown ? 'rgba(99, 102, 241, 0.35)' : 'rgba(255, 255, 255, 0.06)'}`,
+                  background: !isActive ? 'var(--scrim)' : isShown ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : 'var(--surface-2)',
+                  border: `1px solid ${!isActive ? 'var(--surface-2)' : isShown ? 'color-mix(in srgb, var(--accent) 35%, transparent)' : 'var(--border)'}`,
                   borderRadius: '8px',
                   opacity: !isActive ? 0.6 : 1
                 }}
@@ -36,10 +36,10 @@ export function CustomLinkList({ c, group }: { c: CardAddModalCtx; group: CardAd
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                   <span style={{ fontSize: '15px' }}>🔗</span>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '13px', fontWeight: 600, color: isActive ? '#fff' : '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 600, color: isActive ? 'var(--text)' : 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {link.name}
                     </div>
-                    <div style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {link.url}
                     </div>
                   </div>
@@ -51,7 +51,7 @@ export function CustomLinkList({ c, group }: { c: CardAddModalCtx; group: CardAd
                     style={{
                       fontSize: 10.5,
                       padding: '2px 6px',
-                      color: isActive ? '#22c55e' : '#94a3b8'
+                      color: isActive ? 'var(--success)' : 'var(--text-muted)'
                     }}
                     onClick={() => handleToggleActiveGlobalItem(link.id, allGlobalItemIds)}
                     title={isActive ? 'Click to deactivate for this card and AI' : 'Click to activate for this card'}
@@ -66,7 +66,7 @@ export function CustomLinkList({ c, group }: { c: CardAddModalCtx; group: CardAd
                       style={{
                         fontSize: 10.5,
                         padding: '2px 6px',
-                        color: isShown ? 'var(--accent-btn)' : '#94a3b8'
+                        color: isShown ? 'var(--accent)' : 'var(--text-muted)'
                       }}
                       onClick={() => handleToggleAllowedGlobalLink(link.id, allGlobalItemIds)}
                       title={isShown ? 'Hide from this card sidebar' : 'Show in this card sidebar'}

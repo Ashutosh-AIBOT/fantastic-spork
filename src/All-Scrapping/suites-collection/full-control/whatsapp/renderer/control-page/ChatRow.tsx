@@ -16,7 +16,7 @@ export function ChatRow({ c, channel }: { c: WhatsAppControlCtx; channel: Projec
         display: 'grid',
         gridTemplateColumns: 'minmax(220px, 1fr) 125px 125px 125px 125px',
         padding: '10px 16px',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
+        borderBottom: '1px solid var(--surface-2)',
         alignItems: 'center',
         background: isDash || isRead || isWrite || isAutoReply ? 'rgba(37, 211, 102, 0.05)' : 'transparent'
       }}
@@ -25,7 +25,7 @@ export function ChatRow({ c, channel }: { c: WhatsAppControlCtx; channel: Projec
         <span style={{ fontSize: 13, color: '#25d366' }}>
           {channel.kind === 'group-dm' ? '👥' : '💬'}
         </span>
-        <span style={{ fontSize: 13, fontWeight: 600, color: '#f8fafc' }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>
           {channel.name}
         </span>
       </div>
@@ -46,7 +46,7 @@ export function ChatRow({ c, channel }: { c: WhatsAppControlCtx; channel: Projec
           type="checkbox"
           checked={isRead}
           onChange={() => toggleAgentRead(channel.id)}
-          style={{ cursor: 'pointer', accentColor: '#10b981' }}
+          style={{ cursor: 'pointer', accentColor: 'var(--success)' }}
         />
       </div>
 
@@ -56,7 +56,7 @@ export function ChatRow({ c, channel }: { c: WhatsAppControlCtx; channel: Projec
           type="checkbox"
           checked={isWrite}
           onChange={() => toggleAgentWrite(channel.id)}
-          style={{ cursor: 'pointer', accentColor: '#f59e0b' }}
+          style={{ cursor: 'pointer', accentColor: 'var(--warning)' }}
         />
       </div>
 

@@ -5,7 +5,7 @@ import { kindLabel } from './helpers'
 export function ChannelNameCell({ channel }: { channel: ProjectSourceChannel }): React.JSX.Element {
   return (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, paddingRight: 12 }}>
-          <span style={{ fontSize: 14, color: channel.isDm ? '#38bdf8' : channel.isPrivate ? '#f59e0b' : '#a855f7' }}>
+          <span style={{ fontSize: 14, color: channel.isDm ? 'var(--info)' : channel.isPrivate ? 'var(--warning)' : '#a855f7' }}>
             {channel.isDm ? '👤' : channel.isPrivate ? '🔒' : '#'}
           </span>
           <div style={{ minWidth: 0, overflow: 'hidden' }}>
@@ -13,7 +13,7 @@ export function ChannelNameCell({ channel }: { channel: ProjectSourceChannel }):
               style={{
                 fontSize: 13,
                 fontWeight: 600,
-                color: '#f8fafc',
+                color: 'var(--text)',
                 textOverflow: 'ellipsis',
                 overflow: 'hidden',
                 whiteSpace: 'nowrap'
@@ -25,7 +25,7 @@ export function ChannelNameCell({ channel }: { channel: ProjectSourceChannel }):
               <div
                 style={{
                   fontSize: 11,
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                   textOverflow: 'ellipsis',
                   overflow: 'hidden',
                   whiteSpace: 'nowrap'
@@ -38,8 +38,8 @@ export function ChannelNameCell({ channel }: { channel: ProjectSourceChannel }):
           <span
             style={{
               fontSize: 10,
-              color: '#94a3b8',
-              background: 'rgba(255, 255, 255, 0.06)',
+              color: 'var(--text-muted)',
+              background: 'var(--border)',
               padding: '2px 6px',
               borderRadius: 4,
               marginLeft: 'auto',

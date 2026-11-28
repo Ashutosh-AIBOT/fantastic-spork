@@ -102,16 +102,16 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                       borderRadius: 4,
                       background:
                         platform === 'teams'
-                          ? 'rgba(59, 130, 246, 0.2)'
+                          ? 'color-mix(in srgb, var(--info) 20%, transparent)'
                           : platform === 'whatsapp'
-                            ? 'rgba(34, 197, 94, 0.2)'
+                            ? 'color-mix(in srgb, var(--success) 20%, transparent)'
                             : 'rgba(168, 85, 247, 0.2)',
                       color:
                         platform === 'teams'
-                          ? '#93c5fd'
+                          ? 'var(--info)'
                           : platform === 'whatsapp'
-                            ? '#86efac'
-                            : '#c084fc',
+                            ? 'var(--success)'
+                            : 'var(--accent-text)',
                       textTransform: 'uppercase',
                       flexShrink: 0
                     }}
@@ -125,8 +125,8 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                         fontWeight: 700,
                         padding: '2px 7px',
                         borderRadius: 4,
-                        background: activeChannel.agentWrite ? 'rgba(34, 197, 94, 0.15)' : 'rgba(255, 255, 255, 0.08)',
-                        color: activeChannel.agentWrite ? '#4ade80' : '#94a3b8',
+                        background: activeChannel.agentWrite ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'var(--border)',
+                        color: activeChannel.agentWrite ? 'var(--success)' : 'var(--text-muted)',
                         flexShrink: 0
                       }}
                     >
@@ -154,8 +154,8 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                     style={{
                       padding: '3px 6px',
                       fontSize: '12px',
-                      color: '#94a3b8',
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      color: 'var(--text-muted)',
+                      background: 'var(--surface-2)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
                       borderRadius: '5px',
                       marginTop: '1px',
@@ -173,11 +173,11 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
                   <h3 className="chat-head-title" style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
                     <XomniLogo size={28} />
-                    <span style={{ fontWeight: 700, color: '#f8fafc', flexShrink: 0 }}>Xomni</span>
-                    <span style={{ color: '#64748b', fontWeight: 400, flexShrink: 0 }}>—</span>
+                    <span style={{ fontWeight: 700, color: 'var(--text)', flexShrink: 0 }}>Xomni</span>
+                    <span style={{ color: 'var(--text-muted)', fontWeight: 400, flexShrink: 0 }}>—</span>
                     <span
                       style={{
-                        color: '#c084fc',
+                        color: 'var(--accent-text)',
                         fontWeight: 600,
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -189,7 +189,7 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                       {projectName}
                     </span>
                   </h3>
-                  <span className="chat-head-sub" style={{ fontSize: '11px', color: '#94a3b8', lineHeight: 1.3 }}>
+                  <span className="chat-head-sub" style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
                     Chat with {projectName} · CrewAI Master Supervisor · Cross-platform agent
                   </span>
                 </div>
@@ -237,20 +237,20 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
                                 plat === 'slack'
                                   ? 'rgba(168, 85, 247, 0.15)'
                                   : plat === 'teams'
-                                    ? 'rgba(59, 130, 246, 0.15)'
-                                    : 'rgba(34, 197, 94, 0.15)',
+                                    ? 'color-mix(in srgb, var(--info) 15%, transparent)'
+                                    : 'color-mix(in srgb, var(--success) 15%, transparent)',
                               color:
                                 plat === 'slack'
-                                  ? '#c084fc'
+                                  ? 'var(--accent-text)'
                                   : plat === 'teams'
-                                    ? '#93c5fd'
-                                    : '#86efac',
+                                    ? 'var(--info)'
+                                    : 'var(--success)',
                               border:
                                 plat === 'slack'
                                   ? '1px solid rgba(168, 85, 247, 0.3)'
                                   : plat === 'teams'
-                                    ? '1px solid rgba(59, 130, 246, 0.3)'
-                                    : '1px solid rgba(34, 197, 94, 0.3)'
+                                    ? '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
+                                    : '1px solid color-mix(in srgb, var(--success) 30%, transparent)'
                             }}
                           >
                             {plat === 'slack' ? '⚡' : suiteIcon(plat)} {suiteShortName(plat)}: {chipName}
@@ -269,11 +269,11 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
               type="button"
               className="chat-action-btn chat-live-embed-btn"
               style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'var(--border)',
+                border: '1px solid var(--border)',
                 borderRadius: 6,
                 padding: '4px 10px',
-                color: '#cbd5e1',
+                color: 'var(--text-secondary)',
                 fontSize: 11,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -347,11 +347,11 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
               type="button"
               className="chat-action-btn"
               style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'var(--border)',
+                border: '1px solid var(--border)',
                 borderRadius: 6,
                 padding: '4px 7px',
-                color: '#cbd5e1',
+                color: 'var(--text-secondary)',
                 fontSize: 11,
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -371,11 +371,11 @@ export const ChatHead: React.FC<ChatHeadProps> = ({
               type="button"
               className="chat-action-btn"
               style={{
-                background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'var(--border)',
+                border: '1px solid var(--border)',
                 borderRadius: 6,
                 padding: '4px 7px',
-                color: '#cbd5e1',
+                color: 'var(--text-secondary)',
                 fontSize: 11,
                 cursor: 'pointer',
                 display: 'inline-flex',

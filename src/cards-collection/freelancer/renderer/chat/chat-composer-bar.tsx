@@ -89,7 +89,7 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ fontSize: 10, color: '#94a3b8', fontWeight: 650 }}>Auto-Reply:</span>
+              <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 650 }}>Auto-Reply:</span>
               <select
                 aria-label="Auto-Reply Policy"
                 value={
@@ -99,10 +99,10 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
                 }
                 onChange={(e) => onUpdatePolicy(e.target.value as AutoReplyPolicy)}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.07)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  background: 'var(--border)',
+                  border: '1px solid var(--border-strong)',
                   borderRadius: 4,
-                  color: '#cbd5e1',
+                  color: 'var(--text-secondary)',
                   fontSize: 10,
                   fontWeight: 600,
                   padding: '2px 6px',
@@ -110,17 +110,17 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
                   outline: 'none'
                 }}
               >
-                <option value="disabled" style={{ background: '#0f172a', color: '#94a3b8' }}>🛑 No Auto-Reply</option>
-                <option value="all" style={{ background: '#0f172a', color: '#4ade80' }}>⚡ Reply to All</option>
-                <option value="needs_reply" style={{ background: '#0f172a', color: '#60a5fa' }}>🧠 Smart Needs-Reply</option>
-                <option value="task_only" style={{ background: '#0f172a', color: '#f59e0b' }}>📋 Task &amp; Project Only</option>
-                <option value="mention_dm" style={{ background: '#0f172a', color: '#c084fc' }}>👤 Mention &amp; DM Only</option>
-                <option value="draft_only" style={{ background: '#0f172a', color: '#f43f5e' }}>📝 Draft Approval Mode</option>
+                <option value="disabled" style={{ background: 'var(--surface-1)', color: 'var(--text-muted)' }}>🛑 No Auto-Reply</option>
+                <option value="all" style={{ background: 'var(--surface-1)', color: 'var(--success)' }}>⚡ Reply to All</option>
+                <option value="needs_reply" style={{ background: 'var(--surface-1)', color: 'var(--info)' }}>🧠 Smart Needs-Reply</option>
+                <option value="task_only" style={{ background: 'var(--surface-1)', color: 'var(--warning)' }}>📋 Task &amp; Project Only</option>
+                <option value="mention_dm" style={{ background: 'var(--surface-1)', color: 'var(--accent-text)' }}>👤 Mention &amp; DM Only</option>
+                <option value="draft_only" style={{ background: 'var(--surface-1)', color: '#f43f5e' }}>📝 Draft Approval Mode</option>
               </select>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ fontSize: 10, color: '#94a3b8', fontWeight: 650 }}>Tone:</span>
+              <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 650 }}>Tone:</span>
               <select
                 aria-label="AI Response Persona"
                 value={
@@ -130,10 +130,10 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
                 }
                 onChange={(e) => onUpdatePersona(e.target.value as AutoReplyPersona)}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.07)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  background: 'var(--border)',
+                  border: '1px solid var(--border-strong)',
                   borderRadius: 4,
-                  color: '#cbd5e1',
+                  color: 'var(--text-secondary)',
                   fontSize: 10,
                   fontWeight: 600,
                   padding: '2px 6px',
@@ -141,12 +141,12 @@ export const ChatComposerBar: React.FC<ChatComposerBarProps> = ({
                   outline: 'none'
                 }}
               >
-                <option value="professional" style={{ background: '#0f172a', color: '#e2e8f0' }}>👔 Professional</option>
-                <option value="friendly" style={{ background: '#0f172a', color: '#86efac' }}>😊 Friendly &amp; Warm</option>
-                <option value="concise" style={{ background: '#0f172a', color: '#93c5fd' }}>⚡ Direct &amp; Concise</option>
-                <option value="empathetic" style={{ background: '#0f172a', color: '#fbcfe8' }}>🤝 Empathetic ("Good Person")</option>
-                <option value="technical" style={{ background: '#0f172a', color: '#fde047' }}>🛠️ Technical &amp; Detailed</option>
-                <option value="executive" style={{ background: '#0f172a', color: '#c084fc' }}>📊 Executive Summary</option>
+                <option value="professional" style={{ background: 'var(--surface-1)', color: 'var(--text)' }}>👔 Professional</option>
+                <option value="friendly" style={{ background: 'var(--surface-1)', color: 'var(--success)' }}>😊 Friendly &amp; Warm</option>
+                <option value="concise" style={{ background: 'var(--surface-1)', color: 'var(--info)' }}>⚡ Direct &amp; Concise</option>
+                <option value="empathetic" style={{ background: 'var(--surface-1)', color: '#fbcfe8' }}>🤝 Empathetic ("Good Person")</option>
+                <option value="technical" style={{ background: 'var(--surface-1)', color: 'var(--warning)' }}>🛠️ Technical &amp; Detailed</option>
+                <option value="executive" style={{ background: 'var(--surface-1)', color: 'var(--accent-text)' }}>📊 Executive Summary</option>
               </select>
             </div>
           </div>

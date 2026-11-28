@@ -135,8 +135,8 @@ export default function SocialChannelSidebar({
         style={{
           width: 48,
           minWidth: 48,
-          background: 'rgba(15, 23, 42, 0.45)',
-          borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+          background: 'var(--surface-1)',
+          borderRight: '1px solid var(--border)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -151,10 +151,10 @@ export default function SocialChannelSidebar({
           onClick={toggleCollapsed}
           title="Expand Channels Sidebar"
           style={{
-            background: 'rgba(255, 255, 255, 0.05)',
+            background: 'var(--surface-2)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
             borderRadius: 6,
-            color: '#94a3b8',
+            color: 'var(--text-muted)',
             width: 32,
             height: 32,
             display: 'flex',
@@ -179,8 +179,8 @@ export default function SocialChannelSidebar({
             height: 32,
             borderRadius: 6,
             border: 'none',
-            background: activeChannelId === null ? 'rgba(99, 102, 241, 0.25)' : 'transparent',
-            color: activeChannelId === null ? '#a5b4fc' : '#64748b',
+            background: activeChannelId === null ? 'color-mix(in srgb, var(--accent) 25%, transparent)' : 'transparent',
+            color: activeChannelId === null ? 'var(--accent-text)' : 'var(--text-muted)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -192,7 +192,7 @@ export default function SocialChannelSidebar({
           ⚡
         </button>
 
-        <div style={{ width: '80%', height: 1, background: 'rgba(255, 255, 255, 0.06)', margin: '4px 0' }} />
+        <div style={{ width: '80%', height: 1, background: 'var(--border)', margin: '4px 0' }} />
 
         {/* Compact list of active channels */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%', alignItems: 'center', overflowY: 'auto' }}>
@@ -214,7 +214,7 @@ export default function SocialChannelSidebar({
                   borderRadius: 6,
                   border: isSelected ? '1px solid rgba(168, 85, 247, 0.4)' : '1px solid transparent',
                   background: isSelected ? 'rgba(168, 85, 247, 0.2)' : 'transparent',
-                  color: isSelected ? '#e9d5ff' : '#94a3b8',
+                  color: isSelected ? '#e9d5ff' : 'var(--text-muted)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -240,8 +240,8 @@ export default function SocialChannelSidebar({
         width,
         minWidth: MIN_WIDTH,
         maxWidth: MAX_WIDTH,
-        background: 'rgba(15, 23, 42, 0.4)',
-        borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'var(--surface-1)',
+        borderRight: '1px solid var(--border)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -256,11 +256,11 @@ export default function SocialChannelSidebar({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '12px 12px 8px 14px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+          borderBottom: '1px solid var(--border)'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {workspaceTitle} Chats
           </span>
           <span
@@ -269,8 +269,8 @@ export default function SocialChannelSidebar({
               fontWeight: 650,
               padding: '1px 5px',
               borderRadius: 4,
-              background: 'rgba(99, 102, 241, 0.15)',
-              color: '#818cf8'
+              background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+              color: 'var(--accent-text)'
             }}
           >
             {allChannels.length}
@@ -284,7 +284,7 @@ export default function SocialChannelSidebar({
           style={{
             background: 'transparent',
             border: 'none',
-            color: '#64748b',
+            color: 'var(--text-muted)',
             cursor: 'pointer',
             padding: 4,
             borderRadius: 4,
@@ -300,19 +300,19 @@ export default function SocialChannelSidebar({
       </div>
 
       {/* Filter / Search input */}
-      <div style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.04)' }}>
+      <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--surface-2)' }}>
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: 6,
             background: 'rgba(0, 0, 0, 0.25)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            border: '1px solid var(--border)',
             borderRadius: 6,
             padding: '4px 8px'
           }}
         >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke='var(--text-muted)' strokeWidth="2">
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
@@ -326,7 +326,7 @@ export default function SocialChannelSidebar({
               border: 'none',
               outline: 'none',
               fontSize: 11,
-              color: '#f8fafc',
+              color: 'var(--text)',
               width: '100%'
             }}
           />
@@ -334,7 +334,7 @@ export default function SocialChannelSidebar({
             <button
               type="button"
               onClick={() => setFilterQuery('')}
-              style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 11, padding: 0 }}
+              style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 11, padding: 0 }}
             >
               ×
             </button>
@@ -355,9 +355,9 @@ export default function SocialChannelSidebar({
             width: '100%',
             padding: '6px 8px',
             borderRadius: 6,
-            border: activeChannelId === null ? '1px solid rgba(99, 102, 241, 0.35)' : '1px solid transparent',
-            background: activeChannelId === null ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
-            color: activeChannelId === null ? '#a5b4fc' : '#94a3b8',
+            border: activeChannelId === null ? '1px solid color-mix(in srgb, var(--accent) 35%, transparent)' : '1px solid transparent',
+            background: activeChannelId === null ? 'color-mix(in srgb, var(--accent) 15%, transparent)' : 'transparent',
+            color: activeChannelId === null ? 'var(--accent-text)' : 'var(--text-muted)',
             cursor: 'pointer',
             textAlign: 'left',
             marginBottom: 8,
@@ -369,7 +369,7 @@ export default function SocialChannelSidebar({
           <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             All {workspaceTitle} Channels
           </span>
-          <span style={{ fontSize: 9, opacity: 0.7, background: 'rgba(255,255,255,0.06)', padding: '1px 4px', borderRadius: 3 }}>
+          <span style={{ fontSize: 9, opacity: 0.7, background: 'var(--border)', padding: '1px 4px', borderRadius: 3 }}>
             overview
           </span>
         </button>
@@ -381,7 +381,7 @@ export default function SocialChannelSidebar({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 padding: '4px 6px',
@@ -404,7 +404,7 @@ export default function SocialChannelSidebar({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 padding: '4px 6px',
@@ -427,7 +427,7 @@ export default function SocialChannelSidebar({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 padding: '4px 6px',
@@ -444,7 +444,7 @@ export default function SocialChannelSidebar({
         )}
 
         {filteredChannels.length === 0 && (
-          <div style={{ padding: '16px 8px', textAlign: 'center', color: '#64748b', fontSize: 11 }}>
+          <div style={{ padding: '16px 8px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 11 }}>
             {filterQuery ? 'No matching channels.' : 'No monitored channels in this source.'}
           </div>
         )}
@@ -494,7 +494,7 @@ function renderChannelRow(
         borderRadius: 5,
         border: isSelected ? '1px solid rgba(168, 85, 247, 0.4)' : '1px solid transparent',
         background: isSelected ? 'rgba(168, 85, 247, 0.18)' : 'transparent',
-        color: isSelected ? '#f1f5f9' : '#94a3b8',
+        color: isSelected ? 'var(--text)' : 'var(--text-muted)',
         cursor: 'pointer',
         textAlign: 'left',
         fontSize: 12,
@@ -505,7 +505,7 @@ function renderChannelRow(
       <span
         style={{
           fontSize: displaySymbol === '#' ? 13 : 11,
-          color: isSelected ? '#c084fc' : '#64748b',
+          color: isSelected ? 'var(--accent-text)' : 'var(--text-muted)',
           fontWeight: 700,
           width: 14,
           textAlign: 'center'
@@ -533,8 +533,8 @@ function renderChannelRow(
             fontSize: 9,
             padding: '1px 4px',
             borderRadius: 3,
-            background: 'rgba(34, 197, 94, 0.15)',
-            color: '#4ade80',
+            background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+            color: 'var(--success)',
             fontWeight: 700
           }}
         >
@@ -543,7 +543,7 @@ function renderChannelRow(
       )}
 
       {typeof channel.memberCount === 'number' && channel.memberCount > 1 && (
-        <span style={{ fontSize: 9, color: '#64748b' }}>{channel.memberCount}</span>
+        <span style={{ fontSize: 9, color: 'var(--text-muted)' }}>{channel.memberCount}</span>
       )}
     </button>
   )

@@ -7,27 +7,27 @@ export function SchedulesTab({ c }: { c: TeamsControlCtx }): React.JSX.Element {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
           Automated Ingestion Schedule
         </h3>
-        <p style={{ margin: '4px 0 0', fontSize: 12, color: '#94a3b8' }}>
+        <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-muted)' }}>
           Set automatic sync frequency for Teams messages. Rapid polling checks for newly active discussions.
         </p>
       </div>
 
-      <div style={{ background: '#131b2e', border: '1px solid #1e293b', borderRadius: 8, padding: 18 }}>
+      <div style={{ background: '#131b2e', border: '1px solid var(--surface-2)', borderRadius: 8, padding: 18 }}>
         <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', marginBottom: 16 }}>
           <input
             type="checkbox"
             checked={scheduleEnabled}
             onChange={(e) => void handleUpdateSchedule(e.target.checked, intervalMinutes)}
-            style={{ accentColor: '#6366f1' }}
+            style={{ accentColor: 'var(--accent)' }}
           />
           <strong style={{ fontSize: 14 }}>Enable Automated Background Scraping</strong>
         </label>
 
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{ fontSize: 13, color: '#94a3b8' }}>Ingestion Interval:</span>
+          <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>Ingestion Interval:</span>
           {[0.333, 1, 5, 15, 60].map((interval) => (
             <button
               key={interval}
@@ -39,9 +39,9 @@ export function SchedulesTab({ c }: { c: TeamsControlCtx }): React.JSX.Element {
                 borderRadius: 6,
                 fontSize: 12,
                 fontWeight: 600,
-                background: intervalMinutes === interval ? '#6366f1' : '#1e293b',
-                color: intervalMinutes === interval ? '#fff' : '#cbd5e1',
-                border: '1px solid #334155',
+                background: intervalMinutes === interval ? 'var(--accent)' : 'var(--surface-2)',
+                color: intervalMinutes === interval ? 'var(--text)' : 'var(--text-secondary)',
+                border: '1px solid var(--border-strong)',
                 cursor: 'pointer'
               }}
             >

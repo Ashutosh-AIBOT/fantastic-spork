@@ -10,8 +10,8 @@ export function ControlNav({ c }: { c: TeamsControlCtx }): React.JSX.Element {
     <aside
       style={{
         width: 270,
-        borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-        background: 'rgba(15, 23, 42, 0.5)',
+        borderRight: '1px solid var(--border)',
+        background: 'var(--surface-1)',
         padding: '18px 14px',
         display: 'flex',
         flexDirection: 'column',
@@ -19,7 +19,7 @@ export function ControlNav({ c }: { c: TeamsControlCtx }): React.JSX.Element {
         overflowY: 'auto'
       }}
     >
-      <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
         Control Options
       </div>
       <NavTabs c={c} />
@@ -27,9 +27,9 @@ export function ControlNav({ c }: { c: TeamsControlCtx }): React.JSX.Element {
       <EngineSwitch c={c} />
 
       {/* Partition Card */}
-      <div style={{ marginTop: 'auto', padding: '10px 12px', borderRadius: 8, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)', fontSize: 11, color: '#94a3b8' }}>
-        <div style={{ fontWeight: 600, color: '#cbd5e1', marginBottom: 4 }}>Session Partition</div>
-        <div style={{ fontFamily: 'monospace', fontSize: 10, color: '#818cf8', wordBreak: 'break-all' }}>
+      <div style={{ marginTop: 'auto', padding: '10px 12px', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border)', fontSize: 11, color: 'var(--text-muted)' }}>
+        <div style={{ fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>Session Partition</div>
+        <div style={{ fontFamily: 'monospace', fontSize: 10, color: 'var(--accent-text)', wordBreak: 'break-all' }}>
           persist:profile-{source.profileId || 'default'}-teams
         </div>
       </div>

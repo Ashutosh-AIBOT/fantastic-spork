@@ -120,9 +120,9 @@ export function AiModelCombobox({
           style={{
             flex: 1,
             height: '42px',
-            borderRadius: 'var(--radius-input)',
+            borderRadius: 'var(--radius-md)',
             border: '1px solid var(--border)',
-            background: 'var(--surface)',
+            background: 'var(--surface-1)',
             color: value ? 'var(--text)' : 'var(--text-muted)',
             padding: '0 12px',
             display: 'flex',
@@ -162,8 +162,8 @@ export function AiModelCombobox({
             zIndex: 100,
             background: 'var(--surface-2)',
             border: '1px solid var(--border)',
-            borderRadius: 'var(--radius-input)',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
+            borderRadius: 'var(--radius-md)',
+            boxShadow: '0 8px 24px var(--scrim)',
             maxHeight: '340px',
             display: 'flex',
             flexDirection: 'column',
@@ -228,7 +228,7 @@ export function AiModelCombobox({
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em',
-                      color: 'var(--text-faint)'
+                      color: 'var(--text-muted)'
                     }}
                   >
                     {provider}

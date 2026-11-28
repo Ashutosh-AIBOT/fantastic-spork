@@ -70,20 +70,20 @@ export default function CardSettingsModal({
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Card Settings"
-      style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.45)', padding: '16px' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--scrim)', padding: '16px' }}
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-card)', borderRadius: '16px', width: '100%', maxWidth: '720px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 48px rgba(0,0,0,0.4)' }}>
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border-panel)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '16px', width: '100%', maxWidth: '720px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 24px 48px var(--scrim)' }}>
+        <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
             <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text)' }}>Card Settings</h2>
             <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>{projectName} · project settings</p>
           </div>
-          <button type="button" onClick={onClose} style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'transparent', border: '1px solid var(--border-panel)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Close settings">
+          <button type="button" onClick={onClose} style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Close settings">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <div style={{ display: 'flex', borderBottom: '1px solid var(--border-panel)', overflowX: 'auto' }}>
+        <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', overflowX: 'auto' }}>
           {TABS.map((tab) => {
             const selected = activeTab === tab.key
             return (
@@ -98,9 +98,9 @@ export default function CardSettingsModal({
           {activeTab === 'advanced' && <AdvancedTab />}
           {activeTab === 'danger' && <DangerTab projectName={projectName} onClose={onClose} />}
         </div>
-        <div style={{ padding: '16px 24px', borderTop: '1px solid var(--border-panel)', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px' }}>
-          <button type="button" onClick={onClose} disabled={!unsaved} style={{ padding: '8px 16px', fontSize: '13px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--border-panel)', color: 'var(--text-muted)', cursor: !unsaved ? 'not-allowed' : 'pointer', opacity: !unsaved ? 0.5 : 1 }}>Cancel</button>
-          {unsaved && <button type="button" onClick={handleSave} style={{ padding: '8px 18px', fontSize: '13px', fontWeight: 600, borderRadius: '10px', background: 'var(--accent)', color: 'var(--on-accent)', border: 'none', cursor: 'pointer' }}>Save changes</button>}
+        <div style={{ padding: '16px 24px', borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px' }}>
+          <button type="button" onClick={onClose} disabled={!unsaved} style={{ padding: '8px 16px', fontSize: '13px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: !unsaved ? 'not-allowed' : 'pointer', opacity: !unsaved ? 0.5 : 1 }}>Cancel</button>
+          {unsaved && <button type="button" onClick={handleSave} style={{ padding: '8px 18px', fontSize: '13px', fontWeight: 600, borderRadius: '10px', background: 'var(--accent)', color: 'var(--accent-label)', border: 'none', cursor: 'pointer' }}>Save changes</button>}
         </div>
       </div>
     </div>
@@ -109,10 +109,10 @@ export default function CardSettingsModal({
 function GeneralTab({ projectName }: { projectName: string }): React.ReactElement {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ background: 'var(--bg-panel)', border: '1px solid var(--border-panel)', borderRadius: '14px', padding: '16px 20px' }}>
-        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', margin: '0 0 12px' }}>Card identity</p>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '14px', padding: '16px 20px' }}>
+        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', margin: '0 0 12px' }}>Card identity</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--border-panel)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
             <span style={{ fontSize: '13px', color: 'var(--text)' }}>Project name</span>
             <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>{projectName}</span>
           </div>
@@ -130,8 +130,8 @@ function GeneralTab({ projectName }: { projectName: string }): React.ReactElemen
 function ChannelsTab({ }: { projectId: string }): React.ReactElement {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ background: 'var(--bg-panel)', border: '1px solid var(--border-panel)', borderRadius: '14px', padding: '16px 20px' }}>
-        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', margin: '0 0 12px' }}>Monitored channels</p>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '14px', padding: '16px 20px' }}>
+        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', margin: '0 0 12px' }}>Monitored channels</p>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 12px' }}>Choose which Slack channels feed this card. Changes take effect on next sync.</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 0' }}>
@@ -139,7 +139,7 @@ function ChannelsTab({ }: { projectId: string }): React.ReactElement {
             <label htmlFor="chan-general" style={{ fontSize: '13px', color: 'var(--text)', cursor: 'pointer', flex: 1 }}>#general</label>
             <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--success)' }}>Active</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 0', borderTop: '1px solid var(--border-panel)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 0', borderTop: '1px solid var(--border)' }}>
             <input type="checkbox" id="chan-random" defaultChecked style={{ accentColor: 'var(--accent)' }} />
             <label htmlFor="chan-random" style={{ fontSize: '13px', color: 'var(--text)', cursor: 'pointer', flex: 1 }}>#random</label>
             <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)' }}>Synced 2h ago</span>
@@ -153,9 +153,9 @@ function ChannelsTab({ }: { projectId: string }): React.ReactElement {
 function AdvancedTab(): React.ReactElement {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ background: 'var(--bg-panel)', border: '1px solid var(--border-panel)', borderRadius: '14px', padding: '16px 20px' }}>
-        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', margin: '0 0 12px' }}>Sync & performance</p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 0', borderBottom: '1px solid var(--border-panel)' }}>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '14px', padding: '16px 20px' }}>
+        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', margin: '0 0 12px' }}>Sync & performance</p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
           <input type="checkbox" id="adv-auto-sync" defaultChecked style={{ accentColor: 'var(--accent)' }} />
           <label htmlFor="adv-auto-sync" style={{ fontSize: '13px', color: 'var(--text)', cursor: 'pointer', flex: 1 }}>Auto-sync on card open</label>
         </div>
@@ -172,16 +172,16 @@ function DangerTab({ projectName, onClose }: { projectName: string; onClose: () 
   const [confirmDelete, setConfirmDelete] = useState(false)
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ background: 'var(--bg-panel)', border: '1px solid var(--border-panel)', borderRadius: '14px', padding: '16px 20px' }}>
-        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', margin: '0 0 12px' }}>Remove card</p>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '14px', padding: '16px 20px' }}>
+        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', margin: '0 0 12px' }}>Remove card</p>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>Removing this card will delete the project and all its synced data. This cannot be undone.</p>
       </div>
       {confirmDelete ? (
         <div style={{ background: '#3d2024', border: '1px solid #5c2a2a', borderRadius: '14px', padding: '16px 20px' }}>
           <p style={{ fontSize: '13px', color: '#ff9a9a', fontWeight: 600, margin: '0 0 12px' }}>Type "{projectName}" to confirm removal</p>
-          <input type="text" autoFocus style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-card)', border: '1px solid var(--border-panel)', color: 'var(--text)', fontSize: '13px', fontFamily: 'ui-monospace, monospace' }} />
+          <input type="text" autoFocus style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', background: 'var(--surface-1)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: '13px', fontFamily: 'ui-monospace, monospace' }} />
           <div style={{ marginTop: '12px', display: 'flex', gap: '10px' }}>
-            <button type="button" onClick={() => setConfirmDelete(false)} style={{ padding: '8px 16px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--border-panel)', color: 'var(--text-muted)', cursor: 'pointer' }}>Cancel</button>
+            <button type="button" onClick={() => setConfirmDelete(false)} style={{ padding: '8px 16px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer' }}>Cancel</button>
             <button type="button" onClick={() => onClose()} style={{ padding: '8px 18px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: '#ff7a7a', color: '#1a1426', border: 'none', cursor: 'pointer' }}>Remove project</button>
           </div>
         </div>
@@ -211,7 +211,7 @@ function SidebarLayoutTab({ layout, onModeChange, onToggleSection, onReset, mode
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       <div>
-        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', margin: '0 0 12px' }}>Layout mode</p>
+        <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', margin: '0 0 12px' }}>Layout mode</p>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 12px' }}>Choose what appears in the card's left sidebar.</p>
         <div style={{ display: 'flex', gap: '10px' }}>
           {[
@@ -221,7 +221,7 @@ function SidebarLayoutTab({ layout, onModeChange, onToggleSection, onReset, mode
           ].map((m) => {
             const selected = layout.mode === m.key
             return (
-              <button key={m.key} type="button" onClick={() => onModeChange(m.key as LayoutMode)} style={{ flex: 1, padding: '16px', borderRadius: '12px', border: selected ? '2px solid var(--accent)' : '1px solid var(--border-panel)', background: selected ? 'var(--accent-soft)' : 'var(--bg-panel)', color: selected ? 'var(--accent)' : 'var(--text)', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '8px', transition: 'all 0.2s' }}>
+              <button key={m.key} type="button" onClick={() => onModeChange(m.key as LayoutMode)} style={{ flex: 1, padding: '16px', borderRadius: '12px', border: selected ? '2px solid var(--accent)' : '1px solid var(--border)', background: selected ? 'var(--accent-soft)' : 'var(--surface-2)', color: selected ? 'var(--accent)' : 'var(--text)', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '8px', transition: 'all 0.2s' }}>
                 <div style={{ fontSize: '13px', fontWeight: 700 }}>{m.label}</div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{m.desc}</div>
                 <div style={{ marginTop: 'auto', fontSize: '12px' }}>{sectionIcon(m.icon)}</div>
@@ -231,9 +231,9 @@ function SidebarLayoutTab({ layout, onModeChange, onToggleSection, onReset, mode
         </div>
       </div>
       {layout.mode === 'custom' && (
-        <div style={{ background: 'var(--bg-panel)', border: '1px solid var(--border-panel)', borderRadius: '14px', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '14px', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', margin: 0 }}>Arrange</p>
+            <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', margin: 0 }}>Arrange</p>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>(Custom only)</span>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
@@ -241,7 +241,7 @@ function SidebarLayoutTab({ layout, onModeChange, onToggleSection, onReset, mode
               {nonLocked.map((section) => {
                 const isHidden = hidden.has(section.key)
                 return (
-                  <div key={section.key} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 12px', borderRadius: '10px', background: isHidden ? 'var(--bg-card)' : 'var(--bg-panel)', border: `1px solid ${isHidden ? 'var(--border-panel)' : 'var(--border-btn)'}`, cursor: 'pointer' }} onClick={() => onToggleSection(section.key)}>
+                  <div key={section.key} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 12px', borderRadius: '10px', background: isHidden ? 'var(--surface-1)' : 'var(--surface-2)', border: `1px solid ${isHidden ? 'var(--border)' : 'var(--border-strong)'}`, cursor: 'pointer' }} onClick={() => onToggleSection(section.key)}>
                     <div style={{ fontSize: '13px', color: isHidden ? 'var(--text-muted)' : 'var(--text)', fontWeight: 600, flex: 1 }}>{section.label}</div>
                     {sectionIcon(section.key)}
                     <span style={{ fontSize: '10px', fontWeight: 700, color: isHidden ? 'var(--success)' : 'var(--accent)' }}>{isHidden ? 'Hidden' : 'Visible'}</span>
@@ -250,18 +250,18 @@ function SidebarLayoutTab({ layout, onModeChange, onToggleSection, onReset, mode
               })}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ padding: '8px 12px', borderRadius: '10px', background: 'var(--bg-panel)', border: '1px solid var(--border-panel)', fontSize: '13px', color: 'var(--text-muted)', fontStyle: 'italic' }}>Drag to reorder sections (coming soon)</div>
+              <div style={{ padding: '8px 12px', borderRadius: '10px', background: 'var(--surface-2)', border: '1px solid var(--border)', fontSize: '13px', color: 'var(--text-muted)', fontStyle: 'italic' }}>Drag to reorder sections (coming soon)</div>
             </div>
           </div>
         </div>
       )}
-      <div style={{ background: 'var(--bg-panel)', border: '1px solid var(--border-panel)', borderRadius: '14px', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '14px', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', margin: 0 }}>Live preview</p>
+          <p style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', margin: 0 }}>Live preview</p>
           <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>(sidebar jaisa hi dikhega)</span>
         </div>
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-card)', borderRadius: '12px', padding: '12px', height: '200px', overflow: 'hidden' }}>
-          <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-label)', marginBottom: '10px' }}>Dashboard (fixed)</div>
+        <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '12px', padding: '12px', height: '200px', overflow: 'hidden' }}>
+          <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)', marginBottom: '10px' }}>Dashboard (fixed)</div>
           {nonLocked.map((section) => {
             const isHidden = hidden.has(section.key)
             if (isHidden) return null
@@ -272,7 +272,7 @@ function SidebarLayoutTab({ layout, onModeChange, onToggleSection, onReset, mode
               </div>
             )
           })}
-          <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid var(--border-panel)' }}>
+          <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid var(--border)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 0', fontSize: '12px', color: 'var(--text-muted)' }}>
               {sectionIcon('settings')}
               <span style={{ fontWeight: 600 }}>Settings (fixed)</span>
@@ -281,7 +281,7 @@ function SidebarLayoutTab({ layout, onModeChange, onToggleSection, onReset, mode
         </div>
       </div>
       <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
-        <button type="button" onClick={onReset} style={{ padding: '8px 16px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--border-panel)', color: 'var(--text-muted)', cursor: 'pointer' }}>Reset to Full</button>
+        <button type="button" onClick={onReset} style={{ padding: '8px 16px', fontSize: '12px', fontWeight: 600, borderRadius: '10px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer' }}>Reset to Full</button>
       </div>
     </div>
   )

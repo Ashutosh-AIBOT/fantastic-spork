@@ -10,10 +10,10 @@ export function ObserverView({ c }: { c: AccountsManagementModalCtx }): React.JS
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'center', justifyContent: 'center', minHeight: '360px', textAlign: 'center' }}>
         <span style={{ fontSize: '48px', opacity: 0.8 }}>🔭</span>
         <div>
-          <h3 style={{ margin: 0, fontSize: '17px', color: '#f8fafc', fontWeight: 600 }}>
+          <h3 style={{ margin: 0, fontSize: '17px', color: 'var(--text)', fontWeight: 600 }}>
             Observer Mode Streams
           </h3>
-          <p style={{ margin: '6px 0 0', fontSize: '13px', color: '#94a3b8', maxWidth: '420px' }}>
+          <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'var(--text-muted)', maxWidth: '420px' }}>
             Observer streams are kept clean and active in the background. Live activity feeds and surveillance channels will populate here.
           </p>
           {onOpenObserver && (

@@ -7,7 +7,7 @@ import { useScraping } from '../add-power/use-scraping'
 import { AgentChat } from './AgentChat'
 import { CardNumbers } from './CardNumbers'
 
-const tile: React.CSSProperties = { flex: '1 1 160px', padding: 16, borderRadius: 14, background: 'rgba(255,255,255,0.04)' }
+const tile: React.CSSProperties = { flex: '1 1 160px', padding: 16, borderRadius: 14, background: 'var(--surface-2)' }
 /** The number of the domain a system card is about: `sys-003-news` is domain 3. */
 export const domainOfCard = (id: string): number => Number(/^sys-(\d+)-/.exec(id)?.[1] ?? 0)
 

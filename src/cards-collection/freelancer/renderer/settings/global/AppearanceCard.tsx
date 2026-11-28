@@ -7,10 +7,10 @@ export function AppearanceCard({ c }: { c: SettingsCtx }): React.JSX.Element {
   return (
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.4)',
+          background: 'var(--surface-1)',
           padding: '18px 20px',
           borderRadius: '10px',
-          border: '1px solid rgba(255, 255, 255, 0.07)',
+          border: '1px solid var(--border)',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px'
@@ -18,10 +18,10 @@ export function AppearanceCard({ c }: { c: SettingsCtx }): React.JSX.Element {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
-            <h4 style={{ margin: 0, fontSize: '14px', color: '#e2e8f0', fontWeight: 600 }}>
+            <h4 style={{ margin: 0, fontSize: '14px', color: 'var(--text)', fontWeight: 600 }}>
               🎨 Application Appearance &amp; Theme
             </h4>
-            <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginTop: '2px' }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
               Visual styling and spacing applied across all views
             </span>
           </div>
@@ -31,9 +31,9 @@ export function AppearanceCard({ c }: { c: SettingsCtx }): React.JSX.Element {
               fontWeight: 600,
               padding: '2px 8px',
               borderRadius: '6px',
-              background: 'rgba(99, 102, 241, 0.15)',
+              background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
               color: '#c7d2fe',
-              border: '1px solid rgba(99, 102, 241, 0.3)'
+              border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)'
             }}
           >
             Entire App

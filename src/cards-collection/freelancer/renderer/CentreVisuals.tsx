@@ -102,7 +102,7 @@ export default function CentreVisuals({ visuals, only }: CentreVisualsProps): Re
                         width: `${timeElapsed.totalDays && timeElapsed.daysUsed
                           ? Math.min(100, (timeElapsed.daysUsed / timeElapsed.totalDays) * 100)
                           : 0}%`,
-                        background: 'var(--text-faint)'
+                        background: 'var(--text-muted)'
                       }}
                     />
                   </div>
@@ -156,7 +156,7 @@ export default function CentreVisuals({ visuals, only }: CentreVisualsProps): Re
                   style={{ '--bar-height': barHeight } as React.CSSProperties}
                   title={`${formatDateShort(bar.date)}: ${bar.count} messages`}
                 >
-                  <div className="dash-activity-bar-fill w-full rounded-t" style={{ height: barHeight, background: bar.isToday ? 'var(--accent)' : 'var(--text-faint)' } as React.CSSProperties} />
+                  <div className="dash-activity-bar-fill w-full rounded-t" style={{ height: barHeight, background: bar.isToday ? 'var(--accent)' : 'var(--text-muted)' } as React.CSSProperties} />
                   <span className="dash-activity-bar-date text-xs text-muted-dark">
                     {bar.isToday ? 'T' : new Date(bar.date).toLocaleDateString(undefined, { weekday: 'narrow' })}
                   </span>

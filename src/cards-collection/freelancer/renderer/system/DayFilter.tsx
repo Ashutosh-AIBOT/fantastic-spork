@@ -10,7 +10,7 @@ export function DayFilter({ day, days, onDay }: { day: string; days: string[]; o
   const chips: Array<[string, string]> = [[today(), 'Today'], [ago(1), 'Yesterday']]
   return (
     <div className="powers-toolbar" data-testid="day-filter" style={{ alignItems: 'center', flexWrap: 'wrap', margin: '0 0 10px' }}>
-      {chips.map(([d, label]) => <button key={d} type="button" aria-pressed={day === d} data-testid={`day-${label.toLowerCase()}`} onClick={() => onDay(d)} style={day === d ? { background: '#4f46e5', color: '#fff' } : undefined}>{label}</button>)}
+      {chips.map(([d, label]) => <button key={d} type="button" aria-pressed={day === d} data-testid={`day-${label.toLowerCase()}`} onClick={() => onDay(d)} style={day === d ? { background: '#4f46e5', color: 'var(--text)' } : undefined}>{label}</button>)}
       <select aria-label="Pick a day" value={chips.some(([d]) => d === day) ? '' : day} onChange={(e) => e.target.value && onDay(e.target.value)}>
         <option value="">Another day…</option>
         {days.filter((d) => !chips.some(([c]) => c === d)).map((d) => <option key={d} value={d}>{nice(d)} · {d}</option>)}

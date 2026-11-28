@@ -129,17 +129,17 @@ export const ChatLogView: React.FC<ChatLogViewProps> = ({
                             margin: '0 0 8px',
                             padding: '4px 8px',
                             borderRadius: 6,
-                            background: 'rgba(255, 255, 255, 0.04)',
-                            border: '1px solid rgba(255, 255, 255, 0.08)',
+                            background: 'var(--surface-2)',
+                            border: '1px solid var(--border)',
                             fontSize: 11,
-                            color: '#94a3b8'
+                            color: 'var(--text-muted)'
                           }}
                         >
                           <summary
                             style={{
                               cursor: 'pointer',
                               fontWeight: 600,
-                              color: '#a5b4fc',
+                              color: 'var(--accent-text)',
                               outline: 'none',
                               userSelect: 'none'
                             }}
@@ -151,7 +151,7 @@ export const ChatLogView: React.FC<ChatLogViewProps> = ({
                               margin: '6px 0 2px',
                               fontSize: 10,
                               overflowX: 'auto',
-                              color: '#cbd5e1'
+                              color: 'var(--text-secondary)'
                             }}
                           >
                             {JSON.stringify(rawAction, null, 2)}

@@ -24,12 +24,12 @@ export const AgentCursor: React.FC<AgentCursorProps> = ({ x, y, visible }) => {
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="filter drop-shadow-[0_2px_8px_rgba(99,102,241,0.8)]"
+        className="filter drop-shadow-[0_2px_8px_color-mix(in srgb, var(--accent) 80%, transparent)]"
       >
         <path
           d="M4.5 3L11.5 21L14.5 13.5L22 10.5L4.5 3Z"
-          fill="#6366F1"
-          stroke="#FFFFFF"
+          fill='var(--accent)'
+          stroke='var(--text)'
           strokeWidth="1.5"
           strokeLinejoin="round"
         />

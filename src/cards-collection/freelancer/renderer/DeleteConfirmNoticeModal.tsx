@@ -83,7 +83,7 @@ export function DeleteConfirmNoticeModal({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(0, 0, 0, 0.78)',
+        background: 'var(--scrim)',
         backdropFilter: 'blur(6px)',
         padding: '16px'
       }}
@@ -95,10 +95,10 @@ export function DeleteConfirmNoticeModal({
         style={{
           width: '100%',
           maxWidth: '460px',
-          background: 'rgba(15, 23, 42, 0.98)',
-          border: '1px solid rgba(239, 68, 68, 0.35)',
+          background: 'var(--surface-1)',
+          border: '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
           borderRadius: '14px',
-          boxShadow: '0 24px 48px rgba(0, 0, 0, 0.7), 0 0 24px rgba(239, 68, 68, 0.15)',
+          boxShadow: '0 24px 48px var(--scrim), 0 0 24px color-mix(in srgb, var(--danger) 15%, transparent)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -112,8 +112,8 @@ export function DeleteConfirmNoticeModal({
             alignItems: 'center',
             gap: '12px',
             padding: '18px 22px 14px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.07)',
-            background: 'rgba(239, 68, 68, 0.08)'
+            borderBottom: '1px solid var(--border)',
+            background: 'color-mix(in srgb, var(--danger) 8%, transparent)'
           }}
         >
           <div
@@ -121,8 +121,8 @@ export function DeleteConfirmNoticeModal({
               width: '36px',
               height: '36px',
               borderRadius: '10px',
-              background: 'rgba(239, 68, 68, 0.18)',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
+              background: 'color-mix(in srgb, var(--danger) 18%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -139,7 +139,7 @@ export function DeleteConfirmNoticeModal({
                 margin: 0,
                 fontSize: '16px',
                 fontWeight: 650,
-                color: '#f8fafc'
+                color: 'var(--text)'
               }}
             >
               {isCard ? 'Delete Project Card' : 'Delete Profile Account'}
@@ -148,7 +148,7 @@ export function DeleteConfirmNoticeModal({
               style={{
                 margin: '2px 0 0',
                 fontSize: '12px',
-                color: '#94a3b8'
+                color: 'var(--text-muted)'
               }}
             >
               Permanent destructive action notice
@@ -161,7 +161,7 @@ export function DeleteConfirmNoticeModal({
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#64748b',
+              color: 'var(--text-muted)',
               fontSize: '16px',
               cursor: 'pointer',
               padding: '4px',
@@ -177,16 +177,16 @@ export function DeleteConfirmNoticeModal({
         <div style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {isCard ? (
             <>
-              <p style={{ margin: 0, fontSize: '13.5px', color: '#e2e8f0', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text)', lineHeight: 1.5 }}>
                 Are you sure you want to permanently delete project card{' '}
-                <strong style={{ color: '#fff' }}>&ldquo;{target.card.name}&rdquo;</strong>?
+                <strong style={{ color: 'var(--text)' }}>&ldquo;{target.card.name}&rdquo;</strong>?
               </p>
 
               {/* Card Meta Box */}
               <div
                 style={{
                   background: 'rgba(0, 0, 0, 0.35)',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
+                  border: '1px solid var(--border)',
                   borderRadius: '8px',
                   padding: '12px 14px',
                   fontSize: '12px',
@@ -197,32 +197,32 @@ export function DeleteConfirmNoticeModal({
               >
                 {target.card.clientName && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#94a3b8' }}>Client:</span>
-                    <span style={{ color: '#cbd5e1', fontWeight: 550 }}>{target.card.clientName}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>Client:</span>
+                    <span style={{ color: 'var(--text-secondary)', fontWeight: 550 }}>{target.card.clientName}</span>
                   </div>
                 )}
                 {target.card.teamName && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#94a3b8' }}>Workspace:</span>
-                    <span style={{ color: '#cbd5e1', fontWeight: 550 }}>{target.card.teamName}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>Workspace:</span>
+                    <span style={{ color: 'var(--text-secondary)', fontWeight: 550 }}>{target.card.teamName}</span>
                   </div>
                 )}
                 {typeof target.card.channelCount === 'number' && target.card.channelCount > 0 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#94a3b8' }}>Monitored channels:</span>
-                    <span style={{ color: '#cbd5e1', fontWeight: 550 }}>{target.card.channelCount}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>Monitored channels:</span>
+                    <span style={{ color: 'var(--text-secondary)', fontWeight: 550 }}>{target.card.channelCount}</span>
                   </div>
                 )}
               </div>
 
               <div
                 style={{
-                  background: 'rgba(239, 68, 68, 0.08)',
-                  border: '1px solid rgba(239, 68, 68, 0.2)',
+                  background: 'color-mix(in srgb, var(--danger) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--danger) 20%, transparent)',
                   borderRadius: '6px',
                   padding: '8px 12px',
                   fontSize: '11.5px',
-                  color: '#fca5a5',
+                  color: 'var(--danger)',
                   lineHeight: 1.4
                 }}
               >
@@ -231,16 +231,16 @@ export function DeleteConfirmNoticeModal({
             </>
           ) : (
             <>
-              <p style={{ margin: 0, fontSize: '13.5px', color: '#e2e8f0', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text)', lineHeight: 1.5 }}>
                 Are you sure you want to permanently delete profile{' '}
-                <strong style={{ color: '#fff' }}>&ldquo;{target.profile.name}&rdquo;</strong>?
+                <strong style={{ color: 'var(--text)' }}>&ldquo;{target.profile.name}&rdquo;</strong>?
               </p>
 
               {/* Profile Details Box */}
               <div
                 style={{
                   background: 'rgba(0, 0, 0, 0.35)',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
+                  border: '1px solid var(--border)',
                   borderRadius: '8px',
                   padding: '12px 14px',
                   fontSize: '12px',
@@ -251,13 +251,13 @@ export function DeleteConfirmNoticeModal({
               >
                 {target.profile.email && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#94a3b8' }}>Email:</span>
-                    <span style={{ color: '#cbd5e1', fontWeight: 550 }}>{target.profile.email}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>Email:</span>
+                    <span style={{ color: 'var(--text-secondary)', fontWeight: 550 }}>{target.profile.email}</span>
                   </div>
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#94a3b8' }}>Associated project cards:</span>
-                  <span style={{ color: '#cbd5e1', fontWeight: 550 }}>{target.profile.cards.length}</span>
+                  <span style={{ color: 'var(--text-muted)' }}>Associated project cards:</span>
+                  <span style={{ color: 'var(--text-secondary)', fontWeight: 550 }}>{target.profile.cards.length}</span>
                 </div>
               </div>
 
@@ -265,8 +265,8 @@ export function DeleteConfirmNoticeModal({
               {target.profile.cards.length > 0 && (
                 <div
                   style={{
-                    background: 'rgba(15, 23, 42, 0.6)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    background: 'var(--surface-1)',
+                    border: '1px solid var(--border)',
                     borderRadius: '8px',
                     padding: '12px 14px',
                     display: 'flex',
@@ -274,7 +274,7 @@ export function DeleteConfirmNoticeModal({
                     gap: '10px'
                   }}
                 >
-                  <div style={{ fontSize: '12px', fontWeight: 600, color: '#e2e8f0' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text)' }}>
                     Linked Cards ({target.profile.cards.length}):
                   </div>
                   <div
@@ -290,12 +290,12 @@ export function DeleteConfirmNoticeModal({
                       <span
                         key={c.id}
                         style={{
-                          background: 'rgba(255, 255, 255, 0.06)',
+                          background: 'var(--border)',
                           border: '1px solid rgba(255, 255, 255, 0.1)',
                           padding: '3px 8px',
                           borderRadius: '4px',
                           fontSize: '11px',
-                          color: '#cbd5e1'
+                          color: 'var(--text-secondary)'
                         }}
                       >
                         📁 {c.name}
@@ -312,7 +312,7 @@ export function DeleteConfirmNoticeModal({
                       cursor: 'pointer',
                       marginTop: '4px',
                       paddingTop: '8px',
-                      borderTop: '1px solid rgba(255, 255, 255, 0.07)'
+                      borderTop: '1px solid var(--border)'
                     }}
                   >
                     <input
@@ -322,10 +322,10 @@ export function DeleteConfirmNoticeModal({
                       style={{ marginTop: '2px', cursor: 'pointer' }}
                     />
                     <div style={{ fontSize: '12px' }}>
-                      <span style={{ fontWeight: 600, color: '#f8fafc' }}>
+                      <span style={{ fontWeight: 600, color: 'var(--text)' }}>
                         Also delete all {target.profile.cards.length} project card(s) linked to this profile
                       </span>
-                      <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#94a3b8', lineHeight: 1.35 }}>
+                      <p style={{ margin: '2px 0 0', fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
                         If unchecked, these cards will remain available in &ldquo;All Projects&rdquo; as independent cards.
                       </p>
                     </div>
@@ -335,12 +335,12 @@ export function DeleteConfirmNoticeModal({
 
               <div
                 style={{
-                  background: 'rgba(239, 68, 68, 0.08)',
-                  border: '1px solid rgba(239, 68, 68, 0.2)',
+                  background: 'color-mix(in srgb, var(--danger) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--danger) 20%, transparent)',
                   borderRadius: '6px',
                   padding: '8px 12px',
                   fontSize: '11.5px',
-                  color: '#fca5a5',
+                  color: 'var(--danger)',
                   lineHeight: 1.4
                 }}
               >
@@ -358,7 +358,7 @@ export function DeleteConfirmNoticeModal({
             justifyContent: 'flex-end',
             gap: '10px',
             padding: '14px 22px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+            borderTop: '1px solid var(--border)',
             background: 'rgba(0, 0, 0, 0.2)'
           }}
         >
@@ -372,8 +372,8 @@ export function DeleteConfirmNoticeModal({
               fontWeight: 550,
               borderRadius: '7px',
               background: 'transparent',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#cbd5e1',
+              border: '1px solid var(--border-strong)',
+              color: 'var(--text-secondary)',
               cursor: 'pointer',
               transition: 'all 0.15s ease'
             }}
@@ -389,9 +389,9 @@ export function DeleteConfirmNoticeModal({
               fontSize: '12.5px',
               fontWeight: 650,
               borderRadius: '7px',
-              background: '#dc2626',
-              border: '1px solid #ef4444',
-              color: '#fff',
+              background: 'var(--danger)',
+              border: '1px solid var(--danger)',
+              color: 'var(--text)',
               cursor: busy ? 'wait' : 'pointer',
               boxShadow: '0 2px 8px rgba(220, 38, 38, 0.4)',
               transition: 'all 0.15s ease'

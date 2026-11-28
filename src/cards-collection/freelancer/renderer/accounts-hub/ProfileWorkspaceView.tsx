@@ -17,10 +17,10 @@ export function ProfileWorkspaceView({ c }: { c: AccountsManagementModalCtx }): 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
-                <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: '#e2e8f0' }}>
+                <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: 'var(--text)' }}>
                   Project Cards ({profileProjects.length})
                 </h4>
-                <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#94a3b8' }}>
+                <p style={{ margin: '2px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
                   Manage card workflow status and filter active vs stopped or archived projects.
                 </p>
               </div>
@@ -35,7 +35,7 @@ export function ProfileWorkspaceView({ c }: { c: AccountsManagementModalCtx }): 
                       onClose()
                       onNewProject()
                     }}
-                    style={{ fontSize: '11.5px', padding: '4px 10px', background: '#6366f1' }}
+                    style={{ fontSize: '11.5px', padding: '4px 10px', background: 'var(--accent)' }}
                   >
                     + New Project
                   </button>
@@ -47,7 +47,7 @@ export function ProfileWorkspaceView({ c }: { c: AccountsManagementModalCtx }): 
                     background: 'rgba(0,0,0,0.3)',
                     padding: '3px',
                     borderRadius: '8px',
-                    border: '1px solid rgba(255,255,255,0.06)'
+                    border: '1px solid var(--border)'
                   }}
                 >
                   {(
@@ -69,7 +69,7 @@ export function ProfileWorkspaceView({ c }: { c: AccountsManagementModalCtx }): 
                         borderRadius: '6px',
                         border: projectStatusFilter === key ? '1px solid var(--accent)' : '1px solid transparent',
                         background: projectStatusFilter === key ? 'color-mix(in srgb, var(--accent) 22%, transparent)' : 'transparent',
-                        color: projectStatusFilter === key ? '#fff' : '#94a3b8',
+                        color: projectStatusFilter === key ? 'var(--text)' : 'var(--text-muted)',
                         cursor: 'pointer',
                         transition: 'all 0.12s ease'
                       }}

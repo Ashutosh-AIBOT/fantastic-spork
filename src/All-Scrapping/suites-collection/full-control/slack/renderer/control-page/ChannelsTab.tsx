@@ -17,13 +17,13 @@ export function ChannelsTab({ c }: { c: WorkspaceControlModalCtx }): React.JSX.E
         <ChannelSearch c={c} />
 
         {channelsLoading ? (
-          <div style={{ padding: '36px 0', textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
+          <div style={{ padding: '36px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
             ⏳ Reading workspace channel list from Slack session…
           </div>
         ) : (
           <>
             {channelsError && (
-              <div style={{ padding: '8px 14px', borderRadius: 8, background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#f87171', fontSize: 12 }}>
+              <div style={{ padding: '8px 14px', borderRadius: 8, background: 'color-mix(in srgb, var(--danger) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)', color: 'var(--danger)', fontSize: 12 }}>
                 {channelsError}
               </div>
             )}

@@ -23,8 +23,8 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
               type="button"
               onClick={() => setPlatformFilter('all')}
               style={{
-                background: platformFilter === 'all' ? '#3b82f6' : 'rgba(255, 255, 255, 0.08)',
-                color: platformFilter === 'all' ? '#ffffff' : '#94a3b8',
+                background: platformFilter === 'all' ? 'var(--info)' : 'var(--border)',
+                color: platformFilter === 'all' ? 'var(--text)' : 'var(--text-muted)',
                 border: 'none',
                 borderRadius: '12px',
                 padding: '3px 10px',
@@ -40,8 +40,8 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                 type="button"
                 onClick={() => setPlatformFilter(SLACK)}
                 style={{
-                  background: platformFilter === SLACK ? '#6366f1' : 'rgba(255, 255, 255, 0.08)',
-                  color: platformFilter === SLACK ? '#ffffff' : '#94a3b8',
+                  background: platformFilter === SLACK ? 'var(--accent)' : 'var(--border)',
+                  color: platformFilter === SLACK ? 'var(--text)' : 'var(--text-muted)',
                   border: 'none',
                   borderRadius: '12px',
                   padding: '3px 10px',
@@ -61,8 +61,8 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                 type="button"
                 onClick={() => setPlatformFilter(TEAMS)}
                 style={{
-                  background: platformFilter === TEAMS ? '#4f46e5' : 'rgba(255, 255, 255, 0.08)',
-                  color: platformFilter === TEAMS ? '#ffffff' : '#94a3b8',
+                  background: platformFilter === TEAMS ? '#4f46e5' : 'var(--border)',
+                  color: platformFilter === TEAMS ? 'var(--text)' : 'var(--text-muted)',
                   border: 'none',
                   borderRadius: '12px',
                   padding: '3px 10px',
@@ -82,8 +82,8 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                 type="button"
                 onClick={() => setPlatformFilter(WHATSAPP)}
                 style={{
-                  background: platformFilter === WHATSAPP ? '#16a34a' : 'rgba(255, 255, 255, 0.08)',
-                  color: platformFilter === WHATSAPP ? '#ffffff' : '#94a3b8',
+                  background: platformFilter === WHATSAPP ? '#16a34a' : 'var(--border)',
+                  color: platformFilter === WHATSAPP ? 'var(--text)' : 'var(--text-muted)',
                   border: 'none',
                   borderRadius: '12px',
                   padding: '3px 10px',
@@ -127,9 +127,9 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                               fontWeight: 650,
                               padding: '1px 6px',
                               borderRadius: '4px',
-                              background: 'rgba(34, 197, 94, 0.15)',
-                              color: '#4ade80',
-                              border: '1px solid rgba(34, 197, 94, 0.3)',
+                              background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+                              color: 'var(--success)',
+                              border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '3px'
@@ -147,9 +147,9 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                               fontWeight: 650,
                               padding: '1px 6px',
                               borderRadius: '4px',
-                              background: 'rgba(99, 102, 241, 0.15)',
-                              color: '#a5b4fc',
-                              border: '1px solid rgba(99, 102, 241, 0.3)',
+                              background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                              color: 'var(--accent-text)',
+                              border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '3px'
@@ -167,7 +167,7 @@ export function ActivityFeed({ d }: { d: DashboardData }): React.ReactElement | 
                             padding: '1px 6px',
                             borderRadius: '4px',
                             background: 'rgba(234, 179, 8, 0.12)',
-                            color: '#fde047',
+                            color: 'var(--warning)',
                             border: '1px solid rgba(234, 179, 8, 0.25)',
                             display: 'inline-flex',
                             alignItems: 'center',

@@ -160,7 +160,7 @@ export function BasicSidebarProjectTree({
             fontWeight: 700,
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
-            color: 'var(--text-faint, #64748b)'
+            color: 'var(--text-muted)'
           }}
         >
           Projects ({activeProjects.length})
@@ -190,7 +190,7 @@ export function BasicSidebarProjectTree({
             padding: '16px 8px',
             textAlign: 'center',
             fontSize: '12px',
-            color: 'var(--text-faint, #64748b)'
+            color: 'var(--text-muted)'
           }}
         >
           No projects yet.
@@ -221,7 +221,7 @@ export function BasicSidebarProjectTree({
                   <span
                     style={{
                       fontSize: '9px',
-                      color: 'var(--text-faint, #94a3b8)',
+                      color: 'var(--text-muted)',
                       transition: 'transform 0.15s ease',
                       display: 'inline-block',
                       width: '12px'
@@ -236,7 +236,7 @@ export function BasicSidebarProjectTree({
                       width: '7px',
                       height: '7px',
                       borderRadius: '50%',
-                      background: '#22c55e',
+                      background: 'var(--success)',
                       flexShrink: 0
                     }}
                     aria-hidden
@@ -257,7 +257,7 @@ export function BasicSidebarProjectTree({
                     <span
                       style={{
                         fontSize: '10px',
-                        color: 'var(--text-faint, #64748b)',
+                        color: 'var(--text-muted)',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',

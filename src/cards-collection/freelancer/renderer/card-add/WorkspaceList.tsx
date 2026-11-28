@@ -5,7 +5,7 @@ export function WorkspaceList({ c, group }: { c: CardAddModalCtx; group: CardAdd
   const { profiles, layout, handleToggleActiveGlobalItem, handleToggleAllowedGlobalLink, busy, handleAddWorkspaceFromGlobal } = c
   return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <span style={{ fontSize: '12px', fontWeight: 600, color: '#94a3b8' }}>
+        <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
           Slack Workspaces
         </span>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: 10 }}>
@@ -28,8 +28,8 @@ export function WorkspaceList({ c, group }: { c: CardAddModalCtx; group: CardAdd
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '10px 14px',
-                  background: !isActive ? 'rgba(0, 0, 0, 0.4)' : isShown ? 'rgba(99, 102, 241, 0.12)' : 'rgba(255, 255, 255, 0.03)',
-                  border: `1px solid ${!isActive ? 'rgba(255, 255, 255, 0.04)' : isShown ? 'rgba(99, 102, 241, 0.35)' : 'rgba(255, 255, 255, 0.06)'}`,
+                  background: !isActive ? 'var(--scrim)' : isShown ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : 'var(--surface-2)',
+                  border: `1px solid ${!isActive ? 'var(--surface-2)' : isShown ? 'color-mix(in srgb, var(--accent) 35%, transparent)' : 'var(--border)'}`,
                   borderRadius: '8px',
                   opacity: !isActive ? 0.6 : 1
                 }}
@@ -37,10 +37,10 @@ export function WorkspaceList({ c, group }: { c: CardAddModalCtx; group: CardAdd
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span style={{ fontSize: '16px' }}>🏢</span>
                   <div>
-                    <div style={{ fontSize: '13px', fontWeight: 600, color: isActive ? '#fff' : '#64748b' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 600, color: isActive ? 'var(--text)' : 'var(--text-muted)' }}>
                       {w.teamName}
                     </div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>Slack Workspace</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Slack Workspace</div>
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -50,7 +50,7 @@ export function WorkspaceList({ c, group }: { c: CardAddModalCtx; group: CardAdd
                     style={{
                       fontSize: 10.5,
                       padding: '2px 6px',
-                      color: isActive ? '#22c55e' : '#94a3b8'
+                      color: isActive ? 'var(--success)' : 'var(--text-muted)'
                     }}
                     onClick={() => handleToggleActiveGlobalItem(wsKey, allGlobalItemIds)}
                     title={isActive ? 'Click to deactivate for this card and AI' : 'Click to activate for this card'}
@@ -65,7 +65,7 @@ export function WorkspaceList({ c, group }: { c: CardAddModalCtx; group: CardAdd
                       style={{
                         fontSize: 10.5,
                         padding: '2px 6px',
-                        color: isShown ? 'var(--accent-btn)' : '#94a3b8'
+                        color: isShown ? 'var(--accent)' : 'var(--text-muted)'
                       }}
                       onClick={() => handleToggleAllowedGlobalLink(wsKey, allGlobalItemIds)}
                       title={isShown ? 'Hide from this card sidebar' : 'Show in this card sidebar'}

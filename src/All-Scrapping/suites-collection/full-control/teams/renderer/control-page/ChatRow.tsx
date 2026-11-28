@@ -16,16 +16,16 @@ export function ChatRow({ c, channel }: { c: TeamsControlCtx; channel: ProjectSo
         display: 'grid',
         gridTemplateColumns: 'minmax(220px, 1fr) 125px 125px 125px 125px',
         padding: '10px 16px',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
+        borderBottom: '1px solid var(--surface-2)',
         alignItems: 'center',
-        background: isDash || isRead || isWrite || isAutoReply ? 'rgba(99, 102, 241, 0.04)' : 'transparent'
+        background: isDash || isRead || isWrite || isAutoReply ? 'color-mix(in srgb, var(--accent) 4%, transparent)' : 'transparent'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 13, color: channel.isDm ? '#38bdf8' : '#818cf8' }}>
+        <span style={{ fontSize: 13, color: channel.isDm ? 'var(--info)' : 'var(--accent-text)' }}>
           {channel.isDm ? '💬' : '👥'}
         </span>
-        <span style={{ fontSize: 13, fontWeight: 600, color: '#f8fafc' }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>
           {channel.name}
         </span>
       </div>
@@ -36,7 +36,7 @@ export function ChatRow({ c, channel }: { c: TeamsControlCtx; channel: ProjectSo
           type="checkbox"
           checked={isDash}
           onChange={() => toggleDashboard(channel.id)}
-          style={{ cursor: 'pointer', accentColor: '#6366f1' }}
+          style={{ cursor: 'pointer', accentColor: 'var(--accent)' }}
         />
       </div>
 
@@ -46,7 +46,7 @@ export function ChatRow({ c, channel }: { c: TeamsControlCtx; channel: ProjectSo
           type="checkbox"
           checked={isRead}
           onChange={() => toggleAgentRead(channel.id)}
-          style={{ cursor: 'pointer', accentColor: '#10b981' }}
+          style={{ cursor: 'pointer', accentColor: 'var(--success)' }}
         />
       </div>
 
@@ -56,7 +56,7 @@ export function ChatRow({ c, channel }: { c: TeamsControlCtx; channel: ProjectSo
           type="checkbox"
           checked={isWrite}
           onChange={() => toggleAgentWrite(channel.id)}
-          style={{ cursor: 'pointer', accentColor: '#f59e0b' }}
+          style={{ cursor: 'pointer', accentColor: 'var(--warning)' }}
         />
       </div>
 

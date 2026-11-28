@@ -129,7 +129,7 @@ export default function CardLiveWebEmbed({
         <iframe
           src={url}
           title={linkId}
-          style={{ width: '100%', height: '100%', border: 'none', background: '#fff' }}
+          style={{ width: '100%', height: '100%', border: 'none', background: 'var(--text)' }}
           allow="microphone; camera; clipboard-read; clipboard-write"
         />
       </div>

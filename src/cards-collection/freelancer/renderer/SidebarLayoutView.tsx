@@ -125,9 +125,9 @@ export function SidebarLayoutView({
       svgPath: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
           <line x1="4" y1="7" x2="20" y2="7" strokeLinecap="round" />
-          <circle cx="9" cy="7" r="2.5" fill="var(--bg-card)" stroke="currentColor" strokeWidth="2" />
+          <circle cx="9" cy="7" r="2.5" fill="var(--surface-1)" stroke="currentColor" strokeWidth="2" />
           <line x1="4" y1="17" x2="20" y2="17" strokeLinecap="round" />
-          <circle cx="15" cy="17" r="2.5" fill="var(--bg-card)" stroke="currentColor" strokeWidth="2" />
+          <circle cx="15" cy="17" r="2.5" fill="var(--surface-1)" stroke="currentColor" strokeWidth="2" />
         </svg>
       )
     }
@@ -146,7 +146,7 @@ export function SidebarLayoutView({
               Control what appears in this project card&apos;s navigation sidebar.
             </p>
           </div>
-          <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-faint)', fontWeight: 600 }}>
+          <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', fontWeight: 600 }}>
             Active: {layout.mode}
           </span>
         </div>
@@ -167,13 +167,13 @@ export function SidebarLayoutView({
                   padding: '18px 20px',
                   borderRadius: '14px',
                   border: isSelected
-                    ? '1.5px solid var(--accent-btn)'
+                    ? '1.5px solid var(--accent)'
                     : '1px solid var(--border)',
                   background: isSelected
-                    ? 'color-mix(in srgb, var(--accent-btn) 9%, var(--bg-card))'
-                    : 'var(--bg-card)',
+                    ? 'color-mix(in srgb, var(--accent) 9%, var(--surface-1))'
+                    : 'var(--surface-1)',
                   boxShadow: isSelected
-                    ? '0 0 0 1px var(--accent-btn), 0 4px 16px rgba(0, 0, 0, 0.25)'
+                    ? '0 0 0 1px var(--accent), 0 4px 16px rgba(0, 0, 0, 0.25)'
                     : '0 2px 8px rgba(0, 0, 0, 0.12)',
                   cursor: 'pointer',
                   textAlign: 'left',
@@ -191,9 +191,9 @@ export function SidebarLayoutView({
                       alignItems: 'center',
                       justifyContent: 'center',
                       background: isSelected
-                        ? 'var(--accent-btn)'
+                        ? 'var(--accent)'
                         : 'color-mix(in srgb, var(--text) 7%, transparent)',
-                      color: isSelected ? '#ffffff' : 'var(--text-muted)',
+                      color: isSelected ? 'var(--text)' : 'var(--text-muted)',
                       transition: 'all 0.18s ease'
                     }}
                   >
@@ -207,14 +207,14 @@ export function SidebarLayoutView({
                         gap: '5px',
                         padding: '3px 8px',
                         borderRadius: '999px',
-                        background: 'color-mix(in srgb, var(--accent-btn) 20%, transparent)',
-                        color: 'var(--accent-btn)',
+                        background: 'color-mix(in srgb, var(--accent) 20%, transparent)',
+                        color: 'var(--accent)',
                         fontSize: '11px',
                         fontWeight: 700,
                         letterSpacing: '0.02em'
                       }}
                     >
-                      <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--accent-btn)' }} />
+                      <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--accent)' }} />
                       Selected
                     </span>
                   )}
@@ -236,7 +236,7 @@ export function SidebarLayoutView({
       {layout.mode === 'custom' && (
         <div
           style={{
-            background: 'var(--bg-card)',
+            background: 'var(--surface-1)',
             border: '1px solid var(--border)',
             borderRadius: '16px',
             padding: '22px 24px',
@@ -275,8 +275,8 @@ export function SidebarLayoutView({
                     justifyContent: 'space-between',
                     padding: '12px 16px',
                     borderRadius: '12px',
-                    background: isHidden ? 'transparent' : 'color-mix(in srgb, var(--accent-btn) 5%, transparent)',
-                    border: isHidden ? '1px solid var(--border)' : '1px solid color-mix(in srgb, var(--accent-btn) 40%, var(--border))',
+                    background: isHidden ? 'transparent' : 'color-mix(in srgb, var(--accent) 5%, transparent)',
+                    border: isHidden ? '1px solid var(--border)' : '1px solid color-mix(in srgb, var(--accent) 40%, var(--border))',
                     cursor: 'pointer',
                     userSelect: 'none',
                     transition: 'all 0.15s ease'
@@ -285,7 +285,7 @@ export function SidebarLayoutView({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <div
                       style={{
-                        color: isHidden ? 'var(--text-muted)' : 'var(--accent-btn)',
+                        color: isHidden ? 'var(--text-muted)' : 'var(--accent)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -304,7 +304,7 @@ export function SidebarLayoutView({
                       >
                         {sec.label}
                       </div>
-                      <div style={{ fontSize: '11.5px', color: 'var(--text-faint)' }}>
+                      <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
                         {sec.items.length} items
                       </div>
                     </div>
@@ -318,7 +318,7 @@ export function SidebarLayoutView({
                       borderRadius: '999px',
                       background: isHidden
                         ? 'color-mix(in srgb, var(--text) 15%, transparent)'
-                        : 'var(--accent-btn)',
+                        : 'var(--accent)',
                       padding: '2px',
                       position: 'relative',
                       transition: 'background 0.2s ease',
@@ -330,7 +330,7 @@ export function SidebarLayoutView({
                         width: '18px',
                         height: '18px',
                         borderRadius: '50%',
-                        background: '#ffffff',
+                        background: 'var(--text)',
                         transform: isHidden ? 'translateX(0)' : 'translateX(18px)',
                         transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
                         boxShadow: '0 1px 3px rgba(0, 0, 0, 0.3)'
@@ -347,7 +347,7 @@ export function SidebarLayoutView({
       {/* INTERACTIVE MINI SIDEBAR PREVIEW */}
       <div
         style={{
-          background: 'var(--bg-card)',
+          background: 'var(--surface-1)',
           border: '1px solid var(--border)',
           borderRadius: '16px',
           padding: '22px 24px',
@@ -396,8 +396,8 @@ export function SidebarLayoutView({
               gap: '10px',
               padding: '8px 12px',
               borderRadius: '8px',
-              background: 'color-mix(in srgb, var(--accent-btn) 12%, transparent)',
-              color: 'var(--accent-btn)',
+              background: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+              color: 'var(--accent)',
               fontSize: '13px',
               fontWeight: 600
             }}
@@ -415,7 +415,7 @@ export function SidebarLayoutView({
               style={{
                 padding: '16px 12px',
                 textAlign: 'center',
-                color: 'var(--text-faint)',
+                color: 'var(--text-muted)',
                 fontSize: '12px',
                 fontStyle: 'italic',
                 borderTop: '1px dashed var(--border)',
@@ -447,7 +447,7 @@ export function SidebarLayoutView({
                     <SectionGraphic name={sec.key} />
                   </span>
                   <span>{sec.label}</span>
-                  <span style={{ marginLeft: 'auto', fontSize: '11px', color: 'var(--text-faint)' }}>
+                  <span style={{ marginLeft: 'auto', fontSize: '11px', color: 'var(--text-muted)' }}>
                     ▼
                   </span>
                 </div>

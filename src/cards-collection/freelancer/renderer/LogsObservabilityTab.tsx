@@ -166,10 +166,10 @@ export function LogsObservabilityTab(): React.JSX.Element {
       <div className="logs-header-card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span>📜</span> Application Observability &amp; Logs
             </h3>
-            <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#94a3b8' }}>
+            <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
               Full end-to-end real-time diagnostics, background sync telemetry, and security audit feed.
             </p>
           </div>
@@ -184,9 +184,9 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: errorCount > 0 ? 'rgba(239, 68, 68, 0.15)' : 'rgba(34, 197, 94, 0.15)',
-                color: errorCount > 0 ? '#fca5a5' : '#86efac',
-                border: errorCount > 0 ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(34, 197, 94, 0.35)'
+                background: errorCount > 0 ? 'color-mix(in srgb, var(--danger) 15%, transparent)' : 'color-mix(in srgb, var(--success) 15%, transparent)',
+                color: errorCount > 0 ? 'var(--danger)' : 'var(--success)',
+                border: errorCount > 0 ? '1px solid color-mix(in srgb, var(--danger) 35%, transparent)' : '1px solid color-mix(in srgb, var(--success) 35%, transparent)'
               }}
             >
               <span
@@ -194,7 +194,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
                   width: '7px',
                   height: '7px',
                   borderRadius: '50%',
-                  backgroundColor: errorCount > 0 ? '#ef4444' : '#22c55e',
+                  backgroundColor: errorCount > 0 ? 'var(--danger)' : 'var(--success)',
                   display: 'inline-block'
                 }}
               />
@@ -207,8 +207,8 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 fontWeight: 600,
                 padding: '4px 10px',
                 borderRadius: '20px',
-                background: 'rgba(30, 41, 59, 0.8)',
-                color: '#cbd5e1',
+                background: 'var(--surface-2)',
+                color: 'var(--text-secondary)',
                 border: '1px solid rgba(255, 255, 255, 0.1)'
               }}
             >
@@ -221,9 +221,9 @@ export function LogsObservabilityTab(): React.JSX.Element {
         <div className="logs-metric-grid">
           <div className="logs-metric-card">
             <span className="logs-metric-label">📊 Total Tracked</span>
-            <div className="logs-metric-value" style={{ color: '#f8fafc' }}>
+            <div className="logs-metric-value" style={{ color: 'var(--text)' }}>
               {logs.length}
-              <span style={{ fontSize: '11px', fontWeight: 500, color: '#64748b' }}>events</span>
+              <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--text-muted)' }}>events</span>
             </div>
           </div>
 
@@ -231,26 +231,26 @@ export function LogsObservabilityTab(): React.JSX.Element {
             <span className="logs-metric-label">⚠️ Errors &amp; Warnings</span>
             <div
               className="logs-metric-value"
-              style={{ color: errorCount > 0 ? '#f87171' : warnCount > 0 ? '#fbbf24' : '#94a3b8' }}
+              style={{ color: errorCount > 0 ? 'var(--danger)' : warnCount > 0 ? 'var(--warning)' : 'var(--text-muted)' }}
             >
-              {errorCount} <span style={{ fontSize: '11px', color: '#64748b' }}>err</span> · {warnCount}{' '}
-              <span style={{ fontSize: '11px', color: '#64748b' }}>warn</span>
+              {errorCount} <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>err</span> · {warnCount}{' '}
+              <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>warn</span>
             </div>
           </div>
 
           <div className="logs-metric-card">
             <span className="logs-metric-label">⏳ Retention Window</span>
-            <div className="logs-metric-value" style={{ color: '#a5b4fc' }}>
+            <div className="logs-metric-value" style={{ color: 'var(--accent-text)' }}>
               {retentionMinutes > 0 ? `${retentionMinutes} min` : 'Session'}
-              <span style={{ fontSize: '11px', fontWeight: 500, color: '#64748b' }}>auto-purge</span>
+              <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--text-muted)' }}>auto-purge</span>
             </div>
           </div>
 
           <div className="logs-metric-card">
             <span className="logs-metric-label">🛡️ Security Redaction</span>
-            <div className="logs-metric-value" style={{ color: '#4ade80' }}>
+            <div className="logs-metric-value" style={{ color: 'var(--success)' }}>
               Active
-              <span style={{ fontSize: '11px', fontWeight: 500, color: '#64748b' }}>tokens masked</span>
+              <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--text-muted)' }}>tokens masked</span>
             </div>
           </div>
         </div>
@@ -266,7 +266,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
             onChange={(e) => setProjectScope(e.target.value)}
             className="logs-select"
             aria-label="Filter by project scope"
-            style={{ fontWeight: 600, color: '#c084fc', borderColor: 'rgba(168, 85, 247, 0.4)' }}
+            style={{ fontWeight: 600, color: 'var(--accent-text)', borderColor: 'rgba(168, 85, 247, 0.4)' }}
           >
             <option value="all">🌐 All Projects &amp; System</option>
             {projectList.map((p) => (
@@ -334,7 +334,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
                   right: '8px',
                   background: 'transparent',
                   border: 'none',
-                  color: '#94a3b8',
+                  color: 'var(--text-muted)',
                   cursor: 'pointer',
                   fontSize: '12px'
                 }}
@@ -347,7 +347,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
 
         {/* Right Side: Retention, Live Toggle, Actions */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-muted)' }}>
             <span>Expire after:</span>
             <select
               value={retentionMinutes}
@@ -397,9 +397,9 @@ export function LogsObservabilityTab(): React.JSX.Element {
           style={{
             padding: '8px 14px',
             borderRadius: '8px',
-            background: 'rgba(34, 197, 94, 0.15)',
-            border: '1px solid rgba(34, 197, 94, 0.35)',
-            color: '#86efac',
+            background: 'color-mix(in srgb, var(--success) 15%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 35%, transparent)',
+            color: 'var(--success)',
             fontSize: '12px',
             display: 'flex',
             alignItems: 'center',
@@ -410,7 +410,7 @@ export function LogsObservabilityTab(): React.JSX.Element {
           <button
             type="button"
             onClick={() => setExportNotice(null)}
-            style={{ background: 'transparent', border: 'none', color: '#86efac', cursor: 'pointer' }}
+            style={{ background: 'transparent', border: 'none', color: 'var(--success)', cursor: 'pointer' }}
           >
             ✕
           </button>
@@ -423,11 +423,11 @@ export function LogsObservabilityTab(): React.JSX.Element {
         <div className="logs-console-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ display: 'inline-flex', gap: '4px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#f59e0b' }} />
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981' }} />
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--danger)' }} />
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--warning)' }} />
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--success)' }} />
             </span>
-            <span style={{ fontWeight: 600, color: '#94a3b8' }}>LIVE EVENT CONSOLE</span>
+            <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>LIVE EVENT CONSOLE</span>
           </div>
           <div>
             <span>
@@ -439,8 +439,8 @@ export function LogsObservabilityTab(): React.JSX.Element {
         {/* Log Entries Viewport */}
         <div ref={containerRef} className="logs-stream-viewport">
           {filteredLogs.length === 0 ? (
-            <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}>
-              <p style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: '#94a3b8' }}>
+            <div style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--text-muted)' }}>
+              <p style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-muted)' }}>
                 No log entries found
               </p>
               <p style={{ margin: '6px 0 0', fontSize: '12px' }}>
@@ -460,43 +460,43 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 // Level colors
                 let levelBadgeStyle: React.CSSProperties = {
                   background: 'rgba(51, 65, 85, 0.6)',
-                  color: '#cbd5e1',
+                  color: 'var(--text-secondary)',
                   border: '1px solid rgba(255, 255, 255, 0.1)'
                 }
-                let msgColor = '#f1f5f9'
+                let msgColor = 'var(--text)'
 
                 if (entry.level === 'error') {
                   levelBadgeStyle = {
-                    background: 'rgba(239, 68, 68, 0.2)',
-                    color: '#fca5a5',
-                    border: '1px solid rgba(239, 68, 68, 0.4)'
+                    background: 'color-mix(in srgb, var(--danger) 20%, transparent)',
+                    color: 'var(--danger)',
+                    border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)'
                   }
-                  msgColor = '#f87171'
+                  msgColor = 'var(--danger)'
                 } else if (entry.level === 'warn') {
                   levelBadgeStyle = {
-                    background: 'rgba(245, 158, 11, 0.2)',
+                    background: 'color-mix(in srgb, var(--warning) 20%, transparent)',
                     color: '#fde68a',
-                    border: '1px solid rgba(245, 158, 11, 0.4)'
+                    border: '1px solid color-mix(in srgb, var(--warning) 40%, transparent)'
                   }
-                  msgColor = '#fbbf24'
+                  msgColor = 'var(--warning)'
                 } else if (entry.level === 'security') {
                   levelBadgeStyle = {
                     background: 'rgba(168, 85, 247, 0.2)',
                     color: '#e9d5ff',
                     border: '1px solid rgba(168, 85, 247, 0.4)'
                   }
-                  msgColor = '#c084fc'
+                  msgColor = 'var(--accent-text)'
                 }
 
                 // Category colors
                 let catBadgeStyle: React.CSSProperties = {
-                  background: 'rgba(30, 41, 59, 0.8)',
-                  color: '#94a3b8',
-                  border: '1px solid rgba(255, 255, 255, 0.08)'
+                  background: 'var(--surface-2)',
+                  color: 'var(--text-muted)',
+                  border: '1px solid var(--border)'
                 }
 
                 if (entry.category === 'ui') {
-                  catBadgeStyle = { background: 'rgba(59, 130, 246, 0.15)', color: '#93c5fd', border: '1px solid rgba(59, 130, 246, 0.3)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--info) 15%, transparent)', color: 'var(--info)', border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)' }
                 } else if (entry.category === 'nav') {
                   catBadgeStyle = { background: 'rgba(147, 51, 234, 0.15)', color: '#d8b4fe', border: '1px solid rgba(147, 51, 234, 0.3)' }
                 } else if (entry.category === 'sync') {
@@ -504,11 +504,11 @@ export function LogsObservabilityTab(): React.JSX.Element {
                 } else if (entry.category === 'ipc') {
                   catBadgeStyle = { background: 'rgba(20, 184, 166, 0.15)', color: '#5eead4', border: '1px solid rgba(20, 184, 166, 0.3)' }
                 } else if (entry.category === 'auth') {
-                  catBadgeStyle = { background: 'rgba(16, 185, 129, 0.15)', color: '#6ee7b7', border: '1px solid rgba(16, 185, 129, 0.3)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--success) 15%, transparent)', color: '#6ee7b7', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)' }
                 } else if (entry.category === 'sec') {
-                  catBadgeStyle = { background: 'rgba(245, 158, 11, 0.15)', color: '#fcd34d', border: '1px solid rgba(245, 158, 11, 0.3)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--warning) 15%, transparent)', color: '#fcd34d', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)' }
                 } else if (entry.category === 'error') {
-                  catBadgeStyle = { background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)' }
+                  catBadgeStyle = { background: 'color-mix(in srgb, var(--danger) 15%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)' }
                 }
 
                 return (
@@ -546,9 +546,9 @@ export function LogsObservabilityTab(): React.JSX.Element {
                             fontWeight: 600,
                             padding: '3px 8px',
                             borderRadius: '4px',
-                            background: isExpanded ? 'rgba(99, 102, 241, 0.25)' : 'rgba(255, 255, 255, 0.05)',
-                            color: isExpanded ? '#c7d2fe' : '#94a3b8',
-                            border: isExpanded ? '1px solid rgba(99, 102, 241, 0.4)' : '1px solid rgba(255, 255, 255, 0.1)',
+                            background: isExpanded ? 'color-mix(in srgb, var(--accent) 25%, transparent)' : 'var(--surface-2)',
+                            color: isExpanded ? '#c7d2fe' : 'var(--text-muted)',
+                            border: isExpanded ? '1px solid color-mix(in srgb, var(--accent) 40%, transparent)' : '1px solid rgba(255, 255, 255, 0.1)',
                             cursor: 'pointer',
                             whiteSpace: 'nowrap'
                           }}

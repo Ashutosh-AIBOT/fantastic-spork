@@ -6,10 +6,10 @@ export function WorkspaceViewCard({ c }: { c: SettingsCtx }): React.JSX.Element 
   return (
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.4)',
+          background: 'var(--surface-1)',
           padding: '18px 20px',
           borderRadius: '10px',
-          border: '1px solid rgba(255, 255, 255, 0.07)',
+          border: '1px solid var(--border)',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px'
@@ -17,10 +17,10 @@ export function WorkspaceViewCard({ c }: { c: SettingsCtx }): React.JSX.Element 
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
-            <h4 style={{ margin: 0, fontSize: '14px', color: '#e2e8f0', fontWeight: 600 }}>
+            <h4 style={{ margin: 0, fontSize: '14px', color: 'var(--text)', fontWeight: 600 }}>
               🗂️ Workspace &amp; Project Cards View
             </h4>
-            <span style={{ fontSize: '11px', color: '#64748b', display: 'block', marginTop: '2px' }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
               Layout and progress monitoring within main project views
             </span>
           </div>
@@ -30,9 +30,9 @@ export function WorkspaceViewCard({ c }: { c: SettingsCtx }): React.JSX.Element 
               fontWeight: 600,
               padding: '2px 8px',
               borderRadius: '6px',
-              background: 'rgba(56, 189, 248, 0.15)',
+              background: 'color-mix(in srgb, var(--info) 15%, transparent)',
               color: '#bae6fd',
-              border: '1px solid rgba(56, 189, 248, 0.3)'
+              border: '1px solid color-mix(in srgb, var(--info) 30%, transparent)'
             }}
           >
             Main View &amp; Cards
@@ -42,7 +42,7 @@ export function WorkspaceViewCard({ c }: { c: SettingsCtx }): React.JSX.Element 
         <label className="settings-row">
           <span>
             Split view enabled
-            <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+            <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
               Side-by-side workspace split viewing
             </span>
           </span>
@@ -56,7 +56,7 @@ export function WorkspaceViewCard({ c }: { c: SettingsCtx }): React.JSX.Element 
         <label className="settings-row">
           <span>
             Show scraping progress line in cards
-            <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+            <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
               Displays real-time channel &amp; message reader progress above embedded workspace views
             </span>
           </span>

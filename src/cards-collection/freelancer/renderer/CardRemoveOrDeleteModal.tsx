@@ -73,7 +73,7 @@ export function CardRemoveOrDeleteModal({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(0, 0, 0, 0.78)',
+        background: 'var(--scrim)',
         backdropFilter: 'blur(6px)',
         padding: '16px'
       }}
@@ -85,10 +85,10 @@ export function CardRemoveOrDeleteModal({
         style={{
           width: '100%',
           maxWidth: '480px',
-          background: 'rgba(15, 23, 42, 0.98)',
-          border: '1px solid rgba(99, 102, 241, 0.35)',
+          background: 'var(--surface-1)',
+          border: '1px solid color-mix(in srgb, var(--accent) 35%, transparent)',
           borderRadius: '14px',
-          boxShadow: '0 24px 48px rgba(0, 0, 0, 0.7), 0 0 24px rgba(99, 102, 241, 0.15)',
+          boxShadow: '0 24px 48px var(--scrim), 0 0 24px color-mix(in srgb, var(--accent) 15%, transparent)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -102,8 +102,8 @@ export function CardRemoveOrDeleteModal({
             alignItems: 'center',
             gap: '12px',
             padding: '18px 22px 14px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.07)',
-            background: 'rgba(99, 102, 241, 0.08)'
+            borderBottom: '1px solid var(--border)',
+            background: 'color-mix(in srgb, var(--accent) 8%, transparent)'
           }}
         >
           <div
@@ -111,8 +111,8 @@ export function CardRemoveOrDeleteModal({
               width: '38px',
               height: '38px',
               borderRadius: '10px',
-              background: 'rgba(99, 102, 241, 0.18)',
-              border: '1px solid rgba(99, 102, 241, 0.4)',
+              background: 'color-mix(in srgb, var(--accent) 18%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -129,7 +129,7 @@ export function CardRemoveOrDeleteModal({
                 margin: 0,
                 fontSize: '16px',
                 fontWeight: 650,
-                color: '#f8fafc'
+                color: 'var(--text)'
               }}
             >
               Remove Card from Sidebar
@@ -138,7 +138,7 @@ export function CardRemoveOrDeleteModal({
               style={{
                 margin: '2px 0 0',
                 fontSize: '12px',
-                color: '#94a3b8'
+                color: 'var(--text-muted)'
               }}
             >
               Hide from view or permanently delete
@@ -151,7 +151,7 @@ export function CardRemoveOrDeleteModal({
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               cursor: 'pointer',
               fontSize: '18px',
               padding: '4px 8px',
@@ -167,30 +167,30 @@ export function CardRemoveOrDeleteModal({
         {/* Content Body */}
         <div style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <div style={{ fontSize: '14px', color: '#e2e8f0', marginBottom: '8px' }}>
+            <div style={{ fontSize: '14px', color: 'var(--text)', marginBottom: '8px' }}>
               Do you want to Remove or Hide{' '}
-              <strong style={{ color: '#fff' }}>{projectName}</strong> from the sidebar?
+              <strong style={{ color: 'var(--text)' }}>{projectName}</strong> from the sidebar?
             </div>
             <div
               style={{
-                background: 'rgba(30, 41, 59, 0.65)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'var(--surface-2)',
+                border: '1px solid var(--border)',
                 borderRadius: '8px',
                 padding: '12px 14px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px',
                 fontSize: '12.5px',
-                color: '#cbd5e1'
+                color: 'var(--text-secondary)'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#a5b4fc' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-text)' }}>
                 <span>✨</span>
                 <span>
                   <strong>Hiding keeps all data safe:</strong> All your chats, sources, channels, and card settings remain intact.
                 </span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', marginTop: '2px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', marginTop: '2px' }}>
                 <span>🔄</span>
                 <span>
                   You can make this card visible again anytime by going to the <strong>Profiles</strong> page and clicking <strong>Show in sidebar</strong> on this card.
@@ -241,7 +241,7 @@ export function CardRemoveOrDeleteModal({
             style={{
               marginTop: '4px',
               paddingTop: '14px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+              borderTop: '1px solid var(--border)',
               display: 'flex',
               flexDirection: 'column',
               gap: '10px'
@@ -249,7 +249,7 @@ export function CardRemoveOrDeleteModal({
           >
             {!showPermanentDeleteSection ? (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '12px', color: '#64748b' }}>
+                <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                   Want to permanently delete this card instead?
                 </span>
                 <button
@@ -258,7 +258,7 @@ export function CardRemoveOrDeleteModal({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#f87171',
+                    color: 'var(--danger)',
                     fontSize: '12px',
                     fontWeight: 500,
                     textDecoration: 'underline',
@@ -272,8 +272,8 @@ export function CardRemoveOrDeleteModal({
             ) : (
               <div
                 style={{
-                  background: 'rgba(239, 68, 68, 0.08)',
-                  border: '1px solid rgba(239, 68, 68, 0.25)',
+                  background: 'color-mix(in srgb, var(--danger) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
                   borderRadius: '8px',
                   padding: '12px 14px',
                   display: 'flex',
@@ -281,7 +281,7 @@ export function CardRemoveOrDeleteModal({
                   gap: '10px'
                 }}
               >
-                <div style={{ fontSize: '12px', color: '#fca5a5' }}>
+                <div style={{ fontSize: '12px', color: 'var(--danger)' }}>
                   ⚠️ <strong>Permanent Deletion:</strong> This will permanently delete this project card and all its cached sync messages and channel mappings.
                 </div>
 
@@ -300,8 +300,8 @@ export function CardRemoveOrDeleteModal({
                     onClick={handleDelete}
                     disabled={busy}
                     style={{
-                      background: '#ef4444',
-                      color: '#fff',
+                      background: 'var(--danger)',
+                      color: 'var(--text)',
                       border: 'none',
                       borderRadius: '6px',
                       padding: '5px 12px',

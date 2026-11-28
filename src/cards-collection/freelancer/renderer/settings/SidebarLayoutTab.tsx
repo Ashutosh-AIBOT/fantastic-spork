@@ -55,7 +55,7 @@ export function SidebarLayoutTab({
                 />
 
                 {/* 1. Card Sidebar Buttons & Footer */}
-                <div style={{ marginTop: '24px', padding: '16px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--border)', borderRadius: '10px' }}>
+                <div style={{ marginTop: '24px', padding: '16px', background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: '10px' }}>
                   <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>
                     Card Sidebar Buttons & Footer
                   </h4>
@@ -77,7 +77,7 @@ export function SidebarLayoutTab({
                   style={{
                     marginTop: '16px',
                     padding: '16px',
-                    background: 'rgba(255, 255, 255, 0.03)',
+                    background: 'var(--surface-2)',
                     border: '1px solid var(--border)',
                     borderRadius: '10px'
                   }}
@@ -127,7 +127,7 @@ export function SidebarLayoutTab({
                             key={p.id}
                             style={{
                               background: 'rgba(0, 0, 0, 0.25)',
-                              border: '1px solid rgba(255, 255, 255, 0.06)',
+                              border: '1px solid var(--border)',
                               borderRadius: 8,
                               padding: '14px'
                             }}
@@ -198,7 +198,7 @@ export function SidebarLayoutTab({
                             {/* Workspaces Section with Active / Deactive & Show / Hide controls */}
                             {slackWorkspaces.length > 0 && (
                               <div style={{ marginBottom: 12 }}>
-                                <div style={{ fontSize: 11, fontWeight: 650, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
+                                <div style={{ fontSize: 11, fontWeight: 650, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
                                   Slack Workspaces
                                 </div>
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 8 }}>
@@ -217,18 +217,18 @@ export function SidebarLayoutTab({
                                           padding: '8px 10px',
                                           borderRadius: 6,
                                           background: !isActive
-                                            ? 'rgba(0, 0, 0, 0.4)'
-                                            : isShown ? 'rgba(99, 102, 241, 0.12)' : 'rgba(255, 255, 255, 0.02)',
-                                          border: `1px solid ${!isActive ? 'rgba(255, 255, 255, 0.04)' : isShown ? 'rgba(99, 102, 241, 0.35)' : 'rgba(255, 255, 255, 0.06)'}`,
+                                            ? 'var(--scrim)'
+                                            : isShown ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : 'var(--surface-2)',
+                                          border: `1px solid ${!isActive ? 'var(--surface-2)' : isShown ? 'color-mix(in srgb, var(--accent) 35%, transparent)' : 'var(--border)'}`,
                                           gap: 8,
                                           opacity: !isActive ? 0.6 : 1
                                         }}
                                       >
                                         <div style={{ minWidth: 0 }}>
-                                          <div style={{ fontSize: 12, fontWeight: 600, color: isActive ? '#fff' : '#64748b' }}>
+                                          <div style={{ fontSize: 12, fontWeight: 600, color: isActive ? 'var(--text)' : 'var(--text-muted)' }}>
                                             🏢 {w.teamName}
                                           </div>
-                                          <div style={{ fontSize: 10, color: '#64748b' }}>Slack Workspace</div>
+                                          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Slack Workspace</div>
                                         </div>
 
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
@@ -239,7 +239,7 @@ export function SidebarLayoutTab({
                                             style={{
                                               fontSize: 10.5,
                                               padding: '2px 6px',
-                                              color: isActive ? '#22c55e' : '#94a3b8'
+                                              color: isActive ? 'var(--success)' : 'var(--text-muted)'
                                             }}
                                             onClick={() => handleToggleActiveGlobalItem(wsKey, allGlobalItemIds)}
                                             title={isActive ? 'Click to deactivate for this card and AI' : 'Click to activate for this card'}
@@ -256,7 +256,7 @@ export function SidebarLayoutTab({
                                                 style={{
                                                   fontSize: 10.5,
                                                   padding: '2px 6px',
-                                                  color: isShown ? 'var(--accent-btn)' : '#94a3b8'
+                                                  color: isShown ? 'var(--accent)' : 'var(--text-muted)'
                                                 }}
                                                 onClick={() => handleToggleAllowedGlobalLink(wsKey, allGlobalItemIds)}
                                                 title={isShown ? 'Hide from this card sidebar' : 'Show in this card sidebar'}
@@ -292,7 +292,7 @@ export function SidebarLayoutTab({
 
                             {/* Links list with Active / Deactive & Show / Hide controls */}
                             <div>
-                              <div style={{ fontSize: 11, fontWeight: 650, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
+                              <div style={{ fontSize: 11, fontWeight: 650, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
                                 Custom Tabs &amp; AI Agents
                               </div>
                               {customLinks.length === 0 ? (
@@ -315,9 +315,9 @@ export function SidebarLayoutTab({
                                           padding: '8px 10px',
                                           borderRadius: 6,
                                           background: !isActive
-                                            ? 'rgba(0, 0, 0, 0.4)'
-                                            : isShown ? 'rgba(99, 102, 241, 0.12)' : 'rgba(255, 255, 255, 0.02)',
-                                          border: `1px solid ${!isActive ? 'rgba(255, 255, 255, 0.04)' : isShown ? 'rgba(99, 102, 241, 0.35)' : 'rgba(255, 255, 255, 0.06)'}`,
+                                            ? 'var(--scrim)'
+                                            : isShown ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : 'var(--surface-2)',
+                                          border: `1px solid ${!isActive ? 'var(--surface-2)' : isShown ? 'color-mix(in srgb, var(--accent) 35%, transparent)' : 'var(--border)'}`,
                                           gap: 8,
                                           opacity: !isActive ? 0.6 : 1
                                         }}
@@ -329,7 +329,7 @@ export function SidebarLayoutTab({
                                             overflow: 'hidden',
                                             textOverflow: 'ellipsis',
                                             whiteSpace: 'nowrap',
-                                            color: isActive ? (isShown ? 'var(--text)' : 'var(--text-muted)') : '#64748b'
+                                            color: isActive ? (isShown ? 'var(--text)' : 'var(--text-muted)') : 'var(--text-muted)'
                                           }}
                                           title={`${link.name}: ${link.url}`}
                                         >
@@ -343,7 +343,7 @@ export function SidebarLayoutTab({
                                             style={{
                                               fontSize: 10.5,
                                               padding: '2px 6px',
-                                              color: isActive ? '#22c55e' : '#94a3b8'
+                                              color: isActive ? 'var(--success)' : 'var(--text-muted)'
                                             }}
                                             onClick={() => handleToggleActiveGlobalItem(link.id, allGlobalItemIds)}
                                             title={isActive ? 'Click to deactivate for this card and AI' : 'Click to activate for this card'}
@@ -360,7 +360,7 @@ export function SidebarLayoutTab({
                                                 style={{
                                                   fontSize: 10.5,
                                                   padding: '2px 6px',
-                                                  color: isShown ? 'var(--accent-btn)' : 'var(--text-muted)'
+                                                  color: isShown ? 'var(--accent)' : 'var(--text-muted)'
                                                 }}
                                                 onClick={() => handleToggleAllowedGlobalLink(link.id, allGlobalItemIds)}
                                                 title={isShown ? 'Hide from this card sidebar' : 'Show in this card sidebar'}
@@ -406,7 +406,7 @@ export function SidebarLayoutTab({
                   style={{
                     marginTop: '16px',
                     padding: '16px',
-                    background: 'rgba(255, 255, 255, 0.03)',
+                    background: 'var(--surface-2)',
                     border: '1px solid var(--border)',
                     borderRadius: '10px'
                   }}
@@ -450,10 +450,10 @@ export function SidebarLayoutTab({
                     return (
                       <div style={{ marginBottom: 16 }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                          <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             Base Level Websites &amp; Apps ({basePresets.length})
                           </span>
-                          <span style={{ fontSize: '10.5px', color: '#818cf8', background: 'rgba(99, 102, 241, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                          <span style={{ fontSize: '10.5px', color: 'var(--accent-text)', background: 'color-mix(in srgb, var(--accent) 15%, transparent)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
                             Permanent Base
                           </span>
                         </div>
@@ -467,17 +467,17 @@ export function SidebarLayoutTab({
                                 gap: 8,
                                 padding: '6px 10px',
                                 borderRadius: 6,
-                                background: 'rgba(255, 255, 255, 0.03)',
-                                border: '1px solid rgba(255, 255, 255, 0.06)'
+                                background: 'var(--surface-2)',
+                                border: '1px solid var(--border)'
                               }}
                             >
                               <span style={{ fontSize: 13 }}>
                                 {preset.icon || (preset.appId === 'slack' ? '💬' : preset.appId === 'teams' ? '👥' : preset.appId === 'whatsapp' ? '🟢' : '🌐')}
                               </span>
-                              <span style={{ fontSize: 12, fontWeight: 550, color: '#f8fafc', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              <span style={{ fontSize: 12, fontWeight: 550, color: 'var(--text)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                 {preset.name}
                               </span>
-                              <span style={{ fontSize: 11, color: '#10b981', fontWeight: 700 }} title="Permanent base preset">
+                              <span style={{ fontSize: 11, color: 'var(--success)', fontWeight: 700 }} title="Permanent base preset">
                                 ✓
                               </span>
                             </div>
@@ -509,7 +509,7 @@ export function SidebarLayoutTab({
                               padding: '8px 12px',
                               borderRadius: 6,
                               background: 'rgba(0, 0, 0, 0.25)',
-                              border: '1px solid rgba(255, 255, 255, 0.06)'
+                              border: '1px solid var(--border)'
                             }}
                           >
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

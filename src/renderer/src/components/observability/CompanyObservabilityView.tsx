@@ -47,12 +47,12 @@ export const CompanyObservabilityView: React.FC<CompanyObservabilityViewProps> =
   )
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[var(--bg)] text-slate-100 overflow-hidden select-none">
+    <div className="co-view">
       {/* Top Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--surface-1)]">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="co-header">
+        <div className="co-header-left">
+          <div className="co-icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -62,148 +62,109 @@ export const CompanyObservabilityView: React.FC<CompanyObservabilityViewProps> =
             </svg>
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold text-white">
+            <div className="co-title-row">
+              <h1 className="co-title">
                 {company?.name || 'Working Space'} Observability & Health Matrix
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                Live Monitoring
-              </span>
+              <span className="co-live-badge">Live Monitoring</span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="co-subtitle">
               Aggregated telemetry, token credentials status, and cross-card execution ledger.
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[var(--hover)] transition-colors"
-          title="Close View"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button type="button" onClick={onClose} className="co-close-btn" title="Close View">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-4 gap-4 px-6 py-4 border-b border-[var(--border)] bg-[var(--bg)]">
-        <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-          <p className="text-[11px] font-semibold uppercase text-slate-400">Total Cards</p>
-          <p className="text-xl font-bold text-white mt-1">{companyProjects.length}</p>
+      <div className="co-metrics">
+        <div className="co-metric-card">
+          <p className="co-metric-label">Total Cards</p>
+          <p className="co-metric-val">{companyProjects.length}</p>
         </div>
-        <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-          <p className="text-[11px] font-semibold uppercase text-slate-400">Active Profiles</p>
-          <p className="text-xl font-bold text-sky-400 mt-1">{profiles.length}</p>
+        <div className="co-metric-card">
+          <p className="co-metric-label">Active Profiles</p>
+          <p className="co-metric-val is-info">{profiles.length}</p>
         </div>
-        <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-          <p className="text-[11px] font-semibold uppercase text-slate-400">Healthy Tokens</p>
-          <p className="text-xl font-bold text-emerald-400 mt-1">{tokenList.length}</p>
+        <div className="co-metric-card">
+          <p className="co-metric-label">Healthy Tokens</p>
+          <p className="co-metric-val is-ok">{tokenList.length}</p>
         </div>
-        <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-          <p className="text-[11px] font-semibold uppercase text-slate-400">Detection Level</p>
-          <p className="text-xl font-bold text-amber-400 mt-1">0% (Passive)</p>
+        <div className="co-metric-card">
+          <p className="co-metric-label">Detection Level</p>
+          <p className="co-metric-val is-warn">0% (Passive)</p>
         </div>
       </div>
 
       {/* Navigation Tabs & Search */}
-      <div className="flex items-center justify-between px-6 py-2.5 border-b border-[var(--border)] bg-[var(--surface-1)]">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setActiveTab('runs')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === 'runs'
-                ? 'bg-[var(--accent)] text-white'
-                : 'text-slate-400 hover:text-white hover:bg-[var(--hover)]'
-            }`}
-          >
+      <div className="co-tab-bar">
+        <div className="co-tabs">
+          <button type="button" onClick={() => setActiveTab('runs')} className={`co-tab${activeTab === 'runs' ? ' is-active' : ''}`}>
             📊 Scrape & Ingestion Runs
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('tokens')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === 'tokens'
-                ? 'bg-[var(--accent)] text-white'
-                : 'text-slate-400 hover:text-white hover:bg-[var(--hover)]'
-            }`}
-          >
+          <button type="button" onClick={() => setActiveTab('tokens')} className={`co-tab${activeTab === 'tokens' ? ' is-active' : ''}`}>
             🔑 Token & Session Matrix
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('audit')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === 'audit'
-                ? 'bg-[var(--accent)] text-white'
-                : 'text-slate-400 hover:text-white hover:bg-[var(--hover)]'
-            }`}
-          >
+          <button type="button" onClick={() => setActiveTab('audit')} className={`co-tab${activeTab === 'audit' ? ' is-active' : ''}`}>
             🛡️ AI Agent Audit Trail
           </button>
         </div>
 
-        <div className="w-64">
+        <div className="co-search-wrap">
           <input
             type="text"
             placeholder="Filter by card or profile..."
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
-            className="w-full px-3 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]"
+            className="co-search"
           />
         </div>
       </div>
 
       {/* Tab Contents */}
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="co-content">
         {activeTab === 'tokens' && (
-          <div className="border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--surface-1)]">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--surface-2)] text-slate-400 border-b border-[var(--border)] text-[11px] font-semibold uppercase">
+          <div className="co-table-wrap">
+            <table className="co-table">
+              <thead>
                 <tr>
-                  <th className="px-4 py-3">Project Card</th>
-                  <th className="px-4 py-3">Card Type</th>
-                  <th className="px-4 py-3">Assigned Profile</th>
-                  <th className="px-4 py-3">Platform</th>
-                  <th className="px-4 py-3">Credential State</th>
-                  <th className="px-4 py-3">Health</th>
+                  <th>Project Card</th>
+                  <th>Card Type</th>
+                  <th>Assigned Profile</th>
+                  <th>Platform</th>
+                  <th>Credential State</th>
+                  <th>Health</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border)] text-slate-200">
+              <tbody>
                 {filteredTokens.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                    <td colSpan={6} className="u-muted" style={{ textAlign: 'center', padding: 28 }}>
                       No project cards found in this company workspace.
                     </td>
                   </tr>
                 ) : (
                   filteredTokens.map((t) => (
-                    <tr key={t.cardId} className="hover:bg-[var(--hover)] transition-colors">
-                      <td className="px-4 py-3 font-semibold text-white">
-                        <button
-                          type="button"
-                          onClick={() => onSelectProject?.(t.cardId)}
-                          className="hover:underline text-left text-sky-400"
-                        >
+                    <tr key={t.cardId}>
+                      <td>
+                        <button type="button" onClick={() => onSelectProject?.(t.cardId)} className="co-link-btn">
                           {t.cardName}
                         </button>
                       </td>
-                      <td className="px-4 py-3">
-                        <span className="capitalize px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 border border-slate-700">
-                          {t.cardType.replace('_', ' ')}
-                        </span>
+                      <td>
+                        <span className="co-type-chip">{t.cardType.replace('_', ' ')}</span>
                       </td>
-                      <td className="px-4 py-3 text-slate-300">{t.profileName}</td>
-                      <td className="px-4 py-3 uppercase text-[11px] font-mono text-slate-400">
-                        {t.source}
-                      </td>
-                      <td className="px-4 py-3 text-slate-300">{t.tokenStatus}</td>
-                      <td className="px-4 py-3">
-                        <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <td className="u-sec">{t.profileName}</td>
+                      <td className="co-mono-cell">{t.source}</td>
+                      <td className="u-sec">{t.tokenStatus}</td>
+                      <td>
+                        <span className="co-health-cell">
+                          <span className="co-dot-ok" />
                           Healthy
                         </span>
                       </td>
@@ -216,59 +177,52 @@ export const CompanyObservabilityView: React.FC<CompanyObservabilityViewProps> =
         )}
 
         {activeTab === 'runs' && (
-          <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-              <h3 className="text-sm font-semibold text-white mb-2">Automated Execution Telemetry</h3>
-              <p className="text-xs text-slate-400 mb-4">
-                Real-time status of scheduled scrapes and knowledge indexing across all partitions.
-              </p>
-              <div className="space-y-2">
-                {companyProjects.map((p) => (
-                  <div
-                    key={p.id}
-                    className="flex items-center justify-between p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-[var(--border)] transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
-                      <div>
-                        <p className="text-xs font-semibold text-white">{p.name}</p>
-                        <p className="text-[11px] text-slate-400">
-                          Type: {p.cardType || 'freelance'} • Profile:{' '}
-                          {profiles.find((prof) => prof.id === p.profileId)?.customName || 'Default'}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4 text-xs font-mono">
-                      <span className="text-slate-400">Last Scrape: 2 mins ago</span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px]">
-                        SUCCESS (200 OK)
-                      </span>
+          <div className="co-panel">
+            <h3 className="co-panel-title">Automated Execution Telemetry</h3>
+            <p className="co-panel-sub">
+              Real-time status of scheduled scrapes and knowledge indexing across all partitions.
+            </p>
+            <div className="co-runs-list">
+              {companyProjects.map((p) => (
+                <div key={p.id} className="co-run-row">
+                  <div className="co-header-left">
+                    <span className="co-dot-ok" />
+                    <div>
+                      <p className="co-run-name">{p.name}</p>
+                      <p className="co-run-meta">
+                        Type: {p.cardType || 'freelance'} • Profile:{' '}
+                        {profiles.find((prof) => prof.id === p.profileId)?.customName || 'Default'}
+                      </p>
                     </div>
                   </div>
-                ))}
-              </div>
+                  <div className="co-header-left co-mono-cell">
+                    <span>Last Scrape: 2 mins ago</span>
+                    <span className="co-live-badge">SUCCESS (200 OK)</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}
 
         {activeTab === 'audit' && (
-          <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
-            <h3 className="text-sm font-semibold text-white">AI Supervisor Action Trail</h3>
-            <p className="text-xs text-slate-400">
+          <div className="co-panel">
+            <h3 className="co-panel-title">AI Supervisor Action Trail</h3>
+            <p className="co-panel-sub">
               Immutable log of autonomous draft generations, scraper updates, and supervisor actions.
             </p>
-            <div className="space-y-2 mt-4 font-mono text-xs">
-              <div className="p-2.5 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-between text-slate-300">
+            <div className="co-audit-list">
+              <div className="co-audit-row">
                 <span>[11:42:01] Supervisor AI: Ingested 12 new docs into Auto Knowledge Scraper</span>
-                <span className="text-[10px] text-slate-500">Autonomous</span>
+                <span className="u-muted">Autonomous</span>
               </div>
-              <div className="p-2.5 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-between text-slate-300">
+              <div className="co-audit-row">
                 <span>[11:40:15] Passive Monitor: Captured fresh bearer token for Slack API</span>
-                <span className="text-[10px] text-emerald-400">Undetected</span>
+                <span className="u-ok">Undetected</span>
               </div>
-              <div className="p-2.5 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-between text-slate-300">
+              <div className="co-audit-row">
                 <span>[11:35:22] Working Space Scope: Created initial working space profile workspace</span>
-                <span className="text-[10px] text-sky-400">Admin</span>
+                <span className="u-info">Admin</span>
               </div>
             </div>
           </div>

@@ -15,14 +15,14 @@ export function slackAuthBody(d: ContentData): React.ReactNode {
           <span className="ws-agent-empty-icon" style={{ display: 'inline-flex', padding: 12, background: 'rgba(234, 179, 8, 0.15)', borderRadius: 16 }}>
             <NavIcon name="slack" />
           </span>
-          <h3 style={{ margin: '14px 0 6px', fontSize: 18, color: '#f8fafc', fontWeight: 650 }}>
+          <h3 style={{ margin: '14px 0 6px', fontSize: 18, color: 'var(--text)', fontWeight: 650 }}>
             Slack Workspace
           </h3>
-          <p style={{ margin: '0 0 16px', fontSize: 13, color: '#94a3b8', lineHeight: 1.5 }}>
+          <p style={{ margin: '0 0 16px', fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5 }}>
             Sign in with Google OAuth in Chrome to connect this project card to your Slack workspace.
           </p>
-          <div style={{ fontSize: 11, color: '#64748b', marginBottom: 18 }}>
-            Associated Profile: <strong style={{ color: '#cbd5e1' }}>{targetProfile?.displayName}</strong>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 18 }}>
+            Associated Profile: <strong style={{ color: 'var(--text-secondary)' }}>{targetProfile?.displayName}</strong>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
             <button
@@ -40,7 +40,7 @@ export function slackAuthBody(d: ContentData): React.ReactNode {
                 borderRadius: 8,
                 background: 'color-mix(in srgb, var(--accent) 30%, #fff 10%)',
                 border: '1px solid var(--accent)',
-                color: '#fff',
+                color: 'var(--text)',
                 cursor: 'pointer',
                 width: '100%',
                 maxWidth: 270
@@ -51,12 +51,12 @@ export function slackAuthBody(d: ContentData): React.ReactNode {
             </button>
           </div>
           {authBusyApp === 'slack' && (
-            <p style={{ color: '#cbd5e1', fontSize: 12, marginTop: 12 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: 12, marginTop: 12 }}>
               Finish Google sign-in in Chrome popup, then return here.
             </p>
           )}
           {authError && authBusyApp === 'slack' && (
-            <p style={{ color: '#f87171', fontSize: 12, marginTop: 12 }}>{authError}</p>
+            <p style={{ color: 'var(--danger)', fontSize: 12, marginTop: 12 }}>{authError}</p>
           )}
         </div>
       </div>

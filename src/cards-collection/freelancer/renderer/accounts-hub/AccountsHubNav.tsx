@@ -10,7 +10,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
         style={{
           width: '280px',
           borderRight: '1px solid var(--border)',
-          background: 'var(--surface)',
+          background: 'var(--surface-1)',
           padding: '16px 12px',
           display: 'flex',
           flexDirection: 'column',
@@ -18,7 +18,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
           overflowY: 'auto'
         }}
       >
-        <div style={{ fontSize: '11px', fontWeight: 650, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
+        <div style={{ fontSize: '11px', fontWeight: 650, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
           Navigation &amp; Scopes
         </div>
       
@@ -32,9 +32,9 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
             justifyContent: 'space-between',
             padding: '9px 12px',
             borderRadius: '8px',
-            background: activeSection === 'observer' ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-            color: activeSection === 'observer' ? '#60a5fa' : '#cbd5e1',
-            border: activeSection === 'observer' ? '1px solid rgba(59, 130, 246, 0.3)' : '1px solid transparent',
+            background: activeSection === 'observer' ? 'color-mix(in srgb, var(--info) 15%, transparent)' : 'transparent',
+            color: activeSection === 'observer' ? 'var(--info)' : 'var(--text-secondary)',
+            border: activeSection === 'observer' ? '1px solid color-mix(in srgb, var(--info) 30%, transparent)' : '1px solid transparent',
             cursor: 'pointer',
             fontSize: '13px',
             fontWeight: 500,
@@ -46,7 +46,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
             <span style={{ fontSize: '15px' }}>🔭</span>
             <span>Observer</span>
           </div>
-          <span style={{ fontSize: '10px', color: '#64748b', background: 'rgba(255,255,255,0.05)', padding: '2px 6px', borderRadius: '4px' }}>
+          <span style={{ fontSize: '10px', color: 'var(--text-muted)', background: 'var(--surface-2)', padding: '2px 6px', borderRadius: '4px' }}>
             Streams
           </span>
         </button>
@@ -61,9 +61,9 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
             justifyContent: 'space-between',
             padding: '9px 12px',
             borderRadius: '8px',
-            background: activeSection === 'global' ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-            color: activeSection === 'global' ? '#60a5fa' : '#cbd5e1',
-            border: activeSection === 'global' ? '1px solid rgba(59, 130, 246, 0.3)' : '1px solid transparent',
+            background: activeSection === 'global' ? 'color-mix(in srgb, var(--info) 15%, transparent)' : 'transparent',
+            color: activeSection === 'global' ? 'var(--info)' : 'var(--text-secondary)',
+            border: activeSection === 'global' ? '1px solid color-mix(in srgb, var(--info) 30%, transparent)' : '1px solid transparent',
             cursor: 'pointer',
             fontSize: '13px',
             fontWeight: 500,
@@ -75,7 +75,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
             <span style={{ fontSize: '15px' }}>🌐</span>
             <span>Global Accounts</span>
           </div>
-          <span style={{ fontSize: '10px', color: '#4ade80', background: 'rgba(74, 222, 128, 0.1)', padding: '2px 6px', borderRadius: '4px' }}>
+          <span style={{ fontSize: '10px', color: 'var(--success)', background: 'rgba(74, 222, 128, 0.1)', padding: '2px 6px', borderRadius: '4px' }}>
             {globalProfiles.length} Connected
           </span>
         </button>
@@ -93,7 +93,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
               padding: '8px 12px',
               borderRadius: '6px',
               background: 'transparent',
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               border: 'none',
               cursor: 'pointer',
               fontSize: '11.5px',
@@ -112,7 +112,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
           {profilesDropdownExpanded && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '4px', paddingLeft: '8px' }}>
               {individualProfiles.length === 0 ? (
-                <div style={{ fontSize: '11.5px', color: '#64748b', padding: '6px 10px', fontStyle: 'italic' }}>
+                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', padding: '6px 10px', fontStyle: 'italic' }}>
                   No individual profiles
                 </div>
               ) : (
@@ -135,9 +135,9 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
                         justifyContent: 'space-between',
                         padding: '7px 10px',
                         borderRadius: '6px',
-                        background: isSelected ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
-                        color: isSelected ? '#60a5fa' : '#cbd5e1',
-                        border: isSelected ? '1px solid rgba(59, 130, 246, 0.35)' : '1px solid transparent',
+                        background: isSelected ? 'color-mix(in srgb, var(--info) 18%, transparent)' : 'transparent',
+                        color: isSelected ? 'var(--info)' : 'var(--text-secondary)',
+                        border: isSelected ? '1px solid color-mix(in srgb, var(--info) 35%, transparent)' : '1px solid transparent',
                         cursor: 'pointer',
                         fontSize: '12.5px',
                         fontWeight: isSelected ? 600 : 400,
@@ -151,7 +151,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
                             width: '7px',
                             height: '7px',
                             borderRadius: '50%',
-                            background: isSigned ? '#4ade80' : '#f59e0b',
+                            background: isSigned ? 'var(--success)' : 'var(--warning)',
                             flexShrink: 0
                           }}
                         />
@@ -159,7 +159,7 @@ export function AccountsHubNav({ c }: { c: AccountsManagementModalCtx }): React.
                           {profileDisplayLabel(profile)}
                         </span>
                       </div>
-                      <span style={{ fontSize: '10.5px', color: '#64748b' }}>
+                      <span style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
                         {pProjects.length} cards
                       </span>
                     </button>

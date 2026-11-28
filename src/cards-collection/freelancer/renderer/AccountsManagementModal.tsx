@@ -43,9 +43,9 @@ export function AccountsManagementModal(props: AccountsManagementModalProps): Re
           <div
             style={{
               padding: '8px 16px',
-              background: 'rgba(239, 68, 68, 0.15)',
-              borderBottom: '1px solid rgba(239, 68, 68, 0.3)',
-              color: '#f87171',
+              background: 'color-mix(in srgb, var(--danger) 15%, transparent)',
+              borderBottom: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+              color: 'var(--danger)',
               fontSize: '0.85rem'
             }}
           >
@@ -64,7 +64,7 @@ export function AccountsManagementModal(props: AccountsManagementModalProps): Re
               flex: 1,
               overflowY: 'auto',
               padding: '24px 32px',
-              background: 'var(--bg-page)',
+              background: 'var(--bg)',
               display: 'flex',
               flexDirection: 'column',
               gap: '24px'

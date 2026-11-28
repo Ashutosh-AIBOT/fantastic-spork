@@ -228,7 +228,7 @@ export default function CardLiveSlackEmbed({
         minHeight: 0,
         flex: '1 1 0%',
         position: 'relative',
-        background: 'var(--bg-page)',
+        background: 'var(--bg)',
         borderRadius: 0,
         overflow: 'hidden',
         display: hidden ? 'none' : 'flex',
@@ -250,7 +250,7 @@ export default function CardLiveSlackEmbed({
             background: 'linear-gradient(90deg, #1e1026 0%, #15181c 100%)',
             borderBottom: '1px solid rgba(74, 222, 128, 0.25)',
             fontSize: 11,
-            color: '#e2e8f0',
+            color: 'var(--text)',
             width: '100%',
             boxSizing: 'border-box',
             flexShrink: 0,
@@ -263,15 +263,15 @@ export default function CardLiveSlackEmbed({
                 width: 6,
                 height: 6,
                 borderRadius: '50%',
-                background: '#22c55e',
-                boxShadow: '0 0 6px #22c55e',
+                background: 'var(--success)',
+                boxShadow: '0 0 6px var(--success)',
                 flexShrink: 0
               }}
             />
-            <span style={{ fontWeight: 600, color: '#4ade80' }}>
+            <span style={{ fontWeight: 600, color: 'var(--success)' }}>
               {scrapeEvent.channelName ? `#${scrapeEvent.channelName}` : 'Scraping channels...'}
             </span>
-            <span style={{ color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span style={{ color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {scrapeEvent.scrollIndex && scrapeEvent.maxScroll
                 ? ` · scroll ${scrapeEvent.scrollIndex}/${scrapeEvent.maxScroll}`
                 : ''}
@@ -280,7 +280,7 @@ export default function CardLiveSlackEmbed({
                 : ''}
             </span>
           </div>
-          <span style={{ fontSize: 10, color: '#64748b', flexShrink: 0, marginLeft: 8 }}>
+          <span style={{ fontSize: 10, color: 'var(--text-muted)', flexShrink: 0, marginLeft: 8 }}>
             Scraping public, private & DMs (1h)
           </span>
         </div>
@@ -294,7 +294,7 @@ export default function CardLiveSlackEmbed({
           height: '100%',
           minHeight: 0,
           position: 'relative',
-          background: 'var(--bg-page)',
+          background: 'var(--bg)',
           overflow: 'hidden'
         }}
       >
@@ -308,9 +308,9 @@ export default function CardLiveSlackEmbed({
               alignItems: 'center',
               justifyContent: 'center',
               gap: 12,
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               fontSize: 13,
-              background: 'var(--bg-page)'
+              background: 'var(--bg)'
             }}
           >
             <div
@@ -318,7 +318,7 @@ export default function CardLiveSlackEmbed({
                 width: 24,
                 height: 24,
                 border: '2px solid rgba(255,255,255,0.2)',
-                borderTopColor: '#6366f1',
+                borderTopColor: 'var(--accent)',
                 borderRadius: '50%',
                 animation: 'spin 1s linear infinite'
               }}

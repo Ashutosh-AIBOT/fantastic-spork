@@ -66,7 +66,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
             <span className="chat-msg-avatar client-avatar">
               {initialLetter}
             </span>
-            <span style={{ color: '#a5b4fc', fontWeight: 650 }}>
+            <span style={{ color: 'var(--accent-text)', fontWeight: 650 }}>
               {message.authorName}
             </span>
           </div>
@@ -75,14 +75,14 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
             <span className="chat-msg-avatar ai-avatar">
               ⚡
             </span>
-            <span style={{ color: '#4ade80', fontWeight: 700 }}>
+            <span style={{ color: 'var(--success)', fontWeight: 700 }}>
               Cosmic AI
             </span>
             <span
               style={{
                 fontSize: 9,
-                background: 'rgba(34, 197, 94, 0.2)',
-                color: '#86efac',
+                background: 'color-mix(in srgb, var(--success) 20%, transparent)',
+                color: 'var(--success)',
                 padding: '1px 6px',
                 borderRadius: 3,
                 fontWeight: 700
@@ -96,7 +96,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
             <span className="chat-msg-avatar user-avatar">
               Y
             </span>
-            <span style={{ color: '#c084fc', fontWeight: 650 }}>
+            <span style={{ color: 'var(--accent-text)', fontWeight: 650 }}>
               You
             </span>
             <span
@@ -113,11 +113,11 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
             </span>
           </div>
         ) : (
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{message.role === 'assistant' && /^(cosmic|xomni)( supervisor)?$/i.test(message.authorName.trim()) ? <><XomniLogo size={20} /><b style={{ color: '#c4b5fd' }}>Xomni</b></> : message.authorName}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{message.role === 'assistant' && /^(cosmic|xomni)( supervisor)?$/i.test(message.authorName.trim()) ? <><XomniLogo size={20} /><b style={{ color: 'var(--accent-text)' }}>Xomni</b></> : message.authorName}</span>
         )}
         <span>{timeLabel(message.atIso)}</span>
-        {message.pending ? <span style={{ color: '#fbbf24', fontSize: 10 }}>sending…</span> : null}
-        {message.failed ? <span style={{ color: '#f87171', fontSize: 10 }}>failed</span> : null}
+        {message.pending ? <span style={{ color: 'var(--warning)', fontSize: 10 }}>sending…</span> : null}
+        {message.failed ? <span style={{ color: 'var(--danger)', fontSize: 10 }}>failed</span> : null}
         {message.stopped ? <span>stopped</span> : null}
       </div>
 
@@ -137,17 +137,17 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                       margin: '0 0 8px',
                       padding: '4px 8px',
                       borderRadius: 6,
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      background: 'var(--surface-2)',
+                      border: '1px solid var(--border)',
                       fontSize: 11,
-                      color: '#94a3b8'
+                      color: 'var(--text-muted)'
                     }}
                   >
                     <summary
                       style={{
                         cursor: 'pointer',
                         fontWeight: 600,
-                        color: '#a5b4fc',
+                        color: 'var(--accent-text)',
                         outline: 'none',
                         userSelect: 'none'
                       }}
@@ -159,7 +159,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
                         margin: '6px 0 2px',
                         fontSize: 10,
                         overflowX: 'auto',
-                        color: '#cbd5e1'
+                        color: 'var(--text-secondary)'
                       }}
                     >
                       {JSON.stringify(rawAction, null, 2)}

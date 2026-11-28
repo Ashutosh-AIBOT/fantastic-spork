@@ -137,7 +137,7 @@ export default function ComposerAutocompletePopover({
           label: `${symbol}${cleanName}`,
           sublabel: `${platBadge} · ${typeDesc} · ${permDesc}`,
           badge: `${platBadge} · ${ch.agentWrite ? 'WRITE' : 'READ'}`,
-          badgeColor: ch.agentWrite ? '#22c55e' : platColor,
+          badgeColor: ch.agentWrite ? 'var(--success)' : platColor,
           icon: isDm ? '👤' : (ch.isPrivate ? '🔒' : platIcon),
           insertText: `#${cleanName} `,
           category: 'channel'
@@ -161,7 +161,7 @@ export default function ComposerAutocompletePopover({
             label: '/send',
             sublabel: 'Send exact verbatim text directly to this channel: /send : <message>',
             badge: 'DIRECT DISPATCH',
-            badgeColor: '#22c55e',
+            badgeColor: 'var(--success)',
             icon: '🚀',
             insertText: '/send : ',
             category: 'command'
@@ -181,7 +181,7 @@ export default function ComposerAutocompletePopover({
             label: '/ask',
             sublabel: 'Private question to AI (zero external posting to channel): /ask : <question>',
             badge: 'PRIVATE AI',
-            badgeColor: '#38bdf8',
+            badgeColor: 'var(--info)',
             icon: '💬',
             insertText: '/ask : ',
             category: 'command'
@@ -191,7 +191,7 @@ export default function ComposerAutocompletePopover({
             label: '/chat-only',
             sublabel: 'Private chat query (zero external posting to channel): /chat-only : <question>',
             badge: 'PRIVATE AI',
-            badgeColor: '#38bdf8',
+            badgeColor: 'var(--info)',
             icon: '🔒',
             insertText: '/chat-only : ',
             category: 'command'
@@ -201,7 +201,7 @@ export default function ComposerAutocompletePopover({
             label: '/help',
             sublabel: 'Show available channel commands and cheatsheet',
             badge: 'HELP',
-            badgeColor: '#3b82f6',
+            badgeColor: 'var(--info)',
             icon: '💡',
             insertText: '/help',
             category: 'command'
@@ -223,7 +223,7 @@ export default function ComposerAutocompletePopover({
           label: '/send',
           sublabel: 'Send exact verbatim text after colon: /send @slack #channel : <message>',
           badge: 'DIRECT DISPATCH',
-          badgeColor: '#22c55e',
+          badgeColor: 'var(--success)',
           icon: '🚀',
           insertText: '/send : ',
           category: 'command'
@@ -243,7 +243,7 @@ export default function ComposerAutocompletePopover({
           label: '/ask',
           sublabel: 'Private channel query (zero external posting): /ask : <question>',
           badge: 'PRIVATE AI',
-          badgeColor: '#38bdf8',
+          badgeColor: 'var(--info)',
           icon: '💬',
           insertText: '/ask : ',
           category: 'command'
@@ -253,7 +253,7 @@ export default function ComposerAutocompletePopover({
           label: '/chat-only',
           sublabel: 'Private chat query (zero external posting): /chat-only : <question>',
           badge: 'PRIVATE AI',
-          badgeColor: '#38bdf8',
+          badgeColor: 'var(--info)',
           icon: '🔒',
           insertText: '/chat-only : ',
           category: 'command'
@@ -263,7 +263,7 @@ export default function ComposerAutocompletePopover({
           label: '/help',
           sublabel: 'Show interactive cheatsheet of all accounts, channels, and commands',
           badge: 'HELP',
-          badgeColor: '#3b82f6',
+          badgeColor: 'var(--info)',
           icon: '💡',
           insertText: '/help',
           category: 'command'
@@ -273,7 +273,7 @@ export default function ComposerAutocompletePopover({
           label: '/help-slack',
           sublabel: 'Show Slack workspace status, tokens, write permissions, and scrapers',
           badge: 'SLACK GUIDE',
-          badgeColor: '#c084fc',
+          badgeColor: 'var(--accent-text)',
           icon: '⚡',
           insertText: '/help-slack',
           category: 'command'
@@ -283,7 +283,7 @@ export default function ComposerAutocompletePopover({
           label: '/help-whatsapp',
           sublabel: 'Show WhatsApp Web status, connection health, chats, and scrapers',
           badge: 'WHATSAPP GUIDE',
-          badgeColor: '#22c55e',
+          badgeColor: 'var(--success)',
           icon: '📱',
           insertText: '/help-whatsapp',
           category: 'command'
@@ -293,7 +293,7 @@ export default function ComposerAutocompletePopover({
           label: '/help-teams',
           sublabel: 'Show Microsoft Teams workspace status, tokens, and monitored channels',
           badge: 'TEAMS GUIDE',
-          badgeColor: '#3b82f6',
+          badgeColor: 'var(--info)',
           icon: '👥',
           insertText: '/help-teams',
           category: 'command'
@@ -303,7 +303,7 @@ export default function ComposerAutocompletePopover({
           label: '/scrape',
           sublabel: 'Trigger immediate background scrape & sync across watched channels',
           badge: 'SYNC',
-          badgeColor: '#f59e0b',
+          badgeColor: 'var(--warning)',
           icon: '🔄',
           insertText: '/scrape',
           category: 'command'
@@ -313,7 +313,7 @@ export default function ComposerAutocompletePopover({
           label: '/status',
           sublabel: 'Check active token status, monitored channels, and rate limits',
           badge: 'STATUS',
-          badgeColor: '#64748b',
+          badgeColor: 'var(--text-muted)',
           icon: '📊',
           insertText: '/status',
           category: 'command'
@@ -323,7 +323,7 @@ export default function ComposerAutocompletePopover({
           label: '/clear',
           sublabel: 'Clear local chat history for this conversation session',
           badge: 'SESSION',
-          badgeColor: '#ef4444',
+          badgeColor: 'var(--danger)',
           icon: '🧹',
           insertText: '/clear',
           category: 'command'
@@ -396,11 +396,11 @@ export default function ComposerAutocompletePopover({
         right: 12,
         maxHeight: 240,
         overflowY: 'auto',
-        background: 'rgba(15, 23, 42, 0.96)',
+        background: 'var(--surface-1)',
         backdropFilter: 'blur(16px)',
         border: '1px solid rgba(168, 85, 247, 0.35)',
         borderRadius: 8,
-        boxShadow: '0 12px 30px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.2)',
+        boxShadow: '0 12px 30px var(--scrim), 0 0 1px rgba(255, 255, 255, 0.2)',
         zIndex: 50,
         display: 'flex',
         flexDirection: 'column',
@@ -416,10 +416,10 @@ export default function ComposerAutocompletePopover({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '4px 8px 6px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid var(--border)',
           fontSize: 10,
           fontWeight: 700,
-          color: '#94a3b8',
+          color: 'var(--text-muted)',
           textTransform: 'uppercase',
           letterSpacing: '0.05em'
         }}
@@ -433,7 +433,7 @@ export default function ComposerAutocompletePopover({
               ? 'Mention Channel / Contact'
               : 'Slash Commands'}
         </span>
-        <span style={{ fontSize: 9, color: '#64748b' }}>↑↓ navigate · ↵ select · esc close</span>
+        <span style={{ fontSize: 9, color: 'var(--text-muted)' }}>↑↓ navigate · ↵ select · esc close</span>
       </div>
 
       {items.map((item, index) => {
@@ -466,7 +466,7 @@ export default function ComposerAutocompletePopover({
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderRadius: 4,
-                background: 'rgba(255, 255, 255, 0.06)',
+                background: 'var(--border)',
                 fontSize: 12,
                 flexShrink: 0
               }}
@@ -478,7 +478,7 @@ export default function ComposerAutocompletePopover({
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span
                   style={{
-                    color: isSelected ? '#f1f5f9' : '#e2e8f0',
+                    color: isSelected ? 'var(--text)' : 'var(--text)',
                     fontSize: 12,
                     fontWeight: 650
                   }}
@@ -493,8 +493,8 @@ export default function ComposerAutocompletePopover({
                       padding: '1px 5px',
                       borderRadius: 3,
                       background: item.badgeColor ? `${item.badgeColor}22` : 'rgba(255,255,255,0.1)',
-                      color: item.badgeColor || '#94a3b8',
-                      border: `1px solid ${item.badgeColor || '#94a3b8'}44`
+                      color: item.badgeColor || 'var(--text-muted)',
+                      border: `1px solid ${item.badgeColor || 'var(--text-muted)'}44`
                     }}
                   >
                     {item.badge}
@@ -504,7 +504,7 @@ export default function ComposerAutocompletePopover({
               {item.sublabel && (
                 <span
                   style={{
-                    color: '#94a3b8',
+                    color: 'var(--text-muted)',
                     fontSize: 10.5,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',

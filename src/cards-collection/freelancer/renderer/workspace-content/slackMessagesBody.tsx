@@ -67,8 +67,8 @@ export function slackMessagesBody(d: ContentData): React.ReactNode {
               alignItems: 'center',
               justifyContent: 'flex-end',
               padding: '4px 14px',
-              background: 'rgba(255, 255, 255, 0.02)',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+              background: 'var(--surface-2)',
+              borderBottom: '1px solid var(--border)'
             }}>
               <div style={{ display: 'flex', background: 'rgba(0,0,0,0.3)', borderRadius: 6, padding: 2 }}>
                 <button
@@ -81,7 +81,7 @@ export function slackMessagesBody(d: ContentData): React.ReactNode {
                     border: 'none',
                     borderRadius: 4,
                     background: 'transparent',
-                    color: '#fff',
+                    color: 'var(--text)',
                     cursor: 'pointer'
                   }}
                 >
@@ -97,7 +97,7 @@ export function slackMessagesBody(d: ContentData): React.ReactNode {
                     border: 'none',
                     borderRadius: 4,
                     background: 'var(--accent)',
-                    color: '#fff',
+                    color: 'var(--text)',
                     cursor: 'pointer'
                   }}
                 >

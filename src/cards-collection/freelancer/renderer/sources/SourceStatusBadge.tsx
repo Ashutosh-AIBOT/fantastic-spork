@@ -10,39 +10,39 @@ export const SourceStatusBadge: React.FC<SourceStatusBadgeProps> = ({ status, la
   const config: Record<ProjectSourceStatus, { label: string; bg: string; color: string; border: string }> = {
     connected: {
       label: 'Connected',
-      bg: 'rgba(34, 197, 94, 0.12)',
-      color: '#4ade80',
-      border: 'rgba(34, 197, 94, 0.3)'
+      bg: 'color-mix(in srgb, var(--success) 12%, transparent)',
+      color: 'var(--success)',
+      border: 'color-mix(in srgb, var(--success) 30%, transparent)'
     },
     'needs-login': {
       label: 'Needs Login',
-      bg: 'rgba(239, 68, 68, 0.12)',
-      color: '#f87171',
-      border: 'rgba(239, 68, 68, 0.3)'
+      bg: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+      color: 'var(--danger)',
+      border: 'color-mix(in srgb, var(--danger) 30%, transparent)'
     },
     challenge: {
       label: 'Action Required',
-      bg: 'rgba(245, 158, 11, 0.12)',
-      color: '#fbbf24',
-      border: 'rgba(245, 158, 11, 0.3)'
+      bg: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+      color: 'var(--warning)',
+      border: 'color-mix(in srgb, var(--warning) 30%, transparent)'
     },
     'adapter-broken': {
       label: 'Format Changed',
-      bg: 'rgba(239, 68, 68, 0.12)',
-      color: '#f87171',
-      border: 'rgba(239, 68, 68, 0.3)'
+      bg: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+      color: 'var(--danger)',
+      border: 'color-mix(in srgb, var(--danger) 30%, transparent)'
     },
     paused: {
       label: 'Paused',
       bg: 'rgba(156, 163, 175, 0.12)',
-      color: '#9ca3af',
+      color: 'var(--text-muted)',
       border: 'rgba(156, 163, 175, 0.3)'
     },
     running: {
       label: 'Reading...',
-      bg: 'rgba(99, 102, 241, 0.12)',
-      color: '#818cf8',
-      border: 'rgba(99, 102, 241, 0.3)'
+      bg: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+      color: 'var(--accent-text)',
+      border: 'color-mix(in srgb, var(--accent) 30%, transparent)'
     }
   }
 

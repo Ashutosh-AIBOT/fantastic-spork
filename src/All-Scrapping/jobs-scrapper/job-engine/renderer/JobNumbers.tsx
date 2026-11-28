@@ -3,7 +3,7 @@ import type { ScraperItem, ScraperSiteRow, ScraperStats } from '../../../../shar
 
 type Recent = ScraperItem & { portal: string }
 const day = (iso: string | null): string => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? '' : new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric' }) }
-const tile: React.CSSProperties = { flex: '1 1 140px', padding: 14, borderRadius: 12, background: 'rgba(255,255,255,0.04)' }
+const tile: React.CSSProperties = { flex: '1 1 140px', padding: 14, borderRadius: 12, background: 'var(--surface-2)' }
 
 /** The job portals' numbers, kept simple: how many jobs are saved in total, how many are new today, and the most recent ones. Only job data. */
 export function JobNumbers({ rows }: { rows: ScraperSiteRow[] }): React.JSX.Element | null {

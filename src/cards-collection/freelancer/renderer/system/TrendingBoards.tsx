@@ -1,7 +1,7 @@
 import React from 'react'
 import type { ScraperItem } from '../../../../shared/contracts/ipc'
 
-const box: React.CSSProperties = { flex: '1 1 300px', minWidth: 0, padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.04)' }
+const box: React.CSSProperties = { flex: '1 1 300px', minWidth: 0, padding: 14, borderRadius: 14, background: 'var(--surface-2)' }
 const day = (i: ScraperItem): string => (i.publishedAt ?? i.fetchedAt).slice(0, 10)
 const COUNTRY: Record<string, string> = { US: 'the US', IN: 'India', EN: 'English' }
 
@@ -35,7 +35,7 @@ export function TrendingBoards({ items, names }: { items: Record<string, Scraper
             {b.rows.map((i) => (
               <li key={i.url + i.title} data-testid="board-row" style={{ display: 'flex', gap: 8, alignItems: 'baseline', justifyContent: 'space-between' }}>
                 <span style={{ minWidth: 0 }}><b style={{ opacity: 0.55, marginRight: 6 }}>{i.rank}</b><a href={i.url} target="_blank" rel="noreferrer noopener">{i.title}</a></span>
-                {i.metric ? <small style={{ whiteSpace: 'nowrap', color: '#a5b4fc' }}>{i.metric.value} {i.metric.label}</small> : null}
+                {i.metric ? <small style={{ whiteSpace: 'nowrap', color: 'var(--accent-text)' }}>{i.metric.value} {i.metric.label}</small> : null}
               </li>))}
           </ol>
         </section>))}

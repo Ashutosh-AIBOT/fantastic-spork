@@ -25,14 +25,14 @@ export function StoredTable({ siteIds, version, names, title = 'All stored data'
         <ul aria-busy={loading} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>{(page?.items ?? []).map((i) => {
           const key = `${i.siteId}-${i.url}`; const open = openKey === key
           return (
-            <li key={key} data-testid="stored-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', columnGap: 12, alignItems: 'baseline', padding: '8px 12px', borderRadius: 10, background: 'rgba(255,255,255,0.04)', minWidth: 0 }}>
+            <li key={key} data-testid="stored-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', columnGap: 12, alignItems: 'baseline', padding: '8px 12px', borderRadius: 10, background: 'var(--surface-2)', minWidth: 0 }}>
               <div style={{ minWidth: 0 }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', minWidth: 0, flexWrap: 'wrap' }}>
                   {i.rank ? <b style={{ opacity: 0.5, fontSize: 12, flex: '0 0 auto' }}>#{i.rank}</b> : null}
                   <a href={i.applyUrl ?? i.url} target="_blank" rel="noreferrer noopener" title={i.title} style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>{i.title}</a>
-                  {i.experience ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'rgba(56,189,248,0.18)', color: '#bae6fd' }}>{i.experience}</span> : null}
-                  {i.salaryText ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'rgba(34,197,94,0.18)', color: '#bbf7d0' }}>{i.salaryText}</span> : null}
-                  {i.metric ? <span style={{ flex: '0 0 auto', fontSize: 11, padding: '1px 8px', borderRadius: 999, background: 'rgba(99,102,241,0.22)', color: '#c7d2fe' }}>{i.metric.value} {i.metric.label}</span> : null}
+                  {i.experience ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'color-mix(in srgb, var(--info) 18%, transparent)', color: '#bae6fd' }}>{i.experience}</span> : null}
+                  {i.salaryText ? <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 999, background: 'color-mix(in srgb, var(--success) 18%, transparent)', color: '#bbf7d0' }}>{i.salaryText}</span> : null}
+                  {i.metric ? <span style={{ flex: '0 0 auto', fontSize: 11, padding: '1px 8px', borderRadius: 999, background: 'color-mix(in srgb, var(--accent) 22%, transparent)', color: '#c7d2fe' }}>{i.metric.value} {i.metric.label}</span> : null}
                   {i.snippet ? <button type="button" onClick={() => setOpenKey(open ? null : key)} style={{ fontSize: 10, padding: '0 5px', cursor: 'pointer' }}>{open ? 'Hide' : 'More'}</button> : null}
                 </div>
                 <div style={{ fontSize: 12, opacity: 0.6, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: open ? 'normal' : 'nowrap' }}>

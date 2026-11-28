@@ -9,10 +9,10 @@ export function SidebarTab({ c }: { c: SettingsCtx }): React.JSX.Element {
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <header>
-          <h3 style={{ margin: 0, fontSize: '16px', color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--text)' }}>
             Sidebar &amp; Navigation
           </h3>
-          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
             Customize which sections, looks, and buttons appear in the sidebar navigation rail.
           </p>
         </header>

@@ -9,10 +9,10 @@ export function ChannelGroup({ c, label, items, emptyMessage }: { c: WorkspaceCo
     if (items.length === 0) {
       return (
         <div style={{ marginTop: 12 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>
             {label} (0)
           </div>
-          <div style={{ fontSize: 12, color: '#64748b', fontStyle: 'italic', padding: '6px 0' }}>
+          <div style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic', padding: '6px 0' }}>
             {emptyMessage}
           </div>
         </div>
@@ -21,22 +21,22 @@ export function ChannelGroup({ c, label, items, emptyMessage }: { c: WorkspaceCo
 
     return (
       <div style={{ marginTop: 16 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span>{label} ({items.length})</span>
         </div>
 
-        <div style={{ borderRadius: 8, overflow: 'hidden', border: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
+        <div style={{ borderRadius: 8, overflow: 'hidden', border: '1px solid var(--border)', background: 'var(--surface-2)' }}>
           {/* Stacked Matrix Table Header */}
           <div
             style={{
               display: 'grid',
               gridTemplateColumns: 'minmax(220px, 1fr) 125px 125px 125px 125px',
               padding: '8px 16px',
-              background: 'rgba(255, 255, 255, 0.04)',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-2)',
+              borderBottom: '1px solid var(--border)',
               fontSize: 11,
               fontWeight: 700,
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               letterSpacing: '0.04em'
             }}
           >

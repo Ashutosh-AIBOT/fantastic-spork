@@ -90,7 +90,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
           gap: '10px',
-          background: 'rgba(255, 255, 255, 0.03)',
+          background: 'var(--surface-2)',
           border: '1px solid var(--border)',
           borderRadius: '8px',
           padding: '12px'
@@ -118,7 +118,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
           <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
             Cleanable Junk
           </span>
-          <strong style={{ fontSize: '18px', color: '#10b981' }}>
+          <strong style={{ fontSize: '18px', color: 'var(--success)' }}>
             {summary ? formatBytes(summary.totalCacheUsageBytes) : '—'}
           </strong>
         </div>
@@ -127,7 +127,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
           <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
             Orphaned
           </span>
-          <strong style={{ fontSize: '18px', color: summary && summary.orphanedCount > 0 ? '#f59e0b' : 'var(--text-muted)' }}>
+          <strong style={{ fontSize: '18px', color: summary && summary.orphanedCount > 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
             {summary ? `${summary.orphanedCount} dead` : '—'}
           </strong>
         </div>
@@ -155,7 +155,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
               const orphanedIds = summary.partitions.filter((p) => p.type === 'orphaned').map((p) => p.id)
               void handleCleanJunk(orphanedIds, true)
             }}
-            style={{ padding: '8px 14px', fontSize: '13px', color: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.3)' }}
+            style={{ padding: '8px 14px', fontSize: '13px', color: 'var(--warning)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)' }}
           >
             🗑 Remove {summary.orphanedCount} Orphaned Partitions
           </button>
@@ -177,9 +177,9 @@ export default function StorageCleanerPanel(): React.ReactElement {
         <div
           style={{
             padding: '10px 14px',
-            background: 'rgba(59, 130, 246, 0.1)',
-            border: '1px solid rgba(59, 130, 246, 0.25)',
-            color: '#60a5fa',
+            background: 'color-mix(in srgb, var(--info) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)',
+            color: 'var(--info)',
             borderRadius: '6px',
             fontSize: '13px'
           }}
@@ -204,7 +204,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
             type="button"
             onClick={() => setFilterType(t.id)}
             style={{
-              background: filterType === t.id ? 'var(--surface-hover, rgba(255,255,255,0.08))' : 'transparent',
+              background: filterType === t.id ? 'var(--hover))' : 'transparent',
               color: filterType === t.id ? 'var(--text)' : 'var(--text-muted)',
               border: 'none',
               borderRadius: '4px',
@@ -238,7 +238,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 padding: '8px 12px',
-                background: 'var(--surface)',
+                background: 'var(--surface-1)',
                 border: '1px solid var(--border)',
                 borderRadius: '6px',
                 fontSize: '13px'
@@ -255,19 +255,19 @@ export default function StorageCleanerPanel(): React.ReactElement {
                       textTransform: 'uppercase',
                       background:
                         p.type === 'global'
-                          ? 'rgba(59, 130, 246, 0.2)'
+                          ? 'color-mix(in srgb, var(--info) 20%, transparent)'
                           : p.type === 'card'
-                            ? 'rgba(139, 92, 246, 0.2)'
+                            ? 'color-mix(in srgb, var(--accent) 20%, transparent)'
                             : p.type === 'orphaned'
-                              ? 'rgba(239, 68, 68, 0.2)'
-                              : 'rgba(255, 255, 255, 0.08)',
+                              ? 'color-mix(in srgb, var(--danger) 20%, transparent)'
+                              : 'var(--border)',
                       color:
                         p.type === 'global'
-                          ? '#60a5fa'
+                          ? 'var(--info)'
                           : p.type === 'card'
-                            ? '#a78bfa'
+                            ? 'var(--accent-text)'
                             : p.type === 'orphaned'
-                              ? '#f87171'
+                              ? 'var(--danger)'
                               : 'var(--text)'
                     }}
                   >
@@ -277,7 +277,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
                     {p.label}
                   </strong>
                   {p.hasSession ? (
-                    <span style={{ fontSize: '10px', color: '#10b981', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                    <span style={{ fontSize: '10px', color: 'var(--success)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                       ● Logged in
                     </span>
                   ) : null}
@@ -303,7 +303,7 @@ export default function StorageCleanerPanel(): React.ReactElement {
                   className="dash-subtle"
                   disabled={cleaning}
                   onClick={() => void handleFullReset(p)}
-                  style={{ fontSize: '11px', padding: '4px 8px', color: '#ef4444' }}
+                  style={{ fontSize: '11px', padding: '4px 8px', color: 'var(--danger)' }}
                   title="Delete cookies and local storage (logs out)"
                 >
                   Wipe

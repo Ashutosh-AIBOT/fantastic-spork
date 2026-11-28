@@ -1,12 +1,12 @@
-/** The look of the NotebookLM Studio: the app's own dark neutrals and one accent, flat surfaces, thin borders. Scoped by `nl-`. */
+/** The look of the NotebookLM Studio: tokenized surfaces, thin borders, and single clay accent. Scoped by `nl-`. */
 export const NL_CSS = `
-.nl{--nl-bg:var(--i-bg,#202124);--nl-card:var(--i-card,#292a2d);--nl-line:var(--i-line,rgba(255,255,255,.10));--nl-text:var(--i-text,#e8eaed);--nl-muted:var(--i-muted,#9aa0a6);--nl-accent:var(--i-accent,#f28b50);--nl-ok:#81c995;--nl-warn:#fdd663;display:grid;grid-template-columns:250px minmax(0,1fr);height:100%;min-height:0;background:var(--nl-bg);color:var(--nl-text);font-size:13.5px}
+.nl{--nl-bg:var(--bg);--nl-card:var(--surface-1);--nl-line:var(--border);--nl-text:var(--text);--nl-muted:var(--text-muted);--nl-accent:var(--accent);--nl-ok:var(--success);--nl-warn:var(--warning);display:grid;grid-template-columns:250px minmax(0,1fr);height:100%;min-height:0;background:var(--nl-bg);color:var(--nl-text);font-size:13.5px}
 .nl *{box-sizing:border-box}
 .nl-side{border-right:1px solid var(--nl-line);padding:14px 10px;display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}
 .nl-brand{display:flex;gap:10px;align-items:center;padding:2px 8px 10px;font-size:16px;font-weight:600}
 .nl-brand small{display:block;font-weight:400;color:var(--nl-muted);font-size:11.5px}
 .nl-nb{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.nl-nb:hover{background:rgba(255,255,255,.06)}.nl-nb.on{background:rgba(255,255,255,.1);font-weight:600}
+.nl-nb:hover{background:var(--hover)}.nl-nb.on{background:var(--surface-2);font-weight:600}
 .nl-nb small{color:var(--nl-muted)}
 .nl-main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .nl-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--nl-line)}

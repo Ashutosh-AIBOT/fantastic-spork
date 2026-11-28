@@ -591,7 +591,7 @@ export default function DashboardView(): React.ReactElement | null {
                 value={selectedProfileFilter}
                 onChange={(e) => setSelectedProfileFilter(e.target.value)}
                 style={{
-                  background: 'var(--surface)',
+                  background: 'var(--surface-1)',
                   color: 'var(--text)',
                   border: '1px solid var(--border)',
                   borderRadius: '6px',

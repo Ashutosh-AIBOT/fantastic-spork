@@ -105,7 +105,7 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   const personId = usePeople((s) => s.activeId)
   const activityCtx = useCardActivity({ specialKind, cosmosLevel, placeId, voidId: currentVoid, path: cosmosPath, personId, companyId: activeCompany?.id ?? null, profileId: activeProfile?.id ?? null, selectedCardId: cosmicSelectedCardId, isProfileHome })
   return (
-    <main className={`main-column${splitOn ? ' is-split' : ''} flex-1 flex flex-col w-full h-full relative overflow-hidden bg-[var(--bg)]`}>
+    <main className={`main-column${splitOn ? ' is-split' : ''} u-bg`}>
       {browserAuthBusy && authPhase ? (
         <AuthChromePane
           phase={authPhase}

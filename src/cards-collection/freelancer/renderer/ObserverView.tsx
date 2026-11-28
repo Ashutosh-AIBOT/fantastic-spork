@@ -24,8 +24,8 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
         flexDirection: 'column',
         width: '100%',
         height: '100%',
-        backgroundColor: 'var(--bg-page)',
-        color: '#f8fafc',
+        backgroundColor: 'var(--bg)',
+        color: 'var(--text)',
         overflowY: 'auto'
       }}
     >
@@ -37,7 +37,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
           justifyContent: 'space-between',
           padding: '16px 24px',
           borderBottom: '1px solid var(--border)',
-          background: 'var(--surface)'
+          background: 'var(--surface-1)'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -46,7 +46,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
             className="btn ghost btn-sm"
             onClick={onBack}
             style={{
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
@@ -73,11 +73,11 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
               alignItems: 'center',
               gap: '6px',
               fontSize: '12px',
-              color: '#34d399',
-              background: 'rgba(16, 185, 129, 0.1)',
+              color: 'var(--success)',
+              background: 'color-mix(in srgb, var(--success) 10%, transparent)',
               padding: '4px 10px',
               borderRadius: '12px',
-              border: '1px solid rgba(16, 185, 129, 0.2)'
+              border: '1px solid color-mix(in srgb, var(--success) 20%, transparent)'
             }}
           >
             <span
@@ -85,7 +85,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
                 width: '6px',
                 height: '6px',
                 borderRadius: '50%',
-                backgroundColor: '#10b981'
+                backgroundColor: 'var(--success)'
               }}
             />
             Live Monitor Active
@@ -97,8 +97,8 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
       <div style={{ padding: '28px', maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
         <div
           style={{
-            background: 'rgba(30, 41, 59, 0.5)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'var(--surface-2)',
+            border: '1px solid var(--border)',
             borderRadius: '12px',
             padding: '24px',
             marginBottom: '24px'
@@ -107,7 +107,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
           <h3 style={{ margin: '0 0 8px 0', fontSize: '16px', fontWeight: 600 }}>
             Passive Slack & Channel Observer
           </h3>
-          <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
             Observer mode monitors incoming channel messages passively across active accounts without
             triggering noisy writes or interrupting ongoing project cards. Real-time updates and notifications
             stream into the central dashboard and status bar.
@@ -115,7 +115,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: '#cbd5e1' }}>
+          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-secondary)' }}>
             Connected Channels & Observer Workspaces ({observerProfiles.length})
           </h4>
 
@@ -124,10 +124,10 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
               style={{
                 padding: '32px',
                 textAlign: 'center',
-                background: 'rgba(15, 23, 42, 0.4)',
+                background: 'var(--surface-1)',
                 borderRadius: '8px',
                 border: '1px dashed rgba(255, 255, 255, 0.1)',
-                color: '#64748b',
+                color: 'var(--text-muted)',
                 fontSize: '13px'
               }}
             >
@@ -139,8 +139,8 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
                 <div
                   key={p.id}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.7)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    background: 'var(--surface-1)',
+                    border: '1px solid var(--border)',
                     borderRadius: '10px',
                     padding: '16px',
                     display: 'flex',
@@ -149,7 +149,7 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontWeight: 600, fontSize: '14px', color: '#f1f5f9' }}>
+                    <span style={{ fontWeight: 600, fontSize: '14px', color: 'var(--text)' }}>
                       {p.customName || p.displayName || p.id}
                     </span>
                     <span
@@ -157,14 +157,14 @@ export function ObserverView({ onBack }: ObserverViewProps): React.JSX.Element {
                         fontSize: '11px',
                         padding: '2px 8px',
                         borderRadius: '4px',
-                        background: 'rgba(99, 102, 241, 0.15)',
-                        color: '#818cf8'
+                        background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                        color: 'var(--accent-text)'
                       }}
                     >
                       {p.accountScope || 'active'}
                     </span>
                   </div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                     Slack: {p.apps?.slack?.sessionStatus || 'idle'} · Teams: {p.apps?.teams?.sessionStatus || 'idle'}
                   </div>
                 </div>

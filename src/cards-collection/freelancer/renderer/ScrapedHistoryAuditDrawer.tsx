@@ -157,15 +157,15 @@ export default function ScrapedHistoryAuditDrawer({
   const roleColor = (role?: string): string => {
     switch (role) {
       case 'client':
-        return '#10b981' // emerald/green
+        return 'var(--success)' // emerald/green
       case 'me':
-        return '#3b82f6' // blue
+        return 'var(--info)' // blue
       case 'team':
-        return '#8b5cf6' // purple
+        return 'var(--accent)' // purple
       case 'bot':
-        return '#94a3b8' // slate/gray
+        return 'var(--text-muted)' // slate/gray
       default:
-        return '#10b981'
+        return 'var(--success)'
     }
   }
 
@@ -175,7 +175,7 @@ export default function ScrapedHistoryAuditDrawer({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backgroundColor: 'var(--scrim)',
         zIndex: 9999,
         display: 'flex',
         justifyContent: 'flex-end',
@@ -188,12 +188,12 @@ export default function ScrapedHistoryAuditDrawer({
           width: '720px',
           maxWidth: '90vw',
           height: '100vh',
-          backgroundColor: '#111827',
+          backgroundColor: 'var(--surface-1)',
           color: '#f9fafb',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '-4px 0 24px rgba(0, 0, 0, 0.5)',
-          borderLeft: '1px solid #374151'
+          boxShadow: '-4px 0 24px var(--scrim)',
+          borderLeft: '1px solid var(--border-strong)'
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -201,7 +201,7 @@ export default function ScrapedHistoryAuditDrawer({
         <div
           style={{
             padding: '16px 20px',
-            borderBottom: '1px solid #374151',
+            borderBottom: '1px solid var(--border-strong)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -213,7 +213,7 @@ export default function ScrapedHistoryAuditDrawer({
               <span style={{ fontSize: '18px' }}>📜</span>
               <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>Scraped Channel History</h3>
             </div>
-            <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#9ca3af' }}>
+            <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
               {projectName} · Read from channel genesis for dashboard generation
             </p>
           </div>
@@ -222,7 +222,7 @@ export default function ScrapedHistoryAuditDrawer({
               onClick={() => void loadHistory()}
               disabled={loading}
               style={{
-                background: '#374151',
+                background: 'var(--border-strong)',
                 border: 'none',
                 color: '#e5e7eb',
                 borderRadius: '6px',
@@ -238,7 +238,7 @@ export default function ScrapedHistoryAuditDrawer({
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: '#9ca3af',
+                color: 'var(--text-muted)',
                 fontSize: '20px',
                 cursor: 'pointer',
                 padding: '4px 8px'
@@ -253,7 +253,7 @@ export default function ScrapedHistoryAuditDrawer({
         <div
           style={{
             padding: '12px 20px',
-            borderBottom: '1px solid #374151',
+            borderBottom: '1px solid var(--border-strong)',
             display: 'flex',
             flexDirection: 'column',
             gap: '10px',
@@ -261,17 +261,17 @@ export default function ScrapedHistoryAuditDrawer({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12px', color: '#9ca3af' }}>Channels:</span>
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Channels:</span>
             {historyData.length === 0 && !loading ? (
-              <span style={{ fontSize: '12px', color: '#6b7280' }}>No scraped channels found</span>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>No scraped channels found</span>
             ) : (
               historyData.map((ch) => (
                 <button
                   key={ch.channelId}
                   onClick={() => setActiveChannelId(ch.channelId)}
                   style={{
-                    backgroundColor: ch.channelId === activeChannel?.channelId ? '#3b82f6' : '#283548',
-                    color: '#fff',
+                    backgroundColor: ch.channelId === activeChannel?.channelId ? 'var(--info)' : '#283548',
+                    color: 'var(--text)',
                     border: 'none',
                     borderRadius: '16px',
                     padding: '4px 12px',
@@ -294,8 +294,8 @@ export default function ScrapedHistoryAuditDrawer({
               onChange={(e) => setFilterText(e.target.value)}
               style={{
                 flex: 1,
-                backgroundColor: '#111827',
-                border: '1px solid #374151',
+                backgroundColor: 'var(--surface-1)',
+                border: '1px solid var(--border-strong)',
                 borderRadius: '6px',
                 padding: '6px 12px',
                 fontSize: '13px',
@@ -307,7 +307,7 @@ export default function ScrapedHistoryAuditDrawer({
                 <span
                   style={{
                     fontSize: '11px',
-                    color: '#60a5fa',
+                    color: 'var(--info)',
                     backgroundColor: '#1e3a8a33',
                     padding: '2px 8px',
                     borderRadius: '4px',
@@ -317,7 +317,7 @@ export default function ScrapedHistoryAuditDrawer({
                 >
                   {timeWindowLabel}
                 </span>
-                <span style={{ fontSize: '12px', color: '#9ca3af', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '12px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                   Showing {filteredTopLevelMessages.length} msgs ({activeChannel.messages.length} total incl. replies)
                 </span>
 
@@ -327,8 +327,8 @@ export default function ScrapedHistoryAuditDrawer({
                     display: 'inline-flex',
                     borderRadius: '6px',
                     overflow: 'hidden',
-                    border: '1px solid #374151',
-                    backgroundColor: '#111827'
+                    border: '1px solid var(--border-strong)',
+                    backgroundColor: 'var(--surface-1)'
                   }}
                 >
                   {[
@@ -348,7 +348,7 @@ export default function ScrapedHistoryAuditDrawer({
                         fontSize: '11px',
                         fontWeight: selectedDays === tab.days ? 600 : 400,
                         backgroundColor: selectedDays === tab.days ? '#2563eb' : 'transparent',
-                        color: selectedDays === tab.days ? '#ffffff' : '#9ca3af',
+                        color: selectedDays === tab.days ? 'var(--text)' : 'var(--text-muted)',
                         cursor: reScraping ? 'not-allowed' : 'pointer'
                       }}
                       title={`Select ${tab.label} scraping horizon`}
@@ -364,8 +364,8 @@ export default function ScrapedHistoryAuditDrawer({
                   disabled={reScraping}
                   style={{
                     backgroundColor: selectedDays === 0 ? '#4f46e5' : '#1e40af',
-                    color: '#ffffff',
-                    border: '1px solid #3b82f6',
+                    color: 'var(--text)',
+                    border: '1px solid var(--info)',
                     borderRadius: '4px',
                     padding: '3px 10px',
                     fontSize: '11px',
@@ -398,7 +398,7 @@ export default function ScrapedHistoryAuditDrawer({
           }}
         >
           {loading && historyData.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '40px 0', color: '#9ca3af' }}>
+            <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)' }}>
               Loading scraped channel history…
             </div>
           ) : !activeChannel || activeChannel.messages.length === 0 ? (
@@ -406,10 +406,10 @@ export default function ScrapedHistoryAuditDrawer({
               style={{
                 textAlign: 'center',
                 padding: '60px 20px',
-                color: '#9ca3af',
+                color: 'var(--text-muted)',
                 backgroundColor: '#1f2937',
                 borderRadius: '8px',
-                border: '1px dashed #374151',
+                border: '1px dashed var(--border-strong)',
                 margin: '20px 0'
               }}
             >
@@ -420,7 +420,7 @@ export default function ScrapedHistoryAuditDrawer({
               </p>
             </div>
           ) : filteredTopLevelMessages.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '40px 0', color: '#9ca3af' }}>
+            <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)' }}>
               No messages match filter &quot;{filterText}&quot;
             </div>
           ) : (
@@ -435,10 +435,10 @@ export default function ScrapedHistoryAuditDrawer({
                 <div
                   key={`${msg.ts}-${idx}`}
                   style={{
-                    backgroundColor: '#1e293b',
+                    backgroundColor: 'var(--surface-2)',
                     borderRadius: '8px',
                     padding: '12px 14px',
-                    border: '1px solid #334155',
+                    border: '1px solid var(--border-strong)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '6px'
@@ -446,7 +446,7 @@ export default function ScrapedHistoryAuditDrawer({
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <strong style={{ fontSize: '13px', color: '#f1f5f9' }}>{msg.user || 'Anonymous'}</strong>
+                      <strong style={{ fontSize: '13px', color: 'var(--text)' }}>{msg.user || 'Anonymous'}</strong>
                       <span
                         style={{
                           fontSize: '11px',
@@ -467,19 +467,19 @@ export default function ScrapedHistoryAuditDrawer({
                             fontSize: '10px',
                             padding: '1px 6px',
                             borderRadius: '4px',
-                            backgroundColor: '#3b82f622',
-                            color: '#60a5fa',
-                            border: '1px solid #3b82f655'
+                            backgroundColor: 'var(--info)22',
+                            color: 'var(--info)',
+                            border: '1px solid var(--info)55'
                           }}
                         >
                           ↳ Thread Reply
                         </span>
                       ) : null}
                     </div>
-                    <span style={{ fontSize: '11px', color: '#94a3b8' }}>{formatTs(msg.ts)}</span>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{formatTs(msg.ts)}</span>
                   </div>
 
-                  <div style={{ fontSize: '13px', lineHeight: 1.5, color: '#e2e8f0', wordBreak: 'break-word' }}>
+                  <div style={{ fontSize: '13px', lineHeight: 1.5, color: 'var(--text)', wordBreak: 'break-word' }}>
                     {msg.text}
                   </div>
 
@@ -488,14 +488,14 @@ export default function ScrapedHistoryAuditDrawer({
                       style={{
                         marginTop: '4px',
                         padding: '6px 10px',
-                        backgroundColor: '#0f172a',
+                        backgroundColor: 'var(--surface-1)',
                         borderRadius: '6px',
-                        border: '1px solid #38bdf844',
+                        border: '1px solid var(--info)44',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '6px',
                         fontSize: '12px',
-                        color: '#38bdf8'
+                        color: 'var(--info)'
                       }}
                     >
                       <span>📎</span>
@@ -512,9 +512,9 @@ export default function ScrapedHistoryAuditDrawer({
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '6px',
-                          backgroundColor: isExpanded ? '#1e3a8a' : '#0f172a',
-                          border: '1px solid #3b82f6',
-                          color: '#93c5fd',
+                          backgroundColor: isExpanded ? '#1e3a8a' : 'var(--surface-1)',
+                          border: '1px solid var(--info)',
+                          color: 'var(--info)',
                           borderRadius: '6px',
                           padding: '4px 10px',
                           fontSize: '11px',
@@ -537,14 +537,14 @@ export default function ScrapedHistoryAuditDrawer({
                         marginTop: '8px',
                         marginLeft: '8px',
                         paddingLeft: '14px',
-                        borderLeft: '2px solid #3b82f6',
+                        borderLeft: '2px solid var(--info)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '8px'
                       }}
                     >
                       {childReplies.length === 0 ? (
-                        <div style={{ fontSize: '11px', color: '#94a3b8', fontStyle: 'italic', padding: '4px 0' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontStyle: 'italic', padding: '4px 0' }}>
                           No reply content captured yet ({msg.replyCount} recorded in Slack). Click <strong>🔄 Re-scrape 30 Days</strong> to fetch live thread replies.
                         </div>
                       ) : (
@@ -554,10 +554,10 @@ export default function ScrapedHistoryAuditDrawer({
                             <div
                               key={`${reply.ts}-${rIdx}`}
                               style={{
-                                backgroundColor: '#0f172a',
+                                backgroundColor: 'var(--surface-1)',
                                 borderRadius: '6px',
                                 padding: '8px 12px',
-                                border: '1px solid #1e293b',
+                                border: '1px solid var(--surface-2)',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 gap: '4px'
@@ -565,8 +565,8 @@ export default function ScrapedHistoryAuditDrawer({
                             >
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                  <span style={{ color: '#3b82f6', fontSize: '12px' }}>↳</span>
-                                  <strong style={{ fontSize: '12px', color: '#cbd5e1' }}>{reply.user || 'Anonymous'}</strong>
+                                  <span style={{ color: 'var(--info)', fontSize: '12px' }}>↳</span>
+                                  <strong style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{reply.user || 'Anonymous'}</strong>
                                   <span
                                     style={{
                                       fontSize: '10px',
@@ -582,9 +582,9 @@ export default function ScrapedHistoryAuditDrawer({
                                     {reply.role || 'client'}
                                   </span>
                                 </div>
-                                <span style={{ fontSize: '10px', color: '#64748b' }}>{formatTs(reply.ts)}</span>
+                                <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{formatTs(reply.ts)}</span>
                               </div>
-                              <div style={{ fontSize: '12px', lineHeight: 1.45, color: '#cbd5e1', wordBreak: 'break-word', paddingLeft: '18px' }}>
+                              <div style={{ fontSize: '12px', lineHeight: 1.45, color: 'var(--text-secondary)', wordBreak: 'break-word', paddingLeft: '18px' }}>
                                 {reply.text}
                               </div>
                               {replyHasDocs ? (
@@ -595,12 +595,12 @@ export default function ScrapedHistoryAuditDrawer({
                                     padding: '4px 8px',
                                     backgroundColor: '#020617',
                                     borderRadius: '4px',
-                                    border: '1px solid #38bdf844',
+                                    border: '1px solid var(--info)44',
                                     display: 'flex',
                                     alignItems: 'center',
                                     gap: '4px',
                                     fontSize: '11px',
-                                    color: '#38bdf8'
+                                    color: 'var(--info)'
                                   }}
                                 >
                                   <span>📎</span>
@@ -623,13 +623,13 @@ export default function ScrapedHistoryAuditDrawer({
         <div
           style={{
             padding: '12px 20px',
-            borderTop: '1px solid #374151',
+            borderTop: '1px solid var(--border-strong)',
             backgroundColor: '#1f2937',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             fontSize: '12px',
-            color: '#9ca3af'
+            color: 'var(--text-muted)'
           }}
         >
           <span>

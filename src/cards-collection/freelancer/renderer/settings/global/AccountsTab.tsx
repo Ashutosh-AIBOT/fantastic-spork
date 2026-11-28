@@ -8,10 +8,10 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '16px', color: '#f8fafc' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--text)' }}>
               Accounts & Workspaces Hub
             </h3>
-            <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#94a3b8' }}>
+            <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
               Manage connected accounts, workspace sidebar visibility, and custom links.
             </p>
           </div>
@@ -28,7 +28,7 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
         </header>
 
         {errorMsg && (
-          <div style={{ padding: '8px 12px', background: 'rgba(239, 68, 68, 0.1)', color: '#f87171', borderRadius: 6, fontSize: 13 }}>
+          <div style={{ padding: '8px 12px', background: 'color-mix(in srgb, var(--danger) 10%, transparent)', color: 'var(--danger)', borderRadius: 6, fontSize: 13 }}>
             {errorMsg}
           </div>
         )}
@@ -39,19 +39,19 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
               key={profile.id}
               style={{
                 padding: '16px',
-                background: 'rgba(15, 23, 42, 0.4)',
+                background: 'var(--surface-1)',
                 borderRadius: '10px',
-                border: '1px solid rgba(255, 255, 255, 0.08)'
+                border: '1px solid var(--border)'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '16px' }}>👤</span>
-                  <span style={{ fontWeight: 600, color: '#f8fafc', fontSize: '14px' }}>
+                  <span style={{ fontWeight: 600, color: 'var(--text)', fontSize: '14px' }}>
                     {profile.displayName || profile.id}
                   </span>
                   {profile.customName && profile.customName !== profile.displayName && (
-                    <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                       ({profile.customName})
                     </span>
                   )}
@@ -62,12 +62,12 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                       borderRadius: '4px',
                       backgroundColor:
                         profile.googleAuthStatus === 'signed-in'
-                          ? 'rgba(34, 197, 94, 0.15)'
-                          : 'rgba(239, 68, 68, 0.15)',
+                          ? 'color-mix(in srgb, var(--success) 15%, transparent)'
+                          : 'color-mix(in srgb, var(--danger) 15%, transparent)',
                       color:
                         profile.googleAuthStatus === 'signed-in'
-                          ? '#4ade80'
-                          : '#f87171',
+                          ? 'var(--success)'
+                          : 'var(--danger)',
                       fontWeight: 500
                     }}
                   >
@@ -79,7 +79,7 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                     type="button"
                     className="btn ghost"
                     onClick={() => void handleToggleSidebarVisibility(profile)}
-                    style={{ fontSize: '12px', padding: '4px 10px', color: profile.hiddenInSidebar ? '#94a3b8' : '#60a5fa' }}
+                    style={{ fontSize: '12px', padding: '4px 10px', color: profile.hiddenInSidebar ? 'var(--text-muted)' : 'var(--info)' }}
                   >
                     {profile.hiddenInSidebar ? '👁️ Show in Sidebar' : '👁️‍🗨️ Hide from Sidebar'}
                   </button>
@@ -101,7 +101,7 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                           cards: linked
                         })
                       }}
-                      style={{ fontSize: '12px', padding: '4px 10px', color: '#f87171' }}
+                      style={{ fontSize: '12px', padding: '4px 10px', color: 'var(--danger)' }}
                       title="Permanently remove account"
                     >
                       🗑️ Delete
@@ -111,9 +111,9 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
               </div>
 
               {/* Custom Links for this profile */}
-              <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}>
+              <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid var(--surface-2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '12px', color: '#94a3b8' }}>Custom Web Apps & Links:</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Custom Web Apps & Links:</span>
                   <button
                     type="button"
                     className="btn ghost"
@@ -131,14 +131,14 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                       placeholder="Name (e.g. Jira)"
                       value={customName}
                       onChange={(e) => setCustomName(e.target.value)}
-                      style={{ flex: 1, padding: '6px 10px', fontSize: '12px', background: '#020617', border: '1px solid rgba(255, 255, 255, 0.1)', color: '#fff', borderRadius: 4 }}
+                      style={{ flex: 1, padding: '6px 10px', fontSize: '12px', background: '#020617', border: '1px solid rgba(255, 255, 255, 0.1)', color: 'var(--text)', borderRadius: 4 }}
                     />
                     <input
                       type="text"
                       placeholder="URL (https://...)"
                       value={customUrl}
                       onChange={(e) => setCustomUrl(e.target.value)}
-                      style={{ flex: 2, padding: '6px 10px', fontSize: '12px', background: '#020617', border: '1px solid rgba(255, 255, 255, 0.1)', color: '#fff', borderRadius: 4 }}
+                      style={{ flex: 2, padding: '6px 10px', fontSize: '12px', background: '#020617', border: '1px solid rgba(255, 255, 255, 0.1)', color: 'var(--text)', borderRadius: 4 }}
                     />
                     <button
                       type="button"
@@ -153,7 +153,7 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {(!profile.customLinks || profile.customLinks.length === 0) && (
-                    <span style={{ fontSize: '12px', color: '#64748b', fontStyle: 'italic' }}>No custom links added.</span>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>No custom links added.</span>
                   )}
                   {(profile.customLinks ?? []).map((link) => (
                     <div
@@ -163,12 +163,12 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                         alignItems: 'center',
                         gap: '6px',
                         padding: '4px 8px',
-                        background: 'rgba(255, 255, 255, 0.05)',
+                        background: 'var(--surface-2)',
                         borderRadius: '4px',
                         fontSize: '12px'
                       }}
                     >
-                      <span style={{ color: '#f8fafc' }}>{link.name}</span>
+                      <span style={{ color: 'var(--text)' }}>{link.name}</span>
                       <button
                         type="button"
                         onClick={() => void handleToggleLinkVisibility(profile.id, link)}
@@ -180,7 +180,7 @@ export function AccountsTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                       <button
                         type="button"
                         onClick={() => void handleRemoveCustomLink(profile.id, link.id)}
-                        style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer' }}
+                        style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer' }}
                         title="Remove link"
                       >
                         ✕

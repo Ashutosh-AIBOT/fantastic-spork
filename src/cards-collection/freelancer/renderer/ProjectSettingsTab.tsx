@@ -639,7 +639,7 @@ export default function ProjectSettingsTab({
         <footer className="ws-settings-footer" data-testid="settings-footer">
           <div className="ws-settings-footer-left">
             {isScheduleChanged && activeTab === 'schedule' ? (
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--warn)' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--warning)' }}>
                 <span className="ws-settings-unsaved-dot" />
                 <span>Unsaved changes</span>
               </span>

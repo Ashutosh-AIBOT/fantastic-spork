@@ -11,10 +11,10 @@ export function GeneralTab({ c }: { c: SettingsCtx }): React.JSX.Element {
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <header>
-          <h3 style={{ margin: 0, fontSize: '16px', color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--text)' }}>
             Preferences &amp; Appearance
           </h3>
-          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
             Configure visual appearance, notifications, workspace layout, and system idle behaviors.
           </p>
         </header>

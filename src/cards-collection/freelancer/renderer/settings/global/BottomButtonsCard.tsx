@@ -7,20 +7,20 @@ export function BottomButtonsCard({ c }: { c: SettingsCtx }): React.JSX.Element 
   return (
     <div
       style={{
-        background: 'rgba(15, 23, 42, 0.4)',
+        background: 'var(--surface-1)',
         padding: '18px 20px',
         borderRadius: '10px',
-        border: '1px solid rgba(255, 255, 255, 0.07)',
+        border: '1px solid var(--border)',
         display: 'flex',
         flexDirection: 'column',
         gap: '12px'
       }}
     >
-      <h4 style={{ margin: 0, fontSize: '14px', color: '#e2e8f0', fontWeight: 600 }}>⚡ Profile Menu</h4>
+      <h4 style={{ margin: 0, fontSize: '14px', color: 'var(--text)', fontWeight: 600 }}>⚡ Profile Menu</h4>
       <div className="settings-row">
         <span>
           📁 Show Project Cards in Profile Menu
-          <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+          <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
             Display the Freelancer Cards section inside the &apos;A&apos; Avatar Profile Menu
           </span>
         </span>

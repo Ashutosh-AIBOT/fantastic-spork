@@ -13,10 +13,10 @@ function App(): React.JSX.Element {
   const { showProjectCardLogsModal, setShowProjectCardLogsModal, adminReady, adminAuthenticated, setAdminAuthenticated, adminConfigured, adminEnvPathHint, toast, setToast, activeCardProject, resolvedActiveCardProject } = c
   if (!adminReady) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-[var(--bg)] text-[var(--text-secondary)] text-sm font-sans select-none">
-        <div className="flex items-center gap-3 bg-[var(--surface-1)] px-5 py-3 rounded-xl border border-[var(--border)] shadow-[var(--shadow-lg)]">
-          <div className="w-4 h-4 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin" />
-          <span className="font-medium tracking-wide">Starting Cosmic Browser...</span>
+      <div className="app-splash">
+        <div className="app-splash-card">
+          <div className="app-splash-spinner" />
+          <span className="app-splash-label">Starting Cosmic Browser...</span>
         </div>
       </div>
     )
@@ -34,7 +34,7 @@ function App(): React.JSX.Element {
 
   return (
     <>
-      <div className="app-shell flex flex-col w-screen h-screen overflow-hidden bg-[var(--bg)]">
+      <div className="app-shell u-bg">
         <AppTopbar c={c} />
 
         <AppBody c={c} />

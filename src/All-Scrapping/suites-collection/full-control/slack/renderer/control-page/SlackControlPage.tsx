@@ -30,7 +30,7 @@ export function SlackControlPage(props: SlackControlPageProps): React.JSX.Elemen
           background: '#090d16',
           border: '1px solid rgba(255, 255, 255, 0.1)',
           borderRadius: 14,
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65)'
+          boxShadow: '0 24px 60px var(--scrim)'
         }}
         onClick={(e) => e.stopPropagation()}
         role="dialog"

@@ -2,7 +2,7 @@ import React from 'react'
 import type { ScraperItem, ScraperRun } from '../../../../shared/contracts/ipc'
 import { clock } from './format'
 
-const box: React.CSSProperties = { flex: 1, minWidth: 0, maxHeight: 260, overflowY: 'auto', background: 'rgba(255,255,255,0.03)', borderRadius: 8, padding: 12 }
+const box: React.CSSProperties = { flex: 1, minWidth: 0, maxHeight: 260, overflowY: 'auto', background: 'var(--surface-2)', borderRadius: 8, padding: 12 }
 
 /** The run log and the latest items of one site. Links only open the source page; nothing is written back. */
 export function SiteDetail({ name, runs, items }: { name: string; runs: ScraperRun[]; items: ScraperItem[] }): React.JSX.Element {
@@ -11,7 +11,7 @@ export function SiteDetail({ name, runs, items }: { name: string; runs: ScraperR
       <section style={box}>
         <h5 style={{ margin: '0 0 8px' }}>Run log</h5>
         {runs.length === 0 ? <p className="slot-empty">No runs yet.</p> : runs.map((r) => (
-          <div key={r.at} style={{ fontSize: 12, padding: '4px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+          <div key={r.at} style={{ fontSize: 12, padding: '4px 0', borderBottom: '1px solid var(--surface-2)' }}>
             {clock(r.at)} — <b>{r.outcome}</b>{r.rung ? ` via ${r.rung}` : ''} · {r.items} items ({r.newItems} new) · {r.durationMs} ms{r.reason ? ` · ${r.reason}` : ''}
           </div>
         ))}

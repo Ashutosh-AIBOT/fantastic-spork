@@ -31,7 +31,7 @@ export function DocumentsTab({
               borderRadius: '8px',
               padding: '24px',
               textAlign: 'center',
-              background: 'rgba(255, 255, 255, 0.02)',
+              background: 'var(--surface-2)',
               cursor: 'pointer'
             }}
             onClick={() => {
@@ -76,7 +76,7 @@ export function DocumentsTab({
           </div>
 
           {sourceNotice ? (
-            <div style={{ padding: '8px 12px', background: 'rgba(59, 130, 246, 0.1)', color: '#60a5fa', borderRadius: '6px', fontSize: '13px' }}>
+            <div style={{ padding: '8px 12px', background: 'color-mix(in srgb, var(--info) 10%, transparent)', color: 'var(--info)', borderRadius: '6px', fontSize: '13px' }}>
               {sourceNotice}
             </div>
           ) : null}
@@ -100,8 +100,8 @@ export function DocumentsTab({
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '10px 14px',
-                      background: 'var(--surface)',
-                      borderRadius: 'var(--radius-chip)',
+                      background: 'var(--surface-1)',
+                      borderRadius: 'var(--radius-pill)',
                       border: '1px solid var(--border)'
                     }}
                   >
@@ -133,7 +133,7 @@ export function DocumentsTab({
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#ef4444',
+                        color: 'var(--danger)',
                         cursor: 'pointer',
                         fontSize: '14px',
                         padding: '4px 8px'

@@ -9,10 +9,10 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
         <div>
-          <h3 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 600, color: '#f8fafc' }}>
+          <h3 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 600, color: 'var(--text)' }}>
             👥 My Accounts (Internal Channels &amp; Platforms)
           </h3>
-          <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8' }}>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
             Connect internal team channels, portals, or monitoring platforms to <b>{project.name}</b>.
           </p>
         </div>
@@ -20,8 +20,8 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
         {/* Form to Add New */}
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: 'var(--surface-2)',
+            border: '1px solid var(--border)',
             borderRadius: '10px',
             padding: '20px',
             display: 'flex',
@@ -29,13 +29,13 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
             gap: 16
           }}
         >
-          <span style={{ fontSize: '13.5px', fontWeight: 650, color: '#f8fafc' }}>
+          <span style={{ fontSize: '13.5px', fontWeight: 650, color: 'var(--text)' }}>
             Attach New Platform / Service
           </span>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 2fr', gap: 14 }}>
             <div>
-              <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: 6 }}>
+              <label style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: 6 }}>
                 Platform
               </label>
               <select
@@ -46,8 +46,8 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
                   padding: '9px 12px',
                   borderRadius: '6px',
                   background: '#020617',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#fff',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--text)',
                   fontSize: '13px'
                 }}
               >
@@ -62,7 +62,7 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: 6 }}>
+              <label style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: 6 }}>
                 Account / Workspace Name
               </label>
               <input
@@ -75,8 +75,8 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
                   padding: '9px 12px',
                   borderRadius: '6px',
                   background: '#020617',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#fff',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--text)',
                   fontSize: '13px',
                   boxSizing: 'border-box'
                 }}
@@ -84,7 +84,7 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', marginBottom: 6 }}>
+              <label style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)', marginBottom: 6 }}>
                 URL or Portal Link (optional)
               </label>
               <input
@@ -97,8 +97,8 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
                   padding: '9px 12px',
                   borderRadius: '6px',
                   background: '#020617',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#fff',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--text)',
                   fontSize: '13px',
                   boxSizing: 'border-box'
                 }}
@@ -108,7 +108,7 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
 
           {/* Quick Preset Buttons */}
           <div>
-            <span style={{ fontSize: 11, color: '#64748b', display: 'block', marginBottom: 8, fontWeight: 600 }}>
+            <span style={{ fontSize: 11, color: 'var(--text-muted)', display: 'block', marginBottom: 8, fontWeight: 600 }}>
               Quick Suggestions:
             </span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -123,10 +123,10 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
                   style={{
                     padding: '5px 10px',
                     fontSize: '11.5px',
-                    background: 'rgba(255, 255, 255, 0.05)',
+                    background: 'var(--surface-2)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
                     borderRadius: '5px',
-                    color: '#cbd5e1',
+                    color: 'var(--text-secondary)',
                     cursor: 'pointer'
                   }}
                 >
@@ -156,10 +156,10 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
           return (
             <div style={{ marginBottom: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                <h4 style={{ margin: 0, fontSize: '13px', fontWeight: 600, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <h4 style={{ margin: 0, fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Base Level Websites &amp; Apps ({basePresets.length})
                 </h4>
-                <span style={{ fontSize: '11px', color: '#818cf8', background: 'rgba(99, 102, 241, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                <span style={{ fontSize: '11px', color: 'var(--accent-text)', background: 'color-mix(in srgb, var(--accent) 15%, transparent)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
                   Permanent Base (Cannot be removed)
                 </span>
               </div>
@@ -173,22 +173,22 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
                       gap: 10,
                       padding: '10px 12px',
                       borderRadius: '8px',
-                      background: 'rgba(255, 255, 255, 0.03)',
-                      border: '1px solid rgba(255, 255, 255, 0.07)'
+                      background: 'var(--surface-2)',
+                      border: '1px solid var(--border)'
                     }}
                   >
                     <span style={{ fontSize: '16px' }}>
                       {preset.icon || (preset.appId === 'slack' ? '💬' : preset.appId === 'teams' ? '👥' : preset.appId === 'whatsapp' ? '🟢' : '🌐')}
                     </span>
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ fontSize: '13px', fontWeight: 600, color: '#f8fafc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {preset.name}
                       </div>
-                      <div style={{ fontSize: '11px', color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {preset.url || (preset.appId ? `Core app: ${preset.appId}` : 'Web preset')}
                       </div>
                     </div>
-                    <span style={{ fontSize: '12px', color: '#10b981', fontWeight: 700 }} title="Permanent base preset">
+                    <span style={{ fontSize: '12px', color: 'var(--success)', fontWeight: 700 }} title="Permanent base preset">
                       ✓
                     </span>
                   </div>
@@ -200,11 +200,11 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
 
         {/* Existing Attached Sources in My Accounts */}
         <div>
-          <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 600, color: '#f8fafc' }}>
+          <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>
             Custom Connected in My Accounts ({mySourcesCount})
           </h4>
           {mySourcesCount === 0 ? (
-            <div style={{ padding: '24px', textAlign: 'center', border: '1px dashed rgba(255,255,255,0.08)', borderRadius: '8px', color: '#64748b', fontSize: '13px' }}>
+            <div style={{ padding: '24px', textAlign: 'center', border: '1px dashed var(--border)', borderRadius: '8px', color: 'var(--text-muted)', fontSize: '13px' }}>
               No internal platforms attached to this card yet.
             </div>
           ) : (
@@ -218,17 +218,17 @@ export function MyAccountsTab({ c }: { c: CardAddModalCtx }): React.JSX.Element 
                     justifyContent: 'space-between',
                     padding: '12px 16px',
                     borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)'
+                    background: 'var(--surface-2)',
+                    border: '1px solid var(--border)'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <span style={{ fontSize: '18px' }}>{src.url ? '🌐' : '🔌'}</span>
                     <div>
-                      <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8fafc' }}>
+                      <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>
                         {src.workspaceName}
                       </div>
-                      <div style={{ fontSize: '12px', color: '#94a3b8' }}>
+                      <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                         {src.url ? src.url : `Platform: ${src.platform ?? 'slack'}`}
                       </div>
                     </div>

@@ -11,10 +11,10 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
           style={{
             padding: '32px',
             textAlign: 'center',
-            background: 'rgba(15, 23, 42, 0.25)',
-            border: '1px dashed rgba(255, 255, 255, 0.08)',
+            background: 'var(--surface-1)',
+            border: '1px dashed var(--border)',
             borderRadius: '8px',
-            color: '#64748b',
+            color: 'var(--text-muted)',
             fontSize: '13px'
           }}
         >
@@ -28,8 +28,8 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
               <div
                 key={project.id}
                 style={{
-                  background: 'rgba(15, 23, 42, 0.5)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--border)',
                   borderRadius: '8px',
                   padding: '14px 16px',
                   display: 'flex',
@@ -40,7 +40,7 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <h5 style={{ margin: 0, fontSize: '14.5px', fontWeight: 600, color: '#f8fafc' }}>
+                      <h5 style={{ margin: 0, fontSize: '14.5px', fontWeight: 600, color: 'var(--text)' }}>
                         {cardLabel(project)}
                       </h5>
                       {(project.hiddenInSidebar || status === 'removed') && (
@@ -48,9 +48,9 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                           style={{
                             fontSize: '10px',
                             fontWeight: 650,
-                            color: '#f59e0b',
-                            background: 'rgba(245, 158, 11, 0.15)',
-                            border: '1px solid rgba(245, 158, 11, 0.35)',
+                            color: 'var(--warning)',
+                            background: 'color-mix(in srgb, var(--warning) 15%, transparent)',
+                            border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
                             padding: '1px 6px',
                             borderRadius: '4px'
                           }}
@@ -59,7 +59,7 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
                       {project.system ? project.clientName : `Client: ${project.clientName} • ${project.teamName || 'Workspace'}`}
                     </div>
                   </div>
@@ -88,34 +88,34 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                         cursor: 'pointer',
                         border:
                           status === 'active'
-                            ? '1px solid #10b981'
+                            ? '1px solid var(--success)'
                             : status === 'stopped'
-                              ? '1px solid #f59e0b'
+                              ? '1px solid var(--warning)'
                               : status === 'removed'
-                                ? '1px solid #ef4444'
-                                : '1px solid #8b5cf6',
+                                ? '1px solid var(--danger)'
+                                : '1px solid var(--accent)',
                         background:
                           status === 'active'
-                            ? 'rgba(16, 185, 129, 0.12)'
+                            ? 'color-mix(in srgb, var(--success) 12%, transparent)'
                             : status === 'stopped'
-                              ? 'rgba(245, 158, 11, 0.12)'
+                              ? 'color-mix(in srgb, var(--warning) 12%, transparent)'
                               : status === 'removed'
-                                ? 'rgba(239, 68, 68, 0.12)'
-                                : 'rgba(139, 92, 246, 0.12)',
+                                ? 'color-mix(in srgb, var(--danger) 12%, transparent)'
+                                : 'color-mix(in srgb, var(--accent) 12%, transparent)',
                         color:
                           status === 'active'
-                            ? '#34d399'
+                            ? 'var(--success)'
                             : status === 'stopped'
-                              ? '#fbbf24'
+                              ? 'var(--warning)'
                               : status === 'removed'
-                                ? '#f87171'
-                                : '#a78bfa'
+                                ? 'var(--danger)'
+                                : 'var(--accent-text)'
                       }}
                     >
-                      <option value="active" style={{ background: '#0f172a', color: '#fff' }}>🟢 Active</option>
-                      <option value="stopped" style={{ background: '#0f172a', color: '#fff' }}>⏸️ Stopped</option>
-                      <option value="removed" style={{ background: '#0f172a', color: '#fff' }}>🚫 Removed (Client Stop)</option>
-                      <option value="completed" style={{ background: '#0f172a', color: '#fff' }}>✅ Completed</option>
+                      <option value="active" style={{ background: 'var(--surface-1)', color: 'var(--text)' }}>🟢 Active</option>
+                      <option value="stopped" style={{ background: 'var(--surface-1)', color: 'var(--text)' }}>⏸️ Stopped</option>
+                      <option value="removed" style={{ background: 'var(--surface-1)', color: 'var(--text)' }}>🚫 Removed (Client Stop)</option>
+                      <option value="completed" style={{ background: 'var(--surface-1)', color: 'var(--text)' }}>✅ Completed</option>
                     </select>
                     <button
                       type="button"
@@ -133,9 +133,9 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                       }}
                       title={`Delete card "${cardLabel(project)}"`}
                       style={{
-                        background: 'rgba(239, 68, 68, 0.08)',
-                        border: '1px solid rgba(239, 68, 68, 0.25)',
-                        color: '#f87171',
+                        background: 'color-mix(in srgb, var(--danger) 8%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--danger) 25%, transparent)',
+                        color: 'var(--danger)',
                         padding: '4px 8px',
                         borderRadius: '6px',
                         fontSize: '11px',
@@ -153,16 +153,16 @@ export function ProjectCardsGrid({ c }: { c: AccountsManagementModalCtx }): Reac
                 </div>
             
                 {/* Monitors / Channels list */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11.5px', color: '#64748b' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11.5px', color: 'var(--text-muted)' }}>
                   <span>Channels:</span>
                   {project.monitors.map((m) => (
                     <span
                       key={m.channelId}
                       style={{
-                        background: 'rgba(255, 255, 255, 0.05)',
+                        background: 'var(--surface-2)',
                         padding: '2px 6px',
                         borderRadius: '4px',
-                        color: '#cbd5e1'
+                        color: 'var(--text-secondary)'
                       }}
                     >
                       #{m.channelName}

@@ -9,8 +9,8 @@ export function ControlNav({ c }: { c: WorkspaceControlModalCtx }): React.JSX.El
       <aside
         style={{
           width: 260,
-          borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-          background: 'rgba(15, 23, 42, 0.5)',
+          borderRight: '1px solid var(--border)',
+          background: 'var(--surface-1)',
           padding: '18px 14px',
           display: 'flex',
           flexDirection: 'column',
@@ -18,7 +18,7 @@ export function ControlNav({ c }: { c: WorkspaceControlModalCtx }): React.JSX.El
           overflowY: 'auto'
         }}
       >
-        <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '0 8px 4px' }}>
           Control Options
         </div>
         <NavTabs c={c} />

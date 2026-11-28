@@ -211,9 +211,9 @@ export default function CompactCard({
                     fontSize: '10.5px',
                     padding: '1px 6px',
                     borderRadius: '4px',
-                    background: 'rgba(56, 189, 248, 0.12)',
-                    color: '#38bdf8',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
+                    background: 'color-mix(in srgb, var(--info) 12%, transparent)',
+                    color: 'var(--info)',
+                    border: '1px solid color-mix(in srgb, var(--info) 25%, transparent)',
                     fontWeight: 600,
                     whiteSpace: 'nowrap'
                   }}
@@ -232,9 +232,9 @@ export default function CompactCard({
                     fontSize: '11px',
                     padding: '2px 6px',
                     borderRadius: '4px',
-                    background: 'rgba(99, 102, 241, 0.15)',
-                    color: '#818cf8',
-                    border: '1px solid rgba(99, 102, 241, 0.3)'
+                    background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                    color: 'var(--accent-text)',
+                    border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)'
                   }}
                   title="Messages read via logged-in browser session"
                 >

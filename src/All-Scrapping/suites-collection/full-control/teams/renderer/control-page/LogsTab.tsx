@@ -8,10 +8,10 @@ export function LogsTab({ c }: { c: TeamsControlCtx }): React.JSX.Element {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
           Teams Scraping &amp; Sync Audit Logs
         </h3>
-        <p style={{ margin: '4px 0 0', fontSize: 12, color: '#94a3b8' }}>
+        <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-muted)' }}>
           Detailed history of automated and manual sync executions for Teams.
         </p>
       </div>

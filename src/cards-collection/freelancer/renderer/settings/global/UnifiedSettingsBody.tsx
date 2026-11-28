@@ -17,7 +17,7 @@ import type { useSettingsState } from './use-settings-state'
 
 export function UnifiedSettingsBody({ activeTab, c }: { activeTab: SettingsTabKey; c: ReturnType<typeof useSettingsState> }): React.JSX.Element {
   return (
-    <main style={{ flex: 1, overflowY: 'auto', padding: '24px 32px', background: 'var(--bg-page)' }}>
+    <main style={{ flex: 1, overflowY: 'auto', padding: '24px 32px', background: 'var(--bg)' }}>
       {activeTab === 'general' && <GeneralTab c={c} />}
       {activeTab === 'dashboard' && <DashboardPrefsTab c={c} />}
       {activeTab === 'advance' && <AdvanceTab c={c} />}

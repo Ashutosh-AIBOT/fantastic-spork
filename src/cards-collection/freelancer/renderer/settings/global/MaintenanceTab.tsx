@@ -8,10 +8,10 @@ export function MaintenanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <header>
-          <h3 style={{ margin: 0, fontSize: '16px', color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--text)' }}>
             System & Maintenance
           </h3>
-          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
             Profile backup, updates, session resets, and admin credential control.
           </p>
         </header>
@@ -21,10 +21,10 @@ export function MaintenanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
             display: 'flex',
             flexDirection: 'column',
             gap: '14px',
-            background: 'rgba(15, 23, 42, 0.4)',
+            background: 'var(--surface-1)',
             padding: '20px',
             borderRadius: '10px',
-            border: '1px solid rgba(255, 255, 255, 0.06)'
+            border: '1px solid var(--border)'
           }}
         >
           <div className="settings-actions" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -68,7 +68,7 @@ export function MaintenanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
                   onClearAllProfiles()
                 }
               }}
-              style={{ width: '100%', justifyContent: 'center', color: '#ef4444' }}
+              style={{ width: '100%', justifyContent: 'center', color: 'var(--danger)' }}
             >
               ⚠️ Remove all profiles & sessions
             </button>
@@ -76,7 +76,7 @@ export function MaintenanceTab({ c }: { c: SettingsCtx }): React.JSX.Element {
               type="button"
               className="btn secondary"
               onClick={onAdminLogout}
-              style={{ width: '100%', justifyContent: 'center', color: '#ef4444' }}
+              style={{ width: '100%', justifyContent: 'center', color: 'var(--danger)' }}
             >
               🚪 Sign out admin
             </button>

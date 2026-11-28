@@ -84,234 +84,119 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
 
   const getMethodBadgeClass = (method: string): string => {
     switch (method.toUpperCase()) {
-      case 'GET':
-        return 'text-sky-400 bg-sky-500/10 border-sky-500/20'
-      case 'POST':
-        return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+      case 'GET': return 'uam-pill is-info'
+      case 'POST': return 'uam-pill is-ok'
       case 'PUT':
-      case 'PATCH':
-        return 'text-amber-400 bg-amber-500/10 border-amber-500/20'
-      case 'DELETE':
-        return 'text-rose-400 bg-rose-500/10 border-rose-500/20'
-      default:
-        return 'text-slate-400 bg-slate-500/10 border-slate-500/20'
+      case 'PATCH': return 'uam-pill is-warn'
+      case 'DELETE': return 'uam-pill is-bad'
+      default: return 'uam-pill'
     }
   }
 
   return (
-    <div
-      className={`fixed z-40 bg-[var(--surface-1)] border-[var(--border)] shadow-2xl flex flex-col text-slate-200 transition-all duration-200 ${
-        dockPosition === 'bottom'
-          ? 'bottom-0 left-0 right-0 h-80 border-t'
-          : 'top-0 right-0 bottom-0 w-[540px] border-l'
-      }`}
-    >
-      {/* Top Header & Tabs Bar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--border)] bg-[var(--surface-1)]">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-100">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+    <div className={`uam-drawer ${dockPosition === 'bottom' ? 'is-bottom' : 'is-right'}`}>
+      <div className="uam-header">
+        <div className="uam-header-left">
+          <div className="uam-brand">
+            <span className="co-dot-ok" />
             <span>Passive Network Inspector</span>
           </div>
-
-          <div className="flex items-center gap-1 ml-4 bg-[var(--surface-2)] p-0.5 rounded-lg border border-[var(--border)]">
-            <button
-              type="button"
-              onClick={() => setActiveTab('apis')}
-              className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'apis' ? 'bg-[var(--accent)] text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+          <div className="uam-tabs">
+            <button type="button" onClick={() => setActiveTab('apis')} className={`uam-tab${activeTab === 'apis' ? ' is-active' : ''}`}>
               ⚡ Live APIs ({requests.length})
             </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('logs')}
-              className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'logs' ? 'bg-[var(--accent)] text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+            <button type="button" onClick={() => setActiveTab('logs')} className={`uam-tab${activeTab === 'logs' ? ' is-active' : ''}`}>
               📜 Activity Logs
             </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('auth')}
-              className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
-                activeTab === 'auth' ? 'bg-[var(--accent)] text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
+            <button type="button" onClick={() => setActiveTab('auth')} className={`uam-tab${activeTab === 'auth' ? ' is-active' : ''}`}>
               🔑 Auth & Tokens
             </button>
           </div>
         </div>
-
-        {/* Action Controls & Dock Toggle */}
-        <div className="flex items-center gap-2 text-xs">
-          <button
-            type="button"
-            onClick={handleClear}
-            className="px-2.5 py-1 rounded-md bg-[var(--surface-2)] hover:bg-[var(--hover)] border border-[var(--border)] text-slate-400 hover:text-slate-200"
-            title="Clear Traffic"
-          >
-            Clear
-          </button>
-          <button
-            type="button"
-            onClick={() => setDockPosition(dockPosition === 'bottom' ? 'right' : 'bottom')}
-            className="px-2 py-1 rounded-md bg-[var(--surface-2)] hover:bg-[var(--hover)] border border-[var(--border)] text-slate-400 hover:text-slate-200"
-            title={`Dock to ${dockPosition === 'bottom' ? 'Right' : 'Bottom'}`}
-          >
+        <div className="uam-actions">
+          <button type="button" onClick={handleClear} className="uam-btn" title="Clear Traffic">Clear</button>
+          <button type="button" onClick={() => setDockPosition(dockPosition === 'bottom' ? 'right' : 'bottom')} className="uam-btn" title={`Dock to ${dockPosition === 'bottom' ? 'Right' : 'Bottom'}`}>
             {dockPosition === 'bottom' ? '⬔ Right' : '⬓ Bottom'}
           </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 rounded-md text-slate-400 hover:text-slate-100 hover:bg-[var(--hover)]"
-            title="Close Drawer"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button type="button" onClick={onClose} className="uam-close" title="Close Drawer">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       </div>
 
-      {/* Filter Strip (for APIs tab) */}
       {activeTab === 'apis' && (
-        <div className="flex items-center gap-3 px-4 py-2 bg-[var(--surface-2)] border-b border-[var(--border)] text-xs">
-          <input
-            type="text"
-            placeholder="Filter URLs or paths..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-2.5 py-1 rounded bg-[var(--bg)] border border-[var(--border)] text-slate-200 placeholder-slate-500 w-64 focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
-          />
-
-          <div className="flex items-center gap-1">
-            <span className="text-slate-400 text-[11px]">Method:</span>
+        <div className="uam-filter-bar">
+          <input type="text" placeholder="Filter URLs or paths..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="uam-search" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <span className="u-muted">Method:</span>
             {['ALL', 'GET', 'POST', 'PUT', 'DELETE'].map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setSelectedMethod(m)}
-                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
-                  selectedMethod === m
-                    ? 'bg-[var(--hover)] text-white border border-[var(--border)]'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                {m}
-              </button>
+              <button key={m} type="button" onClick={() => setSelectedMethod(m)} className={`uam-method-btn${selectedMethod === m ? ' is-active' : ''}`}>{m}</button>
             ))}
           </div>
-
-          <label className="flex items-center gap-1.5 cursor-pointer ml-auto text-slate-400 hover:text-slate-200 select-none">
-            <input
-              type="checkbox"
-              checked={onlyPolling}
-              onChange={(e) => setOnlyPolling(e.target.checked)}
-              className="rounded bg-[var(--bg)] border-[var(--border)] text-[var(--accent)] focus:ring-[var(--accent)]"
-            />
+          <label className="u-sec" style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', marginLeft: 'auto', userSelect: 'none' }}>
+            <input type="checkbox" checked={onlyPolling} onChange={(e) => setOnlyPolling(e.target.checked)} className="u-ac" />
             <span>Only Polling (Auto-Repeat)</span>
           </label>
         </div>
       )}
 
-      {/* Tab 1: Live APIs Table */}
       {activeTab === 'apis' && (
-        <div className="flex-1 overflow-auto p-2" ref={scrollRef}>
+        <div className="uam-body" ref={scrollRef}>
           {requests.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-slate-500 text-xs">
+            <div className="uam-empty">
               <p>No network traffic captured yet for this partition.</p>
-              <p className="text-[11px] mt-1 text-slate-600">
-                Browse any page or log in — all HTTP requests will stream here passively.
-              </p>
+              <p style={{ fontSize: 11, marginTop: 4 }}>Browse any page or log in — all HTTP requests will stream here passively.</p>
             </div>
           ) : (
-            <div className="w-full text-xs font-mono">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--border)] text-slate-400 text-[11px]">
-                    <th className="py-1.5 px-2">Method</th>
-                    <th className="py-1.5 px-2">Status</th>
-                    <th className="py-1.5 px-2">Host & Endpoint</th>
-                    <th className="py-1.5 px-2">Duration</th>
-                    <th className="py-1.5 px-2">Tags</th>
-                    <th className="py-1.5 px-2 text-right">Time</th>
+            <table className="co-table" style={{ fontFamily: 'var(--font-mono)' }}>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Host & Endpoint</th>
+                  <th>Duration</th>
+                  <th>Tags</th>
+                  <th style={{ textAlign: 'right' }}>Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                {requests.map((req) => (
+                  <tr key={req.id}>
+                    <td><span className={getMethodBadgeClass(req.method)}>{req.method}</span></td>
+                    <td>
+                      {req.statusCode ? (
+                        <span className={req.statusCode < 400 ? 'u-ok' : req.statusCode < 500 ? 'u-warn' : 'u-bad'}>{req.statusCode}</span>
+                      ) : <span className="u-muted">-</span>}
+                    </td>
+                    <td style={{ maxWidth: 420, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={req.url}>
+                      <span className="u-muted">{req.hostname}</span>
+                      <span className="u-text">{req.pathname}</span>
+                    </td>
+                    <td className="u-muted">{req.durationMs !== undefined ? `${req.durationMs}ms` : '-'}</td>
+                    <td>{req.isPolling && <span className="uam-pill is-info">🔄 Polling ({req.pollIntervalSeconds}s)</span>}</td>
+                    <td className="u-muted" style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{new Date(req.timestamp).toLocaleTimeString()}</td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)]">
-                  {requests.map((req) => (
-                    <tr key={req.id} className="hover:bg-[var(--hover)] transition-colors">
-                      <td className="py-1 px-2 whitespace-nowrap">
-                        <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${getMethodBadgeClass(
-                            req.method
-                          )}`}
-                        >
-                          {req.method}
-                        </span>
-                      </td>
-                      <td className="py-1 px-2 whitespace-nowrap">
-                        {req.statusCode ? (
-                          <span
-                            className={
-                              req.statusCode < 400
-                                ? 'text-emerald-400'
-                                : req.statusCode < 500
-                                  ? 'text-amber-400'
-                                  : 'text-rose-400'
-                            }
-                          >
-                            {req.statusCode}
-                          </span>
-                        ) : (
-                          <span className="text-slate-500">-</span>
-                        )}
-                      </td>
-                      <td className="py-1 px-2 max-w-md truncate" title={req.url}>
-                        <span className="text-slate-400">{req.hostname}</span>
-                        <span className="text-slate-200">{req.pathname}</span>
-                      </td>
-                      <td className="py-1 px-2 text-slate-400 whitespace-nowrap">
-                        {req.durationMs !== undefined ? `${req.durationMs}ms` : '-'}
-                      </td>
-                      <td className="py-1 px-2 whitespace-nowrap">
-                        {req.isPolling && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                            🔄 Polling ({req.pollIntervalSeconds}s)
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-1 px-2 text-right text-slate-500 whitespace-nowrap">
-                        {new Date(req.timestamp).toLocaleTimeString()}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           )}
         </div>
       )}
 
-      {/* Tab 2: Activity Logs Stream */}
       {activeTab === 'logs' && (
-        <div className="flex-1 overflow-auto p-4 space-y-2 font-mono text-xs">
+        <div className="uam-body" style={{ padding: 16, display: 'grid', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 12 }}>
           {requests.map((req) => (
-            <div key={req.id} className="flex items-start gap-3 p-2 rounded bg-[var(--bg)] border border-[var(--border)]">
-              <span className="text-slate-500 text-[11px]">
-                {new Date(req.timestamp).toLocaleTimeString()}
-              </span>
-              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${getMethodBadgeClass(req.method)}`}>
-                {req.method}
-              </span>
-              <div className="flex-1 overflow-hidden">
-                <p className="text-slate-200 break-all">{req.url}</p>
-                <div className="flex items-center gap-4 text-[11px] text-slate-500 mt-1">
+            <div key={req.id} className="uam-log-card" style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+              <span className="u-muted" style={{ fontSize: 11 }}>{new Date(req.timestamp).toLocaleTimeString()}</span>
+              <span className={getMethodBadgeClass(req.method)}>{req.method}</span>
+              <div style={{ flex: 1, overflow: 'hidden' }}>
+                <p className="u-text" style={{ margin: 0, wordBreak: 'break-all' }}>{req.url}</p>
+                <div className="u-muted" style={{ display: 'flex', gap: 14, fontSize: 11, marginTop: 4 }}>
                   <span>Status: {req.statusCode || 'N/A'}</span>
                   <span>Latency: {req.durationMs ? `${req.durationMs}ms` : 'instant'}</span>
-                  {req.isPolling && <span className="text-indigo-400">Recurring poll active</span>}
+                  {req.isPolling && <span className="u-accent">Recurring poll active</span>}
                 </div>
               </div>
             </div>
@@ -319,106 +204,65 @@ export const UniversalApiMonitorDrawer: React.FC<UniversalApiMonitorDrawerProps>
         </div>
       )}
 
-      {/* Tab 3: Auth & Tokens Vault */}
       {activeTab === 'auth' && (
-        <div className="flex-1 overflow-auto p-5 space-y-4">
-          <p className="text-xs text-slate-400">
+        <div className="uam-body" style={{ padding: 20, display: 'grid', gap: 14 }}>
+          <p className="u-muted" style={{ margin: 0, fontSize: 12 }}>
             Auth headers and tokens automatically captured from background requests without DOM modification.
           </p>
-
-          <div className="space-y-3">
-            {/* Bearer Token */}
-            <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-300">Authorization: Bearer Token</span>
+          <div style={{ display: 'grid', gap: 10 }}>
+            <div className="uam-auth-card">
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Authorization: Bearer Token</span>
                 {tokens?.bearerToken && (
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(tokens.bearerToken!, 'bearer')}
-                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
-                  >
+                  <button type="button" onClick={() => handleCopy(tokens.bearerToken!, 'bearer')} className="co-link-btn">
                     {copiedKey === 'bearer' ? '✓ Copied' : 'Copy'}
                   </button>
                 )}
               </div>
-              <p className="mt-1 text-xs font-mono text-slate-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
-                {tokens?.bearerToken || 'No Bearer token captured yet'}
-              </p>
+              <p className="uam-auth-val">{tokens?.bearerToken || 'No Bearer token captured yet'}</p>
             </div>
-
-            {/* Slack xoxc- Token */}
             {tokens?.slackClientToken && (
-              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-300">Slack Client Token (xoxc-)</span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(tokens.slackClientToken!, 'xoxc')}
-                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
-                  >
+              <div className="uam-auth-card">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Slack Client Token (xoxc-)</span>
+                  <button type="button" onClick={() => handleCopy(tokens.slackClientToken!, 'xoxc')} className="co-link-btn">
                     {copiedKey === 'xoxc' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-emerald-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
-                  {tokens.slackClientToken}
-                </p>
+                <p className="uam-auth-val u-ok">{tokens.slackClientToken}</p>
               </div>
             )}
-
-            {/* Slack xoxd- Cookie */}
             {tokens?.slackCookie && (
-              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-300">Slack Session Cookie (xoxd-)</span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(tokens.slackCookie!, 'xoxd')}
-                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
-                  >
+              <div className="uam-auth-card">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Slack Session Cookie (xoxd-)</span>
+                  <button type="button" onClick={() => handleCopy(tokens.slackCookie!, 'xoxd')} className="co-link-btn">
                     {copiedKey === 'xoxd' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-emerald-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
-                  {tokens.slackCookie}
-                </p>
+                <p className="uam-auth-val u-ok">{tokens.slackCookie}</p>
               </div>
             )}
-
-            {/* Session Cookie */}
             {tokens?.sessionCookie && (
-              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-300">Session Cookie</span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(tokens.sessionCookie!, 'session')}
-                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
-                  >
+              <div className="uam-auth-card">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>Session Cookie</span>
+                  <button type="button" onClick={() => handleCopy(tokens.sessionCookie!, 'session')} className="co-link-btn">
                     {copiedKey === 'session' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-sky-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
-                  {tokens.sessionCookie}
-                </p>
+                <p className="uam-auth-val u-info">{tokens.sessionCookie}</p>
               </div>
             )}
-
-            {/* API Key */}
             {tokens?.apiKey && (
-              <div className="p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-300">API Key</span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(tokens.apiKey!, 'apiKey')}
-                    className="text-xs text-[var(--accent)] hover:text-[var(--accent-hover)]"
-                  >
+              <div className="uam-auth-card">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span className="u-sec" style={{ fontSize: 12, fontWeight: 600 }}>API Key</span>
+                  <button type="button" onClick={() => handleCopy(tokens.apiKey!, 'apiKey')} className="co-link-btn">
                     {copiedKey === 'apiKey' ? '✓ Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="mt-1 text-xs font-mono text-amber-400 break-all bg-[var(--surface-2)] p-2 rounded border border-[var(--border)]">
-                  {tokens.apiKey}
-                </p>
+                <p className="uam-auth-val u-warn">{tokens.apiKey}</p>
               </div>
             )}
           </div>

@@ -1,3 +1,5 @@
+@import './16-hubs/observability-drawer.css';
+
 /* Collection hubs window. Uses the same tokens as the powers page. */
 .hubs-panel { width: min(1000px, 96vw); height: min(80vh, 720px); display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .hubs-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); }

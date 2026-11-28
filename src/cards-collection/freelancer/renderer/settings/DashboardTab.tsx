@@ -53,20 +53,20 @@ export function DashboardTab({
                   {/* Sub-card 1: Platforms Included on Dashboard */}
                   <div
                     style={{
-                      background: 'rgba(15, 23, 42, 0.4)',
+                      background: 'var(--surface-1)',
                       padding: '16px 18px',
                       borderRadius: '8px',
-                      border: '1px solid rgba(255, 255, 255, 0.07)',
+                      border: '1px solid var(--border)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '12px'
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <h5 style={{ margin: 0, fontSize: '13px', color: '#e2e8f0', fontWeight: 600 }}>
+                      <h5 style={{ margin: 0, fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>
                         🌐 Multiplatform Activity Stream Ingestion
                       </h5>
-                      <span style={{ fontSize: '11px', color: '#64748b' }}>
+                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                         Card overrides global rules
                       </span>
                     </div>
@@ -81,10 +81,10 @@ export function DashboardTab({
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 500 }}>
                           💬 Slack
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                        <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
                           Feed Slack channel messages into this card&apos;s dashboard
                         </span>
                       </div>
@@ -98,9 +98,9 @@ export function DashboardTab({
                           )
                         }
                         style={{
-                          background: '#1e293b',
-                          color: '#f8fafc',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          background: 'var(--surface-2)',
+                          color: 'var(--text)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           padding: '4px 8px',
                           fontSize: '12px'
@@ -124,10 +124,10 @@ export function DashboardTab({
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 500 }}>
                           👥 Microsoft Teams
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                        <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
                           Feed Microsoft Teams channel/chat messages into this card&apos;s dashboard
                         </span>
                       </div>
@@ -141,9 +141,9 @@ export function DashboardTab({
                           )
                         }
                         style={{
-                          background: '#1e293b',
-                          color: '#f8fafc',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          background: 'var(--surface-2)',
+                          color: 'var(--text)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           padding: '4px 8px',
                           fontSize: '12px'
@@ -167,10 +167,10 @@ export function DashboardTab({
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 500 }}>
                           🟢 WhatsApp Web
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                        <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
                           Feed WhatsApp Web messages into this card&apos;s dashboard (overriding stops WhatsApp dashboard updates)
                         </span>
                       </div>
@@ -184,9 +184,9 @@ export function DashboardTab({
                           )
                         }
                         style={{
-                          background: '#1e293b',
-                          color: '#f8fafc',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          background: 'var(--surface-2)',
+                          color: 'var(--text)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           padding: '4px 8px',
                           fontSize: '12px'
@@ -204,17 +204,17 @@ export function DashboardTab({
                   {/* Sub-card 2: Card & Section Visibility */}
                   <div
                     style={{
-                      background: 'rgba(15, 23, 42, 0.4)',
+                      background: 'var(--surface-1)',
                       padding: '16px 18px',
                       borderRadius: '8px',
-                      border: '1px solid rgba(255, 255, 255, 0.07)',
+                      border: '1px solid var(--border)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '12px'
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <h5 style={{ margin: 0, fontSize: '13px', color: '#e2e8f0', fontWeight: 600 }}>
+                      <h5 style={{ margin: 0, fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>
                         🤖 Dispatchers &amp; Cards Visibility
                       </h5>
                     </div>
@@ -229,10 +229,10 @@ export function DashboardTab({
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 500 }}>
                           Agent Control &amp; Slack Dispatcher Card
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                        <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
                           Display autonomous execution card on this project dashboard
                         </span>
                       </div>
@@ -246,9 +246,9 @@ export function DashboardTab({
                           )
                         }
                         style={{
-                          background: '#1e293b',
-                          color: '#f8fafc',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          background: 'var(--surface-2)',
+                          color: 'var(--text)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           padding: '4px 8px',
                           fontSize: '12px'
@@ -272,10 +272,10 @@ export function DashboardTab({
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 500 }}>
                           Latest Messages &amp; Activity Feed
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                        <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
                           Display recent message stream on dashboard
                         </span>
                       </div>
@@ -289,9 +289,9 @@ export function DashboardTab({
                           )
                         }
                         style={{
-                          background: '#1e293b',
-                          color: '#f8fafc',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          background: 'var(--surface-2)',
+                          color: 'var(--text)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           padding: '4px 8px',
                           fontSize: '12px'
@@ -315,10 +315,10 @@ export function DashboardTab({
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 500 }}>
                           Needs Your Attention Section
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                        <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
                           Display pending reply and blocker warnings
                         </span>
                       </div>
@@ -332,9 +332,9 @@ export function DashboardTab({
                           )
                         }
                         style={{
-                          background: '#1e293b',
-                          color: '#f8fafc',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          background: 'var(--surface-2)',
+                          color: 'var(--text)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           padding: '4px 8px',
                           fontSize: '12px'
@@ -358,10 +358,10 @@ export function DashboardTab({
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 500 }}>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 500 }}>
                           Decision Vault Card
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                        <span style={{ display: 'block', fontSize: '11px', color: 'var(--text-muted)' }}>
                           Display extracted decisions and milestone log
                         </span>
                       </div>
@@ -375,9 +375,9 @@ export function DashboardTab({
                           )
                         }
                         style={{
-                          background: '#1e293b',
-                          color: '#f8fafc',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          background: 'var(--surface-2)',
+                          color: 'var(--text)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           padding: '4px 8px',
                           fontSize: '12px'

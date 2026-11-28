@@ -178,8 +178,8 @@ export function CosmicSidebarContent({
             padding: showCardsSection ? '4px 10px 8px' : '0 0 2px',
             display: 'flex',
             flexDirection: 'column',
-            background: showCardsSection ? 'rgba(255, 255, 255, 0.02)' : 'transparent',
-            borderBottom: showCardsSection ? '1px solid rgba(255, 255, 255, 0.06)' : 'none'
+            background: showCardsSection ? 'var(--surface-2)' : 'transparent',
+            borderBottom: showCardsSection ? '1px solid var(--border)' : 'none'
           }}
         >
           <select
@@ -193,9 +193,9 @@ export function CosmicSidebarContent({
               fontSize: '12.5px',
               fontWeight: 600,
               borderRadius: '7px',
-              background: 'color-mix(in srgb, var(--surface, #1e293b) 90%, black)',
-              color: '#fff',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
+              background: 'color-mix(in srgb, var(--surface-1) 90%, black)',
+              color: 'var(--text)',
+              border: '1px solid var(--border)',
               outline: 'none',
               cursor: 'pointer'
             }}
@@ -256,9 +256,9 @@ export function CosmicSidebarContent({
                     gap: '6px',
                     padding: '7px 8px',
                     borderRadius: '6px',
-                    background: 'rgba(255, 255, 255, 0.05)',
+                    background: 'var(--surface-2)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
-                    color: '#fff',
+                    color: 'var(--text)',
                     fontSize: '12px',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -288,13 +288,13 @@ export function CosmicSidebarContent({
                     borderRadius: '6px',
                     background:
                       cosmicSelectedCardId === null
-                        ? 'color-mix(in srgb, var(--accent, #6366f1) 22%, transparent)'
-                        : 'rgba(255, 255, 255, 0.05)',
+                        ? 'color-mix(in srgb, var(--accent, var(--accent)) 22%, transparent)'
+                        : 'var(--surface-2)',
                     border:
                       cosmicSelectedCardId === null
                         ? '1px solid var(--accent, #6366f1)'
                         : '1px solid rgba(255, 255, 255, 0.1)',
-                    color: '#fff',
+                    color: 'var(--text)',
                     fontSize: '12px',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -328,11 +328,11 @@ export function CosmicSidebarContent({
                 padding: '4px 8px',
                 marginBottom: '2px',
                 background: 'rgba(0, 0, 0, 0.25)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                border: '1px solid var(--border)',
                 borderRadius: '6px'
               }}
             >
-              <span style={{ fontSize: '11px', color: '#64748b', marginRight: '6px' }}>🔍</span>
+              <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginRight: '6px' }}>🔍</span>
               <input
                 type="text"
                 placeholder="Search cards..."
@@ -343,7 +343,7 @@ export function CosmicSidebarContent({
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
-                  color: '#fff',
+                  color: 'var(--text)',
                   fontSize: '11.5px',
                   fontFamily: 'inherit'
                 }}
@@ -356,7 +356,7 @@ export function CosmicSidebarContent({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#64748b',
+                    color: 'var(--text-muted)',
                     cursor: 'pointer',
                     fontSize: '12px',
                     padding: 0
@@ -382,7 +382,7 @@ export function CosmicSidebarContent({
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.07em',
-                  color: 'var(--text-faint, #64748b)'
+                  color: 'var(--text-muted)'
                 }}
               >
                 Projects ({filteredProjects.length})
@@ -412,7 +412,7 @@ export function CosmicSidebarContent({
                 style={{
                   padding: '16px 8px',
                   textAlign: 'center',
-                  color: 'var(--text-faint, #64748b)',
+                  color: 'var(--text-muted)',
                   fontSize: '12px',
                   lineHeight: 1.5
                 }}
@@ -462,12 +462,12 @@ export function CosmicSidebarContent({
                         padding: '8px 10px',
                         borderRadius: '8px',
                         background: isSelected
-                          ? 'color-mix(in srgb, var(--accent, #6366f1) 22%, transparent)'
-                          : 'rgba(255, 255, 255, 0.03)',
+                          ? 'color-mix(in srgb, var(--accent, var(--accent)) 22%, transparent)'
+                          : 'var(--surface-2)',
                         border: isSelected
                           ? '1px solid var(--accent, #6366f1)'
-                          : '1px solid rgba(255, 255, 255, 0.06)',
-                        color: isSelected ? '#fff' : 'var(--text, #e2e8f0)',
+                          : '1px solid var(--border)',
+                        color: isSelected ? 'var(--text)' : 'var(--text, var(--text))',
                         cursor: 'pointer',
                         textAlign: 'left',
                         transition: 'all 0.15s ease',
@@ -483,8 +483,8 @@ export function CosmicSidebarContent({
                           background:
                             entry.project.workflowStatus === 'active' ||
                             !entry.project.workflowStatus
-                              ? '#22c55e'
-                              : '#f59e0b',
+                              ? 'var(--success)'
+                              : 'var(--warning)',
                           flexShrink: 0
                         }}
                       />
@@ -504,7 +504,7 @@ export function CosmicSidebarContent({
                           <span
                             style={{
                               fontSize: '10.5px',
-                              color: 'var(--text-faint, #64748b)',
+                              color: 'var(--text-muted)',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
                               whiteSpace: 'nowrap'

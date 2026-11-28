@@ -113,8 +113,8 @@ export function AgentCockpitCard({
       aria-label="Agent Messaging & Dispatcher"
       style={{
         borderRadius: 12,
-        background: 'linear-gradient(180deg, rgba(30, 27, 75, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%)',
-        border: '1px solid rgba(99, 102, 241, 0.25)',
+        background: 'linear-gradient(180deg, rgba(30, 27, 75, 0.4) 0%, var(--surface-1) 100%)',
+        border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)',
         padding: '16px 20px',
         marginBottom: 16
       }}
@@ -138,13 +138,13 @@ export function AgentCockpitCard({
                 margin: 0,
                 fontSize: 14,
                 fontWeight: 700,
-                color: '#f8fafc',
+                color: 'var(--text)',
                 letterSpacing: '0.02em'
               }}
             >
               Agent Control &amp; Slack Dispatcher
             </h5>
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>
+            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
               Autonomous &amp; on-demand message execution with Zero-DOM Direct API
             </span>
           </div>
@@ -156,7 +156,7 @@ export function AgentCockpitCard({
               style={{
                 fontSize: 11,
                 fontWeight: 600,
-                color: '#4ade80',
+                color: 'var(--success)',
                 background: 'rgba(74, 222, 128, 0.12)',
                 padding: '3px 8px',
                 borderRadius: 6,
@@ -170,11 +170,11 @@ export function AgentCockpitCard({
               style={{
                 fontSize: 11,
                 fontWeight: 600,
-                color: '#f59e0b',
-                background: 'rgba(245, 158, 11, 0.12)',
+                color: 'var(--warning)',
+                background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
                 padding: '3px 8px',
                 borderRadius: 6,
-                border: '1px solid rgba(245, 158, 11, 0.3)'
+                border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)'
               }}
             >
               ○ 0 Channels Authorized
@@ -188,9 +188,9 @@ export function AgentCockpitCard({
               style={{
                 fontSize: 11,
                 fontWeight: 600,
-                color: '#a5b4fc',
-                background: 'rgba(99, 102, 241, 0.16)',
-                border: '1px solid rgba(99, 102, 241, 0.4)',
+                color: 'var(--accent-text)',
+                background: 'color-mix(in srgb, var(--accent) 16%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--accent) 40%, transparent)',
                 borderRadius: 6,
                 padding: '4px 10px',
                 cursor: 'pointer',
@@ -206,8 +206,8 @@ export function AgentCockpitCard({
       {authorizedChannels.length === 0 ? (
         <div
           style={{
-            background: 'rgba(245, 158, 11, 0.08)',
-            border: '1px solid rgba(245, 158, 11, 0.25)',
+            background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
             borderRadius: 8,
             padding: '14px 16px',
             display: 'flex',
@@ -217,10 +217,10 @@ export function AgentCockpitCard({
           }}
         >
           <div>
-            <div style={{ fontSize: 13, fontWeight: 650, color: '#fbbf24' }}>
+            <div style={{ fontSize: 13, fontWeight: 650, color: 'var(--warning)' }}>
               No channels authorized for Agent Write
             </div>
-            <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
               To protect your workspace, the agent will never post messages without explicit permission.
               Enable &quot;Agent Write&quot; on channels or DMs in Workspace Control.
             </div>
@@ -235,7 +235,7 @@ export function AgentCockpitCard({
                 fontWeight: 650,
                 padding: '6px 14px',
                 borderRadius: 6,
-                background: '#f59e0b',
+                background: 'var(--warning)',
                 color: '#000',
                 border: 'none',
                 cursor: 'pointer'
@@ -249,16 +249,16 @@ export function AgentCockpitCard({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {/* Target Channel Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 12, fontWeight: 600, color: '#cbd5e1', flexShrink: 0 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', flexShrink: 0 }}>
               Send to:
             </span>
             <select
               value={targetChannelId}
               onChange={(e) => setTargetChannelId(e.target.value)}
               style={{
-                background: '#1e293b',
-                color: '#f8fafc',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
+                background: 'var(--surface-2)',
+                color: 'var(--text)',
+                border: '1px solid var(--border-strong)',
                 borderRadius: 6,
                 padding: '5px 12px',
                 fontSize: 12,
@@ -276,14 +276,14 @@ export function AgentCockpitCard({
               ))}
             </select>
 
-            <span style={{ fontSize: 11, color: '#64748b', marginLeft: 'auto' }}>
+            <span style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 'auto' }}>
               Direct API (~150ms · Zero-DOM)
             </span>
           </div>
 
           {/* Quick Action Chips */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 11, color: '#64748b' }}>Quick prompts:</span>
+            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Quick prompts:</span>
             {nextStep && (
               <button
                 type="button"
@@ -292,9 +292,9 @@ export function AgentCockpitCard({
                   fontSize: 11,
                   padding: '3px 8px',
                   borderRadius: 4,
-                  background: 'rgba(99, 102, 241, 0.15)',
-                  border: '1px solid rgba(99, 102, 241, 0.35)',
-                  color: '#a5b4fc',
+                  background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--accent) 35%, transparent)',
+                  color: 'var(--accent-text)',
                   cursor: 'pointer'
                 }}
               >
@@ -312,9 +312,9 @@ export function AgentCockpitCard({
                 fontSize: 11,
                 padding: '3px 8px',
                 borderRadius: 4,
-                background: 'rgba(255, 255, 255, 0.04)',
+                background: 'var(--surface-2)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#cbd5e1',
+                color: 'var(--text-secondary)',
                 cursor: 'pointer'
               }}
             >
@@ -331,9 +331,9 @@ export function AgentCockpitCard({
                 fontSize: 11,
                 padding: '3px 8px',
                 borderRadius: 4,
-                background: 'rgba(255, 255, 255, 0.04)',
+                background: 'var(--surface-2)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#cbd5e1',
+                color: 'var(--text-secondary)',
                 cursor: 'pointer'
               }}
             >
@@ -351,9 +351,9 @@ export function AgentCockpitCard({
               style={{
                 width: '100%',
                 boxSizing: 'border-box',
-                background: 'rgba(15, 23, 42, 0.8)',
-                color: '#f8fafc',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'var(--surface-1)',
+                color: 'var(--text)',
+                border: '1px solid var(--border)',
                 borderRadius: 8,
                 padding: '10px 12px',
                 fontSize: 13,
@@ -381,7 +381,7 @@ export function AgentCockpitCard({
                   style={{
                     fontSize: 12,
                     fontWeight: 600,
-                    color: feedback.type === 'success' ? '#4ade80' : '#f87171',
+                    color: feedback.type === 'success' ? 'var(--success)' : 'var(--danger)',
                     background:
                       feedback.type === 'success'
                         ? 'rgba(74, 222, 128, 0.12)'
@@ -403,7 +403,7 @@ export function AgentCockpitCard({
                   onClick={() => setMessageText('')}
                   style={{
                     fontSize: 12,
-                    color: '#94a3b8',
+                    color: 'var(--text-muted)',
                     background: 'transparent',
                     border: 'none',
                     cursor: 'pointer',
@@ -422,8 +422,8 @@ export function AgentCockpitCard({
                   fontSize: 12,
                   fontWeight: 650,
                   padding: '7px 18px',
-                  background: '#6366f1',
-                  color: '#fff',
+                  background: 'var(--accent)',
+                  color: 'var(--text)',
                   border: 'none',
                   borderRadius: 6,
                   cursor: sending || !messageText.trim() ? 'not-allowed' : 'pointer',

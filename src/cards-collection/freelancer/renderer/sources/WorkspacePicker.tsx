@@ -26,10 +26,10 @@ export const WorkspacePicker: React.FC<WorkspacePickerProps> = ({
         style={{
           padding: 16,
           borderRadius: 8,
-          backgroundColor: 'rgba(239, 68, 68, 0.08)',
-          border: '1px solid rgba(239, 68, 68, 0.2)',
+          backgroundColor: 'color-mix(in srgb, var(--danger) 8%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--danger) 20%, transparent)',
           fontSize: 13,
-          color: '#f87171'
+          color: 'var(--danger)'
         }}
       >
         No connected Slack workspaces found in your profiles. Log into Slack under your Google Profile in the sidebar first.
@@ -39,7 +39,7 @@ export const WorkspacePicker: React.FC<WorkspacePickerProps> = ({
 
   return (
     <div className="workspace-picker" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--color-text-dim, #9ca3af)' }}>
+      <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-muted)' }}>
         Select Slack Workspace
       </label>
       <select
@@ -50,9 +50,9 @@ export const WorkspacePicker: React.FC<WorkspacePickerProps> = ({
           width: '100%',
           padding: '8px 12px',
           borderRadius: 6,
-          backgroundColor: 'var(--color-input-bg, #1f2937)',
-          border: '1px solid var(--color-border, #374151)',
-          color: 'var(--color-text-main, #f3f4f6)',
+          backgroundColor: 'var(--field)',
+          border: '1px solid var(--border-strong)',
+          color: 'var(--text)',
           fontSize: 14,
           outline: 'none'
         }}

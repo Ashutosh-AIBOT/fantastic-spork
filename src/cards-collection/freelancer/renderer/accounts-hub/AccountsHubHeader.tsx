@@ -18,10 +18,10 @@ export function AccountsHubHeader({ c }: { c: AccountsManagementModalCtx }): Rea
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <span style={{ fontSize: '22px' }}>👥</span>
           <div>
-            <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: '#f8fafc' }}>
+            <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: 'var(--text)' }}>
               All Your Accounts
             </h2>
-            <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
+            <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
               Unified workspace manager • {profiles.length} connected profiles • {allProjects.length} total projects
             </p>
           </div>
@@ -85,7 +85,7 @@ export function AccountsHubHeader({ c }: { c: AccountsManagementModalCtx }): Rea
             className="btn ghost btn-sm"
             onClick={onClose}
             aria-label="Close"
-            style={{ fontSize: '13px', color: '#94a3b8' }}
+            style={{ fontSize: '13px', color: 'var(--text-muted)' }}
           >
             ✕ Close
           </button>

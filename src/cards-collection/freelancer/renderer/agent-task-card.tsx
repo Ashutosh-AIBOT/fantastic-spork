@@ -20,7 +20,7 @@ export const A2ADispatchCard: React.FC<A2ADispatchCardProps> = ({ task }) => {
         marginBottom: 8,
         padding: '10px 14px',
         borderRadius: 8,
-        background: 'rgba(30, 41, 59, 0.75)',
+        background: 'var(--surface-2)',
         border: `1px solid ${platColor}44`,
         display: 'flex',
         flexDirection: 'column',
@@ -49,11 +49,11 @@ export const A2ADispatchCard: React.FC<A2ADispatchCardProps> = ({ task }) => {
         </span>
       </div>
 
-      <div style={{ fontSize: 12, color: '#e2e8f0', lineHeight: 1.4 }}>
-        <span style={{ color: '#94a3b8' }}>Target:</span>{' '}
-        <strong style={{ color: '#38bdf8' }}>#{task.channel || 'general'}</strong> ·{' '}
-        <span style={{ color: '#94a3b8' }}>Command:</span>{' '}
-        <code style={{ background: 'rgba(0,0,0,0.3)', padding: '1px 5px', borderRadius: 4, color: '#fde047' }}>
+      <div style={{ fontSize: 12, color: 'var(--text)', lineHeight: 1.4 }}>
+        <span style={{ color: 'var(--text-muted)' }}>Target:</span>{' '}
+        <strong style={{ color: 'var(--info)' }}>#{task.channel || 'general'}</strong> ·{' '}
+        <span style={{ color: 'var(--text-muted)' }}>Command:</span>{' '}
+        <code style={{ background: 'rgba(0,0,0,0.3)', padding: '1px 5px', borderRadius: 4, color: 'var(--warning)' }}>
           /{task.command}
         </code>
       </div>
@@ -62,7 +62,7 @@ export const A2ADispatchCard: React.FC<A2ADispatchCardProps> = ({ task }) => {
         <div
           style={{
             fontSize: 11.5,
-            color: '#cbd5e1',
+            color: 'var(--text-secondary)',
             background: 'rgba(0,0,0,0.25)',
             padding: '6px 10px',
             borderRadius: 6,
@@ -74,7 +74,7 @@ export const A2ADispatchCard: React.FC<A2ADispatchCardProps> = ({ task }) => {
         </div>
       ) : null}
 
-      <div style={{ fontSize: 10, color: '#64748b' }}>
+      <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>
         Awaiting autonomous execution by {agentTitle}…
       </div>
     </div>
@@ -103,7 +103,7 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontSize: 14 }}>📥</span>
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#c084fc', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)', textTransform: 'uppercase' }}>
             Task from Parent Xomni Supervisor
           </span>
         </div>
@@ -114,7 +114,7 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
             padding: '1px 6px',
             borderRadius: 4,
             background: 'rgba(168, 85, 247, 0.15)',
-            color: '#c084fc',
+            color: 'var(--accent-text)',
             border: '1px solid rgba(168, 85, 247, 0.4)'
           }}
         >
@@ -122,11 +122,11 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
         </span>
       </div>
 
-      <div style={{ fontSize: 12, color: '#e2e8f0', lineHeight: 1.4 }}>
-        <span style={{ color: '#94a3b8' }}>Channel:</span>{' '}
-        <strong style={{ color: '#38bdf8' }}>#{task.channel || 'general'}</strong> ·{' '}
-        <span style={{ color: '#94a3b8' }}>Task:</span>{' '}
-        <code style={{ background: 'rgba(0,0,0,0.3)', padding: '1px 5px', borderRadius: 4, color: '#fde047' }}>
+      <div style={{ fontSize: 12, color: 'var(--text)', lineHeight: 1.4 }}>
+        <span style={{ color: 'var(--text-muted)' }}>Channel:</span>{' '}
+        <strong style={{ color: 'var(--info)' }}>#{task.channel || 'general'}</strong> ·{' '}
+        <span style={{ color: 'var(--text-muted)' }}>Task:</span>{' '}
+        <code style={{ background: 'rgba(0,0,0,0.3)', padding: '1px 5px', borderRadius: 4, color: 'var(--warning)' }}>
           /{task.command}
         </code>
       </div>
@@ -135,7 +135,7 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
         <div
           style={{
             fontSize: 11.5,
-            color: '#cbd5e1',
+            color: 'var(--text-secondary)',
             background: 'rgba(0,0,0,0.25)',
             padding: '6px 10px',
             borderRadius: 6,
@@ -147,7 +147,7 @@ export const A2AReceivedTaskCard: React.FC<A2AReceivedTaskCardProps> = ({ task }
         </div>
       ) : null}
 
-      <div style={{ fontSize: 10, color: '#10b981', display: 'flex', alignItems: 'center', gap: 4 }}>
+      <div style={{ fontSize: 10, color: 'var(--success)', display: 'flex', alignItems: 'center', gap: 4 }}>
         <span>⚡</span> Executing task and reporting result to Xomni…
       </div>
     </div>
@@ -172,7 +172,7 @@ export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
         padding: '10px 14px',
         borderRadius: 8,
         background: isOk ? 'rgba(6, 78, 59, 0.25)' : 'rgba(127, 29, 29, 0.25)',
-        border: isOk ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(239, 68, 68, 0.35)',
+        border: isOk ? '1px solid color-mix(in srgb, var(--success) 35%, transparent)' : '1px solid color-mix(in srgb, var(--danger) 35%, transparent)',
         display: 'flex',
         flexDirection: 'column',
         gap: 6
@@ -185,7 +185,7 @@ export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
             style={{
               fontSize: 11,
               fontWeight: 700,
-              color: isOk ? '#34d399' : '#f87171',
+              color: isOk ? 'var(--success)' : 'var(--danger)',
               textTransform: 'uppercase'
             }}
           >
@@ -207,7 +207,7 @@ export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
         </span>
       </div>
 
-      <div style={{ fontSize: 12, color: isOk ? '#e2e8f0' : '#fca5a5' }}>
+      <div style={{ fontSize: 12, color: isOk ? 'var(--text)' : 'var(--danger)' }}>
         {result.summary}
       </div>
 
@@ -215,7 +215,7 @@ export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
         <div
           style={{
             fontSize: 11,
-            color: '#cbd5e1',
+            color: 'var(--text-secondary)',
             background: 'rgba(0,0,0,0.25)',
             padding: '6px 10px',
             borderRadius: 6,
@@ -226,7 +226,7 @@ export const A2AResultCard: React.FC<A2AResultCardProps> = ({ result }) => {
         </div>
       ) : null}
 
-      <div style={{ fontSize: 10, color: '#64748b' }}>
+      <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>
         Finished at {new Date(result.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
       </div>
     </div>

@@ -26,13 +26,13 @@ export interface ScrapeNavbarProps {
 }
 
 const STATE_DOTS: Record<NavbarState, { color: string; label: string }> = {
-  reading: { color: '#22c55e', label: 'Reading' },
-  waiting_for_user: { color: '#f59e0b', label: 'Waiting for you' },
-  paused: { color: '#94a3b8', label: 'Paused' },
-  challenge: { color: '#ef4444', label: 'Action required' },
-  finished: { color: '#22c55e', label: 'Finished' },
+  reading: { color: 'var(--success)', label: 'Reading' },
+  waiting_for_user: { color: 'var(--warning)', label: 'Waiting for you' },
+  paused: { color: 'var(--text-muted)', label: 'Paused' },
+  challenge: { color: 'var(--danger)', label: 'Action required' },
+  finished: { color: 'var(--success)', label: 'Finished' },
   queued: { color: '#a855f7', label: 'Queued' },
-  idle: { color: '#64748b', label: 'Idle' }
+  idle: { color: 'var(--text-muted)', label: 'Idle' }
 }
 
 export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
@@ -83,9 +83,9 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
         height: '32px',
         minHeight: '32px',
         width: '100%',
-        backgroundColor: 'rgba(15, 23, 42, 0.96)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-        color: '#f8fafc',
+        backgroundColor: 'var(--surface-1)',
+        borderBottom: '1px solid var(--border)',
+        color: 'var(--text)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -110,21 +110,21 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
             boxShadow: `0 0 6px ${dot.color}`
           }}
         />
-        <strong style={{ color: '#e2e8f0', letterSpacing: '-0.01em' }}>Cosmic Reader</strong>
-        <span style={{ color: 'rgba(255, 255, 255, 0.25)' }}>·</span>
-        <span style={{ color: '#94a3b8' }}>{workspaceName}</span>
+        <strong style={{ color: 'var(--text)', letterSpacing: '-0.01em' }}>Cosmic Reader</strong>
+        <span style={{ color: 'var(--border-strong)' }}>·</span>
+        <span style={{ color: 'var(--text-muted)' }}>{workspaceName}</span>
         {channelName && (
           <>
-            <span style={{ color: 'rgba(255, 255, 255, 0.25)' }}>·</span>
-            <span style={{ color: '#38bdf8', fontWeight: 500 }}>{channelName}</span>
+            <span style={{ color: 'var(--border-strong)' }}>·</span>
+            <span style={{ color: 'var(--info)', fontWeight: 500 }}>{channelName}</span>
           </>
         )}
         {(progressText || statusText) && (
           <>
-            <span style={{ color: 'rgba(255, 255, 255, 0.25)' }}>·</span>
+            <span style={{ color: 'var(--border-strong)' }}>·</span>
             <span
               style={{
-                color: state === 'waiting_for_user' ? '#f59e0b' : state === 'challenge' ? '#ef4444' : '#94a3b8',
+                color: state === 'waiting_for_user' ? 'var(--warning)' : state === 'challenge' ? 'var(--danger)' : 'var(--text-muted)',
                 textOverflow: 'ellipsis',
                 overflow: 'hidden',
                 maxWidth: '280px'
@@ -153,7 +153,7 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
           <button
             type="button"
             onClick={onResume}
-            style={{ ...buttonStyle, color: '#22c55e' }}
+            style={{ ...buttonStyle, color: 'var(--success)' }}
             title="Resume scraping"
           >
             ▶ Resume
@@ -163,7 +163,7 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
           <button
             type="button"
             onClick={onStop}
-            style={{ ...buttonStyle, color: '#f87171' }}
+            style={{ ...buttonStyle, color: 'var(--danger)' }}
             title="Stop automation run"
           >
             ⏹ Stop
@@ -175,7 +175,7 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
           <button
             type="button"
             onClick={() => setShowFeedDropdown((v) => !v)}
-            style={{ ...buttonStyle, color: showFeedDropdown ? '#38bdf8' : '#94a3b8' }}
+            style={{ ...buttonStyle, color: showFeedDropdown ? 'var(--info)' : 'var(--text-muted)' }}
             title="View recently read message snippets"
           >
             Feed ▾
@@ -191,22 +191,22 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
                 width: '320px',
                 maxHeight: '260px',
                 overflowY: 'auto',
-                backgroundColor: 'rgba(15, 23, 42, 0.98)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                backgroundColor: 'var(--surface-1)',
+                border: '1px solid var(--border)',
                 borderRadius: '6px',
                 padding: '8px',
-                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
+                boxShadow: '0 8px 24px var(--scrim)',
                 zIndex: 200,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px'
               }}
             >
-              <div style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '4px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', paddingBottom: '4px' }}>
                 Recent Read Messages ({snippets.length})
               </div>
               {snippets.length === 0 ? (
-                <div style={{ fontSize: '11px', color: '#64748b', textAlign: 'center', padding: '12px 0' }}>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)', textAlign: 'center', padding: '12px 0' }}>
                   No snippets collected yet
                 </div>
               ) : (
@@ -215,16 +215,16 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
                     key={idx}
                     style={{
                       fontSize: '11px',
-                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                      backgroundColor: 'var(--surface-2)',
                       padding: '6px 8px',
                       borderRadius: '4px'
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#38bdf8', marginBottom: '2px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--info)', marginBottom: '2px' }}>
                       <strong>{s.sender}</strong>
-                      <span style={{ color: '#64748b', fontSize: '10px' }}>{s.channelName || ''}</span>
+                      <span style={{ color: 'var(--text-muted)', fontSize: '10px' }}>{s.channelName || ''}</span>
                     </div>
-                    <div style={{ color: '#cbd5e1', wordBreak: 'break-word' }}>{s.snippet}</div>
+                    <div style={{ color: 'var(--text-secondary)', wordBreak: 'break-word' }}>{s.snippet}</div>
                   </div>
                 ))
               )}
@@ -258,7 +258,7 @@ export const ScrapeNavbar: React.FC<ScrapeNavbarProps> = ({
           <button
             type="button"
             onClick={onBackToDashboard}
-            style={{ ...buttonStyle, background: 'rgba(255, 255, 255, 0.08)', color: '#f8fafc' }}
+            style={{ ...buttonStyle, background: 'var(--border)', color: 'var(--text)' }}
             title="Return to Projects Dashboard"
           >
             ← Dashboard
@@ -273,7 +273,7 @@ const buttonStyle: React.CSSProperties = {
   background: 'transparent',
   border: '1px solid rgba(255, 255, 255, 0.1)',
   borderRadius: '4px',
-  color: '#cbd5e1',
+  color: 'var(--text-secondary)',
   fontSize: '11px',
   padding: '2px 8px',
   cursor: 'pointer',

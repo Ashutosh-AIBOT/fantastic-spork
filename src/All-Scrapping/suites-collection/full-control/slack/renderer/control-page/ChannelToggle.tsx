@@ -22,13 +22,13 @@ export function ChannelToggle({ on, onChange, label, bg, border, accent, color, 
           cursor: 'pointer',
           padding: '4px 10px',
           borderRadius: 6,
-          background: on ? bg : 'rgba(255, 255, 255, 0.03)',
-          border: on ? `1px solid ${border}` : '1px solid rgba(255, 255, 255, 0.08)',
+          background: on ? bg : 'var(--surface-2)',
+          border: on ? `1px solid ${border}` : '1px solid var(--border)',
           transition: 'all 0.12s ease'
         }}
       >
         <input type="checkbox" checked={on} onChange={onChange} style={{ cursor: 'pointer', accentColor: accent }} />
-        <span style={{ fontSize: 11, fontWeight: 600, color: on ? color : '#64748b' }}>{on ? label : 'Off'}</span>
+        <span style={{ fontSize: 11, fontWeight: 600, color: on ? color : 'var(--text-muted)' }}>{on ? label : 'Off'}</span>
       </label>
     </div>
   )

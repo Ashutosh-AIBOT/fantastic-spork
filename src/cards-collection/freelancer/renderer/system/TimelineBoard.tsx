@@ -25,12 +25,12 @@ export function TimelineBoard({ hosts, version, title = 'Year by year' }: { host
   const lists = useAllItems(hosts, version); const items = useMemo(() => timelineOf(lists), [lists])
   if (items.length === 0) return null
   return (
-    <section data-testid="timeline-board" style={{ padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.04)', marginBottom: 18 }} aria-label={title}>
+    <section data-testid="timeline-board" style={{ padding: 14, borderRadius: 14, background: 'var(--surface-2)', marginBottom: 18 }} aria-label={title}>
       <h4 style={{ margin: '0 0 10px' }}>🕰️ {title} <small style={{ opacity: 0.6 }}>({items.length})</small></h4>
       <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>
         {items.map((i) => (
           <li key={i.title + i.metric!.value} data-testid="timeline-row" style={{ display: 'grid', gridTemplateColumns: '56px minmax(0,1fr) auto', gap: 10, alignItems: 'baseline' }}>
-            <b style={{ color: '#a5b4fc' }}>{i.metric!.value}</b>
+            <b style={{ color: 'var(--accent-text)' }}>{i.metric!.value}</b>
             <a href={i.url} target="_blank" rel="noreferrer noopener" title={i.snippet || i.title} style={{ minWidth: 0 }}>{i.title}</a>
             {i.tag ? <small style={{ opacity: 0.55 }}>{i.tag}</small> : null}
           </li>))}

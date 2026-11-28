@@ -6,10 +6,10 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
       <div>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
           Stacked Channel Matrix &amp; Permissions
         </h3>
-        <p style={{ margin: '4px 0 0', fontSize: 12, color: '#94a3b8' }}>
+        <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--text-muted)' }}>
           Configure independent permissions for Dashboard Analytics, Agent Read Context, and Agent Write Dispatch. Unchecked channels remain inactive by default.
         </p>
       </div>
@@ -27,7 +27,7 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
           type="button"
           className="btn ghost btn-sm"
           onClick={selectAllDashboard}
-          style={{ fontSize: 11, padding: '5px 10px', color: '#818cf8', borderColor: 'rgba(129, 140, 248, 0.3)' }}
+          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--accent-text)', borderColor: 'rgba(129, 140, 248, 0.3)' }}
         >
           All to Dashboard
         </button>
@@ -35,7 +35,7 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
           type="button"
           className="btn ghost btn-sm"
           onClick={selectAllAgentRead}
-          style={{ fontSize: 11, padding: '5px 10px', color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.3)' }}
+          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--success)', borderColor: 'rgba(52, 211, 153, 0.3)' }}
         >
           All to Agent Read
         </button>
@@ -43,7 +43,7 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
           type="button"
           className="btn ghost btn-sm"
           onClick={selectAllAgentWrite}
-          style={{ fontSize: 11, padding: '5px 10px', color: '#fbbf24', borderColor: 'rgba(251, 191, 36, 0.3)' }}
+          style={{ fontSize: 11, padding: '5px 10px', color: 'var(--warning)', borderColor: 'color-mix(in srgb, var(--warning) 30%, transparent)' }}
         >
           All to Agent Write
         </button>
@@ -60,7 +60,7 @@ export function ChannelsToolbar({ c }: { c: WorkspaceControlModalCtx }): React.J
           className="btn btn-primary btn-sm"
           onClick={() => void handleSaveChannels()}
           disabled={savingChannels || channelsLoading}
-          style={{ fontSize: 12, fontWeight: 650, padding: '6px 16px', background: '#6366f1', color: '#fff', border: 'none', borderRadius: 6 }}
+          style={{ fontSize: 12, fontWeight: 650, padding: '6px 16px', background: 'var(--accent)', color: 'var(--accent-label)', border: 'none', borderRadius: 6 }}
         >
           {savingChannels
             ? 'Saving…'

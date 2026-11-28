@@ -144,7 +144,7 @@ export function PlatformSplitContainer({
           height: '100%',
           flex: '1 1 0%',
           minHeight: 0,
-          background: backgroundColor ?? 'var(--bg-page)',
+          background: backgroundColor ?? 'var(--bg)',
           position: 'relative',
           overflow: 'hidden'
         }}
@@ -180,7 +180,7 @@ export function PlatformSplitContainer({
             overflow: 'hidden',
             display: 'flex',
             flexDirection: 'column',
-            background: 'var(--bg-page)'
+            background: 'var(--bg)'
           }}
         >
           <AgentChatPanel
@@ -255,7 +255,7 @@ export function PlatformSplitContainer({
           maxWidth: '80%',
           position: 'relative',
           overflow: 'hidden',
-          background: backgroundColor ?? 'var(--bg-page)'
+          background: backgroundColor ?? 'var(--bg)'
         }}
       >
         {embedNode}
@@ -296,7 +296,7 @@ export function PlatformSplitContainer({
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          background: 'var(--bg-page)'
+          background: 'var(--bg)'
         }}
       >
         <AgentChatPanel
