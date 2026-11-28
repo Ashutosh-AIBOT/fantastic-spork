@@ -4,7 +4,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./fonts/inter-400.ttf') format('truetype');
+  src: url('./fonts/inter-400.woff2') format('woff2');
 }
 
 @font-face {
@@ -12,15 +12,15 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('./fonts/inter-500.ttf') format('truetype');
+  src: url('./fonts/inter-500.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'Inter';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 600 700;
   font-display: swap;
-  src: url('./fonts/inter-600.ttf') format('truetype');
+  src: url('./fonts/inter-600.woff2') format('woff2');
 }
 
 @font-face {
@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('./fonts/source-serif-4-500.ttf') format('truetype');
+  src: url('./fonts/source-serif-4-500.woff2') format('woff2');
 }
 
 @font-face {
@@ -36,5 +36,5 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('./fonts/source-serif-4-600.ttf') format('truetype');
+  src: url('./fonts/source-serif-4-600.woff2') format('woff2');
 }

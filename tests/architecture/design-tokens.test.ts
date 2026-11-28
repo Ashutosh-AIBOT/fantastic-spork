@@ -15,7 +15,10 @@ const BANNED_NAMED_COLOR_RE =
 const TSX_ICON_ALLOWLIST = new Set([
   'src/renderer/src/components/AppIcon.tsx',
   'src/renderer/src/components/XomniLogo.tsx',
-  'src/renderer/src/components/browser/ShellIcons.tsx'
+  'src/renderer/src/components/common/ShellIcons.tsx'
+])
+const TS_COLOR_ALLOWLIST = new Set([
+  'src/renderer/src/lib/profile-avatar.ts'
 ])
 const BANNED_INLINE_COLOR_PROPS = new Set([
   'color', 'background', 'backgroundColor', 'border', 'borderColor',
@@ -72,12 +75,15 @@ describe('design token guardrails (T-30)', () => {
     expect(violations).toEqual([])
   })
 
-  it('bans hardcoded hex and rgb/hsl literals in renderer TSX outside brand icon assets', () => {
+  it('bans hardcoded hex and rgb/hsl literals in renderer TSX/TS outside brand icon assets', () => {
     const tsxFiles = walk(RENDERER_SRC, (n) => n.endsWith('.tsx')).filter(
       (abs) => !TSX_ICON_ALLOWLIST.has(posixRel(abs))
     )
+    const tsFiles = walk(RENDERER_SRC, (n) => n.endsWith('.ts')).filter(
+      (abs) => !TS_COLOR_ALLOWLIST.has(posixRel(abs))
+    )
     const violations: string[] = []
-    for (const abs of tsxFiles) {
+    for (const abs of [...tsxFiles, ...tsFiles]) {
       if (RAW_COLOR_RE.test(readText(abs))) violations.push(posixRel(abs))
     }
     expect(violations).toEqual([])

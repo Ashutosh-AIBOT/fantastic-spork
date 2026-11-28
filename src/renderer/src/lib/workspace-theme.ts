@@ -1,44 +1,25 @@
 import type { AppId, WorkspaceThemePayload } from '../../../shared/types'
 import { setTheme } from './theme'
 
-const DARK_SIDEBAR = '#1f1e1d'
-const LIGHT_SIDEBAR = '#f5f4ed'
-const DEFAULT_ACCENT = '#b5502f'
-
-type BrandTheme = {
-  accent: string
-  accentDim: string
-  sidebarDark: string
-  sidebarLight: string
-}
-
-/**
- * Soft brand accents — Slack is muted aubergine/slate, not loud purple.
- * Surfaces stay mostly neutral; accent drives buttons / highlights.
- */
-const APP_BRAND: Record<AppId, BrandTheme> = {
-  slack: {
-    accent: '#7a6b8a',
-    accentDim: '#63586f',
-    sidebarDark: '#1a1820',
-    sidebarLight: '#f3f1f5'
-  },
-  teams: {
-    accent: '#6264a7',
-    accentDim: '#5059c9',
-    sidebarDark: '#1b1f3b',
-    sidebarLight: '#eef0fa'
-  },
-  whatsapp: {
-    accent: '#25d366',
-    accentDim: '#1da851',
-    sidebarDark: '#111b21',
-    sidebarLight: '#e8f8ee'
-  }
-}
-
-/** Skip redundant CSS writes (theme IPC can fire more than once). */
 let lastPaintKey = ''
+
+const CHROME_PROPS = [
+  '--bg',
+  '--surface-1',
+  '--surface-2',
+  '--border',
+  '--accent',
+  '--accent-hover',
+  '--accent-pressed',
+  '--accent-text',
+  '--accent-label',
+  '--accent-soft',
+  '--sidebar'
+] as const
+
+function clearInlineChrome(root: HTMLElement): void {
+  for (const prop of CHROME_PROPS) root.style.removeProperty(prop)
+}
 
 function resolvedTheme(): 'light' | 'dark' {
   const t = document.documentElement.dataset.theme
@@ -46,45 +27,16 @@ function resolvedTheme(): 'light' | 'dark' {
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
-function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
+function parseHexRgb(hex: string): { r: number; g: number; b: number } | null {
   const raw = hex.replace('#', '').trim()
-  const full =
-    raw.length === 3
-      ? raw
-          .split('')
-          .map((c) => c + c)
-          .join('')
-      : raw
+  const full = raw.length === 3 ? raw.split('').map((c) => c + c).join('') : raw
   if (!/^[0-9a-f]{6}$/i.test(full)) return null
   const n = Number.parseInt(full, 16)
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }
 }
 
-function rgba(hex: string, alpha: number): string {
-  const rgb = hexToRgb(hex)
-  if (!rgb) return `rgba(181, 80, 47, ${alpha})`
-  return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`
-}
-
-function mixToward(hex: string, towardHex: string, amount: number): string {
-  const a = hexToRgb(hex)
-  const b = hexToRgb(towardHex)
-  if (!a || !b) return hex
-  const mix = (x: number, y: number): number => Math.round(x + (y - x) * amount)
-  const r = mix(a.r, b.r).toString(16).padStart(2, '0')
-  const g = mix(a.g, b.g).toString(16).padStart(2, '0')
-  const bl = mix(a.b, b.b).toString(16).padStart(2, '0')
-  return `#${r}${g}${bl}`
-}
-
-/** Pull loud sampled Slack purples toward a calmer accent — never toward white. */
-function softenAccent(hex: string): string {
-  if (isNearWhite(hex) || isNearBlack(hex)) return APP_BRAND.slack.accent
-  return mixToward(hex, '#6e6578', 0.35)
-}
-
 function luminance(hex: string): number {
-  const rgb = hexToRgb(hex)
+  const rgb = parseHexRgb(hex)
   if (!rgb) return 0
   const f = (c: number): number => {
     const x = c / 255
@@ -93,29 +45,20 @@ function luminance(hex: string): number {
   return 0.2126 * f(rgb.r) + 0.7152 * f(rgb.g) + 0.0722 * f(rgb.b)
 }
 
-function isNearWhite(hex: string): boolean {
-  return luminance(hex) > 0.78
-}
+const isNearWhite = (hex: string): boolean => luminance(hex) > 0.78
+const isNearBlack = (hex: string): boolean => luminance(hex) < 0.04
 
-function isNearBlack(hex: string): boolean {
-  return luminance(hex) < 0.04
-}
-
-function sanitizeSlackSidebar(hex: string | undefined, mode: 'light' | 'dark'): string {
-  const brand = mode === 'light' ? APP_BRAND.slack.sidebarLight : APP_BRAND.slack.sidebarDark
-  if (!hex || isNearWhite(hex)) return brand
-  // Light-mode sidebar sample that's still very pale → keep a soft tint, not pure white
-  if (mode === 'light' && luminance(hex) > 0.9) return brand
-  // Dark mode must not use light samples
-  if (mode === 'dark' && luminance(hex) > 0.35) return brand
+function validSlackSidebar(hex: string | undefined, mode: 'light' | 'dark'): string | null {
+  if (!hex || !parseHexRgb(hex) || isNearWhite(hex)) return null
+  if (mode === 'light' && luminance(hex) > 0.9) return null
+  if (mode === 'dark' && luminance(hex) > 0.35) return null
   return hex
 }
 
-function sanitizeSlackAccent(hex: string | undefined, mode: 'light' | 'dark'): string {
-  const brand = APP_BRAND.slack.accent
-  if (!hex || isNearWhite(hex) || isNearBlack(hex)) return brand
-  if (luminance(hex) > 0.62) return mode === 'light' ? '#4a154b' : brand
-  return softenAccent(hex)
+function validSlackAccent(hex: string | undefined, mode: 'light' | 'dark'): string | null {
+  if (!hex || !parseHexRgb(hex) || isNearWhite(hex) || isNearBlack(hex)) return null
+  if (mode === 'light' && luminance(hex) > 0.62) return null
+  return hex
 }
 
 export function applyDocumentTheme(preference: 'system' | 'light' | 'dark'): void {
@@ -123,114 +66,86 @@ export function applyDocumentTheme(preference: 'system' | 'light' | 'dark'): voi
   setTheme(preference)
   if (!root.dataset.themeApp || root.dataset.themeApp === 'default') {
     lastPaintKey = ''
-    root.style.removeProperty('--sidebar')
+    clearInlineChrome(root)
+  } else {
+    const mode = resolvedTheme()
+    root.dataset.themeChrome = mode
   }
 }
 
-function paintChrome(options: {
-  appId: AppId | 'default'
-  accent: string
-  accentDim: string
-  sidebar: string
-  mode?: 'light' | 'dark'
-}): void {
-  const root = document.documentElement
-  const mode = options.mode ?? resolvedTheme()
-  const dark = mode === 'dark'
-  const { appId, accent, accentDim, sidebar } = options
-
-  const key = `${appId}|${accent}|${accentDim}|${sidebar}|${mode}`
-  if (key === lastPaintKey) return
-  lastPaintKey = key
-
-  // Keep chrome mostly neutral — only a light sidebar hint from the workspace.
-  const neutral = dark ? DARK_SIDEBAR : LIGHT_SIDEBAR
-  // Never tint with near-white samples (was washing the whole UI white).
-  const safeSidebar = isNearWhite(sidebar) ? neutral : sidebar
-  const tint = mixToward(safeSidebar, neutral, dark ? 0.55 : 0.7)
-  root.style.setProperty('--sidebar', isNearWhite(tint) ? neutral : tint)
-  // Borders stay neutral: accent marks action, selection and state only.
-  root.style.removeProperty('--border')
-
-  const safeAccent = isNearWhite(accent)
-    ? appId === 'slack'
-      ? APP_BRAND.slack.accent
-      : DEFAULT_ACCENT
-    : accent
-  root.style.setProperty('--accent', safeAccent)
-  root.style.setProperty('--accent-pressed', isNearWhite(accentDim) ? safeAccent : accentDim)
-  root.style.setProperty('--accent-soft', rgba(safeAccent, dark ? 0.18 : 0.12))
-  root.style.setProperty('--accent-label', 'var(--paper-0)')
-
-  // Avoid repainting full --bg/--surface-1 (expensive + was making Slack feel purple).
-  root.style.removeProperty('--bg')
-  root.style.removeProperty('--surface-1')
-  root.style.removeProperty('--surface-2')
-
-  if (appId === 'default') {
-    root.style.removeProperty('--border')
-  }
-
-  root.dataset.themeApp = appId
-  // Reflect detected Slack luminance for CSS that reads data-theme chrome mode.
-  root.dataset.themeChrome = mode
-}
-
-/** Immediate soft brand tint when user opens Slack / Teams / WhatsApp. */
+/** Immediate soft brand tint via CSS [data-theme-app] tokens (zero-hex, WCAG AA in both themes). */
 export function applyAppBrandTheme(appId: AppId, mode?: 'light' | 'dark'): void {
-  const brand = APP_BRAND[appId]
+  const root = document.documentElement
   const m = mode ?? resolvedTheme()
-  paintChrome({
-    appId,
-    accent: brand.accent,
-    accentDim: brand.accentDim,
-    sidebar: m === 'light' ? brand.sidebarLight : brand.sidebarDark,
-    mode: m
-  })
+  const key = `brand|${appId}|${m}`
+  if (key === lastPaintKey && root.dataset.themeApp === appId && root.dataset.themeChrome === m) return
+  lastPaintKey = key
+  clearInlineChrome(root)
+  root.dataset.themeApp = appId
+  root.dataset.themeChrome = m
 }
 
-/** Apply sampled workspace colors (Slack) or brand defaults — cheap + idempotent. */
+/** Apply sampled workspace colors (Slack) or brand defaults — cheap, idempotent, and WCAG AA safe. */
 export function applyWorkspaceTheme(payload: WorkspaceThemePayload): void {
   if (payload.appId === 'default') {
     resetWorkspaceTheme()
     return
   }
 
-  const brand = APP_BRAND[payload.appId]
-  // Never flip a dark dashboard to white because Slack's content pane sampled as light.
   const dash = resolvedTheme()
   const sampled = payload.mode
   const mode: 'light' | 'dark' = dash === 'dark' ? 'dark' : sampled === 'dark' ? 'dark' : dash
 
-  let accent = payload.accent || brand.accent
-  let sidebar = payload.sidebar || (mode === 'light' ? brand.sidebarLight : brand.sidebarDark)
-
-  if (payload.appId === 'slack') {
-    accent = sanitizeSlackAccent(payload.accent, mode)
-    sidebar = sanitizeSlackSidebar(payload.sidebar, mode)
+  if (payload.appId !== 'slack' || (!payload.accent && !payload.sidebar)) {
+    applyAppBrandTheme(payload.appId, mode)
+    return
   }
 
-  paintChrome({
-    appId: payload.appId,
-    accent,
-    accentDim: brand.accentDim,
-    sidebar,
-    mode
-  })
+  const root = document.documentElement
+  const accent = validSlackAccent(payload.accent, mode)
+  const sidebar = validSlackSidebar(payload.sidebar, mode)
+  const key = `${payload.appId}|${accent ?? 'brand'}|${sidebar ?? 'brand'}|${mode}`
+  if (key === lastPaintKey) return
+  lastPaintKey = key
+
+  clearInlineChrome(root)
+  root.dataset.themeApp = payload.appId
+  root.dataset.themeChrome = mode
+
+  const dark = mode === 'dark'
+  if (sidebar) {
+    const baseSidebar = dark ? 'var(--char-800)' : 'var(--paper-100)'
+    root.style.setProperty('--sidebar', `color-mix(in srgb, ${sidebar} ${dark ? '45%' : '30%'}, ${baseSidebar})`)
+  }
+
+  if (accent) {
+    const lum = luminance(accent)
+    const softened = `color-mix(in srgb, ${accent} 65%, var(--slack-accent))`
+    const darkTextLabel = lum > 0.35
+    const safeAccent = !darkTextLabel && lum > 0.17 ? `color-mix(in srgb, ${softened} 82%, black)` : softened
+    const labelToken = darkTextLabel ? 'var(--ink-900)' : 'var(--paper-0)'
+    const hoverTarget = darkTextLabel ? 'white' : 'black'
+    const textColor = dark
+      ? lum < 0.3
+        ? `color-mix(in srgb, ${safeAccent} 55%, var(--char-50))`
+        : safeAccent
+      : lum > 0.17
+        ? `color-mix(in srgb, ${safeAccent} 60%, var(--ink-900))`
+        : safeAccent
+
+    root.style.setProperty('--accent', safeAccent)
+    root.style.setProperty('--accent-hover', `color-mix(in srgb, ${safeAccent} 88%, ${hoverTarget})`)
+    root.style.setProperty('--accent-pressed', `color-mix(in srgb, ${safeAccent} 76%, ${hoverTarget})`)
+    root.style.setProperty('--accent-text', textColor)
+    root.style.setProperty('--accent-label', labelToken)
+    root.style.setProperty('--accent-soft', `color-mix(in srgb, ${safeAccent} ${dark ? '18%' : '12%'}, transparent)`)
+  }
 }
 
 export function resetWorkspaceTheme(): void {
   lastPaintKey = ''
   const root = document.documentElement
-  root.style.removeProperty('--bg')
-  root.style.removeProperty('--surface-1')
-  root.style.removeProperty('--surface-2')
-  root.style.removeProperty('--border')
-  root.style.removeProperty('--accent')
-  root.style.removeProperty('--accent-pressed')
-  root.style.removeProperty('--accent-soft')
-  root.style.removeProperty('--accent-label')
-  root.style.removeProperty('--sidebar')
+  clearInlineChrome(root)
   root.dataset.themeApp = 'default'
   delete root.dataset.themeChrome
 }

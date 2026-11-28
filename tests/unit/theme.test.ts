@@ -5,6 +5,7 @@ import {
   applyAppBrandTheme,
   applyDocumentTheme,
   applySidebarWidth,
+  applyWorkspaceTheme,
   resetWorkspaceTheme
 } from '../../src/renderer/src/lib/workspace-theme'
 
@@ -113,21 +114,28 @@ describe('workspace-theme wiring', () => {
     expect(document.documentElement.style.getPropertyValue('--w-sidebar')).toBe('1400px')
   })
 
-  it('applyAppBrandTheme and resetWorkspaceTheme toggle canonical accent/sidebar tokens', () => {
+  it('applyAppBrandTheme and resetWorkspaceTheme toggle [data-theme-app] and clear inline overrides', () => {
     mockMatchMedia(false)
     setTheme('light')
     applyAppBrandTheme('slack', 'light')
     const root = document.documentElement
     expect(root.dataset.themeApp).toBe('slack')
-    expect(root.style.getPropertyValue('--accent')).toBe('#7a6b8a')
-    expect(root.style.getPropertyValue('--accent-pressed')).toBe('#63586f')
-    expect(root.style.getPropertyValue('--accent-label')).toBe('var(--paper-0)')
-    expect(root.style.getPropertyValue('--sidebar')).not.toBe('')
+    expect(root.dataset.themeChrome).toBe('light')
+    expect(root.style.getPropertyValue('--accent')).toBe('')
+    expect(root.style.getPropertyValue('--sidebar')).toBe('')
+
+    applyWorkspaceTheme({ profileId: 'p1', appId: 'slack', accent: '#25d366', sidebar: '#111b21', mode: 'dark' })
+    expect(root.dataset.themeApp).toBe('slack')
+    expect(root.dataset.themeChrome).toBe('dark')
+    expect(root.style.getPropertyValue('--accent-label')).toBe('var(--ink-900)')
+    expect(root.style.getPropertyValue('--accent-text')).not.toBe('')
+    expect(root.style.getPropertyValue('--sidebar')).toContain('var(--char-800)')
 
     resetWorkspaceTheme()
     expect(root.dataset.themeApp).toBe('default')
+    expect(root.dataset.themeChrome).toBeUndefined()
     expect(root.style.getPropertyValue('--accent')).toBe('')
-    expect(root.style.getPropertyValue('--accent-pressed')).toBe('')
+    expect(root.style.getPropertyValue('--accent-text')).toBe('')
     expect(root.style.getPropertyValue('--accent-label')).toBe('')
     expect(root.style.getPropertyValue('--sidebar')).toBe('')
   })

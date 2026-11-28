@@ -13,6 +13,7 @@
   --paper-50: #faf9f5;
   --paper-100: #f5f4ed;
   --paper-200: #efede4;
+  --paper-250: #efede5;
   --paper-300: #e3e0d3;
   --paper-500: #8f8d84;
   /* ink (light-theme text) */
@@ -20,6 +21,7 @@
   --ink-600: #5e5d59;
   --ink-500: #67665f;
   /* charcoal (dark surfaces and text) */
+  --char-950: #181716;
   --char-900: #1f1e1d;
   --char-800: #262624;
   --char-700: #30302e;
@@ -43,6 +45,27 @@
   --amber-300: #e0b050;
   --blue-300: #7faedb;
   --coral-300: #f2877f;
+  /* embedded workspace brand primitives */
+  --slack-accent: #7a6b8a;
+  --slack-pressed: #63586f;
+  --slack-text-l: #5c4e6b;
+  --slack-text-d: #c4b5d6;
+  --slack-side-l: #f3f1f5;
+  --slack-side-d: #1a1820;
+  --teams-accent: #6264a7;
+  --teams-pressed: #5059c9;
+  --teams-text-l: #4f5296;
+  --teams-text-d: #a5a8f0;
+  --teams-side-l: #eef0fa;
+  --teams-side-d: #1b1f3b;
+  --wa-accent-l: #16803d;
+  --wa-pressed-l: #126932;
+  --wa-text-l: #156e35;
+  --wa-accent-d: #25d366;
+  --wa-pressed-d: #1da851;
+  --wa-text-d: #4ade80;
+  --wa-side-l: #e8f8ee;
+  --wa-side-d: #111b21;
 }
 
 /* ---- Layer 2: semantic, light (default) --------------------------------- */
@@ -53,6 +76,11 @@
   --surface-1: var(--paper-0);
   --sidebar: var(--paper-100);
   --surface-2: var(--paper-200);
+  --win: var(--paper-250);
+  --topbar-bg: var(--bg);
+  --field: var(--surface-1);
+  --circle: var(--surface-1);
+  --hover: var(--surface-2);
   --border: var(--paper-300);
   --border-strong: var(--paper-500);
   --text: var(--ink-900);
@@ -83,6 +111,11 @@
   --surface-1: var(--char-800);
   --sidebar: var(--char-800);
   --surface-2: var(--char-700);
+  --win: var(--char-950);
+  --topbar-bg: var(--surface-1);
+  --field: var(--bg);
+  --circle: var(--surface-1);
+  --hover: var(--surface-2);
   --border: var(--char-600);
   --border-strong: var(--char-500);
   --text: var(--char-50);
@@ -114,6 +147,11 @@
     --surface-1: var(--char-800);
     --sidebar: var(--char-800);
     --surface-2: var(--char-700);
+    --win: var(--char-950);
+    --topbar-bg: var(--surface-1);
+    --field: var(--bg);
+    --circle: var(--surface-1);
+    --hover: var(--surface-2);
     --border: var(--char-600);
     --border-strong: var(--char-500);
     --text: var(--char-50);
@@ -133,6 +171,38 @@
     --scrim: rgba(0, 0, 0, 0.55);
     --shadow-color: 0 0 0;
   }
+}
+
+/* ---- Embedded workspace brand tinting (WCAG AA in both themes) ----------- */
+[data-theme-app="slack"] {
+  --accent: var(--slack-accent); --accent-hover: color-mix(in srgb, var(--accent) 88%, black); --accent-pressed: var(--slack-pressed);
+  --accent-text: var(--slack-text-l); --accent-label: var(--paper-0); --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --sidebar: color-mix(in srgb, var(--slack-side-l) 30%, var(--paper-100));
+}
+[data-theme="dark"][data-theme-app="slack"], [data-theme-chrome="dark"][data-theme-app="slack"] {
+  --accent: var(--slack-accent); --accent-hover: color-mix(in srgb, var(--accent) 88%, black); --accent-pressed: var(--slack-pressed);
+  --accent-text: var(--slack-text-d); --accent-label: var(--paper-0); --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --sidebar: color-mix(in srgb, var(--slack-side-d) 45%, var(--char-800));
+}
+[data-theme-app="teams"] {
+  --accent: var(--teams-accent); --accent-hover: color-mix(in srgb, var(--accent) 88%, black); --accent-pressed: var(--teams-pressed);
+  --accent-text: var(--teams-text-l); --accent-label: var(--paper-0); --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --sidebar: color-mix(in srgb, var(--teams-side-l) 15%, var(--paper-100));
+}
+[data-theme="dark"][data-theme-app="teams"], [data-theme-chrome="dark"][data-theme-app="teams"] {
+  --accent: var(--teams-accent); --accent-hover: color-mix(in srgb, var(--accent) 88%, black); --accent-pressed: var(--teams-pressed);
+  --accent-text: var(--teams-text-d); --accent-label: var(--paper-0); --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --sidebar: color-mix(in srgb, var(--teams-side-d) 45%, var(--char-800));
+}
+[data-theme-app="whatsapp"] {
+  --accent: var(--wa-accent-l); --accent-hover: color-mix(in srgb, var(--accent) 88%, black); --accent-pressed: var(--wa-pressed-l);
+  --accent-text: var(--wa-text-l); --accent-label: var(--paper-0); --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --sidebar: color-mix(in srgb, var(--wa-side-l) 30%, var(--paper-100));
+}
+[data-theme="dark"][data-theme-app="whatsapp"], [data-theme-chrome="dark"][data-theme-app="whatsapp"] {
+  --accent: var(--wa-accent-d); --accent-hover: color-mix(in srgb, var(--accent) 90%, white); --accent-pressed: var(--wa-pressed-d);
+  --accent-text: var(--wa-text-d); --accent-label: var(--char-900); --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --sidebar: color-mix(in srgb, var(--wa-side-d) 45%, var(--char-800));
 }
 
 /* ---- Per-card tint: a soft wash only, never a page colour --------------- */
@@ -195,11 +265,6 @@
   --dur-slow: 200ms;
 
   /* Top navbar & dropdown tokens (Part C & H3 — reference semantic tokens only) */
-  --win: var(--sidebar);
-  --field: var(--surface-1);
-  --circle: var(--surface-1);
-  --hover: var(--surface-2);
-  --topbar-bg: var(--bg);
   --topbar-border: var(--border);
   --topbar-item-hover: var(--surface-2);
   --topbar-item-active: var(--surface-1);

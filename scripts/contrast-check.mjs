@@ -13,9 +13,17 @@ for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   blocks[sel] = { ...(blocks[sel] ?? {}), ...vars };
 }
 const primitives = blocks[':root'] ?? {};
+const lightBase = { ...primitives, ...(blocks[':root,\n[data-theme="light"]'] ?? blocks[':root,[data-theme="light"]'] ?? {}) };
+const darkBase = { ...primitives, ...(blocks['[data-theme="dark"]'] ?? {}) };
 const themes = {
-  light: { ...primitives, ...(blocks[':root,\n[data-theme="light"]'] ?? blocks[':root,[data-theme="light"]'] ?? {}) },
-  dark: { ...primitives, ...(blocks['[data-theme="dark"]'] ?? {}) },
+  light: lightBase,
+  dark: darkBase,
+  'light:slack': { ...lightBase, ...(blocks['[data-theme-app="slack"]'] ?? {}) },
+  'dark:slack': { ...darkBase, ...(blocks['[data-theme="dark"][data-theme-app="slack"], [data-theme-chrome="dark"][data-theme-app="slack"]'] ?? {}) },
+  'light:teams': { ...lightBase, ...(blocks['[data-theme-app="teams"]'] ?? {}) },
+  'dark:teams': { ...darkBase, ...(blocks['[data-theme="dark"][data-theme-app="teams"], [data-theme-chrome="dark"][data-theme-app="teams"]'] ?? {}) },
+  'light:whatsapp': { ...lightBase, ...(blocks['[data-theme-app="whatsapp"]'] ?? {}) },
+  'dark:whatsapp': { ...darkBase, ...(blocks['[data-theme="dark"][data-theme-app="whatsapp"], [data-theme-chrome="dark"][data-theme-app="whatsapp"]'] ?? {}) },
 };
 
 const hex = (h) => { const x = h.replace('#', ''); const f = x.length === 3 ? [...x].map((c) => c + c).join('') : x; return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16)); };

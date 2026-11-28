@@ -7,15 +7,14 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:;"
     />
-    <!-- Theme persistence - runs before render to prevent flash -->
+    <!-- Theme persistence - runs before render to prevent flash; leaves dataset.theme unset in system mode so @media (prefers-color-scheme) applies -->
     <script>
       try {
         var t = localStorage.getItem('theme');
         if (t === 'dark' || t === 'light') {
           document.documentElement.dataset.theme = t;
         } else {
-          document.documentElement.dataset.theme =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          delete document.documentElement.dataset.theme;
         }
       } catch (e) {}
     </script>
