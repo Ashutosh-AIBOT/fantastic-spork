@@ -47,10 +47,13 @@ describe('Goals plan → schedules, only when the person clicks', () => {
     expect(screen.getAllByTestId('plan-task')[0]!.textContent).toContain('Check repo')
     expect(schedulesAdd).not.toHaveBeenCalled() // nothing is added by itself
     fireEvent.click(screen.getByTestId('plan-add-today'))
-    await waitFor(() => expect(schedulesAdd).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(schedulesAdd).toHaveBeenCalledTimes(5))
     expect(schedulesAdd.mock.calls[0]![0]).toMatchObject({ cardId: 'c1', title: 'Check repo', cadence: { type: 'once', at: '2026-11-29T09:00' } })
     expect(schedulesAdd.mock.calls[1]![0].cadence).toEqual({ type: 'once', at: '2026-11-29T09:40' })
     await waitFor(() => expect(screen.getByTestId('plan-note').textContent).toContain('2 task(s) added'))
+    // review reminders every 3 hours for the rest of the day (it is 08:00 in this test)
+    expect(schedulesAdd.mock.calls.slice(2).map((c) => [c[0].title, c[0].cadence.at])).toEqual([["Review today's plan", '2026-11-29T12:00'], ["Review today's plan", '2026-11-29T15:00'], ["Review today's plan", '2026-11-29T18:00']])
+    expect(screen.getByTestId('plan-note').textContent).toContain('3 plan review reminder(s)')
   })
   it('tasks are placed after what is already scheduled today', async () => {
     schedulesList.mockResolvedValue({ ok: true, value: [{ id: 'x', cardId: 'c1', title: 'Standup', cadence: { type: 'once', at: '2026-11-29T09:00' }, enabled: true, createdAt: '' }] })

@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 import { planDay, type PlanTask } from '../../lib/planner/day-plan'
 
+const REVIEW_TIMES = ['12:00', '15:00', '18:00']
+const REVIEW_TITLE = 'Review today\'s plan'
 const pad = (n: number): string => String(n).padStart(2, '0')
 const today = (d = new Date()): string => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 
@@ -32,8 +34,17 @@ export function PlanActions({ tasks }: { tasks: PlanTask[] }): React.JSX.Element
       const r = await window.api.collections.schedulesAdd({ cardId: ctx.cardId, cardPath: path, title: p.title, note: [p.reason, p.goal ? `Goal: ${p.goal}` : '', `${p.minutes} min`].filter(Boolean).join(' · '), cadence: kind === 'daily' ? { type: 'daily', time: p.start } : { type: 'once', at: `${today()}T${p.start}` } }).catch(() => null)
       if (r?.ok) n++; else failed++
     }
+    // Review points every 3 hours (D4): a reminder to run "Review my plan"; the plan only changes if something important changed.
+    let reviews = 0
+    if (kind === 'today' && n > 0) {
+      const nowMin = new Date().getHours() * 60 + new Date().getMinutes()
+      for (const t of REVIEW_TIMES.filter((x) => Number(x.slice(0, 2)) * 60 > nowMin)) {
+        const r = await window.api.collections.schedulesAdd({ cardId: ctx.cardId, cardPath: path, title: REVIEW_TITLE, note: 'Open Xomni → Goals → Review my plan', cadence: { type: 'once', at: `${today()}T${t}` } }).catch(() => null)
+        if (r?.ok) reviews++
+      }
+    }
     setBusy(null)
-    setNote(`${n} task(s) added to Schedules & checks${failed ? `, ${failed} could not be added` : ''}${plan.dropped.length ? `; ${plan.dropped.length} did not fit today` : ''}.`)
+    setNote(`${n} task(s) added to Schedules & checks${failed ? `, ${failed} could not be added` : ''}${reviews ? `, plus ${reviews} plan review reminder(s)` : ''}${plan.dropped.length ? `; ${plan.dropped.length} did not fit today` : ''}.`)
   }
   if (!tasks.length) return <></>
   return (
