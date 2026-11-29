@@ -8,12 +8,12 @@ export const FAMILIES = [
 ] as const
 export type FamilyId = (typeof FAMILIES)[number]['id']
 
-/** The family of a scraper site by its id (`jb-` jobs, `ld-` leads, `co-` companies, `ev-` events); a site the registry calls a job site is a jobs site; the rest is news. */
+/** The family of a scraper site by its id, using the prefixes of the system users (`shared/system/board-users.ts`): `jb-` jobs, `ld-` leads, `wc-` World Companies, `es-` events; a site the registry calls a job site is a jobs site; everything else (news, trending, market, country news, leaders) is news. */
 export function familyOf(siteId: string, kind?: 'job' | 'source'): FamilyId {
   if (siteId.startsWith('jb-') || kind === 'job') return 'jobs'
   if (siteId.startsWith('ld-')) return 'leads'
-  if (siteId.startsWith('co-')) return 'companies'
-  if (siteId.startsWith('ev-')) return 'events'
+  if (siteId.startsWith('wc-')) return 'companies'
+  if (siteId.startsWith('es-')) return 'events'
   return 'news'
 }
 

@@ -9,7 +9,7 @@ import { OWNER_ID, allowedSites, applyPatch, defaultControl, familyOf, personOfC
 
 describe('families and who owns a card', () => {
   it('tells the family of a site from its id (or its registry kind)', () => {
-    expect([familyOf('jb-acme'), familyOf('arbeitnow', 'job'), familyOf('ld-upwork'), familyOf('co-crunch'), familyOf('ev-devpost'), familyOf('bbc-news')]).toEqual(['jobs', 'jobs', 'leads', 'companies', 'events', 'news'])
+    expect([familyOf('jb-acme'), familyOf('arbeitnow', 'job'), familyOf('ld-upwork'), familyOf('wc-crunch'), familyOf('es-devpost'), familyOf('bbc-news'), familyOf('tr-hot'), familyOf('cn-india')]).toEqual(['jobs', 'jobs', 'leads', 'companies', 'events', 'news', 'news', 'news'])
     expect([personOfCardId('vp-thiago-card-profilehome'), personOfCardId('L5:sol'), personOfCardId('vp-person-x-1')]).toEqual(['vp-person-thiago', OWNER_ID, OWNER_ID])
   })
   it('the owner starts with Jobs and News on, everyone else with nothing', () => {
@@ -30,14 +30,14 @@ describe('patches are clamped and checked', () => {
 })
 
 describe('what a profile may read', () => {
-  const ids = ['jb-a', 'ld-b', 'news-c', 'co-d']
+  const ids = ['jb-a', 'ld-b', 'news-c', 'wc-d']
   const controls = { [OWNER_ID]: defaultControl(OWNER_ID), 'vp-person-thiago': defaultControl('vp-person-thiago'), 'vp-world-e': { ...defaultControl('vp-world-e'), families: { ...defaultControl('x').families, leads: true, companies: true } } }
   it('only the switched-on families', () => {
     expect(allowedSites(OWNER_ID, controls, ids)).toEqual(['jb-a', 'news-c']); expect(allowedSites('vp-person-thiago', controls, ids)).toEqual([])
   })
   it('a grant adds what the granting profile has on, and removing the grant removes it', () => {
     const g = { ...controls, 'vp-person-thiago': { ...controls['vp-person-thiago']!, grants: ['vp-world-e'] } }
-    expect(allowedSites('vp-person-thiago', g, ids)).toEqual(['ld-b', 'co-d'])
+    expect(allowedSites('vp-person-thiago', g, ids)).toEqual(['ld-b', 'wc-d'])
     expect(allowedSites('vp-person-thiago', controls, ids)).toEqual([])
   })
   it('a profile granted nothing never sees another\'s switches', () => { expect(allowedSites(OWNER_ID, controls, ids)).not.toContain('ld-b') })
