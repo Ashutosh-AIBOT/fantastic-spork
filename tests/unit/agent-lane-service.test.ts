@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AUTO_OFF_AFTER, LaneService, MAX_BRANCHES, MAX_PER_DAY, loadPolicy, testCountOf } from '../../src/main/agent-lane'
+import { AUTO_OFF_AFTER, LaneService, MAX_BRANCHES, MAX_PER_DAY, MAX_PROPOSALS_PER_DAY, loadPolicy, testCountOf } from '../../src/main/agent-lane'
 
 const policy = loadPolicy(join(__dirname, '../../agent-lane.policy.json'))
 const sh = (cwd: string, ...a: string[]): string => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim()
@@ -48,6 +48,11 @@ describe('agent lane service: kill switch, tickets the owner approves, review li
     for (let i = 0; i < MAX_PER_DAY; i++) await svc.act({ action: 'approve', id: ids[i]! })
     await expect(svc.act({ action: 'approve', id: ids[3]! })).rejects.toThrow(/At most 3/)
     expect((await svc.act({ action: 'reject', id: ids[3]! })).tickets[0]!.status).toBe('rejected')
+  })
+  it('analysis proposals cannot flood the list: at most 5 proposals a day, each carrying its evidence', async () => {
+    for (let i = 0; i < MAX_PROPOSALS_PER_DAY; i++) await svc.act({ action: 'propose', title: `P${i}`, why: 'slow answers', evidence: '7 empty answers today' })
+    await expect(svc.act({ action: 'propose', title: 'one too many', why: 'w' })).rejects.toThrow(/At most 5/)
+    expect((await svc.state()).tickets[0]!.evidence).toBe('7 empty answers today')
   })
   it('three dropped tickets in a row switch the lane off by itself', async () => {
     svc = make(bad); await svc.act({ action: 'enable', on: true })

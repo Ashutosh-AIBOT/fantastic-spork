@@ -4,10 +4,13 @@ import { analyseDay, gapsOf, periodSummary, type Period } from '../../../lib/ana
 import type { DayStats } from '../../../lib/metrics/xomni-metrics'
 
 const pct = (a: number, b: number): string => (b ? `${Math.round((a / b) * 100)}%` : '–')
+const NOTHING = 'Nothing to fix'
 
 /** Today's analysis, the improvement plan for tomorrow, and the week and month archive (from the card's schedules and Xomni's turns). */
 export function AnalysisSection({ days }: { days: DayStats[] }): React.JSX.Element {
   const ctx = useCurrentCard((s) => s.ctx)
+  const [sent, setSent] = useState<string[]>([]); const [err, setErr] = useState('')
+  const propose = (title: string, evidence: string): void => { setErr(''); void window.api.collections.agentLaneAct({ action: 'propose', title: title.slice(0, 100), why: title, evidence }).then((r) => { if (r.ok) setSent((x) => [...x, title]); else setErr(r.error) }).catch((e) => setErr(String(e))) }
   const [sched, setSched] = useState<Array<{ title: string; cadence: { type: string; at?: string; time?: string }; lastFiredAt?: string | null }>>([])
   useEffect(() => {
     let live = true
@@ -30,7 +33,9 @@ export function AnalysisSection({ days }: { days: DayStats[] }): React.JSX.Eleme
         <h3>Today's analysis{report?.score !== null && report?.score !== undefined ? ` · score ${report.score}/100` : ''}</h3>
         <ul>{report?.findings.map((f) => <li key={f}>{f}</li>)}</ul>
         <h4>For tomorrow</h4>
-        <ol>{report?.improvements.map((f) => <li key={f}>{f}</li>)}</ol>
+        <ol>{report?.improvements.map((f) => <li key={f}>{f}{f.startsWith(NOTHING) ? null : sent.includes(f) ? <span className="u-muted" data-testid="xs-proposed"> · proposed as a ticket</span> : <button type="button" className="pa-info-btn" data-testid="xs-propose" onClick={() => propose(f, report.findings.join(' '))}>Propose as a code ticket</button>}</li>)}</ol>
+        {err ? <p role="alert" data-testid="xs-propose-error">{err}</p> : null}
+        <p className="u-muted">A ticket only waits on the Code lane page; nothing runs until you approve it there.</p>
       </section>
       <section aria-label="Archive" className="xs-sec" data-testid="xs-archive">
         <h3>Targets and archive</h3>

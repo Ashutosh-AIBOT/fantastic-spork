@@ -16,6 +16,8 @@ beforeEach(() => {
 })
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
+import { AnalysisSection } from '../../src/renderer/src/components/smart-ai/stats/AnalysisSection'
+
 describe('Xomni stats: what Xomni did and what the person did, day by day', () => {
   it('measure() records agent, mode, time and outcome; failures and empty answers are counted apart', async () => {
     let t = 0; const now = (): number => (t += 2000)
@@ -52,5 +54,16 @@ describe('Xomni stats: what Xomni did and what the person did, day by day', () =
     render(<CardCommonPage tab="card-xomni-stats" />)
     expect(screen.getAllByTestId('xomni-stats').length).toBeGreaterThan(1)
     expect(buildSmartAiGroup('xomni', () => undefined).items.map((i) => i.id)).toContain('card-xomni-stats')
+  })
+  it('G4: an improvement can be proposed as a code ticket with the measured evidence; it is only proposed, never run', async () => {
+    const act = vi.fn().mockResolvedValue({ ok: true, value: {} })
+    Object.assign((window as unknown as { api: { collections: Record<string, unknown> } }).api.collections, { agentLaneAct: act, schedulesList: vi.fn().mockResolvedValue({ ok: true, value: [] }) })
+    const day = { day: dayOf(NOW), turns: 10, ok: 5, failed: 3, empty: 2, avgSec: 30, chars: 0, byEngine: { agy: 10 }, byMode: {} }
+    render(<AnalysisSection days={[day]} />)
+    const buttons = await screen.findAllByTestId('xs-propose'); expect(buttons.length).toBeGreaterThan(1)
+    fireEvent.click(buttons[0]!)
+    await waitFor(() => expect(act).toHaveBeenCalledTimes(1))
+    expect(act.mock.calls[0]![0]).toMatchObject({ action: 'propose', evidence: expect.stringContaining('10 question(s)') }); expect(act.mock.calls.every((c) => c[0].action === 'propose')).toBe(true)
+    await waitFor(() => expect(screen.getAllByTestId('xs-proposed')).toHaveLength(1))
   })
 })

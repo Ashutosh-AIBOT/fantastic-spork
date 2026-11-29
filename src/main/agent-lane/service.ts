@@ -11,6 +11,7 @@ import type { LanePolicy } from './policy'
 export const MAX_PER_DAY = 3
 export const MAX_BRANCHES = 5
 export const AUTO_OFF_AFTER = 3
+export const MAX_PROPOSALS_PER_DAY = 5
 const DEFAULT_PATHS = ['src/renderer/src/components/agents/**', 'src/renderer/src/lib/**', 'tests/ui/**', 'tests/unit/**']
 
 interface Saved { enabled: boolean; failStreak: number; tickets: LaneTicket[] }
@@ -55,6 +56,8 @@ export class LaneService {
     else if (a.action === 'propose') {
       const title = a.title.trim().slice(0, 120); const why = a.why.trim().slice(0, 500)
       if (!title || !why) throw new Error('A ticket needs a title and a reason.')
+      const day = this.now().toISOString().slice(0, 10)
+      if (s.tickets.filter((x) => x.createdAt.startsWith(day)).length >= MAX_PROPOSALS_PER_DAY) throw new Error(`At most ${MAX_PROPOSALS_PER_DAY} tickets can be proposed a day.`)
       s.tickets.push({ id: `T-${randomUUID().slice(0, 6)}`, title, why, evidence: (a.evidence ?? '').trim().slice(0, 500) || 'asked by the owner', allowedPaths: a.allowedPaths?.length ? a.allowedPaths.slice(0, 10) : DEFAULT_PATHS, status: 'proposed', createdAt: this.now().toISOString() })
       this.save(s)
     } else if (a.action === 'approve') {
