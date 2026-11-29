@@ -3,6 +3,8 @@ import { runFeed, workJournal } from '../report-centre'
 import { workspace } from '../workspace'
 import { desk, deskLearner } from '../knowledge-desk'
 import { mirror } from '../mirror'
+import { applyScope, scraperControl, viewOf } from '../scraper-control'
+import { githubSync, syncViewOf } from '../github-sync'
 import { profileHomeCardId } from '../../shared/profile-home'
 import { resolvePersonSlug } from '../../shared/person-cards'
 import { laptopControlDeps } from '../laptop'
@@ -38,6 +40,8 @@ function knowledgeDeps(): NonNullable<CardControlDeps['knowledge']> {
   }
 }
 import type { CardControlDeps } from './deps'
+import type { SyncService } from '../github-sync'
+const needSync = (): SyncService => { const s = githubSync(); if (!s) throw new Error('The GitHub sync is not ready yet.'); return s }
 import type { AuditEntry, CardControl } from './registry'
 
 /** The person store is made after the laptop starts, so it is looked up on each call. */
@@ -95,6 +99,8 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
     workspace: { list: () => workspace().list(), get: (i) => workspace().get(i), save: (r, by) => workspace().save(r, by), remove: (i) => workspace().remove(i) },
     desk: { list: (p, o) => desk().list(p, o), history: (p) => desk().history(p), add: (p, r, by) => desk().add(p, r, by), learnNow: async (p) => { const l = deskLearner(); if (!l) throw new Error('Learning is not ready yet.'); return l.learnNow(p) } },
     mirror: { state: (p, day) => { const m = mirror(); if (!m) throw new Error('The Mirror is not ready yet.'); const days = m.days(p); const d = day && days.includes(day) ? day : days[0] ?? null; return { day: d, days, analysis: d ? m.analysis(p, d) : null, improvements: m.improvements(p) } }, run: (p, day, agent) => { const m = mirror(); if (!m) throw new Error('The Mirror is not ready yet.'); return m.run(p, day, { agent }) }, mark: (p, id, st, note, by) => { const m = mirror(); if (!m) throw new Error('The Mirror is not ready yet.'); return m.mark(p, id, st, note, by) } },
+    scraperControl: { view: (p) => viewOf(p), get: (p) => scraperControl().get(p), set: (p, patch) => { const n = scraperControl().set(p, patch); void applyScope().catch(() => undefined); return n } },
+    sync: { state: () => syncViewOf(needSync()), run: () => needSync().run(), setSettings: (p) => needSync().setSettings(p) },
     knowledge: knowledgeDeps(),
     get research(): CardControlDeps['research'] { const r = appResearch(); return r ? { start: (q, m, b, c) => r.start(q, m, b, c), get: (id) => r.jobs.get(id), cancel: (id) => r.cancel(id), aiMode: () => appAiPool()?.mode() ?? 'cloud' } : undefined },
     get toolbox() { return appToolbox(app.getPath('userData')) },

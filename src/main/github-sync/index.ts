@@ -12,7 +12,7 @@ import { familyOf } from '../../shared/scraper-control'
 import { judgeJob } from '../../shared/job-filter'
 import { gateItem, interestOf } from '../../shared/desk'
 import { isDay } from '../../shared/report-centre'
-import { PRIVATE_REPOS, REPO_KEYS, type RepoKey } from '../../shared/github-sync'
+import { PRIVATE_REPOS, REPO_KEYS, type RepoKey, type SyncView } from '../../shared/github-sync'
 import type { WorkEvent } from '../../shared/report-centre'
 
 export { SyncService } from './service'
@@ -40,6 +40,13 @@ export function readHistory(userData: string, kindOf: (id: string) => 'job' | 's
 
 export interface SyncWiring { userData: string; kindOf: (id: string) => 'job' | 'source' | undefined; ownerJobs: () => import('../../shared/scraper-control').JobPrefs; ownerBrief: () => Promise<string>; privateDay: (day: string) => unknown[] | null; researchDay?: (day: string) => unknown[] | null; important: () => Array<{ day: string; rec: import('../../shared/github-sync').PublicRecord & { kind: string; reason: string } }>; record?: (e: { kind: 'cleanup'; title: string; detail?: string; status: 'done' | 'missed' | 'info'; source: string }) => void; guard?: () => { ok: boolean } }
 
+/** The sync as the page and the MCP show it: settings, what was pushed, what waits in the outbox, the latest reports. */
+export function syncViewOf(s: SyncService, dir = join(homedir(), '.cosmic', 'github-sync')): SyncView {
+  const l = s.ledger(); let outbox = 0
+  try { outbox = (readdirSync(join(dir, 'outbox'), { recursive: true }) as string[]).filter((f) => /\.(jsonl|pack)$/.test(String(f))).length } catch { outbox = 0 }
+  return { settings: s.settings(), pushedFiles: Object.keys(l).length, pushedBytes: Object.values(l).reduce((n, e) => n + e.bytes, 0), outbox, reports: s.reports().slice(0, 14) }
+}
+
 export function registerGithubSync(w: SyncWiring, dir = join(homedir(), '.cosmic', 'github-sync')): SyncService {
   let interest: string[] = []; void w.ownerBrief().then((b) => { interest = interestOf(b, w.ownerJobs().roles) }).catch(() => undefined)
   const fetchFn = globalThis.fetch as unknown as FetchFn
@@ -53,8 +60,7 @@ export function registerGithubSync(w: SyncWiring, dir = join(homedir(), '.cosmic
     record: w.record
   })
   const s = svc
-  const outbox = (): number => { try { return (readdirSync(join(dir, 'outbox'), { recursive: true }) as string[]).filter((f) => /\.(jsonl|pack)$/.test(String(f))).length } catch { return 0 } }
-  handleInvoke(IpcChannels.GithubSyncState, async () => { try { const l = s.ledger(); return { ok: true as const, value: { settings: s.settings(), pushedFiles: Object.keys(l).length, pushedBytes: Object.values(l).reduce((n, e) => n + e.bytes, 0), outbox: outbox(), reports: s.reports().slice(0, 14) } } } catch (e) { return fail(e) } })
+  handleInvoke(IpcChannels.GithubSyncState, async () => { try { return { ok: true as const, value: syncViewOf(s, dir) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.GithubSyncSet, async (p: Record<string, unknown>) => { try { return { ok: true as const, value: s.setSettings(p) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.GithubSyncRun, async () => { try { return { ok: true as const, value: await s.run() } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.GithubSyncCreateRepo, async (repo: RepoKey) => {

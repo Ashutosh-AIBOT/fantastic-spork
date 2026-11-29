@@ -10,5 +10,6 @@
 - The scrapers' database is opened READ-ONLY here. Nothing in this folder writes to it, deletes from it, or applies to a job.
 - A job is hidden only for a stated reason (role, years, seniority, remote, place, skip word) and the page shows how many were hidden and why. A job that does not say its years is kept and marked "experience not stated".
 - Input from the page or an agent goes through `applyPatch`: unknown fields ignored, numbers clamped, times checked.
+- MCP (`card-control/tools/scraper.ts`): families, learning and job choices are `write`; granting other profiles' scrapers and changing what is sent to GitHub are `approve` (the owner clicks). No tool returns a token.
 
 **Test:** `npx vitest run tests/unit/scraper-control.test.ts tests/unit/job-filter.test.ts tests/ui/scraper-control.test.tsx`

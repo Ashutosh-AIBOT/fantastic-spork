@@ -20,6 +20,7 @@ import { reportTools } from './tools/report'
 import { workspaceTools } from './tools/workspace'
 import { deskTools } from './tools/desk'
 import { mirrorTools } from './tools/mirror'
+import { scraperTools } from './tools/scraper'
 import type { CardTool } from './types'
 
 /** Every tool of the card, in the order agents see them. */
@@ -43,6 +44,7 @@ export function cardTools(d: CardControlDeps, approvals: () => ReturnType<Approv
     ...workspaceTools(d),
     ...deskTools(d),
     ...mirrorTools(d),
+    ...scraperTools(d),
     {
       name: 'list_approvals', title: 'List approval requests', tier: 'read',
       description: 'Actions waiting for the person’s approval, and the outcome of recent ones (find your approvalId here).',
