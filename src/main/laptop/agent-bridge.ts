@@ -121,8 +121,9 @@ export interface EngineCardScope { cardId: string; level: CardLevelId | 'app'; l
 export const scopedEngineMessage = (message: string, card?: EngineCardScope): string =>
   card ? `[Cosmic card "${card.label}" (${card.level}, id ${card.cardId}). Answer only about this card and the cards inside it; use the cosmic-card MCP tools for its data.]\n${message}` : message
 
-export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 'agy', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope): Promise<string> {
-  const message = scopedEngineMessage(rawMessage, card)
+export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 'agy', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope, history?: string): Promise<string> {
+  // The agent sees the chat so far; the log keeps only the question itself.
+  const message = scopedEngineMessage(history ? `${history.slice(0, 9000)}\n\nNew question: ${rawMessage}` : rawMessage, card)
   let reply = ''
   if (engine === 'openclaw') {
     try {

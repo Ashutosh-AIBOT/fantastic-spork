@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RecentChats, ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import { convKey, getConv, listConvs, renameConv } from '../../src/renderer/src/lib/chats/conversations'
 import { allEngineTurns, engineSeed, engineTurns, engineUnavailable, readEngine } from '../../src/renderer/src/components/agents/engine-chat'
 import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-activity'
 import { scopedEngineMessage } from '../../src/main/laptop/agent-bridge'
@@ -36,15 +37,6 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(agentAsk).not.toHaveBeenCalled()
   })
 
-  it('switching to OpenClaw brings back this card\'s earlier OpenClaw turns only (not Hermes, not Xomni)', async () => {
-    // (a fresh chat id: the chat cache is per window, and the first test already talked on l6:earth)
-    render(<ScopeAgentChat scope="planet" id="l6:earth-history" title="Earth" />)
-    fireEvent.click(screen.getAllByTestId('engine-openclaw')[0]!)
-    await waitFor(() => expect(document.body.textContent).toContain('earlier answer'))
-    expect(activityRead).toHaveBeenCalledWith(expect.objectContaining({ cardId: 'L6:earth', kinds: ['agent'] }))
-    expect(document.body.textContent).not.toContain('Q: [hermes]')
-  })
-
   it('a NEW chat starts empty: the card\'s earlier OpenClaw turns are not pulled back into it', async () => {
     localStorage.setItem('cosmic:engine:l6:earth-new', 'openclaw')
     render(<ScopeAgentChat scope="planet" id="l6:earth-new" title="Earth" session="3" />)
@@ -63,6 +55,46 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(opened).toEqual([expect.objectContaining({ question: 'second', answer: 'a2', engine: 'agy' })])
     expect(readEngine('l6:earth-list', 'xomni')).toBe('agy')
     expect(allEngineTurns([ev(5, 'Q: [claude] c | A: x')])[0]?.engine).toBe('claude')
+  })
+
+  it('one chat holds many messages: two questions are ONE conversation, saved, sent to the agent with the chat so far', async () => {
+    localStorage.setItem('cosmic:engine:l6:earth-conv', 'agy')
+    render(<ScopeAgentChat scope="planet" id="l6:earth-conv" title="Earth" session="chat-a" />)
+    ask('first question', 'AGY')
+    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(document.body.textContent).toContain('OpenClaw says hi'))
+    ask('second question', 'AGY')
+    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(2))
+    expect(askEngine.mock.calls[0]![0].history).toBeUndefined()
+    expect(askEngine.mock.calls[1]![0].history).toMatch(/Earlier in this chat:[\s\S]*User: first question[\s\S]*Assistant: OpenClaw says hi/)
+    const k = convKey('planet', 'l6:earth-conv')
+    await waitFor(() => expect(getConv(k, 'chat-a')?.msgs.length).toBe(4))
+    expect(listConvs(k)).toHaveLength(1)
+    expect(listConvs(k)[0]!.title).toBe('first question')
+  })
+
+  it('the chat list: one row per chat, open another, rename it (kept), delete it', async () => {
+    const k = convKey('card', 'p1')
+    localStorage.setItem('cosmic:convs-since:card|p1', '1')
+    const { saveConv } = await import('../../src/renderer/src/lib/chats/conversations')
+    saveConv(k, 'a', [{ id: 1, mine: true, text: 'alpha question' }, { id: 2, mine: false, text: 'x' }, { id: 3, mine: true, text: 'more' }], Date.now() - 1000)
+    saveConv(k, 'b', [{ id: 1, mine: true, text: 'beta question' }], Date.now())
+    const picked: string[] = []
+    render(<RecentChats scope="card" id="p1" version={0} onOpen={() => undefined} activeConv="b" onPickConv={(c) => picked.push(c)} />)
+    const rows = await screen.findAllByTestId('conv-open')
+    expect(rows.map((r) => r.textContent)).toEqual(['beta question', 'alpha question'])
+    fireEvent.click(rows[1]!)
+    expect(picked).toEqual(['a'])
+    fireEvent.click(screen.getAllByTestId('conv-rename')[1]!)
+    const input = screen.getByTestId('conv-rename-input')
+    fireEvent.change(input, { target: { value: 'My plan' } }); fireEvent.keyDown(input, { key: 'Enter' })
+    expect(getConv(k, 'a')?.title).toBe('My plan')
+    saveConv(k, 'a', [{ id: 1, mine: true, text: 'alpha question' }, { id: 2, mine: false, text: 'x' }, { id: 3, mine: true, text: 'more' }, { id: 4, mine: false, text: 'y' }])
+    expect(getConv(k, 'a')?.title).toBe('My plan')
+    renameConv(k, 'b', '   ')
+    expect(getConv(k, 'b')?.title).toBe('beta question')
+    fireEvent.click(screen.getAllByTestId('conv-delete')[0]!)
+    expect(listConvs(k).map((c) => c.id)).toEqual(['a'])
   })
 
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {

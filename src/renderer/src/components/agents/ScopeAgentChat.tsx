@@ -7,14 +7,21 @@ import { EngineSwitcher } from './EngineSwitcher'
 import { AiModeBar } from '../ai-settings'
 import { ScopeChatComposer } from './ScopeChatComposer'
 import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
-import { CHAT_SAVED, engineTurns, engineUnavailable, readEngine, saveEngine } from './engine-chat'
+import { CHAT_SAVED, engineUnavailable, readEngine, saveEngine } from './engine-chat'
+import { convKey, getConv, saveConv } from '../../lib/chats/conversations'
 import { ModeBar } from './ModeBar'
 import { useAiMode, useAnswerMode } from './use-answer-mode'
 import { parseSlash } from '../../../../shared/answer-modes'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 
 const NONE: ChatMsg[] = []
-const kept = new Map<string, ChatMsg[]>()
+
+/** The earlier messages of this conversation, so the one-shot agents (OpenClaw, Hermes, Claude Code, AGY) answer with the chat in mind. */
+const chatHistory = (msgs: readonly ChatMsg[]): string | undefined => {
+  const clip = (t: string): string => (t.length > 1200 ? `${t.slice(0, 1200)}…` : t)
+  const lines = msgs.slice(-8).map((m) => `${m.mine ? 'User' : 'Assistant'}: ${clip(m.text)}`)
+  return lines.length ? `Earlier in this chat:\n${lines.join('\n')}` : undefined
+}
 
 /** A chat with the agent of one card, profile, workspace or planet, supporting dynamic engine theming and slash commands. */
 export function ScopeAgentChat({
@@ -43,10 +50,12 @@ export function ScopeAgentChat({
   useEffect(() => { setEngineState(readEngine(id, initialEngine)) }, [id, initialEngine])
   const setEngine = (e: EngineType): void => { setEngineState(e); saveEngine(id, e) }
   const card = useCurrentCard((st) => st.ctx)
-  // One conversation per card AND per agent: switching agent never mixes their turns.
-  const key = `${scope}|${id}|${session}|${engine}`
+  // One conversation holds many messages, from any agent (each message shows which one answered); it is saved as it grows.
+  const ck = convKey(scope, id)
+  const key = `${ck}|${session}`
+  const stored = (): ChatMsg[] | undefined => getConv(ck, session)?.msgs as ChatMsg[] | undefined
   const seeded = (): ChatMsg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, seed.engine ? { id: 2, mine: false, text: seed.answer, ai: seed.engine } : { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
-  const [messages, setMessages] = useState<ChatMsg[]>(kept.get(key) ?? seeded())
+  const [messages, setMessages] = useState<ChatMsg[]>(stored() ?? seeded())
   const [text, setText] = useState('')
   const [chosen, setChosen] = useAnswerMode(scope, id)
   const aiMode = useAiMode(messages.length)
@@ -59,21 +68,13 @@ export function ScopeAgentChat({
   const box = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => {
-    const m = kept.get(key) ?? seeded()
+    const m = stored() ?? seeded()
     setMessages(m)
     onActive?.(m.findLast((x) => x.answer)?.answer ?? null)
-    // OpenClaw / Hermes: rebuild this card's earlier turns with that agent from the card's own log.
-    if (m.length || session !== '0' || (engine !== 'openclaw' && engine !== 'hermes' && engine !== 'claude' && engine !== 'agy') || card.cardId === 'app') return
-    let live = true
-    void window.api?.collections?.activityRead?.({ cardId: card.cardId, kinds: ['agent'], limit: 400 }).then((r) => {
-      if (!live || !r?.ok) return
-      const turns = engineTurns(r.value, engine).slice(-20)
-      if (!turns.length || kept.get(key)?.length) return
-      const restored = turns.flatMap((tn, i): ChatMsg[] => [{ id: i * 2 + 1, mine: true, text: tn.question }, { id: i * 2 + 2, mine: false, text: tn.answer, ai: engine }])
-      kept.set(key, restored); setMessages(restored)
-    }).catch(() => undefined)
-    return () => { live = false }
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Every change of the conversation is saved, so it is still there after a restart and in the chat list.
+  useEffect(() => { if (messages.length && messages.length !== (stored()?.length ?? -1)) { saveConv(ck, session, messages); window.dispatchEvent(new Event(CHAT_SAVED)) } }, [messages]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' })
@@ -86,11 +87,7 @@ export function ScopeAgentChat({
     t.style.height = `${Math.min(t.scrollHeight, 180)}px`
   }, [text])
 
-  const push = (m: Omit<ChatMsg, 'id'>): void => setMessages((list) => {
-    const next = [...list, { ...m, id: (list.at(-1)?.id ?? 0) + 1 }]
-    kept.set(key, next)
-    return next
-  })
+  const push = (m: Omit<ChatMsg, 'id'>): void => setMessages((list) => [...list, { ...m, id: (list.at(-1)?.id ?? 0) + 1 }])
 
   const send = async (q: string): Promise<void> => {
     let message = q.trim()
@@ -110,7 +107,7 @@ export function ScopeAgentChat({
       scope,
       id,
       activeEngine: engine,
-      clearMessages: () => { setMessages([]); kept.set(key, []) },
+      clearMessages: () => { setMessages([]); saveConv(ck, session, []) },
       onSwitchEngine: (e) => setEngine(e)
     })
 
@@ -129,7 +126,7 @@ export function ScopeAgentChat({
       if (unavailable) {
         push({ mine: false, text: unavailable, ai: engine })
       } else if (engine === 'openclaw' || engine === 'hermes' || engine === 'claude' || engine === 'agy') {
-        const r = await window.api.collections.agentBridgeAskEngine({ engine, message, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } })
+        const r = await window.api.collections.agentBridgeAskEngine({ engine, message, history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } })
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
         window.dispatchEvent(new Event(CHAT_SAVED))
       } else {

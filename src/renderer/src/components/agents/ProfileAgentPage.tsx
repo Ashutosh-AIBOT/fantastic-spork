@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { newConvId } from '../../lib/chats/conversations'
 import type { AgentAnswer, AgentCardInfo, AgentInfo } from '../../../../shared/contracts/collections'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useAgentPages } from '../../lib/agent-pages'
@@ -32,9 +33,9 @@ function CardList({ cards, selected, onSelect, first, search }: { cards: AgentCa
 export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | null {
   const page = useAgentPages((s) => s.page); const open = useAgentPages((s) => s.open)
   const [info, setInfo] = useState<AgentInfo | null>(null); const [error, setError] = useState(''); const [card, setCard] = useState<string | null>(null)
-  const [session, setSession] = useState(0); const [seed, setSeed] = useState<AgentAnswer | null>(null); const [answerNow, setAnswerNow] = useState<AgentAnswer | null>(null); const [version, setVersion] = useState(0); const [rightOpen, setRightOpen] = useState(false)
+  const [session, setSession] = useState<string>(() => newConvId()); const [seed, setSeed] = useState<AgentAnswer | null>(null); const [answerNow, setAnswerNow] = useState<AgentAnswer | null>(null); const [version, setVersion] = useState(0); const [rightOpen, setRightOpen] = useState(false)
   const load = useCallback(() => { if (!page) return; void window.api.collections.agentInfo({ scope: 'profile', id: page.profileId }).then((r) => { if (r.ok) { setInfo(r.value); setError('') } else setError(r.error) }).catch((e) => setError(String(e))) }, [page?.profileId]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { setInfo(null); setSeed(null); setAnswerNow(null); setSession((n) => n + 1); load() }, [load])
+  useEffect(() => { setInfo(null); setSeed(null); setAnswerNow(null); setSession(newConvId()); load() }, [load])
   useEffect(() => { setCard(page?.cardId ?? null) }, [page?.profileId, page?.cardId])
   const active = useProfileStore((s) => s.activeProfileId) // choosing another profile in the top bar shows that profile on the same page
   useEffect(() => { if (page && active && active !== page.profileId) open(page.kind, active) }, [active]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -50,8 +51,8 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
     </div>)
   if (dashboard) {
     const scope = chosen ? 'card' : 'profile'; const id = chosen ? chosen.id : page.profileId
-    const fresh = (): void => { setSession((n) => n + 1); setSeed(null); setAnswerNow(null) }
-    const openPast = (n: number): void => { void window.api.collections.agentTrace(n).then((r) => { if (r.ok) { setSeed({ ...r.value.detail, question: r.value.row.question }); setSession((x) => x + 1) } }) }
+    const fresh = (): void => { setSession(newConvId()); setSeed(null); setAnswerNow(null) }
+    const openPast = (n: number): void => { void window.api.collections.agentTrace(n).then((r) => { if (r.ok) { setSeed({ ...r.value.detail, question: r.value.row.question }); setSession(newConvId()) } }) }
     return (
       <CxShell top={top} label="Profile dashboard" testId="profile-agent-page" rightOpen={rightOpen}
         left={<>
@@ -60,17 +61,17 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
           <div className="cx-sec">Talk to</div>
           <div className="cx-list">
             <button type="button" className={`cx-item${chosen ? '' : ' on'}`} data-testid="nav-profile" onClick={() => { setCard(null); fresh() }}><span><span className="pa-code">{info?.code ?? ''}</span>Profile agent (all cards)</span><small>{cards.length}</small></button>
-            {cards.map((c) => <button key={c.id} type="button" data-testid="dash-card" className={`cx-item${card === c.id ? ' on' : ''}`} onClick={() => { setCard(card === c.id ? null : c.id); setSession((n) => n + 1); setSeed(null); setAnswerNow(null) }}><span><span className={`pa-dot ${c.key}`} /><span className="pa-code">{c.code ?? ''}</span>{c.section}</span><small>{c.sites || ''}</small></button>)}
+            {cards.map((c) => <button key={c.id} type="button" data-testid="dash-card" className={`cx-item${card === c.id ? ' on' : ''}`} onClick={() => { setCard(card === c.id ? null : c.id); setSession(newConvId()); setSeed(null); setAnswerNow(null) }}><span><span className={`pa-dot ${c.key}`} /><span className="pa-code">{c.code ?? ''}</span>{c.section}</span><small>{c.sites || ''}</small></button>)}
           </div>
           <div className="cx-sec">Recents</div>
-          <RecentChats scope={scope} id={id} version={version} onOpen={openPast} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession((x) => x + 1) }} />
+          <RecentChats scope={scope} id={id} version={version} onOpen={openPast} activeConv={session} onPickConv={(c) => { setSeed(null); setAnswerNow(null); setSession(c) }} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession(newConvId()) }} />
         </>}
         title={<span data-testid="profile-agent-title">{info?.workspace ? `${info.workspace} › ` : ''}{info?.name ?? '…'}{chosen ? <small>{chosen.section}</small> : <small>all {cards.length} cards</small>}</span>}
         actions={<>{switcher}<button type="button" className="pa-x cx-only-narrow" onClick={() => setRightOpen((v) => !v)}>{rightOpen ? 'Hide sources' : 'Sources'}</button><button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button></>}
         right={<AnswerSources answer={answerNow} />}>
         {error ? <p role="alert" className="u-dyn-fg s-f91da3b8">{error}</p> : null}
         <section aria-label={chosen ? 'Card agent' : 'Profile agent'} className="s-ddf581b9">
-          <ScopeAgentChat key={`${scope}|${id}|${session}`} session={String(session)} seed={seed} scope={scope} id={id} title={chosen ? `Agent of ${chosen.name}` : `Agent of ${info?.name ?? 'this profile'}`}
+          <ScopeAgentChat key={`${scope}|${id}|${session}`} session={session} seed={seed} scope={scope} id={id} title={chosen ? `Agent of ${chosen.name}` : `Agent of ${info?.name ?? 'this profile'}`}
             hint={chosen ? `${chosen.sites} websites · ${KEY_WORD[chosen.key].toLowerCase()}` : `Controls the ${cards.length || ''} cards of this profile: tell it what to do and it hands the work to the card agents.`}
             suggestions={chosen ? ['What is new today?', 'Which sites are failing?', 'Read now'] : ['What is new today?', 'Which sources are failing?', 'Summarise every card']}
             onActive={(a) => { setAnswerNow(a); if (a) setVersion((v) => v + 1) }} />
