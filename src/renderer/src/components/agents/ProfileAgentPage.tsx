@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { newConvId } from '../../lib/chats/conversations'
+import { readMode, saveMode, type ChatMode } from '../../lib/chats/chat-mode'
+import { ModeSwitch } from './ModeSwitch'
 import type { AgentAnswer, AgentCardInfo, AgentInfo } from '../../../../shared/contracts/collections'
 import { useProfileStore } from '../../hooks/useProfiles'
 import { useAgentPages } from '../../lib/agent-pages'
@@ -33,7 +35,7 @@ function CardList({ cards, selected, onSelect, first, search }: { cards: AgentCa
 export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | null {
   const page = useAgentPages((s) => s.page); const open = useAgentPages((s) => s.open)
   const [info, setInfo] = useState<AgentInfo | null>(null); const [error, setError] = useState(''); const [card, setCard] = useState<string | null>(null)
-  const [session, setSession] = useState<string>(() => newConvId()); const [seed, setSeed] = useState<AgentAnswer | null>(null); const [answerNow, setAnswerNow] = useState<AgentAnswer | null>(null); const [version, setVersion] = useState(0); const [rightOpen, setRightOpen] = useState(false)
+  const [session, setSession] = useState<string>(() => newConvId()); const [, bumpMode] = useState(0); const [seed, setSeed] = useState<AgentAnswer | null>(null); const [answerNow, setAnswerNow] = useState<AgentAnswer | null>(null); const [version, setVersion] = useState(0); const [rightOpen, setRightOpen] = useState(false)
   const load = useCallback(() => { if (!page) return; void window.api.collections.agentInfo({ scope: 'profile', id: page.profileId }).then((r) => { if (r.ok) { setInfo(r.value); setError('') } else setError(r.error) }).catch((e) => setError(String(e))) }, [page?.profileId]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setInfo(null); setSeed(null); setAnswerNow(null); setSession(newConvId()); load() }, [load])
   useEffect(() => { setCard(page?.cardId ?? null) }, [page?.profileId, page?.cardId])
@@ -51,12 +53,14 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
     </div>)
   if (dashboard) {
     const scope = chosen ? 'card' : 'profile'; const id = chosen ? chosen.id : page.profileId
+    const mode = readMode(id); const setMode = (m: ChatMode): void => { saveMode(id, m); bumpMode((n) => n + 1) } // remembered per agent (profile or card)
     const fresh = (): void => { setSession(newConvId()); setSeed(null); setAnswerNow(null) }
     const openPast = (n: number): void => { void window.api.collections.agentTrace(n).then((r) => { if (r.ok) { setSeed({ ...r.value.detail, question: r.value.row.question }); setSession(newConvId()) } }) }
     return (
       <CxShell top={top} label="Profile dashboard" testId="profile-agent-page" rightOpen={rightOpen}
         left={<>
           <div className="cx-brand"><span className="pa-mark big" aria-hidden>{chosen ? 'C' : 'P'}</span><span>Xomni · {info?.name ?? '…'}<small><span className="pa-code">{chosen?.code ?? info?.code ?? ''}</span>{info?.workspace || 'Profile'}{chosen ? ` › ${chosen.section}` : ' › profile agent'}</small></span></div>
+          <ModeSwitch mode={mode} onChange={(m) => { setMode(m); setSession(newConvId()); setSeed(null); setAnswerNow(null) }} />
           <button type="button" className="cx-new" data-testid="new-chat" onClick={fresh}>+ New chat</button>
           <div className="cx-sec">Talk to</div>
           <div className="cx-list">
@@ -71,7 +75,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
         right={<AnswerSources answer={answerNow} />}>
         {error ? <p role="alert" className="u-dyn-fg s-f91da3b8">{error}</p> : null}
         <section aria-label={chosen ? 'Card agent' : 'Profile agent'} className="s-ddf581b9">
-          <ScopeAgentChat key={`${scope}|${id}|${session}`} session={session} seed={seed} scope={scope} id={id} title={chosen ? `Agent of ${chosen.name}` : `Agent of ${info?.name ?? 'this profile'}`}
+          <ScopeAgentChat key={`${scope}|${id}|${session}`} session={session} mode={mode} onMode={setMode} seed={seed} scope={scope} id={id} title={chosen ? `Agent of ${chosen.name}` : `Agent of ${info?.name ?? 'this profile'}`}
             hint={chosen ? `${chosen.sites} websites · ${KEY_WORD[chosen.key].toLowerCase()}` : `Controls the ${cards.length || ''} cards of this profile: tell it what to do and it hands the work to the card agents.`}
             suggestions={chosen ? ['What is new today?', 'Which sites are failing?', 'Read now'] : ['What is new today?', 'Which sources are failing?', 'Summarise every card']}
             onActive={(a) => { setAnswerNow(a); if (a) setVersion((v) => v + 1) }} />

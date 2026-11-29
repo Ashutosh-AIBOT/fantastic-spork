@@ -10,7 +10,7 @@ import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
 import { CHAT_SAVED, engineUnavailable, readEngine, saveEngine } from './engine-chat'
 import { convKey, getConv, saveConv } from '../../lib/chats/conversations'
 import { ModeBar } from './ModeBar'
-import { ModeSwitch } from './ModeSwitch'
+import { ModeExtras, ModeSwitch } from './ModeSwitch'
 import { measure } from '../../lib/metrics/xomni-metrics'
 import { useModeJobs } from './use-mode-jobs'
 import { chatHistory } from './chat-history'
@@ -232,7 +232,7 @@ export function ScopeAgentChat({
           <p className="u-muted s-6c759f91">
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
-          <ModeSwitch mode={mode} onChange={setMode} onQuick={(q) => void send(q)} /><FormatChips id={id} />
+          {onMode ? null : <ModeSwitch mode={mode} onChange={setMode} />}<ModeExtras mode={mode} onQuick={(q) => void send(q)} /><FormatChips id={id} />
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
           {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
           {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
@@ -271,7 +271,7 @@ export function ScopeAgentChat({
             onResearchDeeper={aiMode === 'local' ? undefined : () => setChosen({ mode: 'deep', budgetSec: null })}
           />
           <div className="pa-dock">
-            <ModeSwitch mode={mode} onChange={setMode} onQuick={(q) => void send(q)} /><FormatChips id={id} />
+            {onMode ? null : <ModeSwitch mode={mode} onChange={setMode} />}<ModeExtras mode={mode} onQuick={(q) => void send(q)} /><FormatChips id={id} />
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
             {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
             {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}

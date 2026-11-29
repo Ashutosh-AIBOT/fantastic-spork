@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { newConvId } from '../../lib/chats/conversations'
 import { BASE_CARD_LEVELS, type CardLevelId } from '../../../../shared/card-levels'
 import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/collections'
-import { AnswerSources, engineSeed, RecentChats, ScopeAgentChat, useChatSession, type EngineType } from '../agents'
+import { AnswerSources, engineSeed, ModeSwitch, RecentChats, ScopeAgentChat, useChatSession, type EngineType } from '../agents'
 import { AgentBridgePanel } from '../smart-ai'
 
 const KEY = 'cosmic:smart-ai-panels'
@@ -88,6 +88,7 @@ export function CardXomniView({
         </button>
         {panels.l ? (
           <>
+            <ModeSwitch mode={mode} onChange={setMode} />
             <button
               type="button"
               className="cosmic-btn-secondary s-027d4b21"

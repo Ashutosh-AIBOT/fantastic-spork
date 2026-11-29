@@ -65,3 +65,23 @@ describe('jobs survive closing the chat and the app, and run at most three at on
     expect(peak).toBe(3); expect(now).toBe(0)
   })
 })
+
+describe('the mode switch lives in the chat list, just above "+ New chat", not in the chat itself', () => {
+  it('Xomni of a Smart AI card: Chat / Goals / System come right before New chat inside the left list; the chat area has none', async () => {
+    const { render, screen, waitFor, fireEvent } = await import('@testing-library/react')
+    const { vi } = await import('vitest')
+    const { SmartAiXomni } = await import('../../src/renderer/src/components/smart-ai/SmartAiXomni')
+    Object.assign(window, { api: { collections: { agentTraces: vi.fn().mockResolvedValue({ ok: true, value: [] }), activityRead: vi.fn().mockResolvedValue({ ok: true, value: [] }), dayBrainState: vi.fn().mockResolvedValue({ ok: true, value: { draft: null } }) } } })
+    render(<SmartAiXomni project={{ id: 'vp-ashutosh-card-profilehome', name: 'Profile Home' } as never} />)
+    const left = screen.getByTestId('smart-ai-left')
+    const sw = screen.getAllByTestId('mode-switch'); expect(sw).toHaveLength(1); expect(left.contains(sw[0]!)).toBe(true)
+    const kids = [...left.querySelectorAll('[data-testid="mode-switch"], [data-testid="new-chat"]')].map((e) => e.getAttribute('data-testid'))
+    expect(kids).toEqual(['mode-switch', 'new-chat'])
+    expect(screen.getByTestId('smart-ai-xomni').contains(left)).toBe(true)
+    // choosing Goals from the sidebar switches the chat (starters appear in the chat area)
+    fireEvent.click(screen.getByTestId('mode-goals'))
+    await waitFor(() => expect(screen.getByTestId('quick-plan-day')).toBeTruthy())
+    expect(left.contains(screen.getByTestId('quick-plan-day'))).toBe(false)
+    expect(localStorage.getItem('cosmic:chat-mode:vp-ashutosh-card-profilehome')).toBe('goals')
+  })
+})
