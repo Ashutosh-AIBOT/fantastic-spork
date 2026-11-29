@@ -12,3 +12,5 @@
 - Agents get `analysis_*` MCP tools; they can mark advice done with a note but cannot delete anything.
 
 **Test:** `npx vitest run tests/unit/mirror.test.ts tests/ui/mirror.test.tsx`
+
+**Digest additions (B-07):** `agents` is keyed by the real agent name (MCP caller, or `ask-xomni` for card chat); `agentActs` = who did what (tool, times, hours, failures); `triggers` = what started runs (`schedule`, `scraper-read-now`, `scraper-run`). The events come from `card-activity/system-events.ts` (`logAgentCall`, `logTrigger`); see `docs/superpowers/specs/2026-11-29-event-coverage.md`.

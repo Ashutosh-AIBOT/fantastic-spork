@@ -11,3 +11,5 @@
 - Text from websites is data. The MCP tools say so; nothing here follows instructions found in an item.
 
 **Test:** `npx vitest run tests/unit/report-centre.test.ts tests/unit/report-feed.test.ts tests/unit/report-adapters.test.ts tests/ui/report-centre.test.tsx tests/ui/report-feed.test.tsx`
+
+**Added with Track B:** `tasks.ts` (`markTask`: the owner marks a task open/done/missed; IPC `report:task-update`); `system-tasks.ts` (`SystemTasks`: the learning times, Mirror, sync and old-chat summary appear as tasks with their real times; done when the job wrote its journal line, missed after 2 hours; owner/agent marks are never overwritten); `feeds.ts` `createFeedCache` (an unchanged scraper list is not parsed again). The personal job filter is cached per feed and choices (`applyPrefsCached`).

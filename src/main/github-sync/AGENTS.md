@@ -14,3 +14,5 @@
 **Test:** `npx vitest run tests/unit/github-sync.test.ts tests/ui/github-sync.test.tsx`
 
 **Owner-only for now (B-05):** `related()` judges jobs with the OWNER's job choices; the sync pushes the owner's data. A per-profile split would need each profile's own choices.
+
+**Safety additions (B-14):** every plain file is passed through the shared `SECRET_RULES` (keys, tokens, private keys, `Bearer …`) before it is built, and the report says how many were masked; `GitHubFiles.verify` applies the same path rule as writing; `history-clean.ts` is the only write to the scrapers' database (deletes `history/…` keys only, in one transaction, `busy_timeout` 5 s).

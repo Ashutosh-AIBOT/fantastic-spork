@@ -11,3 +11,5 @@
 - An agent's delete waits for the owner's approval; the owner's own Delete click (two clicks) goes straight through.
 
 **Test:** `npx vitest run tests/unit/workspace.test.ts tests/ui/workspace.test.tsx`
+
+**By hand (B-11):** the Workspace page has '＋ New item' (title, kind, Markdown body; saved as the owner's item, shown in every card) and a 'Today newspaper' starter (`shared/workspace-starters.ts`, bound only to names in `BINDINGS`).
