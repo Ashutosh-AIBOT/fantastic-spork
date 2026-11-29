@@ -249,6 +249,7 @@ export interface CollectionsApi {
   workspaceSave: (item: Partial<import('../../workspace').WorkItem>) => Promise<CollectionsResult<import('../../workspace').WorkItem>>
   workspaceDelete: (id: string) => Promise<CollectionsResult<boolean>>
   reportFeed: (q: import('../../report-feed').FeedQuery) => Promise<CollectionsResult<import('../../report-feed').FeedPage>>
+  reportTaskUpdate: (q: { day?: string; taskId: string; status: 'open' | 'done' | 'missed'; note?: string }) => Promise<CollectionsResult<import('../../report-centre').WorkEvent>>
   reportWorkRecent: (days?: number) => Promise<CollectionsResult<import('../../report-centre').WorkEvent[]>>
   contextSaveDigest: (req: { text: string }) => Promise<CollectionsResult<boolean>>
   agentLaneState: () => Promise<CollectionsResult<LaneState>>

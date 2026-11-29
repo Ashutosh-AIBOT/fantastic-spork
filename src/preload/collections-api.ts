@@ -162,6 +162,7 @@ export const collectionsApi: CollectionsApi = {
   workspaceSave: (item) => ipcRenderer.invoke(IpcChannels.WorkspaceSave, item),
   workspaceDelete: (id) => ipcRenderer.invoke(IpcChannels.WorkspaceDelete, id),
   reportFeed: (q) => ipcRenderer.invoke(IpcChannels.ReportFeed, q),
+  reportTaskUpdate: (q) => ipcRenderer.invoke(IpcChannels.ReportTaskUpdate, q),
   reportWorkRecent: (days) => ipcRenderer.invoke(IpcChannels.ReportWorkRecent, days),
   contextSaveDigest: (req) => ipcRenderer.invoke(IpcChannels.ContextSaveDigest, req),
   agentLaneState: () => ipcRenderer.invoke(IpcChannels.AgentLaneState),

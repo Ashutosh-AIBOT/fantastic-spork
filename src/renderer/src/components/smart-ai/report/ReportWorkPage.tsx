@@ -26,6 +26,7 @@ export function ReportWorkPage(): React.JSX.Element {
     const t = setInterval(load, 30_000)
     return () => { live = false; clearInterval(t) }
   }, [day])
+  const mark = (taskId: string, status: 'open' | 'done' | 'missed'): void => { void window.api?.collections?.reportTaskUpdate?.({ day, taskId, status }).then((r) => { if (r?.ok) void window.api?.collections?.reportWorkDay?.(day).then((x) => { if (x?.ok) setView(x.value) }); else if (r) setError(r.error) }).catch(() => undefined) }
   const chat = useMemo(() => summarize(listMetrics(), 90).find((s) => s.day === day), [day])
   const older = days.filter((d) => d !== shift(0) && d !== shift(1))
   const kinds = (Object.keys(KIND_LABEL) as WorkKind[]).filter((k) => k !== 'task' && (view?.counts[k] ?? 0) > 0)
@@ -54,7 +55,7 @@ export function ReportWorkPage(): React.JSX.Element {
       </section>
       <section className="xs-sec" aria-label="Plan" data-testid="rw-tasks">
         <h3>{day === shift(0) ? "Today's plan" : 'The plan'}</h3>
-        {view?.tasks.length ? <ol className="rc-list">{view.tasks.map((t) => <li key={t.taskId} className={`rc-task rc-${t.status}`}><span className="rc-badge">{STATUS[t.status]}</span><span>{t.title}{t.detail ? <small className="u-muted"> · {t.detail}</small> : null}</span><small className="u-muted">{hm(t.t)} · {t.source}</small></li>)}</ol> : <p className="u-muted">No plan was logged for this day. Turn on the day brain (Xomni stats) so Xomni drafts one each morning, or ask an agent to log its tasks.</p>}
+        {view?.tasks.length ? <ol className="rc-list">{view.tasks.map((t) => <li key={t.taskId} className={`rc-task rc-${t.status}`}><span className="rc-badge">{STATUS[t.status]}</span><span>{t.title}{t.detail ? <small className="u-muted"> · {t.detail}</small> : null}</span><small className="u-muted">{hm(t.t)} · {t.source}{t.goalKey ? ` · goal ${t.goalKey}` : ''}</small><select aria-label={`Status of ${t.title}`} data-testid={`rw-status-${t.taskId}`} className="rc-select" value={t.status} onChange={(e) => mark(t.taskId, e.target.value as 'open' | 'done' | 'missed')}><option value="open">open</option><option value="done">done</option><option value="missed">missed</option></select></li>)}</ol> : <p className="u-muted">No plan was logged for this day. Turn on the day brain (Xomni stats) so Xomni drafts one each morning, or ask an agent to log its tasks.</p>}
       </section>
       {kinds.map((k) => (
         <section key={k} className="xs-sec" aria-label={KIND_LABEL[k]}>

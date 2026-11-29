@@ -31,6 +31,13 @@ describe('Report Centre', () => {
     expect(tasks.textContent).toMatch(/✓ done/); expect(tasks.textContent).toMatch(/○ open/)
     expect(screen.getByLabelText('🕸️ Scraping').textContent).toContain('12 job pages read')
   })
+  it('the owner can mark a task open, done or missed; the page asks for the new status', async () => {
+    const upd = vi.fn(async () => ({ ok: true, value: {} })); Object.assign((window as unknown as { api: { collections: object } }).api.collections, { reportTaskUpdate: upd })
+    render(<CardCommonPage tab="card-report-work" />)
+    fireEvent.change(await screen.findByTestId('rw-status-b'), { target: { value: 'done' } })
+    await waitFor(() => expect(upd).toHaveBeenCalledWith({ day: localDay(now), taskId: 'b', status: 'done' }))
+    await waitFor(() => expect(day.mock.calls.length).toBeGreaterThan(1)) // the page reads the day again
+  })
   it('lets you go to yesterday and to an older day, and says so when a day is empty', async () => {
     render(<CardCommonPage tab="card-report-work" />)
     fireEvent.click(await screen.findByTestId('rw-yesterday'))

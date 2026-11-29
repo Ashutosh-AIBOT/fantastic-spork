@@ -12,6 +12,8 @@ import { scraperControl } from '../scraper-control'
 import { buildFeed, realSources, type FeedSources } from './feeds'
 
 export { WorkJournal } from './journal'
+export { markTask } from './tasks'
+import { markTask } from './tasks'
 let journal: WorkJournal | null = null
 /** The app's work journal (created on first use; `~/.cosmic/report/work`). */
 export const workJournal = (dir = join(homedir(), '.cosmic', 'report', 'work')): WorkJournal => (journal ??= new WorkJournal(dir))
@@ -43,6 +45,7 @@ export function registerReportCentre(j: WorkJournal = workJournal()): void {
   handleInvoke(IpcChannels.ReportWorkDay, async (day?: string) => { try { const d = isDay(day) ? day : localDay(Date.now()); return { ok: true as const, value: rollupDay(d, j.readDay(d)) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.ReportWorkDays, async () => { try { return { ok: true as const, value: j.listDays() } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.ReportWorkRecent, async (days?: number) => { try { return { ok: true as const, value: j.recent(Math.min(Math.max(Number(days) || 14, 1), 90)) } } catch (e) { return fail(e) } })
+  handleInvoke(IpcChannels.ReportTaskUpdate, async (q: { day?: string; taskId: string; status: string; note?: string }) => { try { const r = markTask(j, q ?? ({} as never)); return r.ok ? { ok: true as const, value: r.event } : { ok: false as const, error: r.error } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.ReportFeed, async (q: FeedQuery) => { try { return { ok: true as const, value: runFeed({ ...q, kind: q?.kind === 'leads' ? 'leads' : 'jobs' }) } } catch (e) { return fail(e) } })
 }
 

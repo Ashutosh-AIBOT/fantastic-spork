@@ -7,7 +7,7 @@ export type WorkKind = (typeof WORK_KINDS)[number]
 export const WORK_STATUS = ['open', 'done', 'missed', 'info'] as const
 export type WorkStatus = (typeof WORK_STATUS)[number]
 export interface WorkEvent { id: string; t: number; cardId: string; kind: WorkKind; title: string; detail?: string; status: WorkStatus; source: string; taskId?: string; goalKey?: string }
-export interface TaskRow { taskId: string; title: string; status: WorkStatus; t: number; detail?: string; source: string }
+export interface TaskRow { taskId: string; title: string; status: WorkStatus; t: number; detail?: string; source: string; goalKey?: string }
 export interface WorkDayView { day: string; events: WorkEvent[]; tasks: TaskRow[]; counts: Record<WorkKind, number>; done: number; open: number; missed: number }
 
 const text = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -39,7 +39,7 @@ export function rollupDay(day: string, events: readonly WorkEvent[]): WorkDayVie
     if (e.kind !== 'task') continue
     const key = e.taskId ?? e.id
     const before = byTask.get(key)
-    byTask.set(key, { taskId: key, title: e.title || before?.title || '', status: e.status, t: e.t, detail: e.detail ?? before?.detail, source: e.source })
+    byTask.set(key, { taskId: key, title: e.title || before?.title || '', status: e.status, t: e.t, detail: e.detail ?? before?.detail, source: e.source, goalKey: e.goalKey ?? before?.goalKey })
   }
   const tasks = [...byTask.values()].sort((a, b) => a.t - b.t)
   const counts = Object.fromEntries(WORK_KINDS.map((k) => [k, mine.filter((e) => e.kind === k).length])) as Record<WorkKind, number>

@@ -76,3 +76,14 @@ describe('report MCP tools', () => {
     expect(tools.report_work_log!.tier).toBe('write'); expect(tools.report_work_day!.tier).toBe('read')
   })
 })
+
+describe('marking a task by hand (B-09)', () => {
+  it('writes a journal line from the owner; the page shows the last status; unknown tasks and statuses are refused', async () => {
+    const { markTask } = await import('../../src/main/report-centre/tasks')
+    const j = new WorkJournal(mkdtempSync(join(tmpdir(), 'mark-'))); const t = Date.now()
+    j.record({ kind: 'task', title: 'Clean caches', taskId: 'b', status: 'open', goalKey: 'stage-1', cardId: 'c', t }, 'hermes')
+    expect(markTask(j, { taskId: 'b', status: 'done', note: 'did it' })).toMatchObject({ ok: true, event: { source: 'owner', status: 'done', goalKey: 'stage-1' } })
+    const v = rollupDay(localDay(t), j.readDay(localDay(t))); expect(v.tasks[0]).toMatchObject({ status: 'done', source: 'owner', goalKey: 'stage-1', detail: 'did it' })
+    expect(markTask(j, { taskId: 'zzz', status: 'done' })).toMatchObject({ ok: false }); expect(markTask(j, { taskId: 'b', status: 'finished' })).toMatchObject({ ok: false })
+  })
+})
