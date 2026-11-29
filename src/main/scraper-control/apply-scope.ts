@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { atomicWriteFileSync } from '../storage/atomic-write'
-import { allowedSites, familyOf, type FamilyId, type ProfileControl } from '../../shared/scraper-control'
+import { DUPLICATE_PORTALS, allowedSites, familyOf, type FamilyId, type ProfileControl } from '../../shared/scraper-control'
 
 /** Families whose readable sites the controller switches on in the scrapers' global scope when a profile needs them. `news` (about 18,000 sites) and the 1,925 job sites stay under the Scraping page / the "other job sites" switch: far too many to start by one click. */
 export const AUTO_FAMILIES: readonly FamilyId[] = ['leads', 'events', 'companies']
@@ -11,7 +11,8 @@ export interface ScopePlan { enable: string[]; disable: string[]; owned: string[
 export function planScope(o: { controls: Readonly<Record<string, ProfileControl>>; readable: readonly ReadableSite[]; isOn: (id: string) => boolean; owned: readonly string[]; batch?: number }): ScopePlan {
   const kindOf = new Map(o.readable.map((s) => [s.id, s.kind])); const ids = o.readable.filter((s) => s.status === 'pending' || s.status === 'custom' || s.status === 'done').map((s) => s.id)
   const needed = new Set<string>()
-  for (const p of Object.keys(o.controls)) for (const id of allowedSites(p, o.controls, ids, (i) => kindOf.get(i))) if (AUTO_FAMILIES.includes(familyOf(id, kindOf.get(id)))) needed.add(id)
+  const more = Object.values(o.controls).some((c) => c.families.jobs && c.moreJobSites) // the owner chose to read the never-run job sites too
+  for (const p of Object.keys(o.controls)) for (const id of allowedSites(p, o.controls, ids, (i) => kindOf.get(i))) { const f = familyOf(id, kindOf.get(id)); if ((AUTO_FAMILIES.includes(f) || (more && f === 'jobs')) && !DUPLICATE_PORTALS.includes(id)) needed.add(id) }
   const todo = [...needed].filter((id) => !o.isOn(id)); const enable = todo.slice(0, o.batch ?? 50)
   const disable = o.owned.filter((id) => !needed.has(id) && o.isOn(id))
   const owned = [...new Set([...o.owned.filter((id) => !disable.includes(id)), ...enable])]
@@ -29,4 +30,13 @@ export async function runScopePlan(o: { controls: Readonly<Record<string, Profil
   for (let i = 0; i < plan.disable.length; i += 500) await o.access.toggleMany(plan.disable.slice(i, i + 500), false)
   if (plan.enable.length || plan.disable.length) writeOwned(o.ownedFile, plan.owned)
   return plan
+}
+
+/** Reads each duplicate portal once: switches the generic copy off, one time (remembered), so the owner can still switch it back on later and it stays. Returns the ids switched off. */
+export async function dedupePortals(access: ScopeAccess, file: string): Promise<string[]> {
+  if (existsSync(file)) return []
+  const off = DUPLICATE_PORTALS.filter((id) => access.isOn(id))
+  if (off.length) await access.toggleMany([...off], false)
+  atomicWriteFileSync(file, JSON.stringify({ switchedOff: off, at: Date.now() }), { mode: 0o600 })
+  return off
 }

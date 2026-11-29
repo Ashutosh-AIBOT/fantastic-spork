@@ -51,7 +51,7 @@ export function siteFacts(id: string): { links: number; india: boolean } {
 const hintFacts = (siteId: string): { note?: string; reason?: string } => { const h = hintOf(siteId); return { ...(h?.note ? { note: h.note } : {}), ...(h?.reason ? { reason: h.reason } : {}) } }
 const ok = <T>(value: T): CollectionsResult<T> => ({ ok: true, value })
 const fail = (err: unknown): CollectionsResult<never> => ({ ok: false, error: err instanceof Error ? err.message : String(err) })
-const KEY = /^(g:\d{2}|d:\d{3}|[sr]:[a-z0-9-]+)$/
+export const KEY = /^(g:\d{2}|d:\d{3,5}|[sr]:[a-z0-9-]+)$/
 
 const viewOf = (project: DashboardProject, system?: SystemCards): ScrapingView => {
   const overrides: Overrides = project.scraping?.overrides ?? {}

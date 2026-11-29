@@ -3,7 +3,7 @@ import { homedir } from 'node:os'
 import { handleInvoke } from '../ipc/handle'
 import { IpcChannels } from '../../shared/ipc-contract'
 import { FAMILIES, OWNER_ID, allowedSites, familyOf, personOfCardId, type ControlView, type ProfileControl } from '../../shared/scraper-control'
-import { AUTO_FAMILIES, runScopePlan, type ReadableSite, type ScopeAccess, type ScopePlan } from './apply-scope'
+import { AUTO_FAMILIES, dedupePortals, runScopePlan, type ReadableSite, type ScopeAccess, type ScopePlan } from './apply-scope'
 import type { FeedItem } from '../../shared/report-feed'
 import { jobsReport } from './report'
 import { ControlStore } from './store'
@@ -30,7 +30,7 @@ export function useScraperScope(access: ScopeAccess): void {
 const ownedFile = (): string => join(homedir(), '.cosmic', 'scraper-control', 'owned-sites.json')
 const everyone = (): Record<string, ProfileControl> => ({ [OWNER_ID]: scraperControl().get(OWNER_ID), ...scraperControl().everyone() })
 /** Applies what every profile wants to the scrapers' scope: one batch. Returns the plan (counts) or null when the scrapers are not up yet. */
-export async function applyScope(batch = 50): Promise<ScopePlan | null> { if (!scopeAccess) return null; return runScopePlan({ controls: everyone(), readable: readable(), access: scopeAccess, ownedFile: ownedFile(), batch }) }
+export async function applyScope(batch = 50): Promise<ScopePlan | null> { if (!scopeAccess) return null; await dedupePortals(scopeAccess, join(homedir(), '.cosmic', 'scraper-control', 'portal-twins.json')).catch(() => []); return runScopePlan({ controls: everyone(), readable: readable(), access: scopeAccess, ownedFile: ownedFile(), batch }) }
 const sites = (now = Date.now()): ReturnType<typeof readSites> => {
   if (!userDataDir) return { ids: [], stats: [] }
   if (!cache || now - cache.at > 300_000) cache = { at: now, value: readSites(userDataDir, kindOf, now) }

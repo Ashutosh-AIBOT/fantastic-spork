@@ -50,3 +50,29 @@ describe('running a plan against the scope', () => {
     require('node:fs').writeFileSync(f, '{bad'); expect(readOwned(f)).toEqual([])
   })
 })
+
+import { dedupePortals } from '../../src/main/scraper-control/apply-scope'
+import { DUPLICATE_PORTALS } from '../../src/shared/scraper-control'
+import { KEY, RULE_KEY } from '../../src/main/website-scrapers/scope'
+import { KEY as HANDLER_KEY } from '../../src/main/collections/scraping-handlers'
+
+describe('B-03: the other job sites, the duplicate portals, the scope keys', () => {
+  const jobs: ReadableSite[] = [...Array.from({ length: 10 }, (_, i) => site(`jb-ran-${i}`)), ...Array.from({ length: 7 }, (_, i) => site(`jb-new-${i}`)), site('arbeitnow', 'custom', 'job'), ...DUPLICATE_PORTALS.map((id) => site(id))]
+  const ran = new Set([...Array.from({ length: 10 }, (_, i) => `jb-ran-${i}`), 'arbeitnow', ...DUPLICATE_PORTALS])
+  it('off by default; when on, only the job sites that are not on yet are switched on (never the duplicate portals)', () => {
+    const c = ctl(OWNER_ID, { jobs: true }); expect(planScope({ controls: { [OWNER_ID]: { ...c, moreJobSites: false } }, readable: jobs, isOn: (id) => ran.has(id), owned: [] }).enable).toEqual([])
+    const p = planScope({ controls: { [OWNER_ID]: { ...c, moreJobSites: true } }, readable: jobs, isOn: (id) => ran.has(id), owned: [], batch: 5 })
+    expect(p.enable).toHaveLength(5); expect(p.enable.every((id) => id.startsWith('jb-new-'))).toBe(true); expect(p.pending).toBe(2); expect(p.enable.some((id) => DUPLICATE_PORTALS.includes(id))).toBe(false)
+    expect(planScope({ controls: { [OWNER_ID]: { ...c, families: { ...c.families, jobs: false }, moreJobSites: true } }, readable: jobs, isOn: () => false, owned: [] }).enable).toEqual([])
+  })
+  it('each duplicate portal is read once: the generic copy is switched off a single time and then left alone', async () => {
+    const f = join(mkdtempSync(join(tmpdir(), 'tw-')), 'twins.json'); const on = new Set(['jb-arbeitnow', 'jb-jobicy', 'jb-other']); const calls: string[][] = []
+    const access = { isOn: (id: string) => on.has(id), toggleMany: async (ids: string[], v: boolean) => { calls.push(ids); for (const i of ids) v ? on.add(i) : on.delete(i) } }
+    expect(await dedupePortals(access, f)).toEqual(['jb-arbeitnow', 'jb-jobicy']); expect(on.has('jb-other')).toBe(true); on.add('jb-jobicy') // the owner switches it back on by hand
+    expect(await dedupePortals(access, f)).toEqual([]); expect(on.has('jb-jobicy')).toBe(true); expect(calls).toHaveLength(1)
+  })
+  it('job domains are numbered 3000+, so the scope accepts 4-digit domain keys; junk is still refused', () => {
+    for (const re of [KEY, HANDLER_KEY]) { for (const ok of ['d:3000', 'd:1000', 'd:012', 'g:03', 's:jb-acme', 'r:abc-1']) expect(re.test(ok)).toBe(true); for (const bad of ['d:12abc', 'd:1', 'd:123456', 's:UP', 'x:1']) expect(re.test(bad)).toBe(false) }
+    expect(RULE_KEY.test('d:3014')).toBe(true); expect(RULE_KEY.test('*')).toBe(true); expect(RULE_KEY.test('d:abc')).toBe(false)
+  })
+})

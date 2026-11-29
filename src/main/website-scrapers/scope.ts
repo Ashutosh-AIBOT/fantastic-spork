@@ -3,8 +3,8 @@ import type { ScrapingView } from '../../shared/contracts/collections'
 import { scopeIndex } from '../collections/scraping-handlers'
 
 const FILE = 'scope.json'
-const KEY = /^(g:\d{2}|d:\d{3}|[sr]:[a-z0-9-]+)$/
-const RULE_KEY = /^(g:\d{2}|d:\d{3}|s:[a-z0-9-]+|\*)$/
+export const KEY = /^(g:\d{2}|d:\d{3,5}|[sr]:[a-z0-9-]+)$/
+export const RULE_KEY = /^(g:\d{2}|d:\d{3,5}|s:[a-z0-9-]+|\*)$/
 
 /** The global on/off of websites: which ones the app fetches at all. Same rules as a card's (shared/scraping), kept in one small file. */
 export async function createGlobalScope(io: { read(k: string): Promise<string | null>; write(k: string, t: string): Promise<void> }) {

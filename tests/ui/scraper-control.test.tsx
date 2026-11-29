@@ -42,6 +42,7 @@ describe('Scraper Controller', () => {
     fireEvent.click(await screen.findByTestId('jp-remote')); fireEvent.change(screen.getByTestId('jp-max'), { target: { value: '2' } }); fireEvent.click(screen.getByTestId('jp-save'))
     await waitFor(() => expect(set).toHaveBeenCalled()); const jobs = set.mock.calls[0]![0].patch.jobs
     expect(jobs).toMatchObject({ remoteOnly: true, maxYears: 2 }); expect(jobs.roles).toContain('AI Engineer')
+    fireEvent.click(await screen.findByTestId('sc-more-jobs')); await waitFor(() => expect(set).toHaveBeenLastCalledWith({ personId: OWNER_ID, patch: { moreJobSites: true } }))
     const row = await screen.findByTestId('jr-2026-11-29'); expect(row.textContent).toContain('59,016'); expect(row.textContent).toContain('112')
     expect(screen.getByTestId('jobs-report').textContent).toMatch(/481 job sites exist that have never run/)
   })

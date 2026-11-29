@@ -19,7 +19,9 @@ export function familyOf(siteId: string, kind?: 'job' | 'source'): FamilyId {
 
 export interface JobPrefs { roles: string[]; minYears: number; maxYears: number; remoteOnly: boolean; skipWords: string[]; places: string[] }
 export interface LearningPrefs { times: string[]; tokenBudget: number }
-export interface ProfileControl { families: Record<FamilyId, boolean>; grants: string[]; learning: LearningPrefs; jobs: JobPrefs }
+/** Portals the scrapers read twice: a custom reader (`arbeitnow`) and a generic copy (`jb-arbeitnow`). Only the custom reader is kept switched on. */
+export const DUPLICATE_PORTALS: readonly string[] = ['jb-arbeitnow', 'jb-himalayas', 'jb-internshala', 'jb-jobicy']
+export interface ProfileControl { /** Also read the other job sites that have never run (about 480). Off until the owner has seen the speed. */ moreJobSites: boolean; families: Record<FamilyId, boolean>; grants: string[]; learning: LearningPrefs; jobs: JobPrefs }
 export const DEFAULT_TIMES = ['07:30', '11:30', '15:30', '19:30', '22:30']
 export const DEFAULT_JOBS: JobPrefs = { roles: [], minYears: 0, maxYears: 1, remoteOnly: false, skipWords: [], places: [] }
 export const OWNER_ID = 'vp-person-ashutosh'
@@ -31,8 +33,9 @@ import { ALL_ROLES } from './job-roles'
 /** The settings of a person with nothing saved: all families off, except the owner, who keeps Jobs and News on (so nothing that works today disappears) and starts with the roles of roles-list.txt at 0-1 years. Everyone else starts with no job filter until they choose one. */
 export function defaultControl(personId: string): ProfileControl {
   const on = personId === OWNER_ID
-  if (personId === SYSTEM_ID) return { families: { jobs: true, companies: true, events: true, leads: true, news: true }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: { ...DEFAULT_JOBS, maxYears: 40 } } // the profile that IS the scrapers: everything on, so a grant to it opens everything
-  return { families: { jobs: on, companies: false, events: false, leads: false, news: on }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: on ? { ...DEFAULT_JOBS, roles: [...ALL_ROLES] } : { ...DEFAULT_JOBS, maxYears: 40 } }
+  const more = false
+  if (personId === SYSTEM_ID) return { moreJobSites: more, families: { jobs: true, companies: true, events: true, leads: true, news: true }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: { ...DEFAULT_JOBS, maxYears: 40 } } // the profile that IS the scrapers: everything on, so a grant to it opens everything
+  return { moreJobSites: more, families: { jobs: on, companies: false, events: false, leads: false, news: on }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: on ? { ...DEFAULT_JOBS, roles: [...ALL_ROLES] } : { ...DEFAULT_JOBS, maxYears: 40 } }
 }
 
 const clean = (v: unknown, n: number): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').map((x) => x.trim().slice(0, 80)).filter(Boolean).slice(0, n) : [])
@@ -43,6 +46,7 @@ export function applyPatch(base: ProfileControl, patch: unknown): ProfileControl
   const p = (patch && typeof patch === 'object' ? patch : {}) as Record<string, Record<string, unknown> | unknown[] | undefined>
   const out: ProfileControl = { ...base, families: { ...base.families }, learning: { ...base.learning }, jobs: { ...base.jobs } }
   if (p.families && !Array.isArray(p.families)) for (const f of FAMILIES) if (typeof p.families[f.id] === 'boolean') out.families[f.id] = p.families[f.id] as boolean
+  const more = (patch as { moreJobSites?: unknown } | null)?.moreJobSites; if (typeof more === 'boolean') out.moreJobSites = more
   if (Array.isArray(p.grants)) out.grants = clean(p.grants, 10)
   const l = p.learning as Record<string, unknown> | undefined
   if (l) { const t = clean(l.times, 8).filter((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x)); if (Array.isArray(l.times)) out.learning.times = t.length ? [...new Set(t)].sort() : base.learning.times; if (l.tokenBudget !== undefined) out.learning.tokenBudget = num(l.tokenBudget, base.learning.tokenBudget, 0, 1_000_000) }
