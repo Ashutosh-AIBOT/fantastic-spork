@@ -1,4 +1,5 @@
 import { runFeed, workJournal } from '../report-centre'
+import { workspace } from '../workspace'
 import { profileHomeCardId } from '../../shared/profile-home'
 import { resolvePersonSlug } from '../../shared/person-cards'
 import { laptopControlDeps } from '../laptop'
@@ -88,6 +89,7 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       }
     },
     report: { record: (e, src) => workJournal().record(e, src), day: (d) => workJournal().readDay(d), days: () => workJournal().listDays(), recent: (n) => workJournal().recent(n), feed: (q) => runFeed(q) },
+    workspace: { list: () => workspace().list(), get: (i) => workspace().get(i), save: (r, by) => workspace().save(r, by), remove: (i) => workspace().remove(i) },
     knowledge: knowledgeDeps(),
     get research(): CardControlDeps['research'] { const r = appResearch(); return r ? { start: (q, m, b, c) => r.start(q, m, b, c), get: (id) => r.jobs.get(id), cancel: (id) => r.cancel(id), aiMode: () => appAiPool()?.mode() ?? 'cloud' } : undefined },
     get toolbox() { return appToolbox(app.getPath('userData')) },

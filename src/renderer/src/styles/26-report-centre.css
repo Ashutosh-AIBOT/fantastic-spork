@@ -17,3 +17,6 @@
 .rc-main a:hover { color: var(--accent); text-decoration: underline; }
 .rc-why { font-size: 11px; }
 .rc-compare { border-color: var(--accent); }
+.ws-page { grid-template-rows: auto 1fr; }
+.ws-frame { width: 100%; min-height: 420px; height: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-1); }
+.rc-ws { display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 10px; align-items: center; padding: 8px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 13px; }

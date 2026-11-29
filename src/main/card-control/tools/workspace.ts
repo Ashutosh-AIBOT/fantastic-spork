@@ -1,0 +1,21 @@
+import { BINDINGS, ITEM_FORMATS, ITEM_KINDS } from '../../../shared/workspace'
+import type { CardControlDeps } from '../deps'
+import type { CardTool, ToolContext } from '../types'
+
+const need = (d: CardControlDeps): NonNullable<CardControlDeps['workspace']> => { if (!d.workspace) throw new Error('The workspace is not ready yet.'); return d.workspace }
+const by = (ctx: ToolContext): string => ctx.caller.replace(/^mcp:/, '').slice(0, 40) || 'agent'
+const FIELDS = { kind: { type: 'string', enum: [...ITEM_KINDS] }, title: { type: 'string', maxLength: 80 }, icon: { type: 'string', maxLength: 4 }, format: { type: 'string', enum: [...ITEM_FORMATS] }, body: { type: 'string', maxLength: 200000 }, pinTo: { type: 'array', items: { type: 'string', maxLength: 120 }, maxItems: 20 } } as const
+const HOW = `Items are text. format html runs in a sandbox with no network: use <span data-bind="goal.headline"></span> to show live app values (see workspace_bindings), or window.cosmic.get(key).then(...). format md is safe Markdown (#, -, **bold**). format json is shown as text. pinTo ['all'] puts a row in every card's sidebar; or card ids.`
+
+/** Xomni Workspace for agents: make notes, reports, newspapers and tool pages that read live app values; pin them to cards. Deleting needs the owner's approval. */
+export function workspaceTools(d: CardControlDeps): CardTool[] {
+  return [
+    { name: 'workspace_bindings', title: 'App values a workspace item may read', tier: 'read', cardPack: true, description: `The names an item can read live from the app. ${HOW}`, input: { type: 'object', properties: {} }, run: async () => BINDINGS.map(([key, about]) => ({ key, about })) },
+    { name: 'workspace_list', title: 'List workspace items', tier: 'read', cardPack: true, description: 'Every item in the Xomni Workspace (without the body): id, kind, title, who made it, where it is pinned.', input: { type: 'object', properties: {} }, run: async () => need(d).list() },
+    { name: 'workspace_read', title: 'Read a workspace item', tier: 'read', cardPack: true, description: 'One item with its body.', input: { type: 'object', required: ['id'], properties: { id: { type: 'string', maxLength: 80 } } }, run: async (a) => { const i = need(d).get(String(a.id)); if (!i) throw new Error(`No item "${String(a.id)}". List them with workspace_list.`); return i } },
+    { name: 'workspace_create', title: 'Create a workspace item', tier: 'write', cardPack: true, description: `Make a new item (kind, title, body, optional icon, format, pinTo). Returns it with its id. ${HOW}`, input: { type: 'object', required: ['kind', 'title', 'body'], properties: FIELDS }, run: async (a, ctx) => { const r = need(d).save({ ...a, id: undefined }, by(ctx)); if (!r.ok) throw new Error(r.error); return r.item } },
+    { name: 'workspace_update', title: 'Change a workspace item', tier: 'write', cardPack: true, description: 'Change fields of an item you or someone made (only the fields you pass change).', input: { type: 'object', required: ['id'], properties: { id: { type: 'string', maxLength: 80 }, ...FIELDS } }, run: async (a, ctx) => { if (!need(d).get(String(a.id))) throw new Error(`No item "${String(a.id)}".`); const r = need(d).save(a, by(ctx)); if (!r.ok) throw new Error(r.error); return r.item } },
+    { name: 'workspace_pin', title: 'Show an item in the sidebar', tier: 'write', cardPack: true, description: "Choose where an item has its sidebar row: ['all'] for every card, a list of card ids, or [] to hide it.", input: { type: 'object', required: ['id', 'pinTo'], properties: { id: { type: 'string', maxLength: 80 }, pinTo: FIELDS.pinTo } }, run: async (a, ctx) => { if (!need(d).get(String(a.id))) throw new Error(`No item "${String(a.id)}".`); const r = need(d).save({ id: a.id, pinTo: a.pinTo }, by(ctx)); if (!r.ok) throw new Error(r.error); return { id: r.item.id, pinTo: r.item.pinTo } } },
+    { name: 'workspace_delete', title: 'Delete a workspace item', tier: 'approve', cardPack: true, description: 'Delete an item for good.', input: { type: 'object', required: ['id'], properties: { id: { type: 'string', maxLength: 80 } } }, run: async (a) => { const i = need(d).get(String(a.id)); if (!i) throw new Error(`No item "${String(a.id)}".`); need(d).remove(i.id); return { deleted: i.id, title: i.title } } }
+  ]
+}

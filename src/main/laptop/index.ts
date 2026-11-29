@@ -35,6 +35,7 @@ import type { McpCardStatus } from '../../shared/card-control'
 import { stopCardActivity } from '../card-activity'
 import { registerAgentLaneIpc } from '../agent-lane'
 import { registerDayBrain } from '../day-brain'
+import { registerWorkspace } from '../workspace'
 import { registerReportCentre, useFeedFolder, workJournal } from '../report-centre'
 import { judge, readHardware } from '../hardware-guard'
 import { homedir } from 'node:os'
@@ -126,6 +127,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: EngineCardScope }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId, p.card && typeof p.card.cardId === 'string' ? { cardId: p.card.cardId, level: p.card.level, label: String(p.card.label ?? p.card.cardId) } : undefined, typeof p.history === 'string' ? p.history : undefined) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.ContextSaveDigest, async (p: { text?: string }) => { try { const d = new Date(); saveDigest(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, String(p?.text ?? '')); return { ok: true as const, value: true } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   registerReportCentre()
+  registerWorkspace()
   void import('electron').then(({ app }) => useFeedFolder(app.getPath('userData'))).catch(() => undefined) // jobs and leads for the Report Centre
   registerDayBrain({ record: (e) => { workJournal().record(e) }, ask: (engine, message) => askAgentEngine(engine, message), saveDigest, guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, log: (d) => log.info(d) }) // opt-in: drafts today's plan at the chosen time; writes drafts only
   void import('electron').then(({ app }) => registerAgentLaneIpc(app.getAppPath())).catch(() => undefined) // the review page of the agent lane: the owner's kill switch, tickets and branches

@@ -7,7 +7,7 @@ import { cardLabel } from '../../../../shared/card-label'
 import { isProfileHomeId } from '../../../../shared/profile-home'
 import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
 import { SETTINGS_EXTRA_ROWS } from './computer-rows'
-import { CARDS_GROUP, PAGE_KEY, SETTINGS_GROUP, SMART_ROWS, slugOfCard } from './smart-pages'
+import { CARDS_GROUP, PAGE_KEY, SETTINGS_GROUP, SMART_ROWS, WORKSPACE_GROUP, slugOfCard } from './smart-pages'
 import { previewChild } from './card-common/ChildCardPage'
 import { useCardBadges } from './card-common/card-common'
 import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
@@ -182,6 +182,7 @@ export function SmartAiRows({
                 ) : (
                   <>
                     {SMART_ROWS.filter((r) => r.group === g).map(renderRow)}
+                    {g === WORKSPACE_GROUP ? (badges.workspace ?? []).map((w) => renderRow({ id: w.id, group: WORKSPACE_GROUP, title: w.title, icon: w.icon, kind: 'page' })) : null}
                     {isSettings && isProfileHomeId(projectId) ? SETTINGS_EXTRA_ROWS.map((item) => {
                       const extraActive = selected && active === item.key
                       return (

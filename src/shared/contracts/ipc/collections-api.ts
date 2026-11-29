@@ -228,6 +228,10 @@ export interface CollectionsApi {
   dayBrainAct: (req: DayBrainActReq) => Promise<CollectionsResult<DayBrainView>>
   reportWorkDay: (day?: string) => Promise<CollectionsResult<import('../../report-centre').WorkDayView>>
   reportWorkDays: () => Promise<CollectionsResult<string[]>>
+  workspaceList: () => Promise<CollectionsResult<import('../../workspace').WorkItemMeta[]>>
+  workspaceGet: (id: string) => Promise<CollectionsResult<import('../../workspace').WorkItem>>
+  workspaceSave: (item: Partial<import('../../workspace').WorkItem>) => Promise<CollectionsResult<import('../../workspace').WorkItem>>
+  workspaceDelete: (id: string) => Promise<CollectionsResult<boolean>>
   reportFeed: (q: import('../../report-feed').FeedQuery) => Promise<CollectionsResult<import('../../report-feed').FeedPage>>
   reportWorkRecent: (days?: number) => Promise<CollectionsResult<import('../../report-centre').WorkEvent[]>>
   contextSaveDigest: (req: { text: string }) => Promise<CollectionsResult<boolean>>

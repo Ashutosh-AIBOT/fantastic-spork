@@ -58,6 +58,8 @@ export interface CardControlDeps {
   }
   /** Report Centre: the work journal agents read and write. */
   report?: { record: (e: unknown, source: string) => { ok: true; event: import('../../shared/report-centre').WorkEvent } | { ok: false; error: string }; day: (day: string) => import('../../shared/report-centre').WorkEvent[]; days: () => string[]; recent: (days: number) => import('../../shared/report-centre').WorkEvent[]; feed?: (q: import('../../shared/report-feed').FeedQuery) => import('../../shared/report-feed').FeedPage }
+  /** Xomni Workspace: what agents make. `remove` is only reached after the owner approves. */
+  workspace?: { list: () => import('../../shared/workspace').WorkItemMeta[]; get: (id: string) => import('../../shared/workspace').WorkItem | null; save: (raw: unknown, by: string) => { ok: true; item: import('../../shared/workspace').WorkItem; created: boolean } | { ok: false; error: string }; remove: (id: string) => boolean }
   laptop: {
     host: () => Promise<unknown>
     toolkit: (force: boolean) => Promise<unknown>

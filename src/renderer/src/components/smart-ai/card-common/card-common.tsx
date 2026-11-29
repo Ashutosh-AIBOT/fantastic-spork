@@ -13,14 +13,18 @@ import { AgentLanePage } from '../lane/AgentLanePage'
 import { ReportWorkPage } from '../report/ReportWorkPage'
 import { ReportGoalsPage } from '../report/ReportGoalsPage'
 import { ReportFeedPage } from '../report/ReportFeedPage'
+import { WorkspaceHomePage, WorkspaceItemPage } from '../report/WorkspacePages'
+import { useWorkspaceRows, type WorkRow } from '../../../lib/workspace/use-workspace'
 import { KnowledgePage } from '../../knowledge'
 import { ToolboxConnectorsPage, ToolboxListPage } from '../../toolbox'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
-export const isCommonTab = (tab: string | null | undefined): tab is (typeof COMMON_TABS)[keyof typeof COMMON_TABS] => Boolean(tab && ALL.has(tab))
+/** A workspace item's own page: `card-ws:<id>`. */
+export const WS_PREFIX = 'card-ws:'
+export const isCommonTab = (tab: string | null | undefined): boolean => Boolean(tab && (ALL.has(tab) || tab.startsWith(WS_PREFIX)))
 
 /** Pending requests in the scope of the card on screen (refreshed every 10 s): the Permissions badge. */
 export function usePendingInScope(): number {
@@ -39,7 +43,7 @@ export function usePendingInScope(): number {
 }
 
 /** P17: counts shown only when something needs the person: waiting requests, failed jobs, errors logged today. */
-export interface CardBadges { pending: number; failedJobs: number; errorsToday: number }
+export interface CardBadges { pending: number; failedJobs: number; errorsToday: number; /** Xomni Workspace items pinned to this card (own rows in the sidebar). */ workspace?: WorkRow[] }
 const NO_BADGES: CardBadges = { pending: 0, failedJobs: 0, errorsToday: 0 }
 const asBadges = (b: number | CardBadges): CardBadges => (typeof b === 'number' ? { ...NO_BADGES, pending: b } : b)
 const alert = (n: number): Pick<SidebarRowItem, 'badge' | 'badgeTone'> => (n > 0 ? { badge: n, badgeTone: 'alert' } : {})
@@ -65,7 +69,8 @@ export function useCardBadges(): CardBadges {
     const t = setInterval(load, 30_000)
     return () => { live = false; clearInterval(t) }
   }, [ctx])
-  return { pending, ...rest }
+  const workspace = useWorkspaceRows()
+  return { pending, ...rest, workspace }
 }
 
 /** START rows every card gets after About (Knowledge — the 3 summaries and search of this level, Permissions with its count, Schedules & checks with failed jobs). */
@@ -92,6 +97,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
     return { ...g, items }
   })
   out.push({ id: 'report-centre', title: '📑 Report Centre', items: REPORT_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-report-${k}`, onClick: () => setTab(id) })) })
+  out.push({ id: 'xomni-workspace', title: '🧪 Xomni Workspace', items: [{ id: COMMON_TABS.wsHome, icon: '🗂️', label: 'All items', active: activeTab === COMMON_TABS.wsHome, testId: `${prefix}-row-workspace`, onClick: () => setTab(COMMON_TABS.wsHome) }, ...(asBadges(badges).workspace ?? []).map((w) => ({ id: w.id, icon: w.icon, label: w.title, active: activeTab === w.id, testId: `${prefix}-row-ws-${w.id.slice(8)}`, onClick: () => setTab(w.id) }))] })
   out.push({ id: 'toolbox', title: '🧰 Toolbox', items: [[COMMON_TABS.tbApis, '🔌', 'Free APIs', 'apis'], [COMMON_TABS.tbMcp, '🧩', 'MCP servers', 'mcp'], [COMMON_TABS.tbConnectors, '🐙', 'Connectors', 'connectors']].map(([id, icon, label, k]) => ({ id: id!, icon: icon!, label: label!, active: activeTab === id, testId: `${prefix}-row-toolbox-${k}`, onClick: () => setTab(id!) })) })
   out.push({ id: 'keys', title: 'Keys & access', items: [{ id: COMMON_TABS.keys, icon: '🔑', label: 'Keys & access', active: activeTab === COMMON_TABS.keys, testId: `${prefix}-row-keys`, onClick: () => setTab(COMMON_TABS.keys) }] })
   out.push({ id: 'logs', title: 'Logs', items: [{ id: COMMON_TABS.logs, icon: '📜', label: 'Card logs', ...alert(asBadges(badges).errorsToday), active: activeTab === COMMON_TABS.logs, testId: `${prefix}-row-logs`, onClick: () => setTab(COMMON_TABS.logs) }] })
@@ -113,6 +119,8 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.rGoals) return <ReportGoalsPage />
   if (tab === COMMON_TABS.rJobs) return <ReportFeedPage kind="jobs" />
   if (tab === COMMON_TABS.rLeads) return <ReportFeedPage kind="leads" />
+  if (tab === COMMON_TABS.wsHome) return <WorkspaceHomePage />
+  if (tab?.startsWith(WS_PREFIX)) return <WorkspaceItemPage id={tab.slice(WS_PREFIX.length)} />
   if (tab === COMMON_TABS.tbApis) return <ToolboxListPage kind="api" />
   if (tab === COMMON_TABS.tbMcp) return <ToolboxListPage kind="mcp" />
   if (tab === COMMON_TABS.tbConnectors) return <ToolboxConnectorsPage />
