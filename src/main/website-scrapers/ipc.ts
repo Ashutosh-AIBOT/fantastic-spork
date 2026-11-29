@@ -1,4 +1,5 @@
 import { noteScrapeRun } from '../report-centre'
+import { cardActivity, logTrigger } from '../card-activity'
 import { createKnowledge, type InRun, type Knowledge } from '../knowledge'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
@@ -104,7 +105,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
       act: { runNow: async () => { svc.refresh([id]) }, setOn: async (on) => { await scope?.toggle(`s:${id}`, on); get() }, setTimes: async (n) => { await scope?.setRule(`s:${id}`, { timesPerDay: n, windowStartHour: 6, windowEndHour: 22 }) } } })
   }))
   handleInvoke(IpcChannels.WebsiteScrapersProbe, (id: string) => reply(async () => { await ready; const sid = siteOf(String(id)); const why = hintOf(sid)?.reason; if (why) return { rung: 'none', health: 'blocked', reason: why, count: 0, titles: [] }; return get().probe(sid) }))
-  handleInvoke(IpcChannels.WebsiteScrapersReadNow, (ids: string[]) => reply(async () => { await ready; return get().refresh([...new Set((Array.isArray(ids) ? ids : []).filter((i) => typeof i === 'string').slice(0, 500).map(siteOf))].filter((i) => !hintOf(i)?.reason)) }))
+  handleInvoke(IpcChannels.WebsiteScrapersReadNow, (ids: string[]) => reply(async () => { await ready; logTrigger({ name: 'scraper-read-now', detail: `${Array.isArray(ids) ? ids.length : 0} sites` }, cardActivity()); return get().refresh([...new Set((Array.isArray(ids) ? ids : []).filter((i) => typeof i === 'string').slice(0, 500).map(siteOf))].filter((i) => !hintOf(i)?.reason)) }))
   const hostsOf = (ids: unknown): string[] => [...new Set((Array.isArray(ids) ? ids : []).filter((i): i is string => typeof i === 'string').slice(0, 2000).map(siteOf))]
   handleInvoke(IpcChannels.WebsiteScrapersPage, (p: { siteIds: string[]; day?: string; q?: string; tag?: string; page?: number; pageSize?: number }) => reply(async () => { await ready; if (p?.day !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(p.day))) throw new Error('That is not a day.'); return get().page({ sites: hostsOf(p?.siteIds), day: p?.day, q: typeof p?.q === 'string' ? p.q.slice(0, 100) : undefined, tag: typeof p?.tag === 'string' ? p.tag : undefined, page: Number(p?.page) || 1, pageSize: Number(p?.pageSize) || 25 }) }))
   handleInvoke(IpcChannels.WebsiteScrapersDay, (p: { siteIds: string[]; day: string }) => reply(async () => { await ready; if (!/^\d{4}-\d{2}-\d{2}$/.test(String(p?.day))) throw new Error('That is not a day.'); return get().day(hostsOf(p?.siteIds), p.day) }))
@@ -140,7 +141,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   handleInvoke(IpcChannels.WebsiteScrapersScopeToggle, (p: { key: string; on: boolean }) => reply(async () => { const v = await (await ready).toggle(p?.key, p?.on); get(); return v }))
   handleInvoke(IpcChannels.WebsiteScrapersCandidates, () => reply(async () => { await ready; return get().candidates() }))
   handleInvoke(IpcChannels.WebsiteScrapersList, () => reply(() => get().list()))
-  handleInvoke(IpcChannels.WebsiteScrapersRun, (id: string) => reply(() => get().runNow(siteOf(String(id)))))
+  handleInvoke(IpcChannels.WebsiteScrapersRun, (id: string) => reply(() => { logTrigger({ name: 'scraper-run', detail: String(id).slice(0, 80) }, cardActivity()); return get().runNow(siteOf(String(id))) }))
   handleInvoke(IpcChannels.WebsiteScrapersRuns, (id: string) => reply(() => get().runs(siteOf(String(id)))))
   handleInvoke(IpcChannels.WebsiteScrapersItems, (id: string) => reply(() => get().items(siteOf(String(id)))))
   handleInvoke(IpcChannels.WebsiteScrapersSetEnabled, (p: { siteId: string; enabled: boolean }) => reply(async () => { await get().setEnabled(String(p?.siteId), p?.enabled === true); return null }))

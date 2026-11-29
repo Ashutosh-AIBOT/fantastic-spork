@@ -10,7 +10,7 @@ import { resolvePersonSlug } from '../../shared/person-cards'
 import { laptopControlDeps } from '../laptop'
 import { log } from '../logging'
 import { getPersonBrief, getPersonDataStore } from '../people'
-import { cardActivity, readCombined } from '../card-activity'
+import { cardActivity, logAgentCall, readCombined } from '../card-activity'
 import { getAppVaultService } from '../data-vault'
 import { buildCardControl } from './build'
 import type { ToolContext } from './types'
@@ -58,6 +58,7 @@ const systemJobs = (): ReturnType<typeof appSystemJobs> => appSystemJobs()
 /** Every agent call lands in the log of the person's Profile Home card, so the card's Activity shows it. */
 function auditToCardLog(e: AuditEntry): void {
   const level = e.status === 'error' ? 'warn' : 'info'
+  logAgentCall({ caller: e.caller, tool: e.tool, tier: e.tier, status: e.status, cardId: e.cardId ?? profileHomeCardId(resolvePersonSlug(e.personId)), error: e.error }, cardActivity()) // the Mirror reads the activity store: who did what, when
   log.project(e.cardId ?? profileHomeCardId(resolvePersonSlug(e.personId)), level, 'a2a', `agent ${e.caller} · ${e.tool} · ${e.status}`, { tier: e.tier, args: e.argKeys, ...(e.error ? { error: e.error } : {}) })
 }
 

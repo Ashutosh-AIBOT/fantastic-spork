@@ -5,7 +5,12 @@ import { localDay, type WorkEvent } from './report-centre'
 export interface Digest {
   day: string; generatedAt: number; events: number; humanEvents: number; agentEvents: number; cards: number
   byHour: number[]; byKind: Record<string, number>; topCards: Array<{ cardId: string; n: number }>
+  /** Which agent did how much: the MCP caller's name (`hermes`), or `ask-xomni` for a question answered in a card. */
   agents: Record<string, number>
+  /** What each agent did: tool, how many times, at which hours, how many failed. */
+  agentActs: Array<{ who: string; what: string; n: number; hours: number[]; errors: number }>
+  /** What started runs: `schedule`, `scraper-read-now`… with how many times. */
+  triggers: Record<string, number>
   window: { minimize: number; maximize: number; restore: number; fullscreen: number }
   errors: Array<{ message: string; n: number; firstAt: number; lastAt: number; cardId: string }>
   slow: Array<{ what: string; ms: number; at: number }>
@@ -25,13 +30,18 @@ export const GAP_MIN = 90
 /** The digest of one local day from the events of a person's cards and the work journal. Pure. */
 export function buildDigest(day: string, events: readonly ActivityEvent[], work: readonly WorkEvent[], now = Date.now()): Digest {
   const mine = events.filter((e) => localDay(e.t) === day).sort((a, b) => a.t - b.t)
-  const byHour = Array.from({ length: 24 }, () => 0); const byKind: Record<string, number> = {}; const cards = new Map<string, number>(); const agents: Record<string, number> = {}
+  const byHour = Array.from({ length: 24 }, () => 0); const byKind: Record<string, number> = {}; const cards = new Map<string, number>(); const agents: Record<string, number> = {}; const acts = new Map<string, { who: string; what: string; n: number; hours: Set<number>; errors: number }>(); const triggers: Record<string, number> = {}
   const win = { minimize: 0, maximize: 0, restore: 0, fullscreen: 0 }; const errs = new Map<string, Digest['errors'][number]>(); const slow: Digest['slow'] = []
   let human = 0; let agent = 0
   for (const e of mine) {
     byHour[new Date(e.t).getHours()]!++; byKind[e.kind] = (byKind[e.kind] ?? 0) + 1; cards.set(e.cardId, (cards.get(e.cardId) ?? 0) + 1)
     if (HUMAN.has(e.kind) && e.source?.layer !== 'agent') human++
-    if (e.kind === 'agent' || e.source?.layer === 'agent') { agent++; const who = /^(\w[\w-]*)/.exec(e.detail ?? '')?.[1] ?? 'agent'; agents[who] = (agents[who] ?? 0) + 1 }
+    if (e.kind === 'agent' || e.source?.layer === 'agent') {
+      agent++
+      const chat = /^(Q:|from |-> )/.test(e.detail ?? ''); const who = e.source?.layer === 'agent' && e.source.method ? e.source.method : chat ? 'ask-xomni' : /^(\w[\w-]*)/.exec(e.detail ?? '')?.[1] ?? 'agent'; agents[who] = (agents[who] ?? 0) + 1
+      if (!chat) { const what = /^([\w.-]+) ·/.exec(e.detail ?? '')?.[1] ?? 'call'; const k = `${who}|${what}`; const a = acts.get(k) ?? { who, what, n: 0, hours: new Set<number>(), errors: 0 }; a.n++; a.hours.add(new Date(e.t).getHours()); if (e.outcome === 'error') a.errors++; acts.set(k, a) }
+    }
+    const trig = e.source?.method === 'schedule fire' ? 'schedule' : /^trigger:(.+)$/.exec(e.source?.method ?? '')?.[1]; if (trig) triggers[trig] = (triggers[trig] ?? 0) + 1
     const d = e.detail ?? ''
     if (/^window: minimi[sz]ed/i.test(d)) win.minimize++; else if (/^window: maximi[sz]ed/i.test(d)) win.maximize++; else if (/^window: restored/i.test(d)) win.restore++; else if (/^window: .*full ?screen/i.test(d)) win.fullscreen++
     if (e.kind === 'error' || e.outcome === 'error') { const m = clip(e.error?.message ?? d ?? 'error', 160); const k = `${e.cardId}|${m}`; const c = errs.get(k); if (c) { c.n++; c.lastAt = e.t } else errs.set(k, { message: m, n: 1, firstAt: e.t, lastAt: e.t, cardId: e.cardId }) }
@@ -44,7 +54,7 @@ export function buildDigest(day: string, events: readonly ActivityEvent[], work:
   const count = (s: string): number => [...tasks.values()].filter((x) => x === s).length
   return {
     day, generatedAt: now, events: mine.length, humanEvents: human, agentEvents: agent, cards: cards.size, byHour, byKind,
-    topCards: [...cards].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([cardId, n]) => ({ cardId, n })), agents, window: win,
+    topCards: [...cards].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([cardId, n]) => ({ cardId, n })), agents, agentActs: [...acts.values()].sort((a, b) => b.n - a.n).slice(0, 12).map((a) => ({ ...a, hours: [...a.hours].sort((x, y) => x - y) })), triggers, window: win,
     errors: [...errs.values()].sort((a, b) => b.n - a.n).slice(0, 10), slow: slow.sort((a, b) => b.ms - a.ms).slice(0, 5), gaps: gaps.sort((a, b) => b.minutes - a.minutes).slice(0, 5),
     work: { done: count('done'), open: count('open'), missed: count('missed'), scrapes: w.filter((e) => e.kind === 'scrape').length, learning: w.filter((e) => e.source === 'knowledge-desk').length },
     firstAt: mine[0]?.t ?? null, lastAt: mine.at(-1)?.t ?? null
