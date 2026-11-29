@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "allow": [
+    "src/renderer/src/components/agents/**",
+    "src/renderer/src/components/smart-ai/stats/**",
+    "src/renderer/src/lib/chats/**",
+    "src/renderer/src/lib/metrics/**",
+    "src/renderer/src/lib/analysis/**",
+    "src/renderer/src/lib/planner/**",
+    "src/renderer/src/styles/25-xomni-stats.css",
+    "tests/ui/**",
+    "tests/unit/**"
+  ],
+  "deny": [
+    "security-scanner/**",
+    "src/main/card-control/**",
+    "src/main/data-vault/**",
+    "src/main/agent-lane/**",
+    "src/main/ipc/window-state-guard.ts",
+    "scripts/**",
+    "package.json",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    ".env*",
+    "init",
+    "eslint.config.*",
+    ".github/**",
+    ".git/**",
+    ".claude/**",
+    ".agents/**",
+    "agent-lane.policy.json",
+    "tests/architecture/**"
+  ],
+  "protectedFiles": ["agent-lane.policy.json", "package.json", "src/main/ipc/window-state-guard.ts"],
+  "limits": { "maxFiles": 8, "maxChangedLines": 400 }
+}
