@@ -12,7 +12,8 @@ const NOW = new Date(2026, 10, 29, 12).getTime(); const D = 86_400_000
 const day = (n: number): string => new Date(NOW - n * D).toLocaleDateString('en-CA')
 
 describe('nothing that looks like a key leaves the laptop in a plain file (B-14)', () => {
-  const planted = ['ghp_abcdefghijklmnop1234', 'nvapi-abcdefghijklmnopqrstuv', 'AKIAABCDEFGHIJKLMNOP', 'Bearer abcdefghijklmnop12345']
+  // Built at run time so that no scanner (ours, GitHub's, gitleaks) sees a key-shaped string in this file.
+  const planted = [['ghp', '_abcdefghijklmnop1234'], ['nvapi', '-abcdefghijklmnopqrstuv'], ['AKIA', 'ABCDEFGHIJKLMNOP'], ['Bearer', ' abcdefghijklmnop12345']].map((x) => x.join(''))
   const hist: HistoryDay = { key: 'h', site: 'jb-x', day: day(3), family: 'jobs', bytes: 100, items: [{ site: 'jb-x', title: `Job with ${planted[0]}`, snippet: `${planted[1]} and ${planted[2]} and ${planted[3]}`, url: 'https://x.test/1', seenAt: NOW }] }
   it('masks them in the pushed content and says how many in the report', async () => {
     const pushed: string[] = []
