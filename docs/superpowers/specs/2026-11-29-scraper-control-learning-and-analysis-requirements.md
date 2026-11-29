@@ -1,6 +1,6 @@
 # Scraper Control, Learning, Jobs, Analysis and GitHub logs — requirements prompt
 
-Status: **DRAFT v2 for the owner to check (section 10 added after a code review).** Nothing in this file is built. Written 2026-11-29 from the owner's last message. Where I added something the owner did not say, it is marked **(my proposal)**. Where two of the owner's wishes pull against each other, it is marked **⚠ CONFLICT** and listed again in section 9.
+Status: **APPROVED v3 (2026-11-29): the owner answered "yes to all" to questions 1–17 and asked for everything to be completed.** Section 12 is the work plan. Nothing in this file is built. Written 2026-11-29 from the owner's last message. Where I added something the owner did not say, it is marked **(my proposal)**. Where two of the owner's wishes pull against each other, it is marked **⚠ CONFLICT** and listed again in section 9.
 
 Facts measured today on this laptop (read-only): 1,444 job websites are scraped (`jb-*`); the scraper database holds about 24,648 distinct jobs (after removing duplicates); 419 were posted today and 222 yesterday; the database is 52 MB; roles-list.txt has 124 lines in several groups (AI / GenAI first, then ML / Data Science, Full-Stack, Backend / Python, and more).
 
@@ -225,3 +225,37 @@ Answer "yes to all", or list the numbers to change. This replaces nothing in sec
 15. Mirror dropdown goes in the pinned footer, always the last one — **yes?**
 16. Daily cleaning/security report shown on both the Profile Home maintenance banner and the Workspace observation strip — **yes?**
 17. Skip the `ui://` MCP Apps for now — **yes?**
+
+---
+
+## 12. Approved decisions and work plan (v3)
+All answers in sections 9 and 11 are **yes**. Calls I make where the owner said "do what best fits" are marked **(call)**.
+
+### 12.1 Measured jobs baseline (task 2, first part)
+From the scrapers' own run records (read-only), 2026-11-28 / 29:
+- 1,444 job sites are read; the first full pass (Nov 28) read **all 1,444 sites, 0 failures, 48,363 jobs (37,725 first-time)**; the summed reading time is about 409 minutes, but sites run in parallel, so the wall time is much shorter (to be reported by the page from the real start/end of a pass).
+- Nov 29 (day in progress): 504 sites re-read, 59,016 jobs read, 16,341 new, 6 failed, 2.6 s per site on average.
+- About 24,648 distinct jobs are stored after merging duplicates; about 460–480 more job sites exist but have never run (kept behind a switch, off).
+
+### 12.2 Tickets (each: tests first, typecheck, full suite, one local commit)
+| Id | Ticket | Notes |
+|---|---|---|
+| T0a | One local-day rule (`localDay`) for the activity store, knowledge summaries, agent memory | converts at read time; old UTC files still readable |
+| T0b | `main/scraper-control` store + per-profile site scope; fix `setScope` so non-system profiles get their switched-on sites | default all OFF **(call: the owner's profile starts with Jobs + News ON so nothing disappears today)** |
+| T0c | Per-profile goals for knowledge, not `ASHUTOSH_ID` | |
+| T0d | Xomni of a Smart AI card reads the Knowledge Desk | |
+| T0e | Internal addresses (`cosmic://…`) are valid desk items (the desk has its own store, so the web-address gate of the scraper store stays strict) | |
+| T0f | Chats mirrored (copy only) to `userData` | never deleted |
+| T1 | Jobs report (counts per day, new, duration, match count) + personal Job preferences (roles from roles-list.txt, years, seniority words, "experience not stated" mark) + merge the 4 duplicate portals | |
+| T2 | Knowledge Desk: store, importance gate, 4 pages, MCP `desk_*` | |
+| T3 | Scraper Controller: Control page + family pages + profile grants | |
+| T4 | Learning times (5/day) + daily token budget + answers use the desk | |
+| T5 | Activity digest + Orbit Mirror + Today analysis / History in the pinned footer + MCP `analysis_*` + window events | |
+| T6 | GitHub sync: planner, retention, encryption, outbox, cleaning report; live push only after the owner adds a token and clicks | |
+| T7 | Jobs Scraper app: written plan (build after the owner reads it) | |
+Status of each ticket is kept below as it is finished.
+
+### 12.3 Calls I made
+- Learning times 07:30, 11:30, 15:30, 19:30, 22:30; analysis 23:30; cleaning 03:00; all hardware-guarded and editable.
+- The gate that decides *important* is rule-based first (zero tokens): profile goal and job-preference words, source trust, freshness. An agent step is only for a short list and is optional.
+- Public data keeps title, short snippet, link and metadata only.
