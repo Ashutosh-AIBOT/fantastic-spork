@@ -10,6 +10,9 @@ import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
 import { CHAT_SAVED, engineUnavailable, readEngine, saveEngine } from './engine-chat'
 import { convKey, getConv, saveConv } from '../../lib/chats/conversations'
 import { ModeBar } from './ModeBar'
+import { ModeSwitch } from './ModeSwitch'
+import { useModeJobs } from './use-mode-jobs'
+import { readMode, saveMode, type ChatMode } from '../../lib/chats/chat-mode'
 import { useAiMode, useAnswerMode } from './use-answer-mode'
 import { parseSlash } from '../../../../shared/answer-modes'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
@@ -60,6 +63,9 @@ export function ScopeAgentChat({
   const [chosen, setChosen] = useAnswerMode(scope, id)
   const aiMode = useAiMode(messages.length)
   const [busy, setBusy] = useState(false)
+  const [mode, setModeState] = useState<ChatMode>(() => readMode(id))
+  const setMode = (m: ChatMode): void => { setModeState(m); saveMode(id, m) }
+  const runJob = useModeJobs({ engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages) })
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
 
@@ -116,6 +122,8 @@ export function ScopeAgentChat({
       if (local.reply) push({ mine: false, text: local.reply, ai: engine })
       return
     }
+
+    if (mode !== 'normal') { runJob(mode, message); return } // Goals / System: a background job, the chat stays free
 
     push({ mine: true, text: message })
     setBusy(true)
@@ -222,6 +230,7 @@ export function ScopeAgentChat({
           <p className="u-muted s-6c759f91">
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
+          <ModeSwitch mode={mode} onChange={setMode} />
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
           {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
           {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
@@ -260,7 +269,8 @@ export function ScopeAgentChat({
             onResearchDeeper={aiMode === 'local' ? undefined : () => setChosen({ mode: 'deep', budgetSec: null })}
           />
           <div className="pa-dock">
-            <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
+            <ModeSwitch mode={mode} onChange={setMode} />
+          <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
             {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
             {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
             <ScopeChatComposer

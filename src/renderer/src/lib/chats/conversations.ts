@@ -3,7 +3,7 @@
  * (like Claude), has a title the person can rename, and survives restarts. The list on the left shows these,
  * never one row per question.
  */
-export interface StoredMsg { id: number; mine: boolean; text: string; ai?: boolean | string; answer?: unknown }
+export interface StoredMsg { id: number; mine: boolean; text: string; ai?: boolean | string; answer?: unknown; job?: { mode: 'goals' | 'system'; status: 'working' | 'done' | 'error' } }
 export interface Conv { id: string; title: string; renamed?: boolean; createdAt: number; updatedAt: number; msgs: StoredMsg[] }
 
 const KEY = (k: string): string => `cosmic:convs:${k}`

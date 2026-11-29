@@ -97,6 +97,40 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(listConvs(k).map((c) => c.id)).toEqual(['a'])
   })
 
+  it('Goals mode: the goal becomes a background job on Hermes (Xomni itself is not used), the reply replaces "working", the chat stays free', async () => {
+    let finish: (v: unknown) => void = () => undefined
+    askEngine.mockImplementationOnce(() => new Promise((r) => { finish = r }))
+    render(<ScopeAgentChat scope="planet" id="l6:earth-goals" title="Earth" session="g1" />)
+    fireEvent.click(screen.getByTestId('mode-goals'))
+    ask('earn my first 5000 a month')
+    await waitFor(() => expect(screen.getByTestId('job-status').textContent).toContain('working'))
+    expect((screen.getByLabelText('Ask Xomni') as HTMLTextAreaElement).disabled).toBe(false) // not blocked
+    const call = askEngine.mock.calls.at(-1)![0]
+    expect(call.engine).toBe('hermes'); expect(call.message).toMatch(/GOALS MODE[\s\S]*Goal: earn my first 5000 a month/)
+    finish({ ok: true, value: '**Goal** earn 5000' })
+    await waitFor(() => expect(screen.getByTestId('job-status').textContent).toContain('done'))
+    expect(document.body.textContent).toContain('earn 5000')
+    expect(agentAsk).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByTestId('mode-normal')) // back to Chat: a normal question is answered by Xomni as before
+    ask('hello')
+    await waitFor(() => expect(agentAsk).toHaveBeenCalledTimes(1))
+  })
+
+  it('System mode sends the laptop\'s routines as facts; a failed job says so', async () => {
+    const schedulesSystem = vi.fn().mockResolvedValue({ ok: true, value: [{ title: 'Morning routine', cadenceText: 'every day 07:00', lastRun: '2026-11-29 07:00', lastOutcome: 'warn', detail: '11 findings' }] })
+    Object.assign((window as unknown as { api: { collections: Record<string, unknown> } }).api.collections, { schedulesSystem })
+    askEngine.mockResolvedValueOnce({ ok: false, error: 'hermes is not running' })
+    localStorage.setItem('cosmic:engine:l6:earth-sys', 'agy')
+    render(<ScopeAgentChat scope="planet" id="l6:earth-sys" title="Earth" session="s1" />)
+    fireEvent.click(screen.getByTestId('mode-system'))
+    ask('what did the system do today?', 'AGY')
+    await waitFor(() => expect(askEngine).toHaveBeenCalled())
+    const call = askEngine.mock.calls.at(-1)![0]
+    expect(call.engine).toBe('agy'); expect(call.message).toContain('SYSTEM MODE'); expect(call.message).toContain('Morning routine (every day 07:00): last run 2026-11-29 07:00, result warn, 11 findings')
+    await waitFor(() => expect(screen.getByTestId('job-status').textContent).toContain('could not finish'))
+    expect(document.body.textContent).toContain('hermes is not running')
+  })
+
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {
     render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
     const claude = screen.getAllByTestId('engine-claude')[0] as HTMLButtonElement

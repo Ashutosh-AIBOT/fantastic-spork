@@ -13,6 +13,8 @@ export interface ChatMsg {
   text: string
   ai?: boolean | string
   answer?: AgentAnswer
+  /** A Goals or System job: working until the agent's reply replaces the text. */
+  job?: { mode: 'goals' | 'system'; status: 'working' | 'done' | 'error' }
 }
 
 export function ChatMessageThread({
@@ -54,6 +56,7 @@ export function ChatMessageThread({
               {m.ai === 'openclaw' ? '🦞' : m.ai === 'hermes' ? '🪽' : m.ai === 'claude' ? '🤖' : theme.emblem}
             </span>
             <div className="pa-reply" data-testid="msg-agent" onClick={() => m.answer && onActive?.(m.answer)}>
+              {m.job ? <div className={`pa-note cx-job ${m.job.status}`} data-testid="job-status">{m.job.mode === 'goals' ? '🎯 Goal' : '⚙️ System'} · {m.job.status === 'working' ? 'working…' : m.job.status === 'done' ? 'done' : 'could not finish'}</div> : null}
               {m.answer ? <ToolCalls answer={m.answer} /> : null}
               {m.answer?.partial ? <div data-testid="partial-label" className="pa-note">Partial answer: {m.answer.partial.reason}</div> : null}
               {m.answer?.timeline?.length ? <Timeline entries={m.answer.timeline} /> : <FormattedAnswer text={m.text} />}
