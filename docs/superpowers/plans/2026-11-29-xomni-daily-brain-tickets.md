@@ -31,5 +31,8 @@ Rules for every ticket: files ≤ 300 lines (tests ≤ 400); `npm run typecheck 
 | D2, D4 (manual) | One-click starters (Morning digest, Plan my day, Review my plan, Approvals & health); adding a plan also adds 3-hourly review reminders | 39e6802a8, 525bfad6f |
 | E1 | Goals/System jobs go to Hermes (read-only) when Xomni is picked; results land in the chat | C1 |
 
+| G3, G4 | Kill switch, tickets, branch review page ("Code lane"), per-ticket worktrees; proposals from the day analysis | 8b389d599, 27bc8d0fb |
+| D5, D6 (as rules) | Importance test and the yesterday carry-over question live in the Plan my day / Review my plan prompts | 601b28086 |
+
 ### Still open (not built)
-B2 "Today" context file from scraped items · A4 Deep/RAG quality check · A6 answer card with "how it was answered" · D2/D4 as **automatic** loops (today they are one click + reminders) · D5 importance rules and automatic re-plan/cancel · D6 carry-over question after a shutdown · D7 approval items for cache/scan from the planner · E2 Hermes write requests through approvals (the card-control approval flow exists for deletes) · G3 review page and tickets in the approvals sidebar · G4 analysis → tickets. Hermes and OpenClaw cannot be limited to read-only tools from the command line (their own config), so A2b covers Claude Code and AGY only.
+B2 "Today" context file from scraped items · A4 Deep/RAG quality check · A6 answer card with "how it was answered" · D2/D4 as **automatic** loops (today: one click + reminders) · D5/D6 as code (today: prompt rules the agent follows) · D7 approval items for cache/scan from the planner · E2 Hermes write requests through approvals (the card-control approval flow exists for deletes) · running the real agent on this repo (G2 was tested with a fake agent only). Hermes and OpenClaw cannot be limited to read-only tools from the command line, so A2b covers Claude Code and AGY only.
