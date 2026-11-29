@@ -57,11 +57,14 @@ export function route(question: string): Action[] {
 export function buildAnswer(obs: readonly Observation[], draft: string): { text: string; dropped: number } {
   const ids = new Set(obs.map((o) => o.id)); const known = new Set(obs.flatMap((o) => `${o.text} ${o.url ?? ''}`.match(/https?:\/\/[^\s<>)\]"']+/g) ?? []).map((u) => u.replace(/[.,;:!?]+$/, '')))
   let dropped = 0; const keep: string[] = []
-  for (const line of draft.split('\n')) {
-    const parts = line.split(/(?<=[.!?])\s+/)
+  // A model often puts the citation on its own line after the sentence; join it back, or the sentence is dropped and only "[6]" is left.
+  const joined = draft.replace(/[ \t]*\n[ \t]*((?:\[\d+\][ \t]*)+)(?=\n|$)/g, ' $1')
+  for (const line of joined.split('\n')) {
+    const parts = line.split(/(?<=[.!?])\s+(?!\[\d+\])/)
     const kept = parts.filter((sentence) => { if (!sentence.trim()) return true; const refs = [...sentence.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])); const ok = refs.length > 0 && refs.every((n) => ids.has(n)); if (!ok) dropped++; return ok })
     if (kept.length) keep.push(kept.join(' ').trim())
   }
   const text = keep.join('\n').replace(/https?:\/\/[^\s<>)\]"']+/g, (u) => (known.has(u.replace(/[.,;:!?]+$/, '')) ? u : '')).replace(/[ \t]+\n/g, '\n').trim()
-  return { text, dropped }
+  // Nothing but citation marks left is no answer.
+  return { text: /[\p{L}\p{N}]/u.test(text.replace(/\[\d+\]/g, '')) ? text : '', dropped }
 }

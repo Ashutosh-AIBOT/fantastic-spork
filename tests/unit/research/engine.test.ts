@@ -23,6 +23,12 @@ describe('actions', () => {
     for (const bad of ['{"action":"read_page","url":"file:///etc/passwd"}', '{"action":"read_page","url":"javascript:alert(1)"}', '{"action":"rm_rf"}', '{"action":"search_rag","query":"x","cmd":"y"}', 'no json'])
       expect(parseAction(bad).ok).toBe(false)
   })
+  it('buildAnswer: a citation on its own line belongs to the sentence above (no bare "[6]" answers)', () => {
+    const obs = [{ id: 6, kind: 'page', text: 'x', fetchedAt: 1 }] as never
+    expect(buildAnswer(obs, 'Rust adoption grew this year.\n[6]\n\nIt is used in the kernel.\n[6]').text).toBe('Rust adoption grew this year. [6]\n\nIt is used in the kernel. [6]')
+    expect(buildAnswer(obs, 'Totally uncited text here.\n[6]\n').text).toContain('Totally uncited text here.')
+    expect(buildAnswer(obs, '[6]').text).toBe('')
+  })
   it('buildAnswer drops uncited sentences, unknown cites and links no observation had', () => {
     const obs = [{ id: 1, kind: 'read_page', text: 'See https://a.com/x', url: 'https://a.com/x', fetchedAt: 1 }]
     const r = buildAnswer(obs, 'It rose [1]. It fell [7]. Nothing cited here. Link https://evil.com/y [1].')
