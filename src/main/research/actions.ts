@@ -68,3 +68,13 @@ export function buildAnswer(obs: readonly Observation[], draft: string): { text:
   // Nothing but citation marks left is no answer.
   return { text: /[\p{L}\p{N}]/u.test(text.replace(/\[\d+\]/g, '')) ? text : '', dropped }
 }
+
+/**
+ * What the person sees at the end of a Deep/Timeline answer (ticket A4): the supported text, an honest note when some claims were
+ * left out for having no source, and, when nothing could be supported, what was read and what to try, never a bare apology.
+ */
+export function finalAnswer(obs: readonly Observation[], b: { text: string; dropped: number }): string {
+  if (b.text) return b.dropped > 0 ? `${b.text}\n\n_${b.dropped} claim(s) were left out because no page I read supported them._` : b.text
+  const read = obs.filter((o) => o.url).slice(0, 5).map((o) => `- ${o.url}`)
+  return ['I could not support an answer with sources from what I read.', read.length ? `**What I read**\n${read.join('\n')}` : '**What I read**\n- nothing yet (no page or stored fact matched)', '**What to try**\n- ask a narrower question\n- or give Deep more time, or switch the question to Toolkit/Timeline'].join('\n\n')
+}

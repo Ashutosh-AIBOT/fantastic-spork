@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { describe, expect, it } from 'vitest'
-import { buildAnswer, parseAction, route } from '../../../src/main/research/actions'
+import { buildAnswer, finalAnswer, parseAction, route } from '../../../src/main/research/actions'
 import { cacheKey, createCache } from '../../../src/main/research/cache'
 import { createJobs } from '../../../src/main/research/jobs'
 import { readPage, type WebResponse } from '../../../src/main/research/read-page'
@@ -28,6 +28,14 @@ describe('actions', () => {
     expect(buildAnswer(obs, 'Rust adoption grew this year.\n[6]\n\nIt is used in the kernel.\n[6]').text).toBe('Rust adoption grew this year. [6]\n\nIt is used in the kernel. [6]')
     expect(buildAnswer(obs, 'Totally uncited text here.\n[6]\n').text).toContain('Totally uncited text here.')
     expect(buildAnswer(obs, '[6]').text).toBe('')
+  })
+  it('A4 finalAnswer: a supported answer says when claims were left out; an unsupported one says what was read and what to try', () => {
+    const obs = [{ id: 1, kind: 'page', text: 'x', url: 'https://a.example/1', fetchedAt: 1 }, { id: 2, kind: 'page', text: 'y', url: 'https://b.example/2', fetchedAt: 1 }] as never
+    expect(finalAnswer(obs, { text: 'It rose [1].', dropped: 0 })).toBe('It rose [1].')
+    expect(finalAnswer(obs, { text: 'It rose [1].', dropped: 2 })).toContain('2 claim(s) were left out')
+    const none = finalAnswer(obs, { text: '', dropped: 3 })
+    expect(none).toContain('I could not support an answer'); expect(none).toContain('- https://a.example/1'); expect(none).toContain('What to try')
+    expect(finalAnswer([] as never, { text: '', dropped: 0 })).toContain('nothing yet')
   })
   it('buildAnswer drops uncited sentences, unknown cites and links no observation had', () => {
     const obs = [{ id: 1, kind: 'read_page', text: 'See https://a.com/x', url: 'https://a.com/x', fetchedAt: 1 }]

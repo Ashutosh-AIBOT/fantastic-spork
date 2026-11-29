@@ -1,5 +1,5 @@
 import type { ResearchJob, ResearchStep } from '../../shared/research'
-import { parseAction, buildAnswer, type Action, type Observation } from './actions'
+import { parseAction, buildAnswer, finalAnswer, type Action, type Observation } from './actions'
 import type { Page } from './read-page'
 import { buildTimeline, timelineText } from './timeline'
 
@@ -49,7 +49,7 @@ export async function runJob(job: ResearchJob, d: LoopDeps, signal: AbortSignal)
   const add = (kind: string, text: string, extra: Partial<Observation> = {}): Observation => { const o: Observation = { id: obs.length + 1, kind, text, fetchedAt: now(), ...extra }; obs.push(o); return o }
   const finishWith = (text: string, why?: string): void => {
     if (job.mode === 'timeline') { timeline = buildTimeline(obs, text); if (timeline.length) { answer = timelineText(timeline); if (why) reason = why; return } }
-    const b = buildAnswer(obs, text); answer = b.text || 'I could not support an answer with sources from what I read.'; if (why) reason = why
+    const b = buildAnswer(obs, text); answer = finalAnswer(obs, b); if (why) reason = why
   }
   const partial = async (why: string): Promise<void> => {
     state = 'partial'; reason = why
