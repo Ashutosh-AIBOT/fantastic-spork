@@ -19,7 +19,7 @@ export const HOUSE_STYLE = [
   '- You are read-only here: you may look things up, never change files or the laptop.'
 ].join('\n')
 
-export interface ContextLayers { basic: string; important: string; morning: string; goals: string }
+export interface ContextLayers { basic: string; important: string; morning: string; goals: string; /** Items from the Knowledge Desk that touch this question (built per question, never written to a file). */ desk: string }
 
 const BASIC = 'Xomni is the assistant inside the owner\'s Cosmic Browser on their Linux laptop. The owner is Ashutosh. Allowed activities: content creation, gaming, development, systems building. Be direct, kind and practical.'
 
@@ -47,10 +47,11 @@ export function morningLayer(date: string, dir = join(homedir(), '.cosmic', 'mor
   } catch { return '' }
 }
 
-export function buildLayers(opts: { brief?: string; date: string; morningDir?: string; contextDir?: string }): ContextLayers {
+export function buildLayers(opts: { brief?: string; date: string; morningDir?: string; contextDir?: string; desk?: string }): ContextLayers {
   const brief = (opts.brief ?? '').trim()
   return {
     basic: BASIC,
+    desk: opts.desk ?? '',
     // The stage goals and life goal live in the profile brief; the top of it is what matters for every answer.
     goals: clip(brief, 1800),
     important: 'Priorities: family safety first, then the $5,000/month runway, then learning and building. Security findings and deadlines outrank everything else.',
@@ -59,14 +60,14 @@ export function buildLayers(opts: { brief?: string; date: string; morningDir?: s
 }
 
 /** What an agent reads before the question. `layers` picks which parts it needs. */
-export function contextPreamble(l: ContextLayers, layers: ReadonlyArray<keyof ContextLayers> = ['basic', 'important', 'morning', 'goals']): string {
-  const titles: Record<keyof ContextLayers, string> = { basic: 'About you', important: 'What matters most', morning: 'Today', goals: 'Owner profile and goals' }
+export function contextPreamble(l: ContextLayers, layers: ReadonlyArray<keyof ContextLayers> = ['basic', 'important', 'morning', 'desk', 'goals']): string {
+  const titles: Record<keyof ContextLayers, string> = { basic: 'About you', important: 'What matters most', morning: 'Today', goals: 'Owner profile and goals', desk: 'Kept for you (Knowledge Desk)' }
   const parts = layers.map((k) => (l[k] ? `## ${titles[k]}\n${l[k]}` : '')).filter(Boolean)
   return [HOUSE_STYLE, ...parts].join('\n\n')
 }
 
 /** Writes the layers as files (~/.cosmic/context/*.md) so agents that read files (Hermes, OpenClaw) see the same text. */
 export function writeLayerFiles(l: ContextLayers, dir = join(homedir(), '.cosmic', 'context')): void {
-  for (const [k, v] of Object.entries(l)) if (v) atomicWriteFileSync(join(dir, `${k}.md`), `${v}\n`)
+  for (const [k, v] of Object.entries(l)) if (v && k !== 'desk') atomicWriteFileSync(join(dir, `${k}.md`), `${v}\n`)
   atomicWriteFileSync(join(dir, 'answer-style.md'), `${HOUSE_STYLE}\n`)
 }

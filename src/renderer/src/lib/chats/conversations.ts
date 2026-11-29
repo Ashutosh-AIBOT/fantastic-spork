@@ -1,3 +1,4 @@
+import { mirrorChats } from './mirror'
 /**
  * Conversations of one card's Xomni, kept in this app's browser storage: one conversation holds many messages
  * (like Claude), has a title the person can rename, and survives restarts. The list on the left shows these,
@@ -15,7 +16,7 @@ export const newConvId = (): string => `c${Date.now().toString(36)}${Math.random
 function read(k: string): Conv[] { try { const v = JSON.parse(localStorage.getItem(KEY(k)) ?? '[]') as unknown; return Array.isArray(v) ? (v as Conv[]) : [] } catch { return [] } }
 function write(k: string, list: Conv[]): void {
   const attempt = (l: Conv[]): boolean => { try { localStorage.setItem(KEY(k), JSON.stringify(l)); return true } catch { return false } }
-  if (attempt(list)) return
+  if (attempt(list)) { mirrorChats(k, list); return }
   // Storage full: drop the heavy source details of older chats first, then the oldest chats.
   const light = list.map((c, i) => (i === 0 ? c : { ...c, msgs: c.msgs.map(({ answer: _a, ...m }) => m) }))
   if (attempt(light)) return

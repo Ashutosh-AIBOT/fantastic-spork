@@ -1,3 +1,5 @@
+import { deskLayer } from '../knowledge-desk'
+import { personOfCardId } from '../../shared/scraper-control'
 import { IpcChannels } from '../../shared/ipc-contract'
 import type { AgentAskRequest, AgentScope, ScrapingAskRequest } from '../../shared/contracts/collections'
 import { handleInvoke } from '../ipc/handle'
@@ -36,7 +38,7 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     const card = (await deps.monitorStore.listProjects()).find((x) => x.id === projectId)
     if (card?.cardType !== 'smart_ai') return other()
     const live = await laptopAnswer(message); if (live) return { ok: true, value: live.text }
-    if (chat) { try { const t = await chat([{ role: 'system', content: `${XOMNI_MISSION}\nYou are Xomni, the agent of the Smart AI card "${card.name}". You know this laptop and the agents on it: Hermes, Paperclip and OpenClaw. Answer briefly and never invent.` }, { role: 'user', content: message }], projectId); if (t?.trim()) return { ok: true, value: t.trim() } } catch { /* the plain answer below */ } }
+    if (chat) { try { const t = await chat([{ role: 'system', content: `${XOMNI_MISSION}\nYou are Xomni, the agent of the Smart AI card "${card.name}". You know this laptop and the agents on it: Hermes, Paperclip and OpenClaw. Answer briefly and never invent.` }, { role: 'user', content: `${deskLayer(personOfCardId(projectId), message)}${deskLayer(personOfCardId(projectId), message) ? '\n\n' : ''}${message}` }], projectId); if (t?.trim()) return { ok: true, value: t.trim() } } catch { /* the plain answer below */ } }
     return { ok: true, value: 'Ask me about this laptop (CPU, memory, disk, temperature, services) or about the agents on it.' }
   }
   const memory = new AgentMemory(join(deps.userData ?? '.', 'agents', 'agents.sqlite'))

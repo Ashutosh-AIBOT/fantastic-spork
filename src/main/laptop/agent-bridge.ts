@@ -13,6 +13,7 @@ import { profileHomeCardId } from '../../shared/profile-home'
 import { resolvePersonSlug } from '../../shared/person-cards'
 import { out, parsePorts } from './health'
 import { atomicWriteFile } from '../storage/atomic-write'
+import { deskLayer } from '../knowledge-desk'
 import { buildLayers, contextPreamble, writeLayerFiles } from './context-layers'
 
 const home = homedir()
@@ -125,7 +126,7 @@ export const scopedEngineMessage = (message: string, card?: EngineCardScope): st
 
 export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 'agy', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope, history?: string): Promise<string> {
   // The agent sees the answer style, the context layers and the chat so far; the log keeps only the question itself.
-  const layers = buildLayers({ brief: await getPersonBrief(personId).catch(() => ''), date: localDate() })
+  const layers = buildLayers({ brief: await getPersonBrief(personId).catch(() => ''), date: localDate(), desk: deskLayer(personId, rawMessage) })
   try { writeLayerFiles(layers) } catch { /* the files are a convenience for agents that read files */ }
   const message = `${contextPreamble(layers)}\n\n${scopedEngineMessage(history ? `${history.slice(0, 9000)}\n\nNew question: ${rawMessage}` : rawMessage, card)}`
   let reply = ''

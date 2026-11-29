@@ -7,6 +7,7 @@ import { ResearchProgress } from './ResearchProgress'
 import { Timeline } from './Timeline'
 import type { EngineTheme } from './engine-themes'
 import { PlanActions } from './PlanActions'
+import { KeepButton } from './KeepButton'
 import type { PlanTask } from '../../lib/planner/day-plan'
 
 export interface ChatMsg {
@@ -72,6 +73,7 @@ export function ChatMessageThread({
                   </button>
                 ) : null}
                 {m.ms !== undefined ? <span className="pa-note" data-testid="answer-meta">{typeof m.ai === 'string' ? m.ai : 'xomni'} · {(m.ms / 1000).toFixed(1)} s</span> : null}
+                {m.text.trim() && !m.job?.status?.startsWith('work') ? <KeepButton cardId={agentId ?? 'app'} msgId={m.id} text={m.text} /> : null}
                 <button type="button" className="pa-info-btn" onClick={() => void navigator.clipboard?.writeText(m.text)}>
                   Copy
                 </button>

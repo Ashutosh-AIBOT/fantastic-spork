@@ -100,3 +100,21 @@ describe('desk MCP tools', () => {
     expect(Object.keys(t).filter((n) => /delete|remove/.test(n))).toEqual([]); expect(t.desk_add!.tier).toBe('write'); expect(t.desk_list!.tier).toBe('read'); expect(t.desk_learn_now!.tier).toBe('act')
   })
 })
+
+import { deskLayer } from '../../src/main/knowledge-desk'
+import { buildLayers, contextPreamble } from '../../src/main/laptop/context-layers'
+describe('agents read the desk when they answer', () => {
+  it('a question gets the few kept items that touch it, with where they came from; a question that touches nothing gets nothing', () => {
+    const s = new DeskStore(tmp(), () => T)
+    s.add('p', { kind: 'critical', title: 'Freelance platform fee deadline', summary: 'Fees change on 1 Dec', url: 'https://a.com/fee', reason: 'r', source: 'upwork-news' }, 'learning'); s.add('p', { kind: 'news', title: 'Cricket scores', url: 'https://a.com/c', reason: 'r' }, 'learning')
+    const l = deskLayer('p', 'When is the freelance platform fee deadline?', s)
+    expect(l).toContain('Desk: <title>'); expect(l).toContain('[critical · 2026-11-29 · upwork-news] Freelance platform fee deadline — Fees change on 1 Dec (https://a.com/fee)'); expect(l).not.toContain('Cricket')
+    expect(deskLayer('p', 'hello there', s)).toBe(''); expect(deskLayer('nobody', 'freelance deadline', s)).toBe('')
+  })
+  it('the preamble carries the desk layer between today and the goals, and skips it when empty', () => {
+    const base = { brief: 'Goal: x', date: '2026-11-29', morningDir: tmp(), contextDir: tmp() }
+    const all = contextPreamble(buildLayers({ ...base, desk: '- [important · 2026-11-29 · a] Item' }))
+    expect(all).toContain('## Kept for you (Knowledge Desk)\n- [important'); expect(all.indexOf('Kept for you')).toBeLessThan(all.indexOf('## Owner profile and goals'))
+    expect(contextPreamble(buildLayers(base))).not.toContain('Knowledge Desk')
+  })
+})

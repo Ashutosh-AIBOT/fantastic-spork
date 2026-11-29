@@ -52,3 +52,16 @@ describe('Knowledge Desk', () => {
     render(<CardCommonPage tab="card-desk-critical" />); const row = await screen.findByTestId('desk-item-i9'); expect(row.querySelector('a')).toBeNull(); expect(row.textContent).toContain('Hermes note')
   })
 })
+
+import { KeepButton } from '../../src/renderer/src/components/agents/KeepButton'
+describe('keep an answer you liked', () => {
+  it('sends it to Important info with this chat as its address, then says kept (and again if it was already there)', async () => {
+    const add = vi.fn().mockResolvedValueOnce({ ok: true, value: {} }).mockResolvedValueOnce({ ok: false, error: 'Already kept.' })
+    Object.assign(window, { api: { collections: { deskAdd: add } } })
+    render(<KeepButton cardId="vp-thiago-card-profilehome" msgId={7} text={'## Plan\n- **Do** the thing'} />)
+    fireEvent.click(screen.getByTestId('keep-answer'))
+    await waitFor(() => expect(screen.getByTestId('keep-answer').textContent).toBe('📌 Kept'))
+    expect(add).toHaveBeenCalledWith({ personId: 'vp-person-thiago', item: expect.objectContaining({ kind: 'important', url: 'cosmic://chat/vp-thiago-card-profilehome/7', title: 'Plan Do the thing', source: 'chat' }) })
+    cleanup(); render(<KeepButton cardId="c" msgId={1} text="x answer" />); fireEvent.click(screen.getByTestId('keep-answer')); await waitFor(() => expect(screen.getByTestId('keep-answer').textContent).toBe('📌 Already kept'))
+  })
+})
