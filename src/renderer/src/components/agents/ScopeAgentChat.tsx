@@ -13,19 +13,15 @@ import { ModeBar } from './ModeBar'
 import { ModeSwitch } from './ModeSwitch'
 import { measure } from '../../lib/metrics/xomni-metrics'
 import { useModeJobs } from './use-mode-jobs'
+import { chatHistory } from './chat-history'
+import { FormatChips } from './FormatChips'
+import { formatHint, readFormat } from '../../lib/chats/chat-format'
 import { readMode, saveMode, type ChatMode } from '../../lib/chats/chat-mode'
 import { useAiMode, useAnswerMode } from './use-answer-mode'
 import { parseSlash } from '../../../../shared/answer-modes'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 
 const NONE: ChatMsg[] = []
-
-/** The earlier messages of this conversation, so the one-shot agents (OpenClaw, Hermes, Claude Code, AGY) answer with the chat in mind. */
-const chatHistory = (msgs: readonly ChatMsg[]): string | undefined => {
-  const clip = (t: string): string => (t.length > 1200 ? `${t.slice(0, 1200)}…` : t)
-  const lines = msgs.slice(-8).map((m) => `${m.mine ? 'User' : 'Assistant'}: ${clip(m.text)}`)
-  return lines.length ? `Earlier in this chat:\n${lines.join('\n')}` : undefined
-}
 
 /** A chat with the agent of one card, profile, workspace or planet, supporting dynamic engine theming and slash commands. */
 export function ScopeAgentChat({
@@ -71,7 +67,7 @@ export function ScopeAgentChat({
   const [ownMode, setOwnMode] = useState<ChatMode>(() => readMode(id))
   const mode = modeProp ?? ownMode
   const setMode = (m: ChatMode): void => { if (onMode) onMode(m); else { setOwnMode(m); saveMode(id, m) } }
-  const runJob = useModeJobs({ engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages) })
+  const runJob = useModeJobs({ engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages), format: () => formatHint(readFormat(id)) })
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
   const theme = getEngineTheme(engine)
@@ -139,7 +135,7 @@ export function ScopeAgentChat({
       if (unavailable) {
         push({ mine: false, text: unavailable, ai: engine })
       } else if (engine === 'openclaw' || engine === 'hermes' || engine === 'claude' || engine === 'agy') {
-        const r = await measure({ cardId: card.cardId, mode: 'normal', engine }, () => window.api.collections.agentBridgeAskEngine({ engine, message, history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } }), (x) => (x.ok ? x.value : ''))
+        const r = await measure({ cardId: card.cardId, mode: 'normal', engine }, () => window.api.collections.agentBridgeAskEngine({ engine, message: `${formatHint(readFormat(id))}\n${message}`.trim(), history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } }), (x) => (x.ok ? x.value : ''))
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
         window.dispatchEvent(new Event(CHAT_SAVED))
       } else {
@@ -235,7 +231,7 @@ export function ScopeAgentChat({
           <p className="u-muted s-6c759f91">
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
-          <ModeSwitch mode={mode} onChange={setMode} />
+          <ModeSwitch mode={mode} onChange={setMode} /><FormatChips id={id} />
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
           {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
           {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
@@ -274,7 +270,7 @@ export function ScopeAgentChat({
             onResearchDeeper={aiMode === 'local' ? undefined : () => setChosen({ mode: 'deep', budgetSec: null })}
           />
           <div className="pa-dock">
-            <ModeSwitch mode={mode} onChange={setMode} />
+            <ModeSwitch mode={mode} onChange={setMode} /><FormatChips id={id} />
           <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
             {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
             {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}

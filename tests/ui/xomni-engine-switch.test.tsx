@@ -131,6 +131,23 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(document.body.textContent).toContain('hermes is not running')
   })
 
+  it('format chips: the chosen answer format goes to the agent with the question (chat and Goals jobs), Auto adds nothing', async () => {
+    localStorage.setItem('cosmic:engine:l6:earth-fmt', 'agy')
+    render(<ScopeAgentChat scope="planet" id="l6:earth-fmt" title="Earth" session="f1" />)
+    ask('plain one', 'AGY')
+    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(1))
+    expect(askEngine.mock.calls[0]![0].message).toBe('plain one')
+    fireEvent.click(screen.getByTestId('format-table'))
+    expect(localStorage.getItem('cosmic:chat-format:l6:earth-fmt')).toBe('table')
+    await waitFor(() => expect(document.body.textContent).toContain('OpenClaw says hi'))
+    ask('compare them', 'AGY')
+    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(2))
+    expect(askEngine.mock.calls[1]![0].message).toMatch(/^Answer format: TABLE\.[\s\S]*\ncompare them$/)
+    fireEvent.click(screen.getByTestId('mode-goals')); ask('a goal', 'AGY')
+    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(3))
+    expect(askEngine.mock.calls[2]![0].message).toContain('Answer format: TABLE.')
+  })
+
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {
     render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
     const claude = screen.getAllByTestId('engine-claude')[0] as HTMLButtonElement

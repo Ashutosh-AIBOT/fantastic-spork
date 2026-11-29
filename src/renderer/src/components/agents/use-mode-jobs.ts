@@ -14,8 +14,8 @@ type Scope = { cardId: string; level: CardLevelId | 'app'; label: string } | und
  * agent's reply replaces it when ready. The chat stays free, so several jobs and normal questions can run together.
  * The agent is the one picked in the chat (Hermes when Xomni itself is picked, as the design says).
  */
-export function useModeJobs(opts: { engine: EngineType; card: Scope; setMessages: (f: (l: ChatMsg[]) => ChatMsg[]) => void; history: () => string | undefined }): (mode: Exclude<ChatMode, 'normal'>, text: string) => void {
-  const { engine, card, setMessages, history } = opts
+export function useModeJobs(opts: { engine: EngineType; card: Scope; setMessages: (f: (l: ChatMsg[]) => ChatMsg[]) => void; history: () => string | undefined; format?: () => string }): (mode: Exclude<ChatMode, 'normal'>, text: string) => void {
+  const { engine, card, setMessages, history, format } = opts
   return useCallback((mode, text) => {
     const agent = (AGENTS.includes(engine) ? engine : 'hermes') as ChatEngine
     const jid = Date.now()
@@ -29,9 +29,9 @@ export function useModeJobs(opts: { engine: EngineType; card: Scope; setMessages
           const [jobs, morning] = await Promise.all([c.schedulesSystem?.().catch(() => null), c.laptopMorningReport?.().catch(() => null)])
           facts = systemFacts(jobs?.ok ? jobs.value : [], morning?.ok ? morning.value?.verdict?.headline : undefined)
         }
-        const r = await measure({ cardId: card?.cardId ?? 'app', mode, engine: agent }, () => c.agentBridgeAskEngine({ engine: agent, message: modePrompt(mode, text, facts), history: history(), card }), (x) => (x.ok ? x.value : ''))
+        const r = await measure({ cardId: card?.cardId ?? 'app', mode, engine: agent }, () => c.agentBridgeAskEngine({ engine: agent, message: [format?.() ?? '', modePrompt(mode, text, facts)].filter(Boolean).join('\n'), history: history(), card }), (x) => (x.ok ? x.value : ''))
         done(r.ok ? r.value : `Could not finish: ${r.error}`, r.ok ? 'done' : 'error')
       } catch (e) { done(`Could not finish: ${e instanceof Error ? e.message : String(e)}`, 'error') }
     })()
-  }, [engine, card, setMessages, history])
+  }, [engine, card, setMessages, history, format])
 }
