@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import type { CardLevelId } from '../../../../shared/card-levels'
-import { modePrompt, systemFacts, type ChatMode } from '../../lib/chats/chat-mode'
+import { modePrompt, QUICK, systemFacts, type ChatMode } from '../../lib/chats/chat-mode'
 import { convKey } from '../../lib/chats/conversations'
 import { liveJobs, runLimited, settleStored } from '../../lib/chats/jobs'
 import { extractPlan } from '../../lib/planner/day-plan'
@@ -34,6 +34,7 @@ export function useModeJobs(opts: { scope: string; id: string; session: string; 
           facts = systemFacts(jobs?.ok ? jobs.value : [], morning?.ok ? morning.value?.verdict?.headline : undefined)
         }
         const r = await measure({ cardId: card?.cardId ?? 'app', mode, engine: agent }, () => c.agentBridgeAskEngine({ engine: agent, message: [format?.() ?? '', modePrompt(mode, text, facts)].filter(Boolean).join('\n'), history: history(), card }), (x) => (x.ok ? x.value : ''))
+        if (r.ok && mode === 'system' && text === QUICK.system[0]?.text) void c.contextSaveDigest?.({ text: r.value }).catch(() => undefined) // the morning digest becomes today's context file
         done(r.ok ? r.value : `Could not finish: ${r.error}`, r.ok ? 'done' : 'error')
       } catch (e) { done(`Could not finish: ${e instanceof Error ? e.message : String(e)}`, 'error') }
     })

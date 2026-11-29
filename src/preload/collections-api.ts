@@ -137,6 +137,7 @@ export const collectionsApi: CollectionsApi = {
   agentBridgeSet: (agent, connected, personId) => ipcRenderer.invoke(IpcChannels.AgentBridgeSet, { agent, connected, personId }),
   agentBridgeSync: (personId) => ipcRenderer.invoke(IpcChannels.AgentBridgeSync, personId),
   agentBridgeMcpRegister: (agent, personId) => ipcRenderer.invoke(IpcChannels.AgentBridgeMcpRegister, { agent, personId }),
+  contextSaveDigest: (req) => ipcRenderer.invoke(IpcChannels.ContextSaveDigest, req),
   agentLaneState: () => ipcRenderer.invoke(IpcChannels.AgentLaneState),
   agentLaneAct: (req) => ipcRenderer.invoke(IpcChannels.AgentLaneAct, req),
   agentBridgeAskEngine: (req) => ipcRenderer.invoke(IpcChannels.AgentBridgeAskEngine, req),

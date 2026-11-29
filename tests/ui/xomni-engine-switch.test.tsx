@@ -168,6 +168,17 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     await waitFor(() => expect(screen.getByTestId('answer-meta').textContent).toMatch(/^hermes · \d+\.\d s$/))
   })
 
+  it('B2: the Morning digest answer is saved as today\'s context file; other System answers are not', async () => {
+    const save = vi.fn().mockResolvedValue({ ok: true, value: true })
+    Object.assign((window as unknown as { api: { collections: Record<string, unknown> } }).api.collections, { contextSaveDigest: save })
+    askEngine.mockResolvedValue({ ok: true, value: '**AI**: a famous repo today' })
+    render(<ScopeAgentChat scope="planet" id="l6:earth-digest" title="Earth" session="d1" />)
+    fireEvent.click(screen.getByTestId('mode-system')); fireEvent.click(screen.getByTestId('quick-waiting'))
+    await waitFor(() => expect(screen.getByTestId('job-status').textContent).toContain('done')); expect(save).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByTestId('quick-digest'))
+    await waitFor(() => expect(save).toHaveBeenCalledWith({ text: '**AI**: a famous repo today' }))
+  })
+
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {
     render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
     const claude = screen.getAllByTestId('engine-claude')[0] as HTMLButtonElement

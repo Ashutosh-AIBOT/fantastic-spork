@@ -223,6 +223,7 @@ export interface CollectionsApi {
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSync: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
+  contextSaveDigest: (req: { text: string }) => Promise<CollectionsResult<boolean>>
   agentLaneState: () => Promise<CollectionsResult<LaneState>>
   agentLaneAct: (req: LaneAct) => Promise<CollectionsResult<LaneState>>
   agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string } }) => Promise<CollectionsResult<string>>

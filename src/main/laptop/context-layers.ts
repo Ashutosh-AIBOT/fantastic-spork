@@ -25,6 +25,16 @@ const BASIC = 'Xomni is the assistant inside the owner\'s Cosmic Browser on thei
 
 const clip = (t: string, n: number): string => (t.length > n ? `${t.slice(0, n - 1)}…` : t)
 
+const CONTEXT_DIR = (): string => join(homedir(), '.cosmic', 'context')
+/** The morning digest the owner asked Xomni for (System → Morning digest), kept as `digest-<date>.md` so every agent starts the day knowing it (ticket B2). */
+export function saveDigest(date: string, text: string, dir = CONTEXT_DIR()): void {
+  const t = text.trim()
+  if (t) atomicWriteFileSync(join(dir, `digest-${date}.md`), `${t.slice(0, 6000)}\n`)
+}
+export function digestLayer(date: string, dir = CONTEXT_DIR()): string {
+  try { const p = join(dir, `digest-${date}.md`); return existsSync(p) ? `Morning digest ${date} (what mattered in the scraped news):\n${clip(readFileSync(p, 'utf8').trim(), 1500)}` : '' } catch { return '' }
+}
+
 /** Today's morning verdict, from the morning report file (empty if there is none yet). */
 export function morningLayer(date: string, dir = join(homedir(), '.cosmic', 'morning-reports')): string {
   try {
@@ -37,14 +47,14 @@ export function morningLayer(date: string, dir = join(homedir(), '.cosmic', 'mor
   } catch { return '' }
 }
 
-export function buildLayers(opts: { brief?: string; date: string; morningDir?: string }): ContextLayers {
+export function buildLayers(opts: { brief?: string; date: string; morningDir?: string; contextDir?: string }): ContextLayers {
   const brief = (opts.brief ?? '').trim()
   return {
     basic: BASIC,
     // The stage goals and life goal live in the profile brief; the top of it is what matters for every answer.
     goals: clip(brief, 1800),
     important: 'Priorities: family safety first, then the $5,000/month runway, then learning and building. Security findings and deadlines outrank everything else.',
-    morning: morningLayer(opts.date, opts.morningDir)
+    morning: [morningLayer(opts.date, opts.morningDir), digestLayer(opts.date, opts.contextDir)].filter(Boolean).join('\n\n')
   }
 }
 
