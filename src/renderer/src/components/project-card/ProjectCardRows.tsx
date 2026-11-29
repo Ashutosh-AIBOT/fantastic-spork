@@ -35,7 +35,8 @@ export function ProjectCardRows({ projectId, selected, active, onSelect, scope }
       title: 'Smart AI',
       items: [
         ...SMART_AI_AGENTS.map((a) => row(a.id, a.icon, a.label, projectAgentTab(a.id), a.id === 'xomni' ? tab === 'xomni' || tab === 'ai' : tab === projectAgentTab(a.id))),
-        row('mcp', '🔌', 'MCP & access', 'card-mcp')
+        row('mcp', '🔌', 'MCP & access', 'card-mcp'),
+        row('stats', '📊', 'Xomni stats', 'card-xomni-stats')
       ]
     },
     { id: 'our-scope', title: `Our Scope · Websites & apps (${scope.length})`, items: scope.map((s) => ({ ...row(s.id, s.icon, s.label, s.tab), testId: s.testId ?? `project-scope-${s.id}` })) }

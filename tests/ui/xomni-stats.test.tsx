@@ -1,0 +1,55 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { XomniStatsPage, humanByDay } from '../../src/renderer/src/components/smart-ai/stats/XomniStatsPage'
+import { CardCommonPage, isCommonTab } from '../../src/renderer/src/components/smart-ai'
+import { buildSmartAiGroup } from '../../src/renderer/src/components/cards/LevelCardSidebar'
+import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-activity'
+import { dayOf, measure, recordTurn, summarize, listMetrics } from '../../src/renderer/src/lib/metrics/xomni-metrics'
+
+const NOW = new Date(2026, 10, 29, 12, 0).getTime()
+beforeEach(() => {
+  localStorage.clear()
+  vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(NOW)
+  Object.assign(window, { api: { collections: { activityRead: vi.fn().mockResolvedValue({ ok: true, value: [{ t: NOW - 3600_000 }, { t: NOW - 3000_000 }, { t: NOW - 86_400_000 }] }) } } })
+  useCurrentCard.setState({ ctx: { cardId: 'c1', level: 'L11', label: 'Profile Home' } })
+})
+afterEach(() => { cleanup(); vi.useRealTimers() })
+
+describe('Xomni stats: what Xomni did and what the person did, day by day', () => {
+  it('measure() records agent, mode, time and outcome; failures and empty answers are counted apart', async () => {
+    let t = 0; const now = (): number => (t += 2000)
+    await measure({ cardId: 'c1', mode: 'normal', engine: 'agy' }, async () => ({ ok: true as const, v: 'hello' }), (r) => r.v, now)
+    await measure({ cardId: 'c1', mode: 'goals', engine: 'hermes' }, async () => ({ ok: true as const, v: '  ' }), (r) => r.v, now)
+    await measure({ cardId: 'c1', mode: 'system', engine: 'claude' }, async () => ({ ok: false as const }), () => '', now)
+    await expect(measure({ cardId: 'c1', mode: 'normal', engine: 'xomni' }, async () => { throw new Error('x') }, () => '', now)).rejects.toThrow()
+    const m = listMetrics()
+    expect(m.map((x) => [x.engine, x.ok, x.empty, x.ms])).toEqual([['agy', true, false, 2000], ['hermes', true, true, 2000], ['claude', false, false, 2000], ['xomni', false, false, 2000]])
+  })
+  it('summarize: days oldest first (zeros included), per card or all', () => {
+    recordTurn({ t: NOW, cardId: 'c1', mode: 'normal', engine: 'agy', ms: 4000, ok: true, empty: false, chars: 10 })
+    recordTurn({ t: NOW, cardId: 'c2', mode: 'goals', engine: 'hermes', ms: 2000, ok: false, empty: false, chars: 0 })
+    const one = summarize(listMetrics(), 3, NOW, 'c1'); const all = summarize(listMetrics(), 3, NOW)
+    expect(one.map((d) => d.turns)).toEqual([0, 0, 1]); expect(all.at(-1)).toMatchObject({ turns: 2, ok: 1, failed: 1, byEngine: { agy: 1, hermes: 1 } })
+    expect(one.at(-1)!.day).toBe(dayOf(NOW))
+  })
+  it('humanByDay counts actions and distinct active hours per day', () => {
+    const r = humanByDay([{ t: NOW }, { t: NOW + 60_000 }, { t: NOW - 7200_000 }], [dayOf(NOW)])
+    expect(r[dayOf(NOW)]).toEqual({ actions: 3, hours: 2 })
+  })
+  it('the page shows both sides, switches range and scope, and is reachable from every card\'s Smart AI group', async () => {
+    recordTurn({ t: NOW - 1000, cardId: 'c1', mode: 'normal', engine: 'agy', ms: 3000, ok: true, empty: false, chars: 50 })
+    recordTurn({ t: NOW - 1000, cardId: 'other', mode: 'system', engine: 'hermes', ms: 1000, ok: true, empty: false, chars: 5 })
+    render(<XomniStatsPage />)
+    expect(screen.getByText('What Xomni did')).toBeTruthy(); expect(screen.getByText(/What you did/)).toBeTruthy()
+    await waitFor(() => expect(screen.getAllByTestId('xs-day')[0]!.textContent).toContain('3')) // today: 2 actions + ... shown in the table
+    expect(screen.getAllByTestId('xs-day')).toHaveLength(7)
+    fireEvent.click(screen.getByTestId('xs-range-30')); expect(screen.getAllByTestId('xs-day')).toHaveLength(30)
+    fireEvent.click(screen.getByTestId('xs-scope-all'))
+    expect(document.body.textContent).toContain('Hermes')
+    expect(isCommonTab('card-xomni-stats')).toBe(true)
+    render(<CardCommonPage tab="card-xomni-stats" />)
+    expect(screen.getAllByTestId('xomni-stats').length).toBeGreaterThan(1)
+    expect(buildSmartAiGroup('xomni', () => undefined).items.map((i) => i.id)).toContain('card-xomni-stats')
+  })
+})

@@ -11,6 +11,7 @@ import { CHAT_SAVED, engineUnavailable, readEngine, saveEngine } from './engine-
 import { convKey, getConv, saveConv } from '../../lib/chats/conversations'
 import { ModeBar } from './ModeBar'
 import { ModeSwitch } from './ModeSwitch'
+import { measure } from '../../lib/metrics/xomni-metrics'
 import { useModeJobs } from './use-mode-jobs'
 import { readMode, saveMode, type ChatMode } from '../../lib/chats/chat-mode'
 import { useAiMode, useAnswerMode } from './use-answer-mode'
@@ -73,7 +74,6 @@ export function ScopeAgentChat({
   const runJob = useModeJobs({ engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages) })
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
-
   const theme = getEngineTheme(engine)
   const end = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLTextAreaElement>(null)
@@ -139,11 +139,11 @@ export function ScopeAgentChat({
       if (unavailable) {
         push({ mine: false, text: unavailable, ai: engine })
       } else if (engine === 'openclaw' || engine === 'hermes' || engine === 'claude' || engine === 'agy') {
-        const r = await window.api.collections.agentBridgeAskEngine({ engine, message, history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } })
+        const r = await measure({ cardId: card.cardId, mode: 'normal', engine }, () => window.api.collections.agentBridgeAskEngine({ engine, message, history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } }), (x) => (x.ok ? x.value : ''))
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
         window.dispatchEvent(new Event(CHAT_SAVED))
       } else {
-        const r = await window.api.collections.agentAsk({ scope, id, message, mode: asMode, ...(sl.budgetSec ?? chosen.budgetSec ? { budgetSec: sl.budgetSec ?? chosen.budgetSec ?? undefined } : {}), ...(sl.toolHint ? { toolHint: sl.toolHint } : {}) })
+        const r = await measure({ cardId: card.cardId, mode: 'normal', engine: 'xomni' }, () => window.api.collections.agentAsk({ scope, id, message, mode: asMode, ...(sl.budgetSec ?? chosen.budgetSec ? { budgetSec: sl.budgetSec ?? chosen.budgetSec ?? undefined } : {}), ...(sl.toolHint ? { toolHint: sl.toolHint } : {}) }), (x) => (x.ok ? x.value.answer : ''))
         if (r.ok) {
           const v: AgentAnswer = r.value
           onResult?.(v.steps)

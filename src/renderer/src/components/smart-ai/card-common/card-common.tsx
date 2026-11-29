@@ -8,12 +8,13 @@ import { CardSchedulesPage, systemJobsFor } from './CardSchedulesPage'
 import { CardMcpPage } from './CardMcpPage'
 import { CardKeysPage } from './CardKeysPage'
 import { ChildCardPage } from './ChildCardPage'
+import { XomniStatsPage } from '../stats/XomniStatsPage'
 import { KnowledgePage } from '../../knowledge'
 import { ToolboxConnectorsPage, ToolboxListPage } from '../../toolbox'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 export const isCommonTab = (tab: string | null | undefined): tab is (typeof COMMON_TABS)[keyof typeof COMMON_TABS] => Boolean(tab && ALL.has(tab))
 
@@ -98,6 +99,7 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.knowledge) return <KnowledgePage ctx={ctx} />
   if (tab === COMMON_TABS.logs) return <CardLogsPage ctx={ctx} />
   if (tab === COMMON_TABS.mcp) return <CardMcpPage ctx={ctx} />
+  if (tab === COMMON_TABS.stats) return <XomniStatsPage />
   if (tab === COMMON_TABS.tbApis) return <ToolboxListPage kind="api" />
   if (tab === COMMON_TABS.tbMcp) return <ToolboxListPage kind="mcp" />
   if (tab === COMMON_TABS.tbConnectors) return <ToolboxConnectorsPage />
