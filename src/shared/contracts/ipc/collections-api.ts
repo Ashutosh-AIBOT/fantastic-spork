@@ -231,6 +231,9 @@ export interface CollectionsApi {
   scraperControlState: (personId: string) => Promise<CollectionsResult<import('../../scraper-control').ControlView>>
   scraperControlSet: (q: { personId: string; patch: unknown }) => Promise<CollectionsResult<import('../../scraper-control').ControlView>>
   scraperJobsReport: (personId: string) => Promise<CollectionsResult<import('../../scraper-control').JobsReport>>
+  deskList: (q: { personId: string; kind?: import('../../desk').DeskKind; day?: string; limit?: number }) => Promise<CollectionsResult<{ items: import('../../desk').DeskItem[]; last: import('../../desk').LearnResultView | null }>>
+  deskHistory: (personId: string) => Promise<CollectionsResult<Array<{ day: string; counts: Record<import('../../desk').DeskKind, number> }>>>
+  deskLearnNow: (personId: string) => Promise<CollectionsResult<import('../../desk').LearnResultView>>
   workspaceList: () => Promise<CollectionsResult<import('../../workspace').WorkItemMeta[]>>
   workspaceGet: (id: string) => Promise<CollectionsResult<import('../../workspace').WorkItem>>
   workspaceSave: (item: Partial<import('../../workspace').WorkItem>) => Promise<CollectionsResult<import('../../workspace').WorkItem>>

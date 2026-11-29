@@ -14,6 +14,8 @@ import { ReportWorkPage } from '../report/ReportWorkPage'
 import { ReportGoalsPage } from '../report/ReportGoalsPage'
 import { ReportFeedPage } from '../report/ReportFeedPage'
 import { WorkspaceHomePage, WorkspaceItemPage } from '../report/WorkspacePages'
+import { DeskPage } from '../desk/DeskPage'
+import { DeskHistoryPage } from '../desk/DeskHistoryPage'
 import { ScraperControlPage } from '../scraper/ScraperControlPage'
 import { ScraperFamilyPage } from '../scraper/ScraperFamilyPage'
 import { useWorkspaceRows, type WorkRow } from '../../../lib/workspace/use-workspace'
@@ -22,7 +24,7 @@ import { ToolboxConnectorsPage, ToolboxListPage } from '../../toolbox'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news', dNews: 'card-desk-news', dImportant: 'card-desk-important', dCritical: 'card-desk-critical', dHistory: 'card-desk-history' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 /** A workspace item's own page: `card-ws:<id>`. */
 export const WS_PREFIX = 'card-ws:'
@@ -99,6 +101,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
     return { ...g, items }
   })
   out.push({ id: 'report-centre', title: '📑 Report Centre', items: REPORT_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-report-${k}`, onClick: () => setTab(id) })) })
+  out.push({ id: 'knowledge-desk', title: '🧠 Knowledge Desk', items: DESK_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-desk-${k}`, onClick: () => setTab(id) })) })
   out.push({ id: 'scraper-controller', title: '🕸️ Scraper Controller', items: SCRAPER_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-sc-${k}`, onClick: () => setTab(id) })) })
   out.push({ id: 'xomni-workspace', title: '🧪 Xomni Workspace', items: [{ id: COMMON_TABS.wsHome, icon: '🗂️', label: 'All items', active: activeTab === COMMON_TABS.wsHome, testId: `${prefix}-row-workspace`, onClick: () => setTab(COMMON_TABS.wsHome) }, ...(asBadges(badges).workspace ?? []).map((w) => ({ id: w.id, icon: w.icon, label: w.title, active: activeTab === w.id, testId: `${prefix}-row-ws-${w.id.slice(8)}`, onClick: () => setTab(w.id) }))] })
   out.push({ id: 'toolbox', title: '🧰 Toolbox', items: [[COMMON_TABS.tbApis, '🔌', 'Free APIs', 'apis'], [COMMON_TABS.tbMcp, '🧩', 'MCP servers', 'mcp'], [COMMON_TABS.tbConnectors, '🐙', 'Connectors', 'connectors']].map(([id, icon, label, k]) => ({ id: id!, icon: icon!, label: label!, active: activeTab === id, testId: `${prefix}-row-toolbox-${k}`, onClick: () => setTab(id!) })) })
@@ -109,6 +112,9 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
 
 /** The Report Centre dropdown of every card: what Xomni did, and the goals' progress (Jobs and Leads follow). */
 export const REPORT_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.rWork, '🤖', 'Xomni Work', 'work'], [COMMON_TABS.rGoals, '🎯', 'Goals progress', 'goals'], [COMMON_TABS.rJobs, '💼', 'Best jobs', 'jobs'], [COMMON_TABS.rLeads, '🧲', 'Leads', 'leads']]
+
+/** The Knowledge Desk dropdown: what this profile's agents kept. */
+export const DESK_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.dNews, '📰', 'Today news', 'news'], [COMMON_TABS.dImportant, '⭐', 'Important info', 'important'], [COMMON_TABS.dCritical, '🚨', 'Critical learning', 'critical'], [COMMON_TABS.dHistory, '🗓️', 'History', 'history']]
 
 /** The Scraper Controller dropdown: the Control page first, then one page per family. */
 export const SCRAPER_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.scControl, '🎛️', 'Control', 'control'], [COMMON_TABS.scJobs, '💼', 'Jobs scrapers', 'jobs'], [COMMON_TABS.scCompanies, '🏢', 'Company info', 'companies'], [COMMON_TABS.scEvents, '📅', 'Events info', 'events'], [COMMON_TABS.scLeads, '🧲', 'Leads', 'leads'], [COMMON_TABS.scNews, '📰', 'News & domains', 'news']]
@@ -125,6 +131,10 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.rGoals) return <ReportGoalsPage />
   if (tab === COMMON_TABS.rJobs) return <ReportFeedPage kind="jobs" />
   if (tab === COMMON_TABS.rLeads) return <ReportFeedPage kind="leads" />
+  if (tab === COMMON_TABS.dNews) return <DeskPage kind="news" />
+  if (tab === COMMON_TABS.dImportant) return <DeskPage kind="important" />
+  if (tab === COMMON_TABS.dCritical) return <DeskPage kind="critical" />
+  if (tab === COMMON_TABS.dHistory) return <DeskHistoryPage />
   if (tab === COMMON_TABS.scControl) return <ScraperControlPage />
   if (tab === COMMON_TABS.scJobs) return <ScraperFamilyPage family="jobs" />
   if (tab === COMMON_TABS.scCompanies) return <ScraperFamilyPage family="companies" />

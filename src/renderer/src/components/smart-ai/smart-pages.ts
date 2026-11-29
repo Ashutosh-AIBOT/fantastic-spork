@@ -36,6 +36,14 @@ const REPORT_ROWS: readonly SmartRow[] = [
   { id: 'card-report-jobs', group: REPORT_GROUP, title: 'Best jobs', icon: '💼', kind: 'page' },
   { id: 'card-report-leads', group: REPORT_GROUP, title: 'Leads', icon: '🧲', kind: 'page' }
 ]
+/** The Knowledge Desk group: what this profile's agents kept. */
+export const DESK_GROUP = 'Knowledge Desk'
+const DESK_ROWS: readonly SmartRow[] = [
+  { id: 'card-desk-news', group: DESK_GROUP, title: 'Today news', icon: '📰', kind: 'page' },
+  { id: 'card-desk-important', group: DESK_GROUP, title: 'Important info', icon: '⭐', kind: 'page' },
+  { id: 'card-desk-critical', group: DESK_GROUP, title: 'Critical learning', icon: '🚨', kind: 'page' },
+  { id: 'card-desk-history', group: DESK_GROUP, title: 'History', icon: '🗓️', kind: 'page' }
+]
 /** The Scraper Controller group: Control first, then one page per family. */
 export const SCRAPER_GROUP = 'Scraper Controller'
 const SCRAPER_ROWS: readonly SmartRow[] = [
@@ -70,6 +78,7 @@ export const SMART_ROWS: readonly SmartRow[] = [
   ...COMMON_START,
   ...SMART_AI_ROWS,
   ...REPORT_ROWS,
+  ...DESK_ROWS,
   ...SCRAPER_ROWS,
   ...WORKSPACE_ROWS,
   ...CARDS_HUB_ROWS,

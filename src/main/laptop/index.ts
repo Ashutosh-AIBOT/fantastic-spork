@@ -36,7 +36,10 @@ import { stopCardActivity } from '../card-activity'
 import { registerAgentLaneIpc } from '../agent-lane'
 import { registerDayBrain } from '../day-brain'
 import { registerWorkspace } from '../workspace'
-import { registerScraperControl, useScraperData } from '../scraper-control'
+import { registerScraperControl, scraperControl, siteIdList, kindOfSite, useScraperData } from '../scraper-control'
+import { registerDesk } from '../knowledge-desk'
+import { OWNER_ID } from '../../shared/scraper-control'
+import { getPersonBrief } from '../people'
 import { siteById, sitesOf } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { feedItems, noteMorning, registerReportCentre, useFeedFolder, workJournal } from '../report-centre'
 import { setMorningSink } from './morning-sink'
@@ -133,7 +136,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   registerWorkspace()
   registerScraperControl(undefined, { jobItems: () => feedItems('jobs'), registryJobIds: () => sitesOf('job').map((s) => s.id) })
   setMorningSink(noteMorning)
-  void import('electron').then(({ app }) => { useFeedFolder(app.getPath('userData')); useScraperData(app.getPath('userData'), (id) => siteById(id)?.kind) }).catch(() => undefined) // jobs and leads for the Report Centre
+  void import('electron').then(({ app }) => { useFeedFolder(app.getPath('userData')); useScraperData(app.getPath('userData'), (id) => siteById(id)?.kind); registerDesk({ userData: app.getPath('userData'), controls: () => ({ [OWNER_ID]: scraperControl().get(OWNER_ID), ...scraperControl().everyone() }), siteIds: siteIdList, kindOf: kindOfSite, brief: (p) => getPersonBrief(p), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } }) }).catch(() => undefined) // jobs and leads for the Report Centre
   registerDayBrain({ record: (e) => { workJournal().record(e) }, ask: (engine, message) => askAgentEngine(engine, message), saveDigest, guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, log: (d) => log.info(d) }) // opt-in: drafts today's plan at the chosen time; writes drafts only
   void import('electron').then(({ app }) => registerAgentLaneIpc(app.getAppPath())).catch(() => undefined) // the review page of the agent lane: the owner's kill switch, tickets and branches
   setTimeout(() => {

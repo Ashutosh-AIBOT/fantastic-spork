@@ -25,6 +25,8 @@ const sites = (now = Date.now()): ReturnType<typeof readSites> => {
 }
 /** The site ids the agents of the card's person may read (the Knowledge store scope). A card of a person who switched nothing on gets none. */
 export const scopeOfCard = (cardId: string): string[] => allowedSites(personOfCardId(cardId), scraperControl().everyone(), sites().ids, kindOf)
+export const siteIdList = (): string[] => sites().ids
+export const kindOfSite = (id: string): 'job' | 'source' | undefined => kindOf(id)
 export const familyStats = (): FamilyStats[] => sites().stats
 
 const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof Error ? e.message : String(e) })

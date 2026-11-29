@@ -27,3 +27,5 @@
 .rc-roles { border-top: 1px solid var(--border); padding: 6px 0; }
 .rc-role-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; padding: 6px 0 2px 22px; }
 .rc-note { color: var(--warning); }
+.rc-desk { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; padding: 8px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 13px; }
+.rc-side { text-align: right; max-width: 230px; }
