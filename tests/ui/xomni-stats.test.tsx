@@ -47,6 +47,7 @@ describe('Xomni stats: what Xomni did and what the person did, day by day', () =
     fireEvent.click(screen.getByTestId('xs-range-30')); expect(screen.getAllByTestId('xs-day')).toHaveLength(30)
     fireEvent.click(screen.getByTestId('xs-scope-all'))
     expect(document.body.textContent).toContain('Hermes')
+    expect(screen.getAllByTestId('xs-analysis').length).toBeGreaterThan(0); expect(screen.getAllByTestId('xs-period')).toHaveLength(2)
     expect(isCommonTab('card-xomni-stats')).toBe(true)
     render(<CardCommonPage tab="card-xomni-stats" />)
     expect(screen.getAllByTestId('xomni-stats').length).toBeGreaterThan(1)

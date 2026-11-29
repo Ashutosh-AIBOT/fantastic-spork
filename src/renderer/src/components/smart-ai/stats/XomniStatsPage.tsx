@@ -3,6 +3,7 @@ import { useCurrentCard } from '../../../lib/activity/use-card-activity'
 import { dayOf, listMetrics, summarize, type DayStats } from '../../../lib/metrics/xomni-metrics'
 import { PageHeader } from '../../common/PageHeader'
 import { LayersIcon } from '../../common/ShellIcons'
+import { AnalysisSection } from './AnalysisSection'
 import { DayBars, Kpi, RowBars } from './StatsCharts'
 
 const ENGINES: Array<[string, string]> = [['xomni', 'Xomni'], ['hermes', 'Hermes'], ['openclaw', 'OpenClaw'], ['claude', 'Claude Code'], ['agy', 'AGY']]
@@ -61,6 +62,7 @@ export function XomniStatsPage(): React.JSX.Element {
         <h3>What you did (this card)</h3>
         <DayBars label="Your actions per day" days={stats.map((d) => ({ day: d.day, values: [hum[d.day]?.actions ?? 0] }))} parts={[{ name: 'actions', tone: 'me' }]} />
       </section>
+      <AnalysisSection days={stats} />
       <section aria-label="Side by side" className="xs-sec">
         <h3>Day by day</h3>
         <table className="xs-table"><thead><tr><th>Day</th><th>You: actions</th><th>You: active hours</th><th>Xomni: questions</th><th>answered</th><th>avg time</th></tr></thead>
