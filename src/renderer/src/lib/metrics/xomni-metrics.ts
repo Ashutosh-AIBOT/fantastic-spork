@@ -20,13 +20,13 @@ export function recordTurn(m: TurnMetric): void {
 }
 
 /** Times one agent call and records it: a thrown error or `{ ok: false }` counts as failed, empty text as empty. */
-export async function measure<T extends { ok: boolean }>(info: { cardId: string; mode: MetricMode; engine: string }, run: () => Promise<T>, textOf: (r: T) => string, now: () => number = Date.now): Promise<T> {
+export async function measure<T extends { ok: boolean }>(info: { cardId: string; mode: MetricMode; engine: string }, run: () => Promise<T>, textOf: (r: T) => string, now: () => number = Date.now): Promise<T & { ms: number }> {
   const t0 = now()
   try {
     const r = await run()
     const text = r.ok ? textOf(r) : ''
     recordTurn({ ...info, t: t0, ms: now() - t0, ok: r.ok, empty: r.ok && !text.trim(), chars: text.length })
-    return r
+    return { ...r, ms: now() - t0 }
   } catch (e) {
     recordTurn({ ...info, t: t0, ms: now() - t0, ok: false, empty: false, chars: 0 })
     throw e

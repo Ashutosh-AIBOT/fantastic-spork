@@ -15,6 +15,8 @@ export interface ChatMsg {
   text: string
   ai?: boolean | string
   answer?: AgentAnswer
+  /** Seconds the agent took (shown under the answer). */
+  ms?: number
   /** A Goals or System job: working until the agent's reply replaces the text. */
   job?: { mode: 'goals' | 'system'; status: 'working' | 'done' | 'error'; plan?: PlanTask[] }
 }
@@ -69,6 +71,7 @@ export function ChatMessageThread({
                     Show information
                   </button>
                 ) : null}
+                {m.ms !== undefined ? <span className="pa-note" data-testid="answer-meta">{typeof m.ai === 'string' ? m.ai : 'xomni'} · {(m.ms / 1000).toFixed(1)} s</span> : null}
                 <button type="button" className="pa-info-btn" onClick={() => void navigator.clipboard?.writeText(m.text)}>
                   Copy
                 </button>

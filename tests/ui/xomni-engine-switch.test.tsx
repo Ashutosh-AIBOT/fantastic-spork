@@ -161,6 +161,13 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(askEngine.mock.calls[1]![0].message).toMatch(/GOALS MODE[\s\S]*Plan my day around my goals/)
   })
 
+  it('every answer shows which agent gave it and how long it took', async () => {
+    localStorage.setItem('cosmic:engine:l6:earth-meta', 'hermes')
+    render(<ScopeAgentChat scope="planet" id="l6:earth-meta" title="Earth" session="m1" />)
+    ask('hello there', 'Hermes')
+    await waitFor(() => expect(screen.getByTestId('answer-meta').textContent).toMatch(/^hermes · \d+\.\d s$/))
+  })
+
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {
     render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
     const claude = screen.getAllByTestId('engine-claude')[0] as HTMLButtonElement

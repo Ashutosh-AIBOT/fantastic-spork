@@ -137,7 +137,7 @@ export function ScopeAgentChat({
         push({ mine: false, text: unavailable, ai: engine })
       } else if (engine === 'openclaw' || engine === 'hermes' || engine === 'claude' || engine === 'agy') {
         const r = await measure({ cardId: card.cardId, mode: 'normal', engine }, () => window.api.collections.agentBridgeAskEngine({ engine, message: `${formatHint(readFormat(id))}\n${message}`.trim(), history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } }), (x) => (x.ok ? x.value : ''))
-        push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine })
+        push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine, ms: r.ms })
         window.dispatchEvent(new Event(CHAT_SAVED))
       } else {
         const r = await measure({ cardId: card.cardId, mode: 'normal', engine: 'xomni' }, () => window.api.collections.agentAsk({ scope, id, message, mode: asMode, ...(sl.budgetSec ?? chosen.budgetSec ? { budgetSec: sl.budgetSec ?? chosen.budgetSec ?? undefined } : {}), ...(sl.toolHint ? { toolHint: sl.toolHint } : {}) }), (x) => (x.ok ? x.value.answer : ''))
@@ -145,7 +145,7 @@ export function ScopeAgentChat({
           const v: AgentAnswer = r.value
           onResult?.(v.steps)
           onActive?.(v)
-          push({ mine: false, text: v.answer, ai: v.ai, answer: v })
+          push({ mine: false, text: v.answer, ai: v.ai, answer: v, ms: r.ms })
         } else {
           onResult?.([])
           push({ mine: false, text: `I could not answer: ${r.error}`, ai: engine })
