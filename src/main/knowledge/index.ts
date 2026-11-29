@@ -1,3 +1,4 @@
+import { personOfCardId } from '../../shared/scraper-control'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { IpcChannels } from '../../shared/ipc-contract'
@@ -32,9 +33,9 @@ export interface Knowledge {
   scopeOf(node: KnowledgeNode): Promise<Scope>
   /** The AI used for Story / For you (background priority), and the person's goals (Profile Home). */
   setChat(chat: Chat | null): void
-  setGoals(goals: () => Promise<string>): void
+  setGoals(goals: (personId?: string) => Promise<string>): void
   chat(): Chat | null
-  goals(): Promise<string>
+  goals(personId?: string): Promise<string>
   /** Xomni of a level (the agent hub): asks down, answers up. Set by the agents wiring. */
   setAsk(ask: (node: KnowledgeNode, question: string, opts?: AskOpts) => Promise<unknown>): void
   /** Meaning-based search (K-5): where embeddings come from (looked up per use, so the AI mode is respected). */
@@ -71,7 +72,7 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
   const summaries = new Summaries({ db: store.db, dataVersion: () => store.dataVersion(), now })
   let resolver: (node: KnowledgeNode) => Promise<Scope> = async (n) => (n.scope === 'void' || n.scope === 'planet' ? null : [])
   let chat: Chat | null = null
-  let goals: () => Promise<string> = async () => ''
+  let goals: (personId?: string) => Promise<string> = async () => ''
   let asker: ((node: KnowledgeNode, question: string, opts?: AskOpts) => Promise<unknown>) | null = null
   let embedder: () => KnowledgeEmbedder | null = () => null
   const qcache = new Map<string, { q: Int8Array; at: number }>() // one question asked at many levels is embedded once a minute
@@ -108,7 +109,7 @@ export function createKnowledge(userData: string, now: () => number = Date.now):
       return todo.length
     },
     ask: async (node, question, opts) => { if (!asker) throw new Error('Xomni is not ready yet.'); return asker(node, question, opts) },
-    goals: () => goals(),
+    goals: (personId) => goals(personId),
     setGoals: (g) => { goals = g; void g().then((t) => { store.watchWords = new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3)) }).catch(() => undefined) },
     // A read is copied in slices of 10 items with a pause between them, so the app never stalls on a big read.
     onRead: (siteId, items) => {
@@ -183,7 +184,7 @@ export function registerKnowledgeIpc(k: Knowledge, opts: KnowledgeIpcOptions = {
     try {
       const node = cleanNode(q?.node); const kind = KINDS.includes(q?.kind) ? q.kind : 'numbers'; const period = PERIODS.includes(q?.period as SummaryPeriod) ? (q!.period as SummaryPeriod) : 'day'
       const scope = await k.scopeOf(node); const key = nodeKey(node); const name = node.name ?? key; const at = typeof q?.at === 'number' ? q.at : undefined
-      const v = kind === 'numbers' ? k.summaries.numbers(key, scope, period, at) : kind === 'story' ? await k.summaries.story(key, name, scope, period, k.chat(), [], at, q?.force === true) : await k.summaries.forYou(key, name, scope, await k.goals(), period, k.chat(), at, q?.force === true)
+      const v = kind === 'numbers' ? k.summaries.numbers(key, scope, period, at) : kind === 'story' ? await k.summaries.story(key, name, scope, period, k.chat(), [], at, q?.force === true) : await k.summaries.forYou(key, name, scope, await k.goals(personOfCardId(key.replace(/^[a-z]+:/, ''))), period, k.chat(), at, q?.force === true)
       if (v) { try { opts.onSummary?.(v, name) } catch { /* the export never blocks the page */ } }
       return ok(v)
     } catch (e) { return fail(e) }

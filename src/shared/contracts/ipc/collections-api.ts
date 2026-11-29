@@ -228,6 +228,8 @@ export interface CollectionsApi {
   dayBrainAct: (req: DayBrainActReq) => Promise<CollectionsResult<DayBrainView>>
   reportWorkDay: (day?: string) => Promise<CollectionsResult<import('../../report-centre').WorkDayView>>
   reportWorkDays: () => Promise<CollectionsResult<string[]>>
+  scraperControlState: (personId: string) => Promise<CollectionsResult<import('../../scraper-control').ControlView>>
+  scraperControlSet: (q: { personId: string; patch: unknown }) => Promise<CollectionsResult<import('../../scraper-control').ControlView>>
   workspaceList: () => Promise<CollectionsResult<import('../../workspace').WorkItemMeta[]>>
   workspaceGet: (id: string) => Promise<CollectionsResult<import('../../workspace').WorkItem>>
   workspaceSave: (item: Partial<import('../../workspace').WorkItem>) => Promise<CollectionsResult<import('../../workspace').WorkItem>>

@@ -50,7 +50,7 @@ export class AgentMemory {
     this.db.prepare('INSERT INTO codes (scope, id, n) VALUES (?, ?, ?)').run(scope, id, next); return next
   }
   /** One count record for the agent today (the last one of the day stays). */
-  stat(scope: string, id: string, data: Record<string, number>, day = new Date().toISOString().slice(0, 10)): void {
+  stat(scope: string, id: string, data: Record<string, number>, day = ((d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date())): void {
     this.db.prepare('INSERT INTO stats (day, scope, id, json) VALUES (?, ?, ?, ?) ON CONFLICT(day, scope, id) DO UPDATE SET json = excluded.json').run(day, scope, id, JSON.stringify(data))
   }
   history(scope: string, id: string, days = 14): Array<Record<string, number | string>> {

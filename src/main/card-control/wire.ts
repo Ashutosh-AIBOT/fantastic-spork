@@ -1,3 +1,4 @@
+import { personOfCardId } from '../../shared/scraper-control'
 import { runFeed, workJournal } from '../report-centre'
 import { workspace } from '../workspace'
 import { profileHomeCardId } from '../../shared/profile-home'
@@ -27,7 +28,7 @@ function knowledgeDeps(): NonNullable<CardControlDeps['knowledge']> {
       const x = k(); const scope = await x.scopeOf(node)
       if (kind === 'numbers') return x.summaries.numbers(keyOf(node), scope, period)
       if (kind === 'story') return x.summaries.story(keyOf(node), node.name ?? keyOf(node), scope, period, x.chat())
-      return x.summaries.forYou(keyOf(node), node.name ?? keyOf(node), scope, await x.goals(), period, x.chat())
+      return x.summaries.forYou(keyOf(node), node.name ?? keyOf(node), scope, await x.goals(personOfCardId(node.id)), period, x.chat())
     },
     tool: async (node, name, args) => { const t = kTools[name as KTool] as ((db: unknown, s: KScope, a: unknown) => unknown) | undefined; if (!t) throw new Error('Unknown knowledge tool.'); return t(k().store.db, await k().scopeOf(node), args) },
     feedback: (id, by, signal) => k().store.feedback(id, by, signal),

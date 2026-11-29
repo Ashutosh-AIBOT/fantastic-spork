@@ -36,6 +36,8 @@ import { stopCardActivity } from '../card-activity'
 import { registerAgentLaneIpc } from '../agent-lane'
 import { registerDayBrain } from '../day-brain'
 import { registerWorkspace } from '../workspace'
+import { registerScraperControl, useScraperData } from '../scraper-control'
+import { siteById } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
 import { noteMorning, registerReportCentre, useFeedFolder, workJournal } from '../report-centre'
 import { setMorningSink } from './morning-sink'
 import { judge, readHardware } from '../hardware-guard'
@@ -129,8 +131,9 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   handleInvoke(IpcChannels.ContextSaveDigest, async (p: { text?: string }) => { try { const d = new Date(); saveDigest(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, String(p?.text ?? '')); return { ok: true as const, value: true } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   registerReportCentre()
   registerWorkspace()
+  registerScraperControl()
   setMorningSink(noteMorning)
-  void import('electron').then(({ app }) => useFeedFolder(app.getPath('userData'))).catch(() => undefined) // jobs and leads for the Report Centre
+  void import('electron').then(({ app }) => { useFeedFolder(app.getPath('userData')); useScraperData(app.getPath('userData'), (id) => siteById(id)?.kind) }).catch(() => undefined) // jobs and leads for the Report Centre
   registerDayBrain({ record: (e) => { workJournal().record(e) }, ask: (engine, message) => askAgentEngine(engine, message), saveDigest, guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, log: (d) => log.info(d) }) // opt-in: drafts today's plan at the chosen time; writes drafts only
   void import('electron').then(({ app }) => registerAgentLaneIpc(app.getAppPath())).catch(() => undefined) // the review page of the agent lane: the owner's kill switch, tickets and branches
   setTimeout(() => {

@@ -22,7 +22,7 @@ export function wireKnowledge(userData: string, provider: () => Promise<NimProvi
   const guard = new HardwareGuard(userData, undefined, undefined, (detail) => { cardActivity()?.append([{ t: Date.now(), kind: 'log', cardId: 'app', level: 'app', detail, source: { layer: 'main', method: 'hardware-guard' } }]) })
   const vectorTimer = setInterval(() => { if (indexing || !guard.backgroundOk()) return; indexing = true; void k.indexVectors(32).catch(() => 0).finally(() => { indexing = false }) }, 120_000)
   vectorTimer.unref()
-  k.setGoals(async () => (await getPersonBrief(ASHUTOSH_ID).catch(() => '')).slice(0, 4000))
+  k.setGoals(async (personId) => (await getPersonBrief(personId || ASHUTOSH_ID).catch(() => '')).slice(0, 4000))
   const root = (): string | null => { const r = workRoot(userData); return existsSync(r) ? r : null } // exports only once you created the work folder
   registerKnowledgeIpc(k, {
     onSummary: (s, name) => { const r = root(); if (r && s.by !== null) exportSummary(r, s, name) },

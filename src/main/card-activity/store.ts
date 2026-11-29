@@ -104,7 +104,8 @@ export function cleanEvent(raw: unknown, now: number): ActivityEvent | null {
   }
 }
 
-const dayOf = (t: number): string => new Date(t).toISOString().slice(0, 10)
+/** The day of an event in the owner's own time zone (a file per local day, so "today" on a page is today's file). Files written before this change are keyed by UTC day and still read. */
+const dayOf = (t: number): string => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
 /**
  * One append-only JSON-lines file per card per day under `<root>/<card>/<YYYY-MM-DD>.jsonl`.
