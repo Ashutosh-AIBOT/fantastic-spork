@@ -233,6 +233,10 @@ export interface CollectionsApi {
   scraperJobsReport: (personId: string) => Promise<CollectionsResult<import('../../scraper-control').JobsReport>>
   deskList: (q: { personId: string; kind?: import('../../desk').DeskKind; day?: string; limit?: number }) => Promise<CollectionsResult<{ items: import('../../desk').DeskItem[]; last: import('../../desk').LearnResultView | null }>>
   deskHistory: (personId: string) => Promise<CollectionsResult<Array<{ day: string; counts: Record<import('../../desk').DeskKind, number> }>>>
+  mirrorState: (q: { personId: string; day?: string }) => Promise<CollectionsResult<import('../../mirror').MirrorView>>
+  mirrorRun: (q: { personId: string; day?: string; agent?: boolean }) => Promise<CollectionsResult<import('../../mirror').AnalysisView>>
+  mirrorMark: (q: { personId: string; id: string; status: import('../../mirror').ImproveStatus; note?: string }) => Promise<CollectionsResult<import('../../mirror').Improvement>>
+  mirrorSettings: (p: Record<string, unknown>) => Promise<CollectionsResult<import('../../mirror').MirrorSettingsView>>
   chatMirror: (q: { key: string; convs: unknown[] }) => Promise<CollectionsResult<boolean>>
   deskAdd: (q: { personId: string; item: Partial<import('../../desk').DeskItem> }) => Promise<CollectionsResult<import('../../desk').DeskItem>>
   deskLearnNow: (personId: string) => Promise<CollectionsResult<import('../../desk').LearnResultView>>

@@ -19,6 +19,8 @@ export interface SidebarRowItem {
 export interface SidebarGroup {
   id: string
   title: string
+  /** Shown in the pinned footer under the Toolbox (always the last dropdown), not in the scrolling list. */
+  pinned?: boolean
   items: SidebarRowItem[]
 }
 
@@ -85,7 +87,14 @@ export function LevelCardSidebar({
         className="side-search"
       />
       {query.trim() && shown.length === 0 ? <span className="side-search-empty">Nothing in this card matches.</span> : null}
-      {shown.map((g) => {
+      {shown.filter((g) => !g.pinned).map((g) => renderGroup(g))}
+      </div>
+      <ToolboxDropdown cardKey={memoryId ?? currentId} />
+      {shown.filter((g) => g.pinned).map((g) => <div key={g.id} className="toolbox-footer">{renderGroup(g)}</div>)}
+    </div>
+  )
+
+  function renderGroup(g: SidebarGroup): React.JSX.Element {
         const isOpen = Boolean(query.trim()) || !collapsed[g.id]
         return (
           <div key={g.id} className="side-group-block">
@@ -123,9 +132,5 @@ export function LevelCardSidebar({
             ) : null}
           </div>
         )
-      })}
-      </div>
-      <ToolboxDropdown cardKey={memoryId ?? currentId} />
-    </div>
-  )
+  }
 }

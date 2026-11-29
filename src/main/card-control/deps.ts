@@ -62,6 +62,8 @@ export interface CardControlDeps {
   workspace?: { list: () => import('../../shared/workspace').WorkItemMeta[]; get: (id: string) => import('../../shared/workspace').WorkItem | null; save: (raw: unknown, by: string) => { ok: true; item: import('../../shared/workspace').WorkItem; created: boolean } | { ok: false; error: string }; remove: (id: string) => boolean }
   /** Knowledge Desk: what this profile's agents kept. */
   desk?: { list: (p: string, o: { kind?: import('../../shared/desk').DeskKind; day?: string; limit?: number }) => import('../../shared/desk').DeskItem[]; history: (p: string) => Array<{ day: string; counts: Record<import('../../shared/desk').DeskKind, number> }>; add: (p: string, raw: unknown, by: string) => { ok: true; item: import('../../shared/desk').DeskItem } | { ok: false; error: string; duplicate?: boolean }; learnNow: (p: string) => Promise<import('../../shared/desk').LearnResultView> }
+  /** Orbit Mirror: the analysis of the day and its improvements. */
+  mirror?: { state: (p: string, day?: string) => { day: string | null; days: string[]; analysis: import('../../shared/mirror').AnalysisView | null; improvements: import('../../shared/mirror').Improvement[] }; run: (p: string, day: string, agent?: boolean) => Promise<import('../../shared/mirror').AnalysisView>; mark: (p: string, id: string, status: import('../../shared/mirror').ImproveStatus, note: string | undefined, by: string) => import('../../shared/mirror').Improvement }
   laptop: {
     host: () => Promise<unknown>
     toolkit: (force: boolean) => Promise<unknown>

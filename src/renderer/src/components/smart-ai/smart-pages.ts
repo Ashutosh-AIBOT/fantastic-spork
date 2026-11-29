@@ -38,6 +38,12 @@ const REPORT_ROWS: readonly SmartRow[] = [
 ]
 /** The Knowledge Desk group: what this profile's agents kept. */
 export const DESK_GROUP = 'Knowledge Desk'
+/** Orbit Mirror: the last dropdown, pinned under the Toolbox. */
+export const MIRROR_GROUP = 'Orbit Mirror'
+const MIRROR_ROWS: readonly SmartRow[] = [
+  { id: 'card-mirror-today', group: MIRROR_GROUP, title: 'Today analysis', icon: '📈', kind: 'page' },
+  { id: 'card-mirror-history', group: MIRROR_GROUP, title: 'History', icon: '🗓️', kind: 'page' }
+]
 const DESK_ROWS: readonly SmartRow[] = [
   { id: 'card-desk-news', group: DESK_GROUP, title: 'Today news', icon: '📰', kind: 'page' },
   { id: 'card-desk-important', group: DESK_GROUP, title: 'Important info', icon: '⭐', kind: 'page' },
@@ -85,7 +91,8 @@ export const SMART_ROWS: readonly SmartRow[] = [
   ...PAGE_ROWS.filter((r) => r.group === CARDS_GROUP),
   ...PAGE_ROWS.filter((r) => r.group === LIFE_GROUP),
   ...TOOLBOX_ROWS,
-  ...SETTINGS_ROWS
+  ...SETTINGS_ROWS,
+  ...MIRROR_ROWS
 ]
 export const PAGE_KEY = 'smart:'
 /** The person a Voids Plans Profile Home card belongs to (`vp-thiago-card-profilehome` → `thiago`), or null for any other card. */

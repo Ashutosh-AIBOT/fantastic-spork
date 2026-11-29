@@ -14,6 +14,7 @@ import { ReportWorkPage } from '../report/ReportWorkPage'
 import { ReportGoalsPage } from '../report/ReportGoalsPage'
 import { ReportFeedPage } from '../report/ReportFeedPage'
 import { WorkspaceHomePage, WorkspaceItemPage } from '../report/WorkspacePages'
+import { MirrorTodayPage, MirrorHistoryPage } from '../mirror/MirrorPages'
 import { DeskPage } from '../desk/DeskPage'
 import { DeskHistoryPage } from '../desk/DeskHistoryPage'
 import { ScraperControlPage } from '../scraper/ScraperControlPage'
@@ -24,7 +25,7 @@ import { ToolboxConnectorsPage, ToolboxListPage } from '../../toolbox'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news', dNews: 'card-desk-news', dImportant: 'card-desk-important', dCritical: 'card-desk-critical', dHistory: 'card-desk-history' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news', dNews: 'card-desk-news', dImportant: 'card-desk-important', dCritical: 'card-desk-critical', dHistory: 'card-desk-history', mToday: 'card-mirror-today', mHistory: 'card-mirror-history' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 /** A workspace item's own page: `card-ws:<id>`. */
 export const WS_PREFIX = 'card-ws:'
@@ -107,11 +108,15 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
   out.push({ id: 'toolbox', title: '🧰 Toolbox', items: [[COMMON_TABS.tbApis, '🔌', 'Free APIs', 'apis'], [COMMON_TABS.tbMcp, '🧩', 'MCP servers', 'mcp'], [COMMON_TABS.tbConnectors, '🐙', 'Connectors', 'connectors']].map(([id, icon, label, k]) => ({ id: id!, icon: icon!, label: label!, active: activeTab === id, testId: `${prefix}-row-toolbox-${k}`, onClick: () => setTab(id!) })) })
   out.push({ id: 'keys', title: 'Keys & access', items: [{ id: COMMON_TABS.keys, icon: '🔑', label: 'Keys & access', active: activeTab === COMMON_TABS.keys, testId: `${prefix}-row-keys`, onClick: () => setTab(COMMON_TABS.keys) }] })
   out.push({ id: 'logs', title: 'Logs', items: [{ id: COMMON_TABS.logs, icon: '📜', label: 'Card logs', ...alert(asBadges(badges).errorsToday), active: activeTab === COMMON_TABS.logs, testId: `${prefix}-row-logs`, onClick: () => setTab(COMMON_TABS.logs) }] })
+  out.push({ id: 'orbit-mirror', title: '🪞 Orbit Mirror', pinned: true, items: MIRROR_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-mirror-${k}`, onClick: () => setTab(id) })) })
   return out
 }
 
 /** The Report Centre dropdown of every card: what Xomni did, and the goals' progress (Jobs and Leads follow). */
 export const REPORT_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.rWork, '🤖', 'Xomni Work', 'work'], [COMMON_TABS.rGoals, '🎯', 'Goals progress', 'goals'], [COMMON_TABS.rJobs, '💼', 'Best jobs', 'jobs'], [COMMON_TABS.rLeads, '🧲', 'Leads', 'leads']]
+
+/** Orbit Mirror, the last dropdown (pinned under the Toolbox): the analysis of the day and its history. */
+export const MIRROR_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.mToday, '📈', 'Today analysis', 'today'], [COMMON_TABS.mHistory, '🗓️', 'History', 'history']]
 
 /** The Knowledge Desk dropdown: what this profile's agents kept. */
 export const DESK_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.dNews, '📰', 'Today news', 'news'], [COMMON_TABS.dImportant, '⭐', 'Important info', 'important'], [COMMON_TABS.dCritical, '🚨', 'Critical learning', 'critical'], [COMMON_TABS.dHistory, '🗓️', 'History', 'history']]
@@ -131,6 +136,8 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.rGoals) return <ReportGoalsPage />
   if (tab === COMMON_TABS.rJobs) return <ReportFeedPage kind="jobs" />
   if (tab === COMMON_TABS.rLeads) return <ReportFeedPage kind="leads" />
+  if (tab === COMMON_TABS.mToday) return <MirrorTodayPage />
+  if (tab === COMMON_TABS.mHistory) return <MirrorHistoryPage />
   if (tab === COMMON_TABS.dNews) return <DeskPage kind="news" />
   if (tab === COMMON_TABS.dImportant) return <DeskPage kind="important" />
   if (tab === COMMON_TABS.dCritical) return <DeskPage kind="critical" />

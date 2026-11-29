@@ -29,3 +29,8 @@
 .rc-note { color: var(--warning); }
 .rc-desk { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; padding: 8px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 13px; }
 .rc-side { text-align: right; max-width: 230px; }
+.rc-hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 70px; }
+.rc-hour { display: grid; grid-template-rows: 1fr auto; justify-items: center; height: 100%; font-size: 9px; color: var(--text-secondary); }
+.rc-hour i { --xs-w: 0%; width: 100%; height: var(--xs-w); align-self: end; background: var(--accent); border-radius: 2px; display: block; }
+.rc-imp { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; padding: 8px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 13px; }
+.rc-imp.rc-done b { text-decoration: line-through; color: var(--text-secondary); }

@@ -265,3 +265,7 @@ Status of each ticket is kept below as it is finished.
 - **T1 done:** roles-list.txt in the app (7 groups, 105 roles), personal job choices (roles, years, places, remote, skip words), hidden-by-reason counts, "experience not stated" marks; jobs report (per day: runs, sites, read, new, failed, seconds per site, matches).
 - **T3 done (pages):** Scraper Controller dropdown on every card: Control (switches, grants, learning times + token budget) and one page per family. The learning times are stored; the learning job itself is T4.
 - Not yet: the duplicate-portal merge (4 portals stored as `<slug>` and `jb-<slug>`) is handled by the feed de-duplication today; the scrapers still fetch both. T2, T4–T7 below.
+- **T2 done:** Knowledge Desk (store, zero-token importance gate, 4 pages, MCP `desk_*`), learning times (5 a day, catch-up once), Keep button on chat answers, chat copies mirrored to `~/.cosmic/chats` (copy only).
+- **T0d/T4 done:** agents (Hermes, OpenClaw, Claude Code, AGY, and Xomni of a Smart AI card) get the few desk items that touch the question and are asked to name them.
+- **T5 done:** Orbit Mirror: local digest, rule findings, one optional agent call, improvements with status, history, pinned as the LAST sidebar dropdown on every card; window minimise/maximise/restore logged with real time; MCP `analysis_*`.
+- Next: T6 GitHub sync (planner, retention, encryption, outbox, cleaning report) and T7 the Jobs Scraper app plan.

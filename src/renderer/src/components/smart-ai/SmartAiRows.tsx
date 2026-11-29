@@ -7,7 +7,7 @@ import { cardLabel } from '../../../../shared/card-label'
 import { isProfileHomeId } from '../../../../shared/profile-home'
 import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
 import { SETTINGS_EXTRA_ROWS } from './computer-rows'
-import { CARDS_GROUP, PAGE_KEY, SETTINGS_GROUP, SMART_ROWS, WORKSPACE_GROUP, slugOfCard } from './smart-pages'
+import { CARDS_GROUP, MIRROR_GROUP, PAGE_KEY, SETTINGS_GROUP, SMART_ROWS, WORKSPACE_GROUP, slugOfCard } from './smart-pages'
 import { previewChild } from './card-common/ChildCardPage'
 import { useCardBadges } from './card-common/card-common'
 import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
@@ -47,7 +47,7 @@ export function SmartAiRows({
     [entries, personSlug, profileId]
   )
 
-  const groups = [...new Set(SMART_ROWS.map((r) => r.group))]
+  const groups = [...new Set(SMART_ROWS.map((r) => r.group))].filter((g) => g !== MIRROR_GROUP)
   const badges = useCardBadges()
   const badgeOf = (id: string): number => (id === 'card-permissions' ? badges.pending : id === 'card-schedules' ? badges.failedJobs : id === 'card-logs' ? badges.errorsToday : 0)
   const keyOf = (r: (typeof SMART_ROWS)[number]): string =>
@@ -212,6 +212,7 @@ export function SmartAiRows({
       })}
       </div>
       <ToolboxDropdown cardKey={projectId} />
+      <div className="toolbox-footer" data-testid="mirror-footer"><button type="button" className="side-group" data-testid="smart-group-orbit-mirror" aria-expanded={!collapsed['orbit-mirror']} onClick={() => toggleGroup('orbit-mirror')}><span>🪞 Orbit Mirror</span><span aria-hidden className="side-chevron">{collapsed['orbit-mirror'] ? '▸' : '▾'}</span></button>{collapsed['orbit-mirror'] ? null : <div className="side-items">{SMART_ROWS.filter((r) => r.group === MIRROR_GROUP).map(renderRow)}</div>}</div>
     </div>
   )
 }
