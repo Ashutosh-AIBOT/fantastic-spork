@@ -226,6 +226,9 @@ export interface CollectionsApi {
   agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   dayBrainState: () => Promise<CollectionsResult<DayBrainView>>
   dayBrainAct: (req: DayBrainActReq) => Promise<CollectionsResult<DayBrainView>>
+  reportWorkDay: (day?: string) => Promise<CollectionsResult<import('../../report-centre').WorkDayView>>
+  reportWorkDays: () => Promise<CollectionsResult<string[]>>
+  reportWorkRecent: (days?: number) => Promise<CollectionsResult<import('../../report-centre').WorkEvent[]>>
   contextSaveDigest: (req: { text: string }) => Promise<CollectionsResult<boolean>>
   agentLaneState: () => Promise<CollectionsResult<LaneState>>
   agentLaneAct: (req: LaneAct) => Promise<CollectionsResult<LaneState>>

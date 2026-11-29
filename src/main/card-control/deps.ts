@@ -56,6 +56,8 @@ export interface CardControlDeps {
     systemJobs: () => SystemJob[]
     setScheduleEnabled?: (cardId: string, id: string, enabled: boolean) => UserSchedule
   }
+  /** Report Centre: the work journal agents read and write. */
+  report?: { record: (e: unknown, source: string) => { ok: true; event: import('../../shared/report-centre').WorkEvent } | { ok: false; error: string }; day: (day: string) => import('../../shared/report-centre').WorkEvent[]; days: () => string[]; recent: (days: number) => import('../../shared/report-centre').WorkEvent[] }
   laptop: {
     host: () => Promise<unknown>
     toolkit: (force: boolean) => Promise<unknown>

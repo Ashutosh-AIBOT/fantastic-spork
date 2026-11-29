@@ -1,0 +1,10 @@
+/* Report Centre pages (Xomni Work, Goals progress, Jobs, Leads): colours only through tokens. */
+.rc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rc-task { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 13px; }
+.rc-stage { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 10px; align-items: center; padding: 8px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 13px; }
+.rc-stage .xs-track { grid-column: 1 / -1; }
+.rc-badge { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.rc-done .rc-badge { color: var(--success); }
+.rc-missed .rc-badge { color: var(--danger); }
+.rc-goal { margin: 0; font-size: 15px; color: var(--text); line-height: 1.45; }
+.rc-select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 4px 8px; }

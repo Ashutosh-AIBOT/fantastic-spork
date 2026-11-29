@@ -13,7 +13,7 @@ import { modePrompt, QUICK } from '../../shared/chat-prompts'
 export type DayEngine = 'hermes' | 'agy' | 'claude' | 'openclaw'
 export interface Draft { date: string; createdAt: string; engine: DayEngine; text: string; tasks: PlanTask[] }
 export interface DayBrainState { enabled: boolean; time: string; engine: DayEngine; maxRunsPerDay: number; date: string; runs: number; running: boolean; waiting?: string; lastError?: string; draft: Draft | null }
-export interface DayBrainDeps { dir: string; ask: (engine: DayEngine, message: string) => Promise<string>; saveDigest: (date: string, text: string) => void; guard: () => { ok: boolean; why: string }; now?: () => Date; log?: (detail: string) => void }
+export interface DayBrainDeps { dir: string; ask: (engine: DayEngine, message: string) => Promise<string>; saveDigest: (date: string, text: string) => void; guard: () => { ok: boolean; why: string }; now?: () => Date; log?: (detail: string) => void; /** The Report Centre's journal: today's plan and its tasks. */ record?: (e: { kind: 'plan' | 'task'; title: string; detail?: string; taskId?: string; source: string }) => void }
 
 const DIGEST = QUICK.system.find((q) => q.id === 'digest')!.text
 const PLAN = QUICK.goals.find((q) => q.id === 'plan-day')!.text
@@ -76,6 +76,7 @@ export class DayBrain {
       const reply = await this.d.ask(s.engine, modePrompt('goals', PLAN)) // the digest just saved is part of this agent's context
       const { text, tasks } = extractPlan(reply)
       atomicWriteFileSync(this.draftFile(date), JSON.stringify({ date, createdAt: this.now().toISOString(), engine: s.engine, text, tasks } satisfies Draft, null, 2), { mode: 0o600 })
+      try { this.d.record?.({ kind: 'plan', title: `Plan drafted by ${s.engine} (${tasks.length} task${tasks.length === 1 ? '' : 's'})`, detail: text.slice(0, 1500), source: 'day-brain' }); tasks.forEach((t, i) => this.d.record?.({ kind: 'task', title: t.title, detail: t.reason, taskId: `${date}-${i + 1}`, source: 'day-brain' })) } catch { /* the journal never blocks the plan */ }
       this.d.log?.(`day brain: draft plan ready (${tasks.length} task(s), ${s.engine})`)
     } catch (e) { s.lastError = e instanceof Error ? e.message : String(e); this.d.log?.(`day brain: could not finish (${s.lastError})`) }
     finally { this.running = false; this.save(s) }

@@ -9,6 +9,7 @@ export const SCOPE_GROUP = CARDS_GROUP
 export const LIFE_GROUP = 'Life'
 export const TOOLBOX_GROUP = 'Toolbox'
 export const SETTINGS_GROUP = 'Settings'
+export const REPORT_GROUP = 'Report Centre'
 
 // In the sidebar the About row stays "About" like on every card (the page itself keeps its title "About me").
 const PAGE_ROWS: readonly SmartRow[] = PAGES.map((p): SmartRow => ({
@@ -26,6 +27,11 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'card-mcp', group: SMART_AI_GROUP, title: 'MCP & access', icon: '🔌', kind: 'page' },
   { id: 'card-xomni-stats', group: SMART_AI_GROUP, title: 'Xomni stats', icon: '📊', kind: 'page' },
   { id: 'card-agent-lane', group: SMART_AI_GROUP, title: 'Code lane', icon: '🧬', kind: 'page' }
+]
+/** The Report Centre group of every card (Profile Home too): what Xomni did, goals progress, best jobs, leads. */
+const REPORT_ROWS: readonly SmartRow[] = [
+  { id: 'card-report-work', group: REPORT_GROUP, title: 'Xomni Work', icon: '🤖', kind: 'page' },
+  { id: 'card-report-goals', group: REPORT_GROUP, title: 'Goals progress', icon: '🎯', kind: 'page' }
 ]
 /** The Toolbox group of every card: what Xomni of this card may use (free APIs, MCP servers, connectors). */
 const TOOLBOX_ROWS: readonly SmartRow[] = [
@@ -48,6 +54,7 @@ export const SMART_ROWS: readonly SmartRow[] = [
   ...PAGE_ROWS.filter((r) => r.group === HOME_GROUP),
   ...COMMON_START,
   ...SMART_AI_ROWS,
+  ...REPORT_ROWS,
   ...CARDS_HUB_ROWS,
   ...PAGE_ROWS.filter((r) => r.group === CARDS_GROUP),
   ...PAGE_ROWS.filter((r) => r.group === LIFE_GROUP),
