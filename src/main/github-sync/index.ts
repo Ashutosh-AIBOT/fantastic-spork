@@ -7,6 +7,7 @@ import { IpcChannels } from '../../shared/ipc-contract'
 import { getAppVaultService, getGitHubToken } from '../data-vault'
 import { sealPack } from '../archive'
 import { GitHubFiles, type FetchFn } from './files-backend'
+import { removeScraperHistory } from './history-clean'
 import { SyncService, type HistoryDay, type HistoryItem } from './service'
 import { familyOf } from '../../shared/scraper-control'
 import { judgeJob } from '../../shared/job-filter'
@@ -56,7 +57,7 @@ export function registerGithubSync(w: SyncWiring, dir = join(homedir(), '.cosmic
     important: w.important, privateDay: w.privateDay, researchDay: w.researchDay,
     seal: (id, records) => { const v = getAppVaultService(); if (!v) throw new Error('Set up the data vault first (Settings → Data vault): its key encrypts the private logs.'); return sealPack(v.archiveAccess().keys, id, records).sealed },
     backend: async (_repo, name) => { try { const [account] = name.split('/'); await getGitHubToken(account!); return new GitHubFiles(name, () => getGitHubToken(account!), fetchFn) } catch { return null } },
-    removeHistory: (keys) => { const f = join(w.userData, 'website-scrapers.db'); if (!existsSync(f) || !keys.length) return 0; const db = new DatabaseSync(f); let n = 0; try { db.exec('BEGIN'); const del = db.prepare('DELETE FROM kv WHERE key = ? AND key LIKE ?'); for (const k of keys) n += Number(del.run(k, 'history/%').changes); db.exec('COMMIT') } catch (e) { try { db.exec('ROLLBACK') } catch { /* closed */ } throw e } finally { db.close() } return n },
+    removeHistory: (keys) => removeScraperHistory(join(w.userData, 'website-scrapers.db'), keys),
     record: w.record
   })
   const s = svc

@@ -39,6 +39,7 @@ export class GitHubFiles {
   }
   /** Reads a file back and says whether it is exactly what was sent. */
   async verify(path: string, content: Buffer): Promise<boolean> {
+    if (!SAFE_PATH.test(path) || path.includes('..') || path.includes('//')) return false // the same rule as for writing
     const r = await this.call(`/contents/${path}?ref=${this.branch}`); if (!r.ok) return false
     return ((await r.json()) as { sha?: string }).sha === blobSha(content)
   }

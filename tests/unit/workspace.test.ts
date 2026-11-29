@@ -73,3 +73,18 @@ describe('workspace MCP tools', () => {
     await t.workspace_delete!.run({ id: c.id }, ctx); expect(s.list()).toEqual([])
   })
 })
+
+describe('hostile items (B-14)', () => {
+  it('the policy comes before anything the item says, and nothing in the title or the Markdown can add a tag', () => {
+    const html = frameDoc({ format: 'html', title: 'x</title><script>steal()</script>', body: '<meta http-equiv="Content-Security-Policy" content="default-src *"><img src="http://evil.test/p.png"><form action="http://evil.test"></form>' })
+    expect(html.indexOf('Content-Security-Policy')).toBeLessThan(html.indexOf('http://evil.test')); expect(html).not.toContain('</title><script>steal()')
+    expect(html.match(/<title>.*?<\/title>/)![0]).toContain('&lt;script&gt;')
+    const md = mdToHtml('![x](http://evil.test/a.png)\n<img src=x onerror=alert(1)>\n[link](javascript:alert(1))\n**ok**')
+    expect(md).not.toMatch(/<img|<a |<script|onerror="|href=/); expect(md).toContain('<b>ok</b>')
+  })
+  it('the policy forbids the network, storage, frames, forms and a new base address', () => {
+    for (const d of ["default-src 'none'", "form-action 'none'", "base-uri 'none'"]) expect(FRAME_CSP).toContain(d)
+    expect(FRAME_CSP).not.toMatch(/connect-src|frame-src|https?:|\*/)
+    expect(frameDoc({ format: 'md', title: 't', body: 'x' })).not.toMatch(/localStorage|document\.cookie|XMLHttpRequest|fetch\(|WebSocket|top\.location/)
+  })
+})

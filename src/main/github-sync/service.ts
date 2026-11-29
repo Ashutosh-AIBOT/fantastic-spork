@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { atomicWriteFileSync } from '../storage/atomic-write'
+import { redactSecrets } from '../../shared/secrets'
 import { DEFAULT_SYNC, PRIVATE_REPOS, REPO_KEYS, dayPath, partDue, removable, reportLine, toPublicRecord, type Ledger, type PublicRecord, type RepoKey, type SyncReport, type SyncSettings } from '../../shared/github-sync'
 import { isDay, localDay } from '../../shared/report-centre'
 import type { FileToPush } from './files-backend'
@@ -26,7 +27,9 @@ export interface SyncDeps {
   now?: () => number
 }
 const PRIVATE_DAYS = 14
-const jsonl = (rows: readonly unknown[]): Buffer => Buffer.from(rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
+/** Plain files are public (or at least readable on GitHub): anything shaped like a key, token or password in scraped text is masked first, and counted. */
+let masked = 0
+const jsonl = (rows: readonly unknown[]): Buffer => { const r = redactSecrets(rows.map((x) => JSON.stringify(x)).join('\n') + '\n'); masked += r.count; return Buffer.from(r.text) }
 
 /**
  * The daily GitHub sync. It builds one file per kind per day, writes each to a local outbox first, pushes only to repos the owner approved,
@@ -89,9 +92,9 @@ export class SyncService {
   async run(now = this.now()): Promise<SyncReport> {
     const s = this.settings(); const day = localDay(now); const rep: SyncReport = { day, at: now, pushed: [], waiting: [], removed: 0, freedBytes: 0, errors: [], note: '' }
     if (!s.enabled) { rep.note = 'GitHub sync is off.'; return this.finish(rep) }
-    let plan: ReturnType<SyncService['plan']>
+    let plan: ReturnType<SyncService['plan']>; masked = 0
     try { plan = this.plan(now) } catch (e) { rep.errors.push(e instanceof Error ? e.message : String(e)); rep.note = 'Nothing could be prepared.'; return this.finish(rep) }
-    const { files, days } = plan; const ledger = this.ledger()
+    const { files, days } = plan; const ledger = this.ledger(); const hidden = masked; masked = 0
     const todo = files.filter((f) => !ledger[f.path]?.verified)
     for (const f of todo) { const p = join(this.f('outbox'), f.repo, f.path); atomicWriteFileSync(p, f.content, { mode: 0o600 }) }
     for (const repo of REPO_KEYS) {
@@ -107,7 +110,7 @@ export class SyncService {
     }
     mkdirSync(this.d.dir, { recursive: true, mode: 0o700 }); atomicWriteFileSync(this.f('ledger.json'), JSON.stringify(ledger), { mode: 0o600 })
     if (s.cleanScraperHistory) { const keys = removable(days, ledger, now); if (keys.length) { rep.removed = this.d.removeHistory(keys); rep.freedBytes = this.d.history().filter((h) => keys.includes(h.key)).reduce((n, h) => n + h.bytes, 0) } }
-    rep.note = rep.pushed.length || rep.removed ? 'Pushed and cleaned.' : rep.waiting.length ? 'Files are ready in the outbox and wait for a repo, a sign-in or your approval.' : 'Nothing was due today.'
+    rep.note = (rep.pushed.length || rep.removed ? 'Pushed and cleaned.' : rep.waiting.length ? 'Files are ready in the outbox and wait for a repo, a sign-in or your approval.' : 'Nothing was due today.') + (hidden ? ` ${hidden} secret-like strings were masked before pushing.` : '')
     return this.finish(rep)
   }
   private finish(r: SyncReport): SyncReport {
