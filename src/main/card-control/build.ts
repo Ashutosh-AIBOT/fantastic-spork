@@ -4,6 +4,7 @@ import { createCardControl, type AuditEntry, type CardControl } from './registry
 import { laptopTools } from './tools/laptop'
 import { logsTools } from './tools/logs'
 import { profileTools } from './tools/profile'
+import { withJournal } from './tools/profile-journal'
 import { projectTools } from './tools/projects'
 import { protectionTools } from './tools/protection'
 import { activityTools } from './tools/activity'
@@ -22,7 +23,7 @@ import type { CardTool } from './types'
 /** Every tool of the card, in the order agents see them. */
 export function cardTools(d: CardControlDeps, approvals: () => ReturnType<ApprovalQueue['list']>): CardTool[] {
   return [
-    ...profileTools(d),
+    ...withJournal(d, profileTools(d)),
     ...projectTools(d),
     ...logsTools(d),
     ...activityTools(d),

@@ -1,3 +1,4 @@
+import { noteScrapeRun } from '../report-centre'
 import { createKnowledge, type InRun, type Knowledge } from '../knowledge'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
@@ -39,7 +40,7 @@ const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
 }
 
 /** The scrapers' store, with each run record also given to the knowledge store. */
-const withRunCopy = <T extends { addRun(site: string, run: InRun): Promise<void> }>(st: T, k: Knowledge): T => ({ ...st, addRun: async (site: string, run: InRun) => { await st.addRun(site, run); k.onRun(site, run) } }) as T
+const withRunCopy = <T extends { addRun(site: string, run: InRun): Promise<void> }>(st: T, k: Knowledge): T => ({ ...st, addRun: async (site: string, run: InRun) => { await st.addRun(site, run); k.onRun(site, run); noteScrapeRun(run) } }) as T
 
 /** One service for the app, built on first use so a missing contact URL only affects the scraper page. */
 export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean } {

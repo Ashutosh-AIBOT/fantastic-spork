@@ -5,6 +5,8 @@ import { IpcChannels } from '../../shared/ipc-contract'
 import { WorkJournal } from './journal'
 import { rollupDay, isDay, localDay } from '../../shared/report-centre'
 import { queryFeed, type FeedItem, type FeedKind, type FeedQuery } from '../../shared/report-feed'
+import { ScrapeTally, researchLine, morningLines, type Line } from './adapters'
+import type { MorningRoutineReport } from '../../shared/laptop-routine'
 import { buildFeed, realSources, type FeedSources } from './feeds'
 
 export { WorkJournal } from './journal'
@@ -36,3 +38,12 @@ export function registerReportCentre(j: WorkJournal = workJournal()): void {
   handleInvoke(IpcChannels.ReportWorkRecent, async (days?: number) => { try { return { ok: true as const, value: j.recent(Math.min(Math.max(Number(days) || 14, 1), 90)) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.ReportFeed, async (q: FeedQuery) => { try { return { ok: true as const, value: runFeed({ ...q, kind: q?.kind === 'leads' ? 'leads' : 'jobs' }) } } catch (e) { return fail(e) } })
 }
+
+const log = (l: Line | null, source: string): void => { if (l) try { workJournal().record({ ...l, source }, source) } catch { /* the journal never stops the work it describes */ } }
+const tally = new ScrapeTally()
+/** Called by the scrapers after every run: one summary line every 30 minutes. */
+export const noteScrapeRun = (run: { items: number; newItems: number; outcome: string }): void => log(tally.add(run, Date.now()), 'scrapers')
+/** Called when a research job ends. */
+export const noteResearch = (job: Parameters<typeof researchLine>[0]): void => log(researchLine(job), 'research')
+/** Called when the morning routine has written its report. */
+export const noteMorning = (r: MorningRoutineReport): void => { for (const l of morningLines(r)) log(l, 'morning-routine') }

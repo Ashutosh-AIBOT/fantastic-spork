@@ -1,3 +1,4 @@
+import { emitMorning } from './morning-sink'
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -21,7 +22,6 @@ import { runNightlyVaultBackup } from '../data-vault'
 import { cardActivity } from '../card-activity'
 import { cardActivityToday, withMorningV2 } from './morning-report-v2'
 import type { VaultMorningSummary } from '../../shared/data-vault'
-
 const execFileAsync = promisify(execFile)
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 const ON_CALENDAR = '*-*-* 07:00:00'
@@ -204,6 +204,7 @@ export async function runMorningRoutine(opts: MorningRoutineOptions = {}): Promi
     const final = withMorningV2(report, reportsDir, (opts.activityStatsFn ?? (() => cardActivityToday(cardActivity(), dateStr)))())
     mkdirSync(reportsDir, { recursive: true, mode: 0o700 })
     atomicWriteFileSync(reportPath, JSON.stringify(final, null, 2), { mode: 0o600 })
+    emitMorning(final)
     return final
   })
 }

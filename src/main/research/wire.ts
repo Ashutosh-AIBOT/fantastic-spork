@@ -9,6 +9,7 @@ import { appKeys } from '../keys'
 import { guarded, pickProvider } from './search'
 import { createResearch, setAppResearch } from './engine'
 import { createModeRunner, loopDepsFor, type ModePorts } from './modes'
+import { noteResearch } from '../report-centre'
 import type { Msg } from './loop'
 import type { PageDeps } from './read-page'
 
@@ -34,7 +35,7 @@ export function wireResearch(o: { db: DatabaseSync; chat: (m: Msg[], maxTokens: 
     search: () => { const k = appKeys(); if (!k) return null; const p = pickProvider((n) => { const v = k.listService(n)[0]; return v ? k.serviceSecret(v.id, n) : null }); return p ? guarded(p, () => o.privateWords?.() ?? [], () => undefined) : null }
   }
   const engine = createResearch(o.db, (ctx) => loopDepsFor(ports, ctx)); engine.jobs.markInterrupted(); setAppResearch(engine)
-  engine.events.on((e) => { for (const w of BrowserWindow.getAllWindows()) { if (!w.isDestroyed()) w.webContents.send(IpcChannels.CollectionsResearchProgress, e) } })
+  engine.events.on((e) => { if (e.state === 'done' || e.state === 'partial' || e.state === 'failed') noteResearch(engine.jobs.get(e.jobId)); for (const w of BrowserWindow.getAllWindows()) { if (!w.isDestroyed()) w.webContents.send(IpcChannels.CollectionsResearchProgress, e) } })
   registerToolboxIpc(() => appToolbox(app.getPath('userData')))
   handleInvoke(IpcChannels.CollectionsResearchCancel, (jobId: unknown) => ({ ok: true as const, value: engine.cancel(String(jobId)) }))
   return createModeRunner(ports, engine)

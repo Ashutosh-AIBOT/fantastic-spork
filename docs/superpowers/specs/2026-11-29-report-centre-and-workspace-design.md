@@ -51,3 +51,10 @@ read: `report_work_day`, `report_work_days`, `report_goals_progress`, `report_jo
 - R5 MCP tools for R1–R4 (can land with each stage); AGENTS.md docs.
 - R6 Retention (90 days + weekly), tests, architecture baseline, end-to-end check.
 Each stage: tests first, typecheck, full suite, local commit. No push without the owner.
+
+## Status (2026-11-29)
+- R1 done: journal, Report Centre group on every card (Profile Home too), Xomni Work, Goals progress; MCP `report_work_log`, `report_task_update`, `report_work_day(s)`, `report_goals_progress`.
+- R1b done: automatic lines from the day brain (plan + tasks), the morning routine (sync, scan, clean-up plan, trash, backup), research jobs, scrapers (one line per 30 min), and goal/stage/target writes through the card tools.
+- R2/R3 done: Best jobs and Leads (24,648 jobs read from the real database in 0.6 s; leads show an honest empty state until `ld-` scrapers have run). MCP `report_jobs`, `report_leads`.
+- R4 done: Xomni Workspace with sandboxed pages that read live values; MCP `workspace_*`.
+- Not done / next: tasks are only marked done by an agent or by hand over MCP (no UI button on Xomni Work yet); old-day weekly summaries are a line count only; the owner cannot yet create a workspace item by hand in the UI (agents can); no automatic "task done" detection from chats.
