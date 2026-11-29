@@ -23,6 +23,8 @@ const HERMES_CONFIG = join(home, '.hermes', 'config.yaml')
 const OPENCLAW_CONFIG = join(home, '.openclaw', 'openclaw.json')
 const MCP_SCRIPT = mcpScriptPath()
 
+/** The cosmic-card tools AGY and Claude Code may call in a chat: reads only. Anything that writes, deletes, runs scans or uses keys stays refused (headless mode cannot ask, so it is denied). */
+export const AGY_READ_TOOLS = ['get_card', 'get_project_card', 'get_summary', 'get_card_chat_history', 'list_card_activity', 'list_card_entries', 'list_card_schedules', 'list_cards_in_scope', 'list_profile_projects', 'get_profile_project', 'read_card_activity', 'read_card_logs', 'read_activity_combined', 'read_logs', 'search_knowledge', 'knowledge_query', 'get_laptop_health', 'get_laptop_storage', 'get_laptop_security', 'get_morning_report', 'get_agent_bridge_status', 'list_answer_modes', 'get_host_info'] as const
 /**
  * One turn with Claude Code, like Hermes and OpenClaw: its non-interactive mode (`claude -p`), run in the home
  * folder (not inside any repo), at most 8 steps, JSON out. In this mode anything that needs a permission (editing
@@ -31,7 +33,7 @@ const MCP_SCRIPT = mcpScriptPath()
  */
 export function askClaudeCode(message: string, run: typeof execFile = execFile): Promise<string> {
   return new Promise((resolve, reject) => {
-    run('claude', ['-p', '--output-format', 'json', '--max-turns', '8', '--', message], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000, env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: 'cosmic-xomni' } }, (err, stdout) => {
+    run('claude', ['-p', '--output-format', 'json', '--max-turns', '8', '--allowedTools', AGY_READ_TOOLS.map((t) => `mcp__cosmic-card__${t}`).join(','), '--', message], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000, env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: 'cosmic-xomni' } }, (err, stdout) => {
       const text = String(stdout ?? '')
       try {
         const j = JSON.parse(text) as { result?: string; is_error?: boolean; subtype?: string }
@@ -42,8 +44,6 @@ export function askClaudeCode(message: string, run: typeof execFile = execFile):
   })
 }
 
-/** The cosmic-card tools AGY may call in a chat: reads only. Anything that writes, deletes, runs scans or uses keys stays refused (headless mode cannot ask, so it is denied). */
-export const AGY_READ_TOOLS = ['get_card', 'get_project_card', 'get_summary', 'get_card_chat_history', 'list_card_activity', 'list_card_entries', 'list_card_schedules', 'list_cards_in_scope', 'list_profile_projects', 'get_profile_project', 'read_card_activity', 'read_card_logs', 'read_activity_combined', 'read_logs', 'search_knowledge', 'knowledge_query', 'get_laptop_health', 'get_laptop_storage', 'get_laptop_security', 'get_morning_report', 'get_agent_bridge_status', 'list_answer_modes', 'get_host_info'] as const
 const agySettings = (): string => JSON.stringify({ permissions: { allow: AGY_READ_TOOLS.map((t) => `mcp(cosmic-card/${t})`) } })
 
 /**

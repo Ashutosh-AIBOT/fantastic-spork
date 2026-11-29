@@ -29,7 +29,9 @@ describe('Claude Code as a chat engine', () => {
     expect(await askClaudeCode('--dangerously-skip-permissions hi', run as never)).toBe('All good.')
     const [cmd, args, opts] = run.mock.calls[0]!
     expect(cmd).toBe('claude')
-    expect(args).toEqual(['-p', '--output-format', 'json', '--max-turns', '8', '--', '--dangerously-skip-permissions hi'])
+    expect(args.slice(0, 5)).toEqual(['-p', '--output-format', 'json', '--max-turns', '8'])
+    expect(args[5]).toBe('--allowedTools'); expect(args[6]).toContain('mcp__cosmic-card__get_card'); expect(args[6]).not.toMatch(/delete|execute|purge|use_key|set_|update_|add_|remove_|\*/)
+    expect(args.slice(7)).toEqual(['--', '--dangerously-skip-permissions hi'])
     expect(args).not.toContain('--dangerously-skip-permissions')
     expect((opts as { cwd: string }).cwd).not.toMatch(/Cosmic-Browser/)
   })
