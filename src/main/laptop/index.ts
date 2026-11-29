@@ -39,7 +39,7 @@ import { registerWorkspace } from '../workspace'
 import { registerChatMirror } from '../chat-mirror'
 import { registerChatSummary } from '../chat-summary'
 import { registerMirror, watchWindowEvents, eventsOf, mirror } from '../mirror'
-import { registerGithubSync } from '../github-sync'
+import { githubSync, registerGithubSync } from '../github-sync'
 import { appResearch } from '../research'
 import { desk } from '../knowledge-desk'
 import { registerScraperControl, scraperControl, siteIdList, kindOfSite, useScraperData } from '../scraper-control'
@@ -47,7 +47,7 @@ import { registerDesk } from '../knowledge-desk'
 import { OWNER_ID } from '../../shared/scraper-control'
 import { getPersonBrief } from '../people'
 import { siteById, sitesOf } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
-import { feedItems, noteMorning, registerReportCentre, useFeedFolder, workJournal } from '../report-centre'
+import { feedItems, noteMorning, registerReportCentre, registerSystemTasks, useFeedFolder, workJournal } from '../report-centre'
 import { setMorningSink } from './morning-sink'
 import { judge, readHardware } from '../hardware-guard'
 import { homedir } from 'node:os'
@@ -141,6 +141,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   registerReportCentre()
   registerWorkspace()
   registerChatMirror()
+  registerSystemTasks(() => { const g = githubSync()?.settings(); return { learning: scraperControl().get(OWNER_ID).learning.times, mirror: mirror()?.settings().time ?? '23:30', sync: g?.enabled ? g.pushTime : null, summary: '23:50' } })
   registerChatSummary({ desk: desk(), personId: OWNER_ID, research: () => appResearch()?.jobs.list(300) ?? [], ask: (prompt) => askAgentEngine(mirror()?.settings().engine ?? 'hermes', prompt), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
   registerMirror({ work: (day) => workJournal().readDay(day), ask: (engine, prompt) => askAgentEngine(engine, prompt), people: () => [OWNER_ID, ...Object.keys(scraperControl().everyone())], guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
   void import('electron').then(({ app, BrowserWindow }) => { app.on('browser-window-created', (_e, w) => watchWindowEvents(w)); for (const w of BrowserWindow.getAllWindows()) watchWindowEvents(w) }).catch(() => undefined) // the window's own changes, with their real time

@@ -13,6 +13,8 @@ import { buildFeed, realSources, type FeedSources } from './feeds'
 
 export { WorkJournal } from './journal'
 export { markTask } from './tasks'
+export { SystemTasks, type SystemTimes } from './system-tasks'
+import { SystemTasks, type SystemTimes } from './system-tasks'
 import { markTask } from './tasks'
 let journal: WorkJournal | null = null
 /** The app's work journal (created on first use; `~/.cosmic/report/work`). */
@@ -57,3 +59,11 @@ export const noteScrapeRun = (run: { items: number; newItems: number; outcome: s
 export const noteResearch = (job: Parameters<typeof researchLine>[0]): void => log(researchLine(job), 'research')
 /** Called when the morning routine has written its report. */
 export const noteMorning = (r: MorningRoutineReport): void => { for (const l of morningLines(r)) log(l, 'morning-routine') }
+
+/** Puts the system's own steps (learning times, Mirror, sync, old-chat summary) on today's Xomni Work page and keeps their status true (checked every 5 minutes). */
+export function registerSystemTasks(times: () => SystemTimes, j: WorkJournal = workJournal()): SystemTasks {
+  const t = new SystemTasks({ journal: j, times })
+  const first = setTimeout(() => { try { t.tick() } catch { /* the page only misses the lines */ } }, 20_000); first.unref()
+  const every = setInterval(() => { try { t.tick() } catch { /* same */ } }, 5 * 60_000); every.unref()
+  return t
+}
