@@ -33,19 +33,33 @@ export interface FeedSources {
 }
 const isLead = (site: string): boolean => site.startsWith('ld-')
 
+/** What was made of each list last time: a list whose text, profile and applied marks did not change is not parsed or scored again (B-15: 250-575 ms every 5 minutes on 1,500 lists). */
+export interface FeedCache { parsed: number; size: () => number; get: (key: string, sig: string) => FeedItem[] | null; set: (key: string, sig: string, items: FeedItem[]) => void; keep: (keys: ReadonlySet<string>) => void }
+export function createFeedCache(): FeedCache {
+  const m = new Map<string, { sig: string; items: FeedItem[] }>()
+  const c: FeedCache = { parsed: 0, size: () => m.size, get: (k, sig) => (m.get(k)?.sig === sig ? m.get(k)!.items : null), set: (k, sig, items) => { m.set(k, { sig, items }) }, keep: (keys) => { for (const k of m.keys()) if (!keys.has(k)) m.delete(k) } }
+  return c
+}
+
 /** Every job (or lead) every source has, de-duplicated. Naukri's own entries carry its score and applied mark. */
-export function buildFeed(kind: FeedKind, src: FeedSources): FeedItem[] {
+export function buildFeed(kind: FeedKind, src: FeedSources, cache?: FeedCache): FeedItem[] {
   const p = src.profile(); const out: FeedItem[] = []
   const nk = kind === 'jobs' ? src.naukri() : []
   const applied = new Set(nk.filter((j) => j.appliedAt).map((j) => str(j.url, 600)))
+  const seen = new Set<string>(); const sig = `${JSON.stringify(p)}|${[...applied].sort().join(',')}` // what a list's items depend on besides its own text
   for (const j of nk) { const it = itemOf({ ...j, company: j.company, fetchedAt: j.firstSeen }, 'naukri', p, applied); if (it) { it.score = typeof j.score === 'number' ? j.score : it.score; if (Array.isArray(j.reasons)) it.why = (j.reasons as unknown[]).map(String); out.push(it) } }
   for (const { site, json } of src.items()) {
     if (isLead(site) !== (kind === 'leads')) continue
+    const key = `${kind}|${site}`; seen.add(key)
+    const hit = cache?.get(key, `${sig}|${json}`); if (hit) { out.push(...hit); continue }
     let arr: unknown; try { arr = JSON.parse(json) } catch { continue }
     if (!Array.isArray(arr)) continue
     if (kind === 'jobs' && !(arr[0] && typeof arr[0] === 'object' && 'company' in (arr[0] as object))) continue // a news list is not a job list
-    for (const r of arr as Raw[]) { const it = itemOf(r, site, p, applied); if (it) out.push(it) }
+    if (cache) cache.parsed++
+    const mine: FeedItem[] = []; for (const r of arr as Raw[]) { const it = itemOf(r, site, p, applied); if (it) mine.push(it) }
+    cache?.set(key, `${sig}|${json}`, mine); out.push(...mine)
   }
+  cache?.keep(seen)
   return dedupeFeed(out)
 }
 

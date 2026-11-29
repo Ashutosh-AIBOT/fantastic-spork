@@ -9,7 +9,7 @@ import { ScrapeTally, researchLine, morningLines, type Line } from './adapters'
 import type { MorningRoutineReport } from '../../shared/laptop-routine'
 import { applyPrefsCached } from '../../shared/job-filter'
 import { scraperControl } from '../scraper-control'
-import { buildFeed, realSources, type FeedSources } from './feeds'
+import { buildFeed, createFeedCache, realSources, type FeedSources } from './feeds'
 
 export { WorkJournal } from './journal'
 export { markTask } from './tasks'
@@ -24,12 +24,13 @@ const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: 
 
 /** Report Centre channels: one day of Xomni work, the list of days, and a note the owner writes by hand. */
 let sources: FeedSources | null = null
+const feedCache = createFeedCache()
 const cache = new Map<FeedKind, { at: number; items: FeedItem[] }>()
 /** Jobs / leads from every source (built at most every 5 minutes: the scrapers hold ~1,500 lists). */
 export function feedItems(kind: FeedKind, now = Date.now()): FeedItem[] {
   const c = cache.get(kind)
   if (c && now - c.at < 300_000) return c.items
-  const items = sources ? buildFeed(kind, sources) : []
+  const items = sources ? buildFeed(kind, sources, feedCache) : []
   cache.set(kind, { at: now, items }); return items
 }
 /** Jobs the person's own choices (roles, years, places) leave, then the page's filters. Leads and a person with no saved choices see the whole feed. */
