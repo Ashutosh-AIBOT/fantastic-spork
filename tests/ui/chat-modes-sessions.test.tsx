@@ -2,6 +2,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { useChatSession } from '../../src/renderer/src/components/agents/use-chat-session'
+import { INTERRUPTED, markInterrupted, MAX_PARALLEL, runLimited, settleStored } from '../../src/renderer/src/lib/chats/jobs'
 import { convKey, getConv, latestConvId, listConvs, saveConv, summaryOf, sysDayId } from '../../src/renderer/src/lib/chats/conversations'
 
 const k = convKey('card', 'p9')
@@ -38,5 +39,29 @@ describe('each mode has its own chats; System has one per day', () => {
     act(() => result.current.newChat()); expect(result.current.session).toBe(sysDayId())
     act(() => result.current.setMode('normal')); expect(result.current.session).not.toBe('g1'); expect(result.current.session).not.toBe(sysDayId())
     expect(localStorage.getItem('cosmic:chat-mode:p9')).toBe('normal')
+  })
+})
+
+describe('jobs survive closing the chat and the app, and run at most three at once', () => {
+  const job = (id: number, status: 'working' | 'done') => ({ id, mine: false, text: 'Working…', job: { mode: 'goals' as const, status } })
+  it('a job still "working" with no live run is shown as interrupted; a live one is left alone', () => {
+    const out = markInterrupted([job(5, 'working'), job(6, 'working'), job(7, 'done')], new Set([6]))
+    expect(out[0]).toMatchObject({ text: INTERRUPTED, job: { status: 'error' } }); expect(out[1]!.text).toBe('Working…'); expect(out[2]!.job!.status).toBe('done')
+  })
+  it('a finished job is written into the saved chat even when another chat is open', () => {
+    saveConv(k, 'g1', [user('goal'), job(5, 'working')], 1000, 'goals')
+    settleStored(k, 'g1', 5, '**Goal** done', 'done', 'goals')
+    expect(getConv(k, 'g1')!.msgs[1]).toMatchObject({ text: '**Goal** done', job: { status: 'done' } })
+    settleStored(k, 'nope', 5, 'x', 'done', 'goals') // an unknown chat is ignored
+  })
+  it('at most MAX_PARALLEL jobs run together; the rest wait and still finish', async () => {
+    let now = 0, peak = 0; const gates: Array<() => void> = []
+    const task = () => runLimited(async () => { now++; peak = Math.max(peak, now); await new Promise<void>((r) => gates.push(r)); now-- })
+    const all = Promise.all([task(), task(), task(), task(), task()])
+    await new Promise((r) => setTimeout(r, 10))
+    expect(now).toBe(MAX_PARALLEL); expect(MAX_PARALLEL).toBe(3)
+    while (gates.length) { gates.shift()!(); await new Promise((r) => setTimeout(r, 5)) }
+    await all
+    expect(peak).toBe(3); expect(now).toBe(0)
   })
 })

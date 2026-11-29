@@ -14,6 +14,7 @@ import { ModeSwitch } from './ModeSwitch'
 import { measure } from '../../lib/metrics/xomni-metrics'
 import { useModeJobs } from './use-mode-jobs'
 import { chatHistory } from './chat-history'
+import { markInterrupted } from '../../lib/chats/jobs'
 import { FormatChips } from './FormatChips'
 import { formatHint, readFormat } from '../../lib/chats/chat-format'
 import { readMode, saveMode, type ChatMode } from '../../lib/chats/chat-mode'
@@ -57,7 +58,7 @@ export function ScopeAgentChat({
   // One conversation holds many messages, from any agent (each message shows which one answered); it is saved as it grows.
   const ck = convKey(scope, id)
   const key = `${ck}|${session}`
-  const stored = (): ChatMsg[] | undefined => getConv(ck, session)?.msgs as ChatMsg[] | undefined
+  const stored = (): ChatMsg[] | undefined => { const m = getConv(ck, session)?.msgs; return m ? (markInterrupted(m) as ChatMsg[]) : undefined }
   const seeded = (): ChatMsg[] => (seed ? [{ id: 1, mine: true, text: seed.question ?? '' }, seed.engine ? { id: 2, mine: false, text: seed.answer, ai: seed.engine } : { id: 2, mine: false, text: seed.answer, ai: seed.ai, answer: seed }] : NONE)
   const [messages, setMessages] = useState<ChatMsg[]>(stored() ?? seeded())
   const [text, setText] = useState('')
@@ -67,7 +68,7 @@ export function ScopeAgentChat({
   const [ownMode, setOwnMode] = useState<ChatMode>(() => readMode(id))
   const mode = modeProp ?? ownMode
   const setMode = (m: ChatMode): void => { if (onMode) onMode(m); else { setOwnMode(m); saveMode(id, m) } }
-  const runJob = useModeJobs({ engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages), format: () => formatHint(readFormat(id)) })
+  const runJob = useModeJobs({ scope, id, session, engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages), format: () => formatHint(readFormat(id)) })
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
   const theme = getEngineTheme(engine)
