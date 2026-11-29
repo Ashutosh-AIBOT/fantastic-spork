@@ -42,7 +42,7 @@ Track B (B-02 … B-19) runs in parallel; B-02, B-03, B-04 first (they are the b
 | Track | Done | In progress | Not started |
 |---|---|---|---|
 | A | — | — | J0–J16 (plan complete) |
-| B | B-00, B-01, B-02, B-03, B-04, B-05, B-06, B-07, B-08, B-09, B-14 (B-15, B-16 partly) | — | B-10, B-11, B-12, B-13, B-17, B-18 (B-19 is the owner's) |
+| B | B-00 to B-18 (B-16 mitigated; B-10 part 3 and the live checks are the owner's) | — | B-19 (owner / hardware) |
 
 ## 6. What the owner must do himself (neither agent can)
 - Rebuild and start the app: `cd ~/Desktop/Orbit-Dashboards/Cosmic-Browser && npm run build && npm run start`, then go through the **Owner checklist** in Track B.
