@@ -4,7 +4,7 @@ import { execFile } from 'node:child_process'
  * The only way the lane talks to git. It can read, stage and commit inside a worktree, and add one; it has no way to
  * push, merge, rebase, reset, check out or delete a branch: those subcommands are refused here, whoever asks.
  */
-const ALLOWED = new Set(['worktree', 'rev-parse', 'diff', 'add', 'commit', 'status', 'log', 'ls-files', 'show'])
+const ALLOWED = new Set(['worktree', 'rev-parse', 'diff', 'add', 'commit', 'status', 'log', 'ls-files', 'show', 'for-each-ref', 'rev-list'])
 const WORKTREE_OK = new Set(['add', 'list'])
 
 export type Run = (args: string[], cwd: string) => Promise<{ code: number; stdout: string; stderr: string }>

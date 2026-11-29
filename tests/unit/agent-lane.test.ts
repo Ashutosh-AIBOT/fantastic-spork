@@ -82,6 +82,7 @@ describe('agent lane: the agent only edits files; the lane checks and commits lo
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.ts') && x !== 'git.ts')) {
       const src = readFileSync(join(dir, f), 'utf8')
       if (f === 'runner.ts') { expect(src).not.toMatch(/execFile\(\s*['"]git/); expect(src.match(/execFile\(/g)).toHaveLength(1); expect(src).toContain("execFile('claude'") } // the agent process only
+      else if (f === 'checks.ts') { const calls = [...src.matchAll(/await exec\('(\w+)', \[([^\]]*)\]/g)].map((m) => `${m[1]} ${m[2]!.replace(/['\s]/g, '')}`); expect(calls).toEqual(['npm run,typecheck', 'npx vitest,run']) } // typecheck and tests only: never build, start, dev or eslint
       else expect(src, f).not.toMatch(/execFile|spawn|child_process/); expect(src, f).not.toMatch(/['"`](push|merge|rebase|checkout|reset)['"`]/)
     }
   })

@@ -24,7 +24,8 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'paperclip', group: SMART_AI_GROUP, title: 'Paperclip', icon: '📎', kind: 'tab' },
   { id: 'openclaw', group: SMART_AI_GROUP, title: 'OpenClaw', icon: '🦞', kind: 'tab' },
   { id: 'card-mcp', group: SMART_AI_GROUP, title: 'MCP & access', icon: '🔌', kind: 'page' },
-  { id: 'card-xomni-stats', group: SMART_AI_GROUP, title: 'Xomni stats', icon: '📊', kind: 'page' }
+  { id: 'card-xomni-stats', group: SMART_AI_GROUP, title: 'Xomni stats', icon: '📊', kind: 'page' },
+  { id: 'card-agent-lane', group: SMART_AI_GROUP, title: 'Code lane', icon: '🧬', kind: 'page' }
 ]
 /** The Toolbox group of every card: what Xomni of this card may use (free APIs, MCP servers, connectors). */
 const TOOLBOX_ROWS: readonly SmartRow[] = [

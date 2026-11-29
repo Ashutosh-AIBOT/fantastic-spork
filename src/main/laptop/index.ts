@@ -33,6 +33,7 @@ import { hasCardToken, rotateCardToken } from './mcp-card-tokens'
 import { mcpConnectSnippets } from './mcp-connect'
 import type { McpCardStatus } from '../../shared/card-control'
 import { stopCardActivity } from '../card-activity'
+import { registerAgentLaneIpc } from '../agent-lane'
 
 export { laptopAnswer } from './answer'
 export { smartCardContext, smartCardReply } from './card-chat'
@@ -118,6 +119,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
     try { return { ok: true as const, value: await registerAgentMcp(agent, personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } }
   })
   handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: EngineCardScope }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId, p.card && typeof p.card.cardId === 'string' ? { cardId: p.card.cardId, level: p.card.level, label: String(p.card.label ?? p.card.cardId) } : undefined, typeof p.history === 'string' ? p.history : undefined) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  void import('electron').then(({ app }) => registerAgentLaneIpc(app.getAppPath())).catch(() => undefined) // the review page of the agent lane: the owner's kill switch, tickets and branches
   setTimeout(() => {
     void hasSmartCard().then(async (yes) => {
       if (!yes) return

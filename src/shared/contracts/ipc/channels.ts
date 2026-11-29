@@ -1,7 +1,7 @@
 // Split from the former monolithic shared contract (T04). Pure types/helpers, no Electron.
-import { CardControlChannels } from './card-control-channels'
+import { AgentLaneChannels, CardControlChannels } from './card-control-channels'
 export const IpcChannels = {
-  ...CardControlChannels,
+  ...CardControlChannels, ...AgentLaneChannels,
   ProfileList: 'profile:list',
   ProfileCreate: 'profile:create',
   ProfileDelete: 'profile:delete',

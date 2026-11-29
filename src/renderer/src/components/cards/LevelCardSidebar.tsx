@@ -49,7 +49,8 @@ export function buildSmartAiGroup(
       })),
       // P14/P15: which agents can reach this card over MCP, and how to connect one.
       { id: 'card-mcp', icon: '🔌', label: 'MCP & access', active: activeTab === 'card-mcp', testId: 'smart-ai-row-mcp', onClick: () => setTab('card-mcp') },
-      { id: 'card-xomni-stats', icon: '📊', label: 'Xomni stats', active: activeTab === 'card-xomni-stats', testId: 'smart-ai-row-stats', onClick: () => setTab('card-xomni-stats') }
+      { id: 'card-xomni-stats', icon: '📊', label: 'Xomni stats', active: activeTab === 'card-xomni-stats', testId: 'smart-ai-row-stats', onClick: () => setTab('card-xomni-stats') },
+      { id: 'card-agent-lane', icon: '🧬', label: 'Code lane', active: activeTab === 'card-agent-lane', testId: 'smart-ai-row-lane', onClick: () => setTab('card-agent-lane') }
     ]
   }
 }

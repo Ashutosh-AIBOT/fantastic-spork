@@ -6,4 +6,4 @@
 
 **Never run from here:** `npm run build|start|dev`, eslint (a malware loader was found there). Checks are typecheck and vitest only.
 
-**Status:** G1 (policy, gates, local commit) and G2 (`runner.ts`: ticket → agent edits → gates → retry up to 3) are built and tested with a fake agent and real temporary git repos. The approval tickets and review page (G3) are not built, and nothing in the app calls this module yet.
+**Status:** G1 (policy, gates, local commit), G2 (runner) and G3 (service with kill switch / tickets / branch list, IPC `agent-lane:state|act`, the "Code lane" page in the Smart AI group) are built and tested with a fake agent and real temporary git repos. The real agent (Claude Code, edit tools only) has not been run against this repo yet. Automatic tickets from the day analysis (G4) are not built.

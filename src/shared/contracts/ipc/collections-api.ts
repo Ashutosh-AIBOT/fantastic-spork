@@ -1,5 +1,6 @@
 import type { ArchivePackView, ArchiveSettingsView, ArchiveView, KnowledgeHit, KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod, SummaryView } from '../../knowledge'
 import type { AiMode, AiPoolKeyView, AiPoolResult, AiPoolView, LocalAiView, LocalModelId, WorkFolderView } from '../../ai-pool'
+import type { LaneAct, LaneState } from '../../agent-lane'
 import type {
   AgentBridgeStatus,
   BackupCleanupPlan,
@@ -222,6 +223,8 @@ export interface CollectionsApi {
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSync: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
+  agentLaneState: () => Promise<CollectionsResult<LaneState>>
+  agentLaneAct: (req: LaneAct) => Promise<CollectionsResult<LaneState>>
   agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string } }) => Promise<CollectionsResult<string>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
