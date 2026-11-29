@@ -6,6 +6,8 @@ import { ToolCalls } from './ToolCalls'
 import { ResearchProgress } from './ResearchProgress'
 import { Timeline } from './Timeline'
 import type { EngineTheme } from './engine-themes'
+import { PlanActions } from './PlanActions'
+import type { PlanTask } from '../../lib/planner/day-plan'
 
 export interface ChatMsg {
   id: number
@@ -14,7 +16,7 @@ export interface ChatMsg {
   ai?: boolean | string
   answer?: AgentAnswer
   /** A Goals or System job: working until the agent's reply replaces the text. */
-  job?: { mode: 'goals' | 'system'; status: 'working' | 'done' | 'error' }
+  job?: { mode: 'goals' | 'system'; status: 'working' | 'done' | 'error'; plan?: PlanTask[] }
 }
 
 export function ChatMessageThread({
@@ -60,6 +62,7 @@ export function ChatMessageThread({
               {m.answer ? <ToolCalls answer={m.answer} /> : null}
               {m.answer?.partial ? <div data-testid="partial-label" className="pa-note">Partial answer: {m.answer.partial.reason}</div> : null}
               {m.answer?.timeline?.length ? <Timeline entries={m.answer.timeline} /> : <FormattedAnswer text={m.text} />}
+              {m.job?.plan?.length ? <PlanActions tasks={m.job.plan} /> : null}
               <div className="pa-actions">
                 {m.answer?.traceId !== undefined ? (
                   <button type="button" className="pa-info-btn" data-testid="show-information" onClick={() => useAgentPages.getState().openTrace(m.answer!)}>

@@ -23,6 +23,7 @@ export function modePrompt(mode: Exclude<ChatMode, 'normal'>, text: string, fact
       'GOALS MODE. The owner states something they want to reach. Turn it into a plan they can start today.',
       'Answer with these sections: **Goal** (one line), **Plan** (numbered steps, each with a rough time), **Needs your approval** (anything that changes files, installs, deletes or spends), **First step now**.',
       'Tie it to the owner\'s goals and stage. Do not claim to have done anything; this is a plan only.',
+      'End with ONE fenced ```json block listing today\'s tasks: [{"title":"...","minutes":30,"priority":1,"reason":"..."}] (priority 1 = most important, minutes 5 to 480, at most 8 tasks). Nothing after the block.',
       `Goal: ${text}`
     ].join('\n')
   }

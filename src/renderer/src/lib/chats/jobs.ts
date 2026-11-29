@@ -15,10 +15,10 @@ export function markInterrupted(msgs: readonly StoredMsg[], live: ReadonlySet<nu
 }
 
 /** Writes a finished job's reply into the saved conversation (the open chat updates itself separately). */
-export function settleStored(ck: string, session: string, jid: number, text: string, status: 'done' | 'error', mode: ConvMode): void {
+export function settleStored(ck: string, session: string, jid: number, text: string, status: 'done' | 'error', mode: ConvMode, plan?: NonNullable<StoredMsg['job']>['plan']): void {
   const c = getConv(ck, session)
   if (!c) return
-  saveConv(ck, session, c.msgs.map((m) => (m.id === jid ? { ...m, text, job: { ...(m.job ?? { mode: 'goals' as const }), status } } : m)), undefined, mode)
+  saveConv(ck, session, c.msgs.map((m) => (m.id === jid ? { ...m, text, job: { ...(m.job ?? { mode: 'goals' as const }), status, ...(plan?.length ? { plan } : {}) } } : m)), undefined, mode)
 }
 
 let running = 0

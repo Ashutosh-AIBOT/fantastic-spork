@@ -3,6 +3,7 @@ import type { CardLevelId } from '../../../../shared/card-levels'
 import { modePrompt, systemFacts, type ChatMode } from '../../lib/chats/chat-mode'
 import { convKey } from '../../lib/chats/conversations'
 import { liveJobs, runLimited, settleStored } from '../../lib/chats/jobs'
+import { extractPlan } from '../../lib/planner/day-plan'
 import { measure } from '../../lib/metrics/xomni-metrics'
 import { CHAT_SAVED, type ChatEngine } from './engine-chat'
 import type { ChatMsg } from './ChatMessageThread'
@@ -21,7 +22,7 @@ export function useModeJobs(opts: { scope: string; id: string; session: string; 
   return useCallback((mode, text) => {
     const agent = (AGENTS.includes(engine) ? engine : 'hermes') as ChatEngine
     const jid = Date.now()
-    const done = (reply: string, status: 'done' | 'error'): void => { liveJobs.delete(jid); settleStored(convKey(scope, id), session, jid, reply, status, mode); setMessages((l) => l.map((m) => (m.id === jid ? { ...m, text: reply, job: { mode, status } } : m))); window.dispatchEvent(new Event(CHAT_SAVED)) }
+    const done = (raw: string, status: 'done' | 'error'): void => { const { text: reply, tasks } = mode === 'goals' && status === 'done' ? extractPlan(raw) : { text: raw, tasks: [] }; liveJobs.delete(jid); settleStored(convKey(scope, id), session, jid, reply, status, mode, tasks); setMessages((l) => l.map((m) => (m.id === jid ? { ...m, text: reply, job: { mode, status, ...(tasks.length ? { plan: tasks } : {}) } } : m))); window.dispatchEvent(new Event(CHAT_SAVED)) }
     setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: true, text }, { id: jid, mine: false, text: mode === 'goals' ? 'Drafting your plan…' : 'Checking the system…', ai: agent, job: { mode, status: 'working' } }])
     liveJobs.add(jid)
     void runLimited(async () => {
