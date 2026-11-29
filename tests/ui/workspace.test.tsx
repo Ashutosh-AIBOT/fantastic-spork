@@ -61,3 +61,17 @@ describe('the frame bridge', () => {
     post.mockClear(); ask(f, 'goal.headline', window); expect(post).not.toHaveBeenCalled()
   })
 })
+
+describe('making an item by hand (B-11)', () => {
+  it('New item sends the title, kind, Markdown body and "every card"; an empty title is not sent', async () => {
+    render(<CardCommonPage tab="card-workspace" />)
+    fireEvent.click(await screen.findByTestId('ws-new')); fireEvent.click(screen.getByTestId('ws-new-save')); expect(save).not.toHaveBeenCalled(); expect((await screen.findByTestId('ws-new-error')).textContent).toMatch(/title/i)
+    fireEvent.change(screen.getByTestId('ws-new-title'), { target: { value: 'My plan' } }); fireEvent.change(screen.getByTestId('ws-new-kind'), { target: { value: 'report' } }); fireEvent.change(screen.getByTestId('ws-new-body'), { target: { value: '# Plan\n- one' } })
+    fireEvent.click(screen.getByTestId('ws-new-save'))
+    await waitFor(() => expect(save).toHaveBeenCalledWith({ title: 'My plan', kind: 'report', format: 'md', body: '# Plan\n- one', pinTo: ['all'] }))
+  })
+  it('the Today newspaper starter makes an HTML item bound to real values', async () => {
+    render(<CardCommonPage tab="card-workspace" />); fireEvent.click(await screen.findByTestId('ws-new')); fireEvent.click(screen.getByTestId('ws-starter-paper'))
+    await waitFor(() => expect(save).toHaveBeenCalledWith(expect.objectContaining({ title: 'Today newspaper', kind: 'newspaper', format: 'html', pinTo: ['all'] })))
+  })
+})

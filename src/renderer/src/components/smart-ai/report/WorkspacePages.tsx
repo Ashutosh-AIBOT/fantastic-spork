@@ -6,6 +6,7 @@ import { useBindingData } from './use-bindings'
 import { useWorkspaceStore } from '../../../lib/workspace/use-workspace'
 import { shownOn, type WorkItem } from '../../../../../shared/workspace'
 import { WorkspaceFrame } from './WorkspaceFrame'
+import { WorkspaceNewForm } from './WorkspaceNewForm'
 
 /** Xomni Workspace → one item, in its sandboxed frame, reading live app values. */
 export function WorkspaceItemPage({ id }: { id: string }): React.JSX.Element {
@@ -28,7 +29,7 @@ export function WorkspaceItemPage({ id }: { id: string }): React.JSX.Element {
 export function WorkspaceHomePage(): React.JSX.Element {
   const cardId = useCurrentCard((s) => s.ctx.cardId)
   const { items, load } = useWorkspaceStore()
-  const [opened, setOpened] = useState<string | null>(null)
+  const [opened, setOpened] = useState<string | null>(null); const [making, setMaking] = useState(false)
   const [confirm, setConfirm] = useState<string | null>(null); const [error, setError] = useState<string | null>(null)
   useEffect(() => { void load() }, [load])
   const pin = async (id: string, to: 'all' | 'card' | 'none'): Promise<void> => {
@@ -42,6 +43,8 @@ export function WorkspaceHomePage(): React.JSX.Element {
   return (
     <div data-testid="workspace-home" className="u-text xs-page">
       <PageHeader icon={<LayersIcon size={20} />} title="Xomni Workspace" subtitle="Notes, reports, newspapers and tools your agents made. They can read real app values; they cannot reach the network or your files." />
+      <div className="xs-bar"><button type="button" className="cx-mode" data-testid="ws-new" aria-pressed={making} onClick={() => setMaking(!making)}>＋ New item</button></div>
+      {making ? <WorkspaceNewForm onSaved={() => { setMaking(false); void load() }} /> : null}
       {error ? <p role="alert" className="u-muted">{error}</p> : null}
       {items.length === 0 ? <p className="u-muted" data-testid="ws-empty">Nothing here yet. Ask Xomni, Hermes, OpenClaw or Claude Code (connected over MCP) to make something: a newspaper from today's scrapes, a goal board, a checklist. Each item gets its own row in the sidebar.</p> : null}
       <ul className="rc-list">

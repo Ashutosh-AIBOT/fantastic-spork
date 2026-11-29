@@ -6,6 +6,8 @@ import { WorkspaceStore } from '../../src/main/workspace/store'
 import { workspaceTools } from '../../src/main/card-control/tools/workspace'
 import { MAX_BODY, cleanItem, resolveBinding, shownOn } from '../../src/shared/workspace'
 import { FRAME_CSP, frameDoc, mdToHtml } from '../../src/shared/workspace-frame'
+import { TODAY_PAPER } from '../../src/shared/workspace-starters'
+import { BINDINGS } from '../../src/shared/workspace'
 
 const mk = () => new WorkspaceStore(mkdtempSync(join(tmpdir(), 'ws-')), () => 1_000)
 
@@ -86,5 +88,15 @@ describe('hostile items (B-14)', () => {
     for (const d of ["default-src 'none'", "form-action 'none'", "base-uri 'none'"]) expect(FRAME_CSP).toContain(d)
     expect(FRAME_CSP).not.toMatch(/connect-src|frame-src|https?:|\*/)
     expect(frameDoc({ format: 'md', title: 't', body: 'x' })).not.toMatch(/localStorage|document\.cookie|XMLHttpRequest|fetch\(|WebSocket|top\.location/)
+  })
+})
+
+describe('the Today newspaper starter (B-11)', () => {
+  it('is a valid item, asks only for names the app answers, and runs under the same policy', () => {
+    const r = cleanItem({ ...TODAY_PAPER, pinTo: ['all'] }, null, 1, 'owner'); expect(r.ok).toBe(true)
+    const names = [...TODAY_PAPER.body.matchAll(/data-bind="([^"]+)"/g)].map((m) => m[1]!)
+    expect(names.length).toBeGreaterThan(3)
+    for (const n of names) expect(BINDINGS.some(([k]) => k === n.replace(/\.stage\.[1-5]\./, '.stage.N.'))).toBe(true)
+    expect(frameDoc(TODAY_PAPER)).toContain(FRAME_CSP); expect(TODAY_PAPER.body).not.toMatch(/<script|http:|https:|<img|<form/)
   })
 })
