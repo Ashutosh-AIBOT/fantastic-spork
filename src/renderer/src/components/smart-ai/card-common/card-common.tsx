@@ -12,12 +12,13 @@ import { XomniStatsPage } from '../stats/XomniStatsPage'
 import { AgentLanePage } from '../lane/AgentLanePage'
 import { ReportWorkPage } from '../report/ReportWorkPage'
 import { ReportGoalsPage } from '../report/ReportGoalsPage'
+import { ReportFeedPage } from '../report/ReportFeedPage'
 import { KnowledgePage } from '../../knowledge'
 import { ToolboxConnectorsPage, ToolboxListPage } from '../../toolbox'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 export const isCommonTab = (tab: string | null | undefined): tab is (typeof COMMON_TABS)[keyof typeof COMMON_TABS] => Boolean(tab && ALL.has(tab))
 
@@ -98,7 +99,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
 }
 
 /** The Report Centre dropdown of every card: what Xomni did, and the goals' progress (Jobs and Leads follow). */
-export const REPORT_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.rWork, '🤖', 'Xomni Work', 'work'], [COMMON_TABS.rGoals, '🎯', 'Goals progress', 'goals']]
+export const REPORT_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.rWork, '🤖', 'Xomni Work', 'work'], [COMMON_TABS.rGoals, '🎯', 'Goals progress', 'goals'], [COMMON_TABS.rJobs, '💼', 'Best jobs', 'jobs'], [COMMON_TABS.rLeads, '🧲', 'Leads', 'leads']]
 
 /** The page of a common tab for the card on screen. */
 export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | null {
@@ -110,6 +111,8 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.lane) return <AgentLanePage />
   if (tab === COMMON_TABS.rWork) return <ReportWorkPage />
   if (tab === COMMON_TABS.rGoals) return <ReportGoalsPage />
+  if (tab === COMMON_TABS.rJobs) return <ReportFeedPage kind="jobs" />
+  if (tab === COMMON_TABS.rLeads) return <ReportFeedPage kind="leads" />
   if (tab === COMMON_TABS.tbApis) return <ToolboxListPage kind="api" />
   if (tab === COMMON_TABS.tbMcp) return <ToolboxListPage kind="mcp" />
   if (tab === COMMON_TABS.tbConnectors) return <ToolboxConnectorsPage />

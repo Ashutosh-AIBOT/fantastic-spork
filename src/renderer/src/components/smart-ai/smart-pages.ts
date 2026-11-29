@@ -31,7 +31,9 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
 /** The Report Centre group of every card (Profile Home too): what Xomni did, goals progress, best jobs, leads. */
 const REPORT_ROWS: readonly SmartRow[] = [
   { id: 'card-report-work', group: REPORT_GROUP, title: 'Xomni Work', icon: '🤖', kind: 'page' },
-  { id: 'card-report-goals', group: REPORT_GROUP, title: 'Goals progress', icon: '🎯', kind: 'page' }
+  { id: 'card-report-goals', group: REPORT_GROUP, title: 'Goals progress', icon: '🎯', kind: 'page' },
+  { id: 'card-report-jobs', group: REPORT_GROUP, title: 'Best jobs', icon: '💼', kind: 'page' },
+  { id: 'card-report-leads', group: REPORT_GROUP, title: 'Leads', icon: '🧲', kind: 'page' }
 ]
 /** The Toolbox group of every card: what Xomni of this card may use (free APIs, MCP servers, connectors). */
 const TOOLBOX_ROWS: readonly SmartRow[] = [

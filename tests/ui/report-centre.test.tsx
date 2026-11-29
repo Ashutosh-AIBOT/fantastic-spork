@@ -20,8 +20,8 @@ afterEach(cleanup)
 describe('Report Centre', () => {
   it('is in every card sidebar as its own group, Xomni Work first, and on Profile Home', () => {
     const g = withCommonRows([{ id: 'start', title: 'Start', items: [] }], 'x', () => undefined, 0, 'p').find((x) => x.id === 'report-centre')!
-    expect(g.title).toMatch(/Report Centre/); expect(g.items.map((i) => i.label)).toEqual(['Xomni Work', 'Goals progress'])
-    expect(SMART_ROWS.filter((r) => r.group === 'Report Centre').map((r) => r.title)).toEqual(['Xomni Work', 'Goals progress'])
+    expect(g.title).toMatch(/Report Centre/); expect(g.items.map((i) => i.label)).toEqual(['Xomni Work', 'Goals progress', 'Best jobs', 'Leads'])
+    expect(SMART_ROWS.filter((r) => r.group === 'Report Centre').map((r) => r.title)).toEqual(['Xomni Work', 'Goals progress', 'Best jobs', 'Leads'])
     expect(isCommonTab('card-report-work')).toBe(true); expect(isCommonTab('card-report-goals')).toBe(true)
   })
   it('Xomni Work shows today\'s plan with the last status of each task, and what was done', async () => {

@@ -25,7 +25,7 @@ describe('Smart AI card', () => {
   it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
     const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
-    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '📊Xomni stats', '🧬Code lane', '🤖Xomni Work', '🎯Goals progress', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔌Free APIs', '🧩MCP servers', '🐙Connectors'])
+    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '📊Xomni stats', '🧬Code lane', '🤖Xomni Work', '🎯Goals progress', '💼Best jobs', '🧲Leads', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔌Free APIs', '🧩MCP servers', '🐙Connectors'])
     fireEvent.click(screen.getByTestId('smart-group-settings'))
     expect(screen.getByTestId('smart-row-card-keys').textContent).toBe('🔑Keys & access')
     expect(screen.getByTestId('smart-row-card-logs').textContent).toBe('📜Card logs')

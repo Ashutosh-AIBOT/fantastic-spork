@@ -228,6 +228,7 @@ export interface CollectionsApi {
   dayBrainAct: (req: DayBrainActReq) => Promise<CollectionsResult<DayBrainView>>
   reportWorkDay: (day?: string) => Promise<CollectionsResult<import('../../report-centre').WorkDayView>>
   reportWorkDays: () => Promise<CollectionsResult<string[]>>
+  reportFeed: (q: import('../../report-feed').FeedQuery) => Promise<CollectionsResult<import('../../report-feed').FeedPage>>
   reportWorkRecent: (days?: number) => Promise<CollectionsResult<import('../../report-centre').WorkEvent[]>>
   contextSaveDigest: (req: { text: string }) => Promise<CollectionsResult<boolean>>
   agentLaneState: () => Promise<CollectionsResult<LaneState>>

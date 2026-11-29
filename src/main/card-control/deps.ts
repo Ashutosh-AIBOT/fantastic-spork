@@ -57,7 +57,7 @@ export interface CardControlDeps {
     setScheduleEnabled?: (cardId: string, id: string, enabled: boolean) => UserSchedule
   }
   /** Report Centre: the work journal agents read and write. */
-  report?: { record: (e: unknown, source: string) => { ok: true; event: import('../../shared/report-centre').WorkEvent } | { ok: false; error: string }; day: (day: string) => import('../../shared/report-centre').WorkEvent[]; days: () => string[]; recent: (days: number) => import('../../shared/report-centre').WorkEvent[] }
+  report?: { record: (e: unknown, source: string) => { ok: true; event: import('../../shared/report-centre').WorkEvent } | { ok: false; error: string }; day: (day: string) => import('../../shared/report-centre').WorkEvent[]; days: () => string[]; recent: (days: number) => import('../../shared/report-centre').WorkEvent[]; feed?: (q: import('../../shared/report-feed').FeedQuery) => import('../../shared/report-feed').FeedPage }
   laptop: {
     host: () => Promise<unknown>
     toolkit: (force: boolean) => Promise<unknown>

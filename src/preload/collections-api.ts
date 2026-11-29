@@ -141,6 +141,7 @@ export const collectionsApi: CollectionsApi = {
   dayBrainAct: (req) => ipcRenderer.invoke(IpcChannels.DayBrainAct, req),
   reportWorkDay: (day) => ipcRenderer.invoke(IpcChannels.ReportWorkDay, day),
   reportWorkDays: () => ipcRenderer.invoke(IpcChannels.ReportWorkDays),
+  reportFeed: (q) => ipcRenderer.invoke(IpcChannels.ReportFeed, q),
   reportWorkRecent: (days) => ipcRenderer.invoke(IpcChannels.ReportWorkRecent, days),
   contextSaveDigest: (req) => ipcRenderer.invoke(IpcChannels.ContextSaveDigest, req),
   agentLaneState: () => ipcRenderer.invoke(IpcChannels.AgentLaneState),

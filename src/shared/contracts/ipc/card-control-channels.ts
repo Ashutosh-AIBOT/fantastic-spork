@@ -1,6 +1,6 @@
 /** IPC channels added for the Profile Home command center: agent tools and approvals, Protected Items / the Cosmic trash, the Toolkit. */
 /** The agent lane page (state and one action). */
-export const AgentLaneChannels = { AgentLaneState: 'agent-lane:state', AgentLaneAct: 'agent-lane:act', ContextSaveDigest: 'context:save-digest', DayBrainState: 'day-brain:state', DayBrainAct: 'day-brain:act', ReportWorkDay: 'report:work-day', ReportWorkDays: 'report:work-days', ReportWorkRecent: 'report:work-recent' } as const
+export const AgentLaneChannels = { AgentLaneState: 'agent-lane:state', AgentLaneAct: 'agent-lane:act', ContextSaveDigest: 'context:save-digest', DayBrainState: 'day-brain:state', DayBrainAct: 'day-brain:act', ReportWorkDay: 'report:work-day', ReportWorkDays: 'report:work-days', ReportWorkRecent: 'report:work-recent', ReportFeed: 'report:feed' } as const
 export const CardControlChannels = {
   CardControlTools: 'card-control:tools',
   CardControlApprovals: 'card-control:approvals',
