@@ -2,6 +2,8 @@ import type { JobPrefs } from './scraper-control'
 import type { FeedItem } from './report-feed'
 
 const norm = (s: string): string => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9+#.]+/g, ' ').replace(/\s+/g, ' ').trim()
+/** Level II / III / IV in a title: those jobs usually want 2+ years (shown only to someone who accepts more than a year). */
+const LEVEL = /\b(ii|iii|iv)\b/
 const SENIOR = /\b(senior|sr|lead|staff|principal|head|director|manager|architect|vp|chief|expert)\b/
 const FILLER = new Set(['and', 'of', 'the', 'for', 'engineer', 'developer'])
 
@@ -45,6 +47,7 @@ export function judgeJob(j: Pick<FeedItem, 'title' | 'snippet' | 'experience' | 
   const stated = field ?? yearsOf(`${j.title} ${j.snippet}`)
   if (stated) return stated[0] > p.maxYears ? { keep: false, reason: 'experience' } : { keep: true, role: role ?? undefined }
   if (p.maxYears <= 2 && SENIOR.test(norm(j.title))) return { keep: false, reason: 'seniority' }
+  if (p.maxYears <= 1 && LEVEL.test(norm(j.title))) return { keep: false, reason: 'seniority' }
   return { keep: true, role: role ?? undefined, note: 'experience not stated' }
 }
 

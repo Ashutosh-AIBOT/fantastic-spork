@@ -41,6 +41,12 @@ describe('one job against your choices', () => {
     expect(judgeJob(job(), P)).toMatchObject({ keep: true, note: 'experience not stated', role: 'Generative AI Engineer' })
     expect(judgeJob(job({ title: 'Senior AI Engineer' }), { ...P, maxYears: 6 })).toMatchObject({ keep: true }) // a senior person sees seniors
   })
+  it('hides level II / III / IV titles for a 0-1 year person, but not Intern or Associate', () => {
+    expect(judgeJob(job({ title: 'AI Engineer II' }), { ...P, maxYears: 1 })).toEqual({ keep: false, reason: 'seniority' })
+    expect(judgeJob(job({ title: 'Python Developer III' }), { ...P, maxYears: 1 })).toEqual({ keep: false, reason: 'seniority' })
+    expect(judgeJob(job({ title: 'AI Engineer I' }), { ...P, maxYears: 1 })).toMatchObject({ keep: true })
+    expect(judgeJob(job({ title: 'AI Engineer II' }), { ...P, maxYears: 3 })).toMatchObject({ keep: true })
+  })
   it('not your role, skip words, remote-only, places', () => {
     expect(judgeJob(job({ title: 'Truck Driver' }), P)).toEqual({ keep: false, reason: 'role' })
     expect(judgeJob(job(), { ...P, skipWords: ['acme'] })).toEqual({ keep: false, reason: 'skip' })
