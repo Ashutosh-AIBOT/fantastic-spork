@@ -6,4 +6,4 @@
 
 **Never run from here:** `npm run build|start|dev`, eslint (a malware loader was found there). Checks are typecheck and vitest only.
 
-**Status:** G1 (this module, driven by a patch in tests). The agent runner (G2), the approval tickets and review page (G3) are not wired yet; nothing calls this module from the app.
+**Status:** G1 (policy, gates, local commit) and G2 (`runner.ts`: ticket → agent edits → gates → retry up to 3) are built and tested with a fake agent and real temporary git repos. The approval tickets and review page (G3) are not built, and nothing in the app calls this module yet.

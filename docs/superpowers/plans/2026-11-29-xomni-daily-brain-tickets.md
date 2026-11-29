@@ -19,6 +19,17 @@ Rules for every ticket: files ≤ 300 lines (tests ≤ 400); `npm run typecheck 
 | C1 | Chat / Goals / System switch, background jobs | 7e3dc117e |
 | C2 | Own chats per mode; one System chat per day + one-line summary | bbf930075 |
 | — | Real conversations (many messages, rename, delete, saved) | 59e98a886 |
+| A3 | Fix bare "[6]" answers | see git log |
+| A5 | Format chips (Auto/Short/Detailed/Steps/Table) | see git log |
+| A2b | Claude Code read-only tool list (Hermes/OpenClaw: not restrictable from the command line, see notes) | see git log |
+| C3, C5 | Jobs survive closing the chat/app; max 3 parallel | 197ebd023 |
+| C4, C6, D3 | Goals plan → timed tasks → schedules (on click); planner with small gaps | fce9b7b42 |
+| D1 | Wake-up catch-up already existed (`runMorningCatchUpIfMissing`) | existing |
+| F1, F2, F3, F4, F5, F6 | Metrics, day analysis, tomorrow plan, week/month archive, stats page, human side | e36502aa7, 0178a8f10 |
+| G1, G2 | Agent lane core + runner (fake-agent tested) | see git log |
+
+### Still open
+B2 Today file from scraped items · A4 Deep/RAG quality check · A6 answer card · D2 news digest · D4 3-hour review loop · D5 importance rules · D6 carry-over question · D7 approvals for cache/scan · E1/E2 Hermes task dispatch · G3 review page + tickets in the approvals sidebar · G4 analysis → tickets.
 
 ## Phase A — Answers and powers
 | ID | Ticket | Depends | Acceptance | Size | Feasible |

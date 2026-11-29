@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, symlinkSync, writeFi
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { allowedGit, checkPath, finishTask, git, globToRegExp, loadPolicy, prepareWorktree } from '../../src/main/agent-lane'
+import { claudeEditArgs, MAX_TRIES, runTask, taskPrompt, allowedGit, checkPath, finishTask, git, globToRegExp, loadPolicy, prepareWorktree } from '../../src/main/agent-lane'
 
 const policy = loadPolicy(join(__dirname, '../../agent-lane.policy.json'))
 const sh = (cwd: string, ...a: string[]): string => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim()
@@ -77,11 +77,37 @@ describe('agent lane: the agent only edits files; the lane checks and commits lo
     }
     expect(allowedGit(['worktree', 'add', '-b', 'b', 'd', 'main'])).toBeNull(); expect(allowedGit(['commit', '-m', 'x'])).toBeNull()
   })
-  it('CANARY: git is spawned in one file only, and no other lane file names a push or merge', () => {
+  it('CANARY: git is spawned in one file only (the runner starts only the agent), and no other lane file names a push or merge', () => {
     const dir = join(__dirname, '../../src/main/agent-lane')
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.ts') && x !== 'git.ts')) {
       const src = readFileSync(join(dir, f), 'utf8')
-      expect(src, f).not.toMatch(/execFile|spawn|child_process/); expect(src, f).not.toMatch(/['"`](push|merge|rebase|checkout|reset)['"`]/)
+      if (f === 'runner.ts') { expect(src).not.toMatch(/execFile\(\s*['"]git/); expect(src.match(/execFile\(/g)).toHaveLength(1); expect(src).toContain("execFile('claude'") } // the agent process only
+      else expect(src, f).not.toMatch(/execFile|spawn|child_process/); expect(src, f).not.toMatch(/['"`](push|merge|rebase|checkout|reset)['"`]/)
     }
+  })
+})
+
+describe('G2 runner: the agent edits only; the lane retries with the failures, at most 3 times', () => {
+  const ticket = { id: 'T-1', title: 'Fix title', why: 'titles cut off', evidence: '3 empty answers', allowedPaths: ['src/renderer/src/lib/chats/**', 'tests/unit/**'] }
+  const deps = () => ({ policy, checks: green, baseTestCount: 12 })
+  it('the agent is called with the ticket, may only edit; a second try gets the failed gates; success commits on its branch', async () => {
+    const prompts: string[] = []
+    const out = await runTask(ticket, repo, async (prompt, dir) => {
+      prompts.push(prompt)
+      if (prompts.length === 1) put(dir, 'src/renderer/src/lib/chats/a.ts', 'export const a = 9\n') // no test: the lane refuses
+      else put(dir, 'tests/unit/a.test.ts', 'it("a", () => {})\nit("c", () => {})\n')
+    }, deps(), join(repo, '..', 'wt-run'))
+    expect(out.tries).toBe(2); expect(out.committed).toMatch(/^[0-9a-f]{40}$/); expect(out.branch).toMatch(/^agent\/improve\//)
+    expect(prompts[0]).toContain('Ticket T-1'); expect(prompts[0]).toContain('You cannot run commands'); expect(prompts[1]).toContain('test-for-change')
+  })
+  it('after MAX_TRIES failures the task is dropped: nothing is committed', async () => {
+    let calls = 0
+    const out = await runTask(ticket, repo, async (_p, dir) => { calls++; put(dir, 'scripts/x.sh', `try ${calls}\n`) }, deps(), join(repo, '..', 'wt-drop'))
+    expect(calls).toBe(MAX_TRIES); expect(out.committed).toBeNull(); expect(out.lastGates.some((g) => g.gate === 'paths' && !g.ok)).toBe(true)
+  })
+  it('the real agent call has edit tools only: no shell, no web, no git', () => {
+    const a = claudeEditArgs('do it').join(' ')
+    expect(a).toContain('--allowedTools Read,Edit,Write,Glob,Grep'); expect(a).toMatch(/--disallowedTools Bash,WebFetch,WebSearch/); expect(a).not.toContain('--dangerously-skip-permissions')
+    expect(taskPrompt(ticket)).not.toContain('The last try')
   })
 })
