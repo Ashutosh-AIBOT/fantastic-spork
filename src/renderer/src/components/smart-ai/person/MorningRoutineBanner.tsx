@@ -1,3 +1,4 @@
+import { SyncReportLine } from '../sync/SyncReportLine'
 import React, { useEffect, useState } from 'react'
 import { MorningVerdict } from './MorningVerdict'
 import type { MorningRoutineReport, MorningTimerStatus } from '../../../../../shared/laptop'
@@ -71,6 +72,7 @@ export function MorningRoutineBanner(): React.JSX.Element {
         </div>
       </div>
       {err ? <div className="u-bad s-11fcdc57">{err}</div> : null}
+      <SyncReportLine />
       {report ? (
         <div data-testid="morning-report-summary" className="u-sec s-c4263e24">
           <div>

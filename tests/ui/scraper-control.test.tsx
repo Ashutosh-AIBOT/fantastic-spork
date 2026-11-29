@@ -16,7 +16,7 @@ afterEach(cleanup)
 describe('Scraper Controller', () => {
   it('is a sidebar dropdown on every card: Control first, then one row per family', () => {
     const g = withCommonRows([{ id: 'start', title: 'Start', items: [] }], 'x', () => undefined, 0, 'p').find((x) => x.id === 'scraper-controller')!
-    expect(g.title).toMatch(/Scraper Controller/); expect(g.items.map((i) => i.label)).toEqual(['Control', 'Jobs scrapers', 'Company info', 'Events info', 'Leads', 'News & domains'])
+    expect(g.title).toMatch(/Scraper Controller/); expect(g.items.map((i) => i.label)).toEqual(['Control', 'Jobs scrapers', 'Company info', 'Events info', 'Leads', 'News & domains', 'GitHub & cleaning'])
     expect(g.items.every((i) => isCommonTab(i.id))).toBe(true)
   })
   it('Control: one switch per family with its numbers; a switch sends only that change', async () => {

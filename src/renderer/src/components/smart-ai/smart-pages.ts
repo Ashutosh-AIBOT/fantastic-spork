@@ -58,7 +58,8 @@ const SCRAPER_ROWS: readonly SmartRow[] = [
   { id: 'card-sc-companies', group: SCRAPER_GROUP, title: 'Company info', icon: '🏢', kind: 'page' },
   { id: 'card-sc-events', group: SCRAPER_GROUP, title: 'Events info', icon: '📅', kind: 'page' },
   { id: 'card-sc-leads', group: SCRAPER_GROUP, title: 'Leads', icon: '🧲', kind: 'page' },
-  { id: 'card-sc-news', group: SCRAPER_GROUP, title: 'News & domains', icon: '📰', kind: 'page' }
+  { id: 'card-sc-news', group: SCRAPER_GROUP, title: 'News & domains', icon: '📰', kind: 'page' },
+  { id: 'card-sc-github', group: SCRAPER_GROUP, title: 'GitHub & cleaning', icon: '☁️', kind: 'page' }
 ]
 /** The Xomni Workspace group: "All items"; each item pinned to the card adds its own row (SmartAiRows). */
 const WORKSPACE_ROWS: readonly SmartRow[] = [{ id: 'card-workspace', group: WORKSPACE_GROUP, title: 'All items', icon: '🗂️', kind: 'page' }]

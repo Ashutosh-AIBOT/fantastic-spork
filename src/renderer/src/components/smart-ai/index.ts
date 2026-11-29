@@ -5,3 +5,4 @@ export { CardCommonPage, COMMON_TABS, isCommonTab, useCardBadges, usePendingInSc
 export { previewChild, useChildPreview, type ChildPreview } from './card-common/ChildCardPage'
 export { CardTodayStrip } from './card-common/CardTodayStrip'
 export { CardPassport } from './card-common/CardPassport'
+export { SyncReportLine } from './sync/SyncReportLine'

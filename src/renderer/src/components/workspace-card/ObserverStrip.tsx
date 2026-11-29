@@ -1,5 +1,6 @@
 import React from 'react'
 import { useWorkspaceWatch } from './use-workspace-watch'
+import { SyncReportLine } from '../smart-ai'
 
 const chip: React.CSSProperties = { display: 'grid', justifyItems: 'center', padding: '8px 14px', borderRadius: 12, minWidth: 110 }
 
@@ -17,6 +18,7 @@ export function ObserverStrip(): React.JSX.Element {
       <div data-testid="observer-stats" className="s-aea80b72">
         {stats.map(([name, n]) => <span key={name} className="u-s1 u-bd-accent-soft" style={chip}><b className="s-b39dc149">{n}</b><small className="u-muted">{name}</small></span>)}
       </div>
+      <SyncReportLine />
       <div data-testid="observer-profiles" className="s-f5a0de1b">
         {w.profiles.length === 0 ? <small className="u-muted">No profiles yet.</small> : w.profiles.map((p) => <span key={p.id} className="u-wash-accent s-943ebc13">{p.kind === 'observer' ? '👁️' : '👤'} {p.name}{p.kind === 'observer' ? '' : ` · ${cardsOf(p.name)} cards`}</span>)}
       </div>

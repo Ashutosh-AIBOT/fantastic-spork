@@ -15,6 +15,7 @@ import { ReportGoalsPage } from '../report/ReportGoalsPage'
 import { ReportFeedPage } from '../report/ReportFeedPage'
 import { WorkspaceHomePage, WorkspaceItemPage } from '../report/WorkspacePages'
 import { MirrorTodayPage, MirrorHistoryPage } from '../mirror/MirrorPages'
+import { GithubSyncPage } from '../sync/GithubSyncPage'
 import { DeskPage } from '../desk/DeskPage'
 import { DeskHistoryPage } from '../desk/DeskHistoryPage'
 import { ScraperControlPage } from '../scraper/ScraperControlPage'
@@ -25,7 +26,7 @@ import { ToolboxConnectorsPage, ToolboxListPage } from '../../toolbox'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news', dNews: 'card-desk-news', dImportant: 'card-desk-important', dCritical: 'card-desk-critical', dHistory: 'card-desk-history', mToday: 'card-mirror-today', mHistory: 'card-mirror-history' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news', scGithub: 'card-sc-github', dNews: 'card-desk-news', dImportant: 'card-desk-important', dCritical: 'card-desk-critical', dHistory: 'card-desk-history', mToday: 'card-mirror-today', mHistory: 'card-mirror-history' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 /** A workspace item's own page: `card-ws:<id>`. */
 export const WS_PREFIX = 'card-ws:'
@@ -122,7 +123,7 @@ export const MIRROR_ROWS: ReadonlyArray<readonly [string, string, string, string
 export const DESK_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.dNews, '📰', 'Today news', 'news'], [COMMON_TABS.dImportant, '⭐', 'Important info', 'important'], [COMMON_TABS.dCritical, '🚨', 'Critical learning', 'critical'], [COMMON_TABS.dHistory, '🗓️', 'History', 'history']]
 
 /** The Scraper Controller dropdown: the Control page first, then one page per family. */
-export const SCRAPER_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.scControl, '🎛️', 'Control', 'control'], [COMMON_TABS.scJobs, '💼', 'Jobs scrapers', 'jobs'], [COMMON_TABS.scCompanies, '🏢', 'Company info', 'companies'], [COMMON_TABS.scEvents, '📅', 'Events info', 'events'], [COMMON_TABS.scLeads, '🧲', 'Leads', 'leads'], [COMMON_TABS.scNews, '📰', 'News & domains', 'news']]
+export const SCRAPER_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [[COMMON_TABS.scControl, '🎛️', 'Control', 'control'], [COMMON_TABS.scJobs, '💼', 'Jobs scrapers', 'jobs'], [COMMON_TABS.scCompanies, '🏢', 'Company info', 'companies'], [COMMON_TABS.scEvents, '📅', 'Events info', 'events'], [COMMON_TABS.scLeads, '🧲', 'Leads', 'leads'], [COMMON_TABS.scNews, '📰', 'News & domains', 'news'], [COMMON_TABS.scGithub, '☁️', 'GitHub & cleaning', 'github']]
 
 /** The page of a common tab for the card on screen. */
 export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | null {
@@ -142,6 +143,7 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.dImportant) return <DeskPage kind="important" />
   if (tab === COMMON_TABS.dCritical) return <DeskPage kind="critical" />
   if (tab === COMMON_TABS.dHistory) return <DeskHistoryPage />
+  if (tab === COMMON_TABS.scGithub) return <GithubSyncPage />
   if (tab === COMMON_TABS.scControl) return <ScraperControlPage />
   if (tab === COMMON_TABS.scJobs) return <ScraperFamilyPage family="jobs" />
   if (tab === COMMON_TABS.scCompanies) return <ScraperFamilyPage family="companies" />
