@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { atomicWriteFileSync } from '../storage/atomic-write'
 import { localDay } from '../../shared/report-centre'
 import type { ResearchJob } from '../../shared/research'
-import type { DeskStore } from '../knowledge-desk/store'
+import type { DeskStore } from '../knowledge-desk'
 
 const DAY = 86_400_000
 /** Chats and research older than this are summarised (never deleted). */
