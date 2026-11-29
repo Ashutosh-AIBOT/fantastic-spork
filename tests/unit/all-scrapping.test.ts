@@ -1,12 +1,15 @@
 // @vitest-environment node
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { currentFiles, scanTree, slug, TREE_FILE, treeText } from '../../scripts/gen-all-scrapping.mjs'
 import { DOMAINS, WORLD_LEADERS } from '../../src/All-Scrapping/catalog.generated'
 import { CATALOG_POWERS, isCatalogPower } from '../../src/shared/powers'
 import { suiteRegistry } from '../../src/shared/suites'
 import { powersIn, ROOT } from '../../src/cards-collection/freelancer/renderer/add-power/tree-model'
+
+// These tests walk the whole generated folder tree (about 1 s alone, ten times that when the full suite runs in parallel), so they get a longer limit than the default 15 s.
+vi.setConfig({ testTimeout: 90_000 })
 
 const ALL = join(__dirname, '../../src/All-Scrapping')
 const dirs = (d: string): string[] => readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()
