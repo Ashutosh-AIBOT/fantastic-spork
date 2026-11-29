@@ -39,7 +39,7 @@ export function readScraped(userData: string, siteIds: readonly string[], since:
   return out
 }
 
-export interface DeskWiring { userData: string; controls: () => Record<string, import('../../shared/scraper-control').ProfileControl>; siteIds: () => string[]; kindOf: (id: string) => 'job' | 'source' | undefined; brief: (personId: string) => Promise<string>; guard?: LearnDeps['guard']; record?: LearnDeps['record'] }
+export interface DeskWiring { userData: string; /** One agent call (the engine of the day brain); absent = rules only. */ ask?: (prompt: string) => Promise<string>; controls: () => Record<string, import('../../shared/scraper-control').ProfileControl>; siteIds: () => string[]; kindOf: (id: string) => 'job' | 'source' | undefined; brief: (personId: string) => Promise<string>; guard?: LearnDeps['guard']; record?: LearnDeps['record'] }
 
 /** Builds the learner (the 5-minute check starts in `registerDesk`) and the pages' channels. */
 export function registerDesk(w: DeskWiring, s: DeskStore = desk()): DeskLearner {
@@ -54,7 +54,8 @@ export function registerDesk(w: DeskWiring, s: DeskStore = desk()): DeskLearner 
     people: () => { const all = w.controls(); return Object.keys(all).filter((p) => FAMILIES.some((f) => all[p]!.families[f.id]) || all[p]!.grants.length) },
     times: (p) => w.controls()[p]?.learning.times ?? [],
     items: (p, since) => readScraped(w.userData, allowedSites(p, w.controls(), w.siteIds(), w.kindOf).filter((id) => familyOf(id, w.kindOf(id)) !== 'jobs'), since),
-    interest, guard: w.guard, record: w.record
+    interest, guard: w.guard, record: w.record,
+    agent: w.ask ? { on: (p) => w.controls()[p]?.learning.agent === true, budget: (p) => w.controls()[p]?.learning.tokenBudget ?? 0, ask: w.ask } : undefined
   })
   handleInvoke(IpcChannels.DeskList, async (q: { personId: string; kind?: DeskKind; day?: string; limit?: number }) => { try { const kind = DESK_KINDS.find((k) => k === q?.kind); return { ok: true as const, value: { items: s.list(String(q.personId), { kind, day: q.day, limit: Math.min(Number(q.limit) || 200, 500) }), last: learner?.last(String(q.personId)) ?? null } } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.DeskAdd, async (q: { personId: string; item: Record<string, unknown> }) => { try { const r = s.add(String(q?.personId), q?.item, 'owner'); return r.ok ? { ok: true as const, value: r.item } : { ok: false as const, error: r.error } } catch (e) { return fail(e) } })

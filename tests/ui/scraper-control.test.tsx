@@ -37,6 +37,12 @@ describe('Scraper Controller', () => {
     fireEvent.change(await screen.findByTestId('sc-times'), { target: { value: '08:00, 20:00' } }); fireEvent.change(screen.getByTestId('sc-budget'), { target: { value: '5000' } }); fireEvent.click(screen.getByTestId('sc-save-learning'))
     await waitFor(() => expect(set).toHaveBeenCalledWith({ personId: OWNER_ID, patch: { learning: { times: ['08:00', '20:00'], tokenBudget: 5000 } } }))
   })
+  it('the agent step is a switch (off by default) and the page says how many tokens the last learning used', async () => {
+    render(<CardCommonPage tab="card-sc-control" />)
+    const box = (await screen.findByTestId('sc-agent')) as HTMLInputElement; expect(box.checked).toBe(false)
+    fireEvent.click(box); await waitFor(() => expect(set).toHaveBeenCalledWith({ personId: OWNER_ID, patch: { learning: { agent: true } } }))
+    expect((await screen.findByTestId('sc-tokens')).textContent).toMatch(/Not learned yet|rules only|agent/)
+  })
   it('Jobs scrapers: choose roles and years, save; the report shows each day with the matches', async () => {
     render(<CardCommonPage tab="card-sc-jobs" />)
     fireEvent.click(await screen.findByTestId('jp-remote')); fireEvent.change(screen.getByTestId('jp-max'), { target: { value: '2' } }); fireEvent.click(screen.getByTestId('jp-save'))

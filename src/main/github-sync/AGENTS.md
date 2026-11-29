@@ -12,3 +12,5 @@
 - The token comes from the owner's `gh` sign-in on every call (`getGitHubToken`, with `GITHUB_TOKEN`/`GH_TOKEN` stripped); it is never stored, logged or put in a URL. Paths are checked (no `..`, no leading slash).
 
 **Test:** `npx vitest run tests/unit/github-sync.test.ts tests/ui/github-sync.test.tsx`
+
+**Owner-only for now (B-05):** `related()` judges jobs with the OWNER's job choices; the sync pushes the owner's data. A per-profile split would need each profile's own choices.

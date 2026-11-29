@@ -18,7 +18,8 @@ export function familyOf(siteId: string, kind?: 'job' | 'source'): FamilyId {
 }
 
 export interface JobPrefs { roles: string[]; minYears: number; maxYears: number; remoteOnly: boolean; skipWords: string[]; places: string[] }
-export interface LearningPrefs { times: string[]; tokenBudget: number }
+/** `agent`: after the free rules, one agent call may judge the best candidates (off until the owner switches it on; it stops at the day's token budget). */
+export interface LearningPrefs { times: string[]; tokenBudget: number; agent: boolean }
 /** Portals the scrapers read twice: a custom reader (`arbeitnow`) and a generic copy (`jb-arbeitnow`). Only the custom reader is kept switched on. */
 export const DUPLICATE_PORTALS: readonly string[] = ['jb-arbeitnow', 'jb-himalayas', 'jb-internshala', 'jb-jobicy']
 export interface ProfileControl { /** Also read the other job sites that have never run (about 480). Off until the owner has seen the speed. */ moreJobSites: boolean; families: Record<FamilyId, boolean>; grants: string[]; learning: LearningPrefs; jobs: JobPrefs }
@@ -34,8 +35,8 @@ import { ALL_ROLES } from './job-roles'
 export function defaultControl(personId: string): ProfileControl {
   const on = personId === OWNER_ID
   const more = false
-  if (personId === SYSTEM_ID) return { moreJobSites: more, families: { jobs: true, companies: true, events: true, leads: true, news: true }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: { ...DEFAULT_JOBS, maxYears: 40 } } // the profile that IS the scrapers: everything on, so a grant to it opens everything
-  return { moreJobSites: more, families: { jobs: on, companies: false, events: false, leads: false, news: on }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: on ? { ...DEFAULT_JOBS, roles: [...ALL_ROLES] } : { ...DEFAULT_JOBS, maxYears: 40 } }
+  if (personId === SYSTEM_ID) return { moreJobSites: more, families: { jobs: true, companies: true, events: true, leads: true, news: true }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000, agent: false }, jobs: { ...DEFAULT_JOBS, maxYears: 40 } } // the profile that IS the scrapers: everything on, so a grant to it opens everything
+  return { moreJobSites: more, families: { jobs: on, companies: false, events: false, leads: false, news: on }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000, agent: false }, jobs: on ? { ...DEFAULT_JOBS, roles: [...ALL_ROLES] } : { ...DEFAULT_JOBS, maxYears: 40 } }
 }
 
 const clean = (v: unknown, n: number): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').map((x) => x.trim().slice(0, 80)).filter(Boolean).slice(0, n) : [])
@@ -49,7 +50,7 @@ export function applyPatch(base: ProfileControl, patch: unknown): ProfileControl
   const more = (patch as { moreJobSites?: unknown } | null)?.moreJobSites; if (typeof more === 'boolean') out.moreJobSites = more
   if (Array.isArray(p.grants)) out.grants = clean(p.grants, 10)
   const l = p.learning as Record<string, unknown> | undefined
-  if (l) { const t = clean(l.times, 8).filter((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x)); if (Array.isArray(l.times)) out.learning.times = t.length ? [...new Set(t)].sort() : base.learning.times; if (l.tokenBudget !== undefined) out.learning.tokenBudget = num(l.tokenBudget, base.learning.tokenBudget, 0, 1_000_000) }
+  if (l) { const t = clean(l.times, 8).filter((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x)); if (Array.isArray(l.times)) out.learning.times = t.length ? [...new Set(t)].sort() : base.learning.times; if (l.tokenBudget !== undefined) out.learning.tokenBudget = num(l.tokenBudget, base.learning.tokenBudget, 0, 1_000_000); if (typeof l.agent === 'boolean') out.learning.agent = l.agent }
   const j = p.jobs as Record<string, unknown> | undefined
   if (j) {
     if (Array.isArray(j.roles)) out.jobs.roles = clean(j.roles, 200)

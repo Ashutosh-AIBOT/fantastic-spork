@@ -45,4 +45,4 @@ export function gateItem(i: { title: string; snippet?: string }, interest: reado
 }
 
 /** The result of one learning pass, as the pages show it. */
-export interface LearnResultView { personId: string; at: number; read: number; kept: number; byKind: Record<DeskKind, number>; skipped?: string }
+export interface LearnResultView { personId: string; at: number; read: number; kept: number; byKind: Record<DeskKind, number>; skipped?: string; agent?: 'off' | 'used' | 'budget' | 'invalid' | 'error' | 'none'; tokens?: number }

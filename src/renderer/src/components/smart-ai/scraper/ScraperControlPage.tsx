@@ -10,6 +10,8 @@ export function ScraperControlPage(): React.JSX.Element {
   const { personId, view, set, error } = useControl()
   const [people, setPeople] = useState<Array<{ id: string; name: string }>>([])
   const [times, setTimes] = useState(''); const [budget, setBudget] = useState('')
+  const [last, setLast] = useState<{ agent?: string; tokens?: number } | null>(null)
+  useEffect(() => { void window.api?.collections?.deskList?.({ personId, limit: 1 }).then((r) => { if (r?.ok) setLast(r.value.last) }).catch(() => undefined) }, [personId, view?.control.learning.agent])
   useEffect(() => { void window.api?.people?.list?.().then((r) => { if (r?.ok) setPeople(r.value.people.map((p) => ({ id: p.id, name: p.name }))) }).catch(() => undefined) }, [])
   useEffect(() => { if (view) { setTimes(view.control.learning.times.join(', ')); setBudget(String(view.control.learning.tokenBudget)) } }, [view?.control.learning.times.join(','), view?.control.learning.tokenBudget])
   const sources = [...people.filter((p) => p.id !== personId), ...(personId === SYSTEM_ID ? [] : [{ id: SYSTEM_ID, name: 'WorldEScrapers (the scrapers\' own profile)' }])]
@@ -28,6 +30,8 @@ export function ScraperControlPage(): React.JSX.Element {
         <p className="u-muted">At these times the agent goes through what was collected since the last time, keeps what is important, and writes it to the Knowledge Desk. It stops when the day's token budget is used.</p>
         <div className="xs-bar"><input aria-label="Learning times" data-testid="sc-times" className="rc-select rc-grow" value={times} onChange={(e) => setTimes(e.target.value)} placeholder="07:30, 11:30, 15:30" /><input aria-label="Token budget" data-testid="sc-budget" className="rc-select" inputMode="numeric" value={budget} onChange={(e) => setBudget(e.target.value)} />
           <button type="button" className="cx-mode" data-testid="sc-save-learning" onClick={() => void set({ learning: { times: times.split(/[,\s]+/).filter(Boolean), tokenBudget: Number(budget) } })}>Save</button></div>
+        <label className="xs-row"><input type="checkbox" data-testid="sc-agent" checked={view.control.learning.agent} onChange={(e) => void set({ learning: { agent: e.target.checked } })} /> Let the agent judge the best items (uses tokens, up to the budget; off = rules only, no tokens)</label>
+        <p className="u-muted" data-testid="sc-tokens">{last ? `Last learning: ${last.agent === 'used' ? `agent used about ${last.tokens} tokens` : last.agent === 'budget' ? 'agent skipped: the day\'s budget is used' : last.agent === 'invalid' || last.agent === 'error' ? 'agent gave no usable answer, rules kept' : 'rules only, 0 tokens'}.` : 'Not learned yet.'}</p>
       </section> : null}
     </div>
   )

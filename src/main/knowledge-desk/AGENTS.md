@@ -12,3 +12,5 @@
 - The scrapers' database is read-only here; jobs are not copied (they go to Best jobs).
 
 **Test:** `npx vitest run tests/unit/knowledge-desk.test.ts tests/ui/knowledge-desk.test.tsx`
+
+**Agent step (B-05):** `agent-step.ts`. Off by default (`learning.agent`). After the free rule gate, the best 15 candidates go in ONE agent call (`registerDesk({ask})`); its reply (JSON list, may be wrapped in text) may give a one-line reason, change the kind, or drop an item. Tokens are counted as chars/4, kept per profile per day in `learn-state.json`, and the call is skipped when the day's `tokenBudget` would be passed. Bad reply or error: the rule results are kept. Off: zero calls.
