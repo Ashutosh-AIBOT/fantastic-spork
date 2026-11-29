@@ -31,6 +31,7 @@ export function readScraped(userData: string, siteIds: readonly string[], since:
       for (const r of arr) {
         const at = typeof r.fetchedAt === 'string' ? Date.parse(r.fetchedAt) : NaN; if (!(at > since)) continue
         const title = typeof r.title === 'string' ? r.title : ''; const url = typeof r.url === 'string' ? r.url : ''; if (!title || !url) continue
+        if ('company' in r || 'applyUrl' in r || 'salaryText' in r) continue // a job posting: it goes to Best jobs, not to the Desk
         const pub = typeof r.publishedAt === 'string' ? Date.parse(r.publishedAt) : NaN
         out.push({ site, title, snippet: typeof r.snippet === 'string' ? r.snippet : '', url, fetchedAt: at, ...(Number.isFinite(pub) ? { publishedAt: pub } : {}) })
       }

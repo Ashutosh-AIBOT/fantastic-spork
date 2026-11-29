@@ -8,7 +8,9 @@ export interface Digest {
   /** Which agent did how much: the MCP caller's name (`hermes`), or `ask-xomni` for a question answered in a card. */
   agents: Record<string, number>
   /** What each agent did: tool, how many times, at which hours, how many failed. */
-  agentActs: Array<{ who: string; what: string; n: number; hours: number[]; errors: number }>
+  /** How many agent calls failed. */
+  agentFailures: number
+  agentActs: Array<{ who: string; what: string; n: number; hours: number[]; errors: number; /** The first error text seen. */ why?: string }>
   /** What started runs: `schedule`, `scraper-read-now`… with how many times. */
   triggers: Record<string, number>
   window: { minimize: number; maximize: number; restore: number; fullscreen: number }
@@ -30,7 +32,7 @@ export const GAP_MIN = 90
 /** The digest of one local day from the events of a person's cards and the work journal. Pure. */
 export function buildDigest(day: string, events: readonly ActivityEvent[], work: readonly WorkEvent[], now = Date.now()): Digest {
   const mine = events.filter((e) => localDay(e.t) === day).sort((a, b) => a.t - b.t)
-  const byHour = Array.from({ length: 24 }, () => 0); const byKind: Record<string, number> = {}; const cards = new Map<string, number>(); const agents: Record<string, number> = {}; const acts = new Map<string, { who: string; what: string; n: number; hours: Set<number>; errors: number }>(); const triggers: Record<string, number> = {}
+  const byHour = Array.from({ length: 24 }, () => 0); const byKind: Record<string, number> = {}; const cards = new Map<string, number>(); const agents: Record<string, number> = {}; const acts = new Map<string, { who: string; what: string; n: number; hours: Set<number>; errors: number; why?: string }>(); const triggers: Record<string, number> = {}; let agentFailures = 0
   const win = { minimize: 0, maximize: 0, restore: 0, fullscreen: 0 }; const errs = new Map<string, Digest['errors'][number]>(); const slow: Digest['slow'] = []
   let human = 0; let agent = 0
   for (const e of mine) {
@@ -38,8 +40,10 @@ export function buildDigest(day: string, events: readonly ActivityEvent[], work:
     if (HUMAN.has(e.kind) && e.source?.layer !== 'agent') human++
     if (e.kind === 'agent' || e.source?.layer === 'agent') {
       agent++
-      const chat = /^(Q:|from |-> )/.test(e.detail ?? ''); const who = e.source?.layer === 'agent' && e.source.method ? e.source.method : chat ? 'ask-xomni' : /^(\w[\w-]*)/.exec(e.detail ?? '')?.[1] ?? 'agent'; agents[who] = (agents[who] ?? 0) + 1
-      if (!chat) { const what = /^([\w.-]+) ·/.exec(e.detail ?? '')?.[1] ?? 'call'; const k = `${who}|${what}`; const a = acts.get(k) ?? { who, what, n: 0, hours: new Set<number>(), errors: 0 }; a.n++; a.hours.add(new Date(e.t).getHours()); if (e.outcome === 'error') a.errors++; acts.set(k, a) }
+      // The app writes every MCP call as "[info] agent mcp:<caller> · <tool> · <status>" (the log bridge); a question answered in a card is "Q: …", "from …" or "-> …".
+      const call = /^\[(\w+)\] agent (\S+) · ([\w.-]+) · (\w+)(?: ×(\d+))?(?: · (.{1,160}))?/.exec(e.detail ?? ''); const chat = /^(Q:|from |-> )/.test(e.detail ?? '')
+      const who = call ? call[2]!.replace(/^mcp:/, '') : e.source?.layer === 'agent' && e.source.method ? e.source.method : chat ? 'ask-xomni' : /^(\w[\w-]*)/.exec(e.detail ?? '')?.[1] ?? 'agent'; agents[who] = (agents[who] ?? 0) + 1
+      if (call) { const k = `${who}|${call[3]}`; const a = acts.get(k) ?? { who, what: call[3]!, n: 0, hours: new Set<number>(), errors: 0, why: undefined as string | undefined }; const times = Number(call[5] ?? 1) || 1; a.n += times; a.hours.add(new Date(e.t).getHours()); if (call[4] === 'error' || e.outcome === 'error') { a.errors += times; agentFailures += times; a.why ??= call[6] } acts.set(k, a) }
     }
     const trig = e.source?.method === 'schedule fire' ? 'schedule' : /^trigger:(.+)$/.exec(e.source?.method ?? '')?.[1]; if (trig) triggers[trig] = (triggers[trig] ?? 0) + 1
     const d = e.detail ?? ''
@@ -54,7 +58,7 @@ export function buildDigest(day: string, events: readonly ActivityEvent[], work:
   const count = (s: string): number => [...tasks.values()].filter((x) => x === s).length
   return {
     day, generatedAt: now, events: mine.length, humanEvents: human, agentEvents: agent, cards: cards.size, byHour, byKind,
-    topCards: [...cards].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([cardId, n]) => ({ cardId, n })), agents, agentActs: [...acts.values()].sort((a, b) => b.n - a.n).slice(0, 12).map((a) => ({ ...a, hours: [...a.hours].sort((x, y) => x - y) })), triggers, window: win,
+    topCards: [...cards].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([cardId, n]) => ({ cardId, n })), agents, agentFailures, agentActs: [...acts.values()].sort((a, b) => b.n - a.n).slice(0, 12).map(({ why, ...a }) => ({ ...a, hours: [...a.hours].sort((x, y) => x - y), ...(why ? { why } : {}) })), triggers, window: win,
     errors: [...errs.values()].sort((a, b) => b.n - a.n).slice(0, 10), slow: slow.sort((a, b) => b.ms - a.ms).slice(0, 5), gaps: gaps.sort((a, b) => b.minutes - a.minutes).slice(0, 5),
     work: { done: count('done'), open: count('open'), missed: count('missed'), scrapes: w.filter((e) => e.kind === 'scrape').length, learning: w.filter((e) => e.source === 'knowledge-desk').length },
     firstAt: mine[0]?.t ?? null, lastAt: mine.at(-1)?.t ?? null
@@ -67,6 +71,7 @@ export function findingsOf(d: Digest): Finding[] {
   for (const e of d.errors.filter((x) => x.n >= 2).slice(0, 5)) out.push({ id: `err-${e.cardId}-${e.message}`.slice(0, 80), kind: 'error', title: `Error repeated ${e.n} times: ${clip(e.message, 80)}`, detail: `On ${e.cardId}, first at ${hm(e.firstAt)}, last at ${hm(e.lastAt)}.`, evidence: `${e.n} events` })
   for (const g of d.gaps.slice(0, 2)) out.push({ id: `gap-${hm(g.from)}`, kind: 'gap', title: `No activity from ${hm(g.from)} to ${hm(g.to)} (${Math.round(g.minutes / 6) / 10} h)`, detail: 'Nothing was planned or done in this time.', evidence: `${g.minutes} minutes` })
   for (const s of d.slow.slice(0, 3)) out.push({ id: `slow-${s.at}`, kind: 'slow', title: `Slow: ${s.what} took ${Math.round(s.ms / 1000)} s`, detail: `At ${hm(s.at)}.`, evidence: `${s.ms} ms` })
+  for (const a of d.agentActs.filter((x) => x.errors >= 2).slice(0, 3)) out.push({ id: `agent-${a.who}-${a.what}`, kind: 'agent', title: `${a.who}: ${a.what} failed ${a.errors} of ${a.n} times`, detail: `Called at ${a.hours.map((h) => `${String(h).padStart(2, '0')}:00`).join(', ')}.${a.why ? ` Error: ${a.why}` : ''}`, evidence: `${a.errors}/${a.n}` })
   const w = d.window.minimize + d.window.maximize + d.window.restore
   if (w >= 10) out.push({ id: 'window', kind: 'window', title: `The window changed size ${w} times`, detail: `${d.window.minimize} minimised, ${d.window.maximize} maximised, ${d.window.restore} restored. If you did not do these, something is touching the window.`, evidence: `${w} events` })
   if (d.work.open + d.work.missed > 0) out.push({ id: 'tasks', kind: 'work', title: `${d.work.open} tasks still open and ${d.work.missed} missed`, detail: 'From today\'s plan on Xomni Work.', evidence: `${d.work.done} done` })
@@ -82,6 +87,7 @@ export function rulesImprove(f: readonly Finding[]): Array<{ text: string; why: 
     : x.kind === 'gap' ? [{ text: 'Put a timed task into the long idle gap of the day plan', why: `${x.title}. ${x.detail}`, who: 'agent' }]
     : x.kind === 'slow' ? [{ text: `Speed up: ${x.title.replace(/^Slow: /, '').replace(/ took \d+ s$/, '')}`, why: `${x.title}. ${x.detail}`, who: 'code' }]
     : x.kind === 'window' ? [{ text: 'Find what changes the window size without you', why: `${x.title}. ${x.detail}`, who: 'owner' }]
+    : x.kind === 'agent' ? [{ text: `Fix the failing agent tool: ${x.title.replace(/ failed \d+ of \d+ times$/, '')}`, why: `${x.title}. ${x.detail}`, who: 'code' }]
     : x.kind === 'work' ? [{ text: 'Finish or re-plan the tasks left open yesterday before making new ones', why: `${x.title}. ${x.detail}`, who: 'owner' }] : [])
 }
 

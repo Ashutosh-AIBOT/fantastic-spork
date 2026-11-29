@@ -1,5 +1,5 @@
-import { BrowserWindow, session } from 'electron'
-import type { WebContentsView } from 'electron'
+import { statusOrNone } from '../dashboard/project-chat-status'
+import { BrowserWindow, session, type WebContentsView } from 'electron'
 import { partitionForCard } from '../profiles/session-partition'
 import { syncGoogleSessionToAllProfilePartitions } from '../profiles/google-session-sync'
 import { seedChromeCardProfile } from '../profiles/chrome-browser-auth'
@@ -829,7 +829,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
       }
     )
     handleInvoke(IpcChannels.DashboardProjectChatStatus, async (projectId: string) =>
-      service.status(String(projectId ?? ''))
+      statusOrNone(service, String(projectId ?? ''))
     )
     handleInvoke(
       IpcChannels.DashboardProjectChatClear,

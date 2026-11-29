@@ -8,7 +8,7 @@ All events go to the card activity store (`~/.config/cosmic-dashboard/card-activ
 | Window minimise / maximise / restore / full screen, with real time | Yes (existing and new windows) | `watchWindowEvents` | `window` counts |
 | Errors with message and card | Yes | error events | `errors` (repeats counted) |
 | A question asked of Xomni or an agent in a card, and the answer (first 500 chars) | Yes | `logAgentChatActivity` | `agents['ask-xomni']` |
-| **An agent's MCP call** (which agent, which tool, outcome) | **Yes, added (B-07)** | `card-control/wire.ts` audit → `logAgentCall` | `agents[<caller>]`, `agentActs` (tool, times, hours, failures) |
+| An agent's MCP call (which agent, which tool, outcome) | Yes (already in the log: `log.project(…,'a2a',…)` is bridged to an `agent` event); the digest now reads who/tool/status from it | `card-control/wire.ts` audit → log bridge in `card-activity/index.ts` | `agents[<caller>]`, `agentActs` (tool, times, hours, failures), a finding when one tool fails twice |
 | **The owner or an agent pressing "Read now" / running one scraper** | **Yes, added** | `website-scrapers/ipc.ts` → `logTrigger` | `triggers['scraper-read-now' / 'scraper-run']` |
 | A schedule firing | Yes | `schedules/fireDue` (`schedule fire`) | `triggers['schedule']` |
 | Scrapers running by themselves all day | Only as a summary line (every 30 min) in the work journal, not per event | `report-centre` journal | `work.scrapes` |

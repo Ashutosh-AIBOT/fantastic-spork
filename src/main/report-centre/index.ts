@@ -64,7 +64,7 @@ export const noteMorning = (r: MorningRoutineReport): void => { for (const l of 
 /** Puts the system's own steps (learning times, Mirror, sync, old-chat summary) on today's Xomni Work page and keeps their status true (checked every 5 minutes). */
 export function registerSystemTasks(times: () => SystemTimes, j: WorkJournal = workJournal()): SystemTasks {
   const t = new SystemTasks({ journal: j, times })
-  const first = setTimeout(() => { try { t.tick() } catch { /* the page only misses the lines */ } }, 20_000); first.unref()
+  const first = setTimeout(() => { try { t.tick() } catch { /* the page only misses the lines */ } }, 180_000); first.unref() // after the catch-up runs of the day brain (40 s), learning (60 s), Mirror (90 s) and sync (120 s), so a laptop that was off is not reported as having missed what it just caught up
   const every = setInterval(() => { try { t.tick() } catch { /* same */ } }, 5 * 60_000); every.unref()
   return t
 }

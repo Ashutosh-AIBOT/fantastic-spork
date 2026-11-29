@@ -118,3 +118,36 @@ describe('agents read the desk when they answer', () => {
     expect(contextPreamble(buildLayers(base))).not.toContain('Knowledge Desk')
   })
 })
+
+describe('the gate does not keep news because of everyday words (found on the real desk, 2026-11-29)', () => {
+  const brief = `Person: Ashutosh\nGoal: Protect my family and all my loved ones from everything, even from death. Give me a way to protect them, or I will destroy every way of living in this system.\n\n## Stage 1\nTarget: $5,000/mo from AI freelance work\n\n## Daily check-ins (last 11)\n- 2026-11-28: note=[Chat with agy] [Cosmic card "Profile Home" (L11)] tell me who are you, tell me about the latest ai tech -> AGY turn error: application stopped`
+  const interest = interestOf(brief, ['AI Engineer', 'Python Developer'])
+  it('takes the words of the goals and roles, not of the chat notes, and not everyday words', () => {
+    expect(interest).toEqual(expect.arrayContaining(['freelance', 'python', 'protect', 'family']))
+    for (const junk of ['tell', 'turn', 'profile', 'application', 'every', 'everything', 'here', 'first', 'next', 'death', 'stopped', 'error']) expect(interest).not.toContain(junk)
+  })
+  it('matches whole words only: "return" is not "turn", "everything" is not "every"', () => {
+    expect(gateItem({ title: 'Return of the king', snippet: 'a long story about everything' }, ['turn', 'every', 'thing']).keep).toBe(false)
+  })
+  it('drops the chocolate, agriculture and nursing-home items that were kept as important, and keeps a real match', () => {
+    for (const t of ['Mark Golder: ‘Cacao-based chocolate will become increasingly premium, and for everything else', 'Guest article: The ag biologicals market is at a crossroads. Here are four possible futures', 'Gig Work Is Invading Nursing Homes. The Risks Can Be Deadly']) expect(gateItem({ title: t }, interest).keep).toBe(false)
+    expect(gateItem({ title: 'Python freelance platforms: how AI engineers earn more', snippet: 'work from home' }, interest)).toMatchObject({ keep: true })
+  })
+})
+
+describe('role words and short words (found on the real desk)', () => {
+  const interest = interestOf('Earn from AI and LLM work. Build with python.', ['Generative AI Engineer', 'Software Engineer', 'Data Engineer', 'RAG Engineer'])
+  it('keeps the short words that matter (AI, LLM, RAG) and leaves the generic job words (engineer, software, data) out', () => {
+    expect(interest).toEqual(expect.arrayContaining(['ai', 'llm', 'rag', 'python', 'generative'])); for (const w of ['engineer', 'software', 'data', 'development', 'platform']) expect(interest).not.toContain(w)
+  })
+  it('AI is matched as a whole word: "said" is not AI', () => {
+    expect(gateItem({ title: 'He said the report was late' }, interest).keep).toBe(false)
+    expect(gateItem({ title: 'New LLM and AI tools for python developers', snippet: 'rag' }, interest)).toMatchObject({ keep: true, kind: 'important' })
+  })
+  it('a job posting read from a job-shaped site is left to Best jobs, not put on the desk', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rs-')); const db = new DatabaseSync(join(dir, 'website-scrapers.db')); db.exec('CREATE TABLE kv (key TEXT PRIMARY KEY, value TEXT)')
+    const at = new Date().toISOString(); const put = (k: string, v: unknown) => db.prepare('INSERT INTO kv VALUES (?, ?)').run(k, JSON.stringify(v))
+    put('items/board-site.json', [{ title: 'Python Engineer', url: 'https://b.test/1', company: 'Acme', fetchedAt: at }]); put('items/news-site.json', [{ title: 'Python news', url: 'https://n.test/1', fetchedAt: at }]); db.close()
+    expect(readScraped(dir, ['board-site', 'news-site'], 0).map((i) => i.site)).toEqual(['news-site'])
+  })
+})

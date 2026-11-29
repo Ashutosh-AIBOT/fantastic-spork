@@ -10,7 +10,7 @@ import { CardActivityStore } from './store'
 export { CardActivityStore, cardFolder, cleanEvent, sanitizeErrorStack } from './store'
 export { exportCombined, readCombined } from './query'
 export { logAgentChatActivity } from './agent-log'
-export { logAgentCall, logTrigger } from './system-events'
+export { logTrigger } from './system-events'
 export { ActivityClock, checkNetworkClockSkew, computeMedian } from './clock'
 
 let store: CardActivityStore | null = null
