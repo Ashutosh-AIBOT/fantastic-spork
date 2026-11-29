@@ -88,7 +88,6 @@
   "renderer/src/components/hubs/project-settings-hub-modal/ProjectSettingsHubModalAddPlatformPanel1.tsx": 3,
   "renderer/src/components/hubs/project-settings-hub-modal/useProjectSettingsHubModal.tsx": 2,
   "renderer/src/components/hubs/tab-observability/tab-api-endpoints.ts": 3,
-  "renderer/src/components/observability/CompanyObservabilityView.tsx": 1,
   "renderer/src/components/profile-sidebar/parts.tsx": 5,
   "renderer/src/components/smart-ai/person/CardTypeTile.tsx": 1,
   "renderer/src/demo/fixtures.ts": 2,

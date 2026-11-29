@@ -4,7 +4,7 @@ import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import type { Profile } from '../../../../shared/types'
 import type { ActivityEvent } from '../../../../shared/card-activity'
 import type { WorkEvent } from '../../../../shared/report-centre'
-import { SyncReportLine } from '../smart-ai/sync/SyncReportLine'
+import { SyncReportLine } from '../smart-ai'
 
 interface CompanyObservabilityViewProps {
   company: Company | null
