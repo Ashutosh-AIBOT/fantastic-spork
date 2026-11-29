@@ -34,5 +34,13 @@ Rules for every ticket: files ≤ 300 lines (tests ≤ 400); `npm run typecheck 
 | G3, G4 | Kill switch, tickets, branch review page ("Code lane"), per-ticket worktrees; proposals from the day analysis | 8b389d599, 27bc8d0fb |
 | D5, D6 (as rules) | Importance test and the yesterday carry-over question live in the Plan my day / Review my plan prompts | 601b28086 |
 
+| B2 | Morning digest saved as today's context file; every agent's "Today" layer includes it | 4e93958cf |
+| A4 | Deep/Timeline: honest note when claims are dropped; "what I read / what to try" instead of a bare apology | a78a14f73 |
+| A6 (minimal) | Each answer shows the agent and seconds | 1908f4c01 |
+| D1/D2/D4 (reminders) | Daily rhythm: one click adds reminders for plan 08:00, reviews 12/15/18, analysis 21:00 | 1908f4c01 |
+| D7, E2 | Satisfied by existing mechanisms: nothing the planner creates runs by itself (reminders only), and writes by Hermes through the card MCP already wait for approval in the app | existing |
+
 ### Still open (not built)
-B2 "Today" context file from scraped items · A4 Deep/RAG quality check · A6 answer card with "how it was answered" · D2/D4 as **automatic** loops (today: one click + reminders) · D5/D6 as code (today: prompt rules the agent follows) · D7 approval items for cache/scan from the planner · E2 Hermes write requests through approvals (the card-control approval flow exists for deletes) · running the real agent on this repo (G2 was tested with a fake agent only). Hermes and OpenClaw cannot be limited to read-only tools from the command line, so A2b covers Claude Code and AGY only.
+- **Unattended agent runs**: an automatic 08:00 digest and draft plan made by the agent without you opening the app (spends tokens by itself, so it needs your explicit opt-in design first); automatic re-plan/cancel (today the agent follows the importance rules in the prompt when you click Review my plan).
+- **Running the real code-lane agent on this repo** (G2/G3 are tested with a fake agent and real temporary git repos; the first real run should be watched by you).
+- Hermes and OpenClaw cannot be limited to read-only tools from the command line (their own config), so the tool-list limit covers Claude Code and AGY only.
