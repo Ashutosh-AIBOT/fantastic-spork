@@ -38,6 +38,7 @@ import { registerDayBrain } from '../day-brain'
 import { registerWorkspace } from '../workspace'
 import { registerChatMirror } from '../chat-mirror'
 import { registerChatSummary } from '../chat-summary'
+import { registerDataPlaces } from '../data-places'
 import { registerMirror, watchWindowEvents, eventsOf, mirror } from '../mirror'
 import { githubSync, registerGithubSync } from '../github-sync'
 import { appResearch } from '../research'
@@ -141,6 +142,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   registerReportCentre()
   registerWorkspace()
   registerChatMirror()
+  registerDataPlaces()
   registerSystemTasks(() => { const g = githubSync()?.settings(); return { learning: scraperControl().get(OWNER_ID).learning.times, mirror: mirror()?.settings().time ?? '23:30', sync: g?.enabled ? g.pushTime : null, summary: '23:50' } })
   registerChatSummary({ desk: desk(), personId: OWNER_ID, research: () => appResearch()?.jobs.list(300) ?? [], ask: (prompt) => askAgentEngine(mirror()?.settings().engine ?? 'hermes', prompt), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
   registerMirror({ work: (day) => workJournal().readDay(day), ask: (engine, prompt) => askAgentEngine(engine, prompt), people: () => [OWNER_ID, ...Object.keys(scraperControl().everyone())], guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })

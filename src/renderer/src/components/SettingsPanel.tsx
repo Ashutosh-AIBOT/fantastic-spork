@@ -1,3 +1,4 @@
+import { DataPlacesList } from './DataPlacesList'
 import { APP_DISPLAY_NAME } from '../../../shared/brand'
 import type { AppSettings } from '../../../shared/ipc-contract'
 import { modKey } from '../lib/shortcut-label'
@@ -180,6 +181,7 @@ export function SettingsPanel({
             Sign out admin
           </button>
         </div>
+        <DataPlacesList />
         <p className="settings-hint">
           {modKey()}, opens settings · Auth / embed flows are unchanged.
         </p>
