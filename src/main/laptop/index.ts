@@ -37,6 +37,7 @@ import { registerAgentLaneIpc } from '../agent-lane'
 import { registerDayBrain } from '../day-brain'
 import { registerWorkspace } from '../workspace'
 import { registerChatMirror } from '../chat-mirror'
+import { registerChatSummary } from '../chat-summary'
 import { registerMirror, watchWindowEvents, eventsOf, mirror } from '../mirror'
 import { registerGithubSync } from '../github-sync'
 import { appResearch } from '../research'
@@ -140,6 +141,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   registerReportCentre()
   registerWorkspace()
   registerChatMirror()
+  registerChatSummary({ desk: desk(), personId: OWNER_ID, research: () => appResearch()?.jobs.list(300) ?? [], ask: (prompt) => askAgentEngine(mirror()?.settings().engine ?? 'hermes', prompt), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
   registerMirror({ work: (day) => workJournal().readDay(day), ask: (engine, prompt) => askAgentEngine(engine, prompt), people: () => [OWNER_ID, ...Object.keys(scraperControl().everyone())], guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
   void import('electron').then(({ app, BrowserWindow }) => { app.on('browser-window-created', (_e, w) => watchWindowEvents(w)); for (const w of BrowserWindow.getAllWindows()) watchWindowEvents(w) }).catch(() => undefined) // the window's own changes, with their real time
   registerScraperControl(undefined, { jobItems: () => feedItems('jobs'), registryJobIds: () => sitesOf('job').map((s) => s.id) })
