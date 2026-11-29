@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyPrefs, judgeJob, roleOf, yearsOf } from '../../src/shared/job-filter'
+import { applyPrefs, applyPrefsCached, judgeJob, roleOf, yearsOf } from '../../src/shared/job-filter'
 import { ALL_ROLES, ROLE_GROUPS } from '../../src/shared/job-roles'
 import { DEFAULT_JOBS, defaultControl, OWNER_ID } from '../../src/shared/scraper-control'
 import type { FeedItem } from '../../src/shared/report-feed'
@@ -57,5 +57,19 @@ describe('one job against your choices', () => {
     const items = [job({ experience: '0-1 Yrs' }), job({ title: 'Truck Driver' }), job({ experience: '6 Yrs' }), job()].map((j, i) => ({ id: String(i), url: '', source: '', salary: null, postedAt: null, seenAt: 0, score: null, why: [] as string[], applied: false, ...j })) as FeedItem[]
     const r = applyPrefs(items, P)
     expect(r.items).toHaveLength(2); expect(r.hidden).toMatchObject({ role: 1, experience: 1 }); expect(r.items[1]!.note).toBe('experience not stated'); expect(r.items[0]!.why[0]).toBe('Role: Generative AI Engineer')
+  })
+})
+
+describe('speed (B-15): the roles are prepared once, the result is kept per feed and per choices', () => {
+  const titles = ['Generative AI Engineer', 'Senior Backend Developer', 'Truck Driver', 'ML and AI Engineer', 'Python Developer II', 'Marketing Manager']
+  const feed = Array.from({ length: 60 }, (_, i) => ({ ...job({ title: `${titles[i % titles.length]}` }), id: String(i), why: [] as string[] })) as unknown as FeedItem[]
+  it('gives the same answer for the same title on every call (prepared roles do not change the result)', () => {
+    const first = titles.map((t) => roleOf(t, P.roles)); const again = titles.map((t) => roleOf(t, P.roles)); expect(again).toEqual(first)
+    expect(roleOf('ML and AI Engineer', P.roles)).toBe('AI/ML Engineer'); expect(roleOf('Truck Driver', P.roles)).toBeNull()
+  })
+  it('the same feed and the same choices return the very same result object; a changed choice or a new feed does not', () => {
+    const a = applyPrefsCached(feed, P); expect(applyPrefsCached(feed, { ...P })).toBe(a)
+    expect(applyPrefsCached(feed, { ...P, maxYears: 5 })).not.toBe(a); expect(applyPrefsCached([...feed], P)).not.toBe(a)
+    expect(a.items.length).toBe(applyPrefs(feed, P).items.length)
   })
 })
