@@ -23,7 +23,7 @@ Written 2026-11-29 for: **two coding agents working at the same time** (Agent A 
 - **Track B never edits `apps/cosmic-jobs/**`.** If a Track B change affects code that Track A copied (the job filter, roles list, feed merge), Track B adds a line under "Changes Track A may want" in the Track B plan.
 - **Shared pure code (job filter, roles list, feed merge, jobs report) is COPIED, not imported.** After the copy, the two versions may drift; that is fine for version 1. A ticket in Track A (J-SYNC) records the commit of the source that was copied.
 - **Git:** create the branch from `main` (`git switch -c track-a/cosmic-jobs`), commit locally, and leave merging to the owner. Rebase on `main` only when the owner says so. Never rewrite history.
-- **Architecture tests** (`tests/architecture/*`) are Track B's. Track A's folder is excluded from the main app's file-size / boundary tests by a one-line ignore that **Agent B adds first** (ticket B-00, below) so Track A is never blocked.
+- **Architecture tests** (`tests/architecture/*`) are Track B's. They walk `src/` and `tests/` only, and `apps/` is outside every main-app test and TypeScript project (**checked, ticket B-00: no change needed**), so Track A is never blocked by them.
 
 ## 3. Definition of done (every ticket)
 1. The acceptance test(s) written in the ticket exist, fail before the change, pass after.
@@ -34,16 +34,15 @@ Written 2026-11-29 for: **two coding agents working at the same time** (Agent A 
 
 ## 4. Order and dependencies
 ```
-B-00 (ignore apps/ in main-app architecture tests) ─┬─> A-J0 … A-J16 can start
-B-01 … B-18 run in parallel with Track A; B-02 and B-03 first (they are the biggest functional gaps)
-Track A has no dependency on Track B after B-00. Track B has none on Track A.
+Track A (J0 … J16) can start at once: no dependency on Track B (B-00 checked).
+Track B (B-02 … B-19) runs in parallel; B-02, B-03, B-04 first (they are the biggest functional gaps).
 ```
 
 ## 5. Status board (update when a ticket changes state)
 | Track | Done | In progress | Not started |
 |---|---|---|---|
-| A | — | — | J0–J16 |
-| B | B-01 (family prefixes fixed, commit `Company info and Events info match the real site prefixes`) | — | B-00, B-02–B-18 |
+| A | — | — | J0–J16 (plan complete) |
+| B | B-00 (checked, no change), B-01 (family prefixes fixed) | B-02 | B-03 … B-19 (plan complete) |
 
 ## 6. What the owner must do himself (neither agent can)
 - Rebuild and start the app: `cd ~/Desktop/Orbit-Dashboards/Cosmic-Browser && npm run build && npm run start`, then go through the **Owner checklist** in Track B.
