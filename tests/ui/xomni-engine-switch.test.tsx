@@ -148,6 +148,19 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     expect(askEngine.mock.calls[2]![0].message).toContain('Answer format: TABLE.')
   })
 
+  it('one-click starters: each mode has its own; clicking one sends it in that mode as a job; Chat mode has none', async () => {
+    render(<ScopeAgentChat scope="planet" id="l6:earth-quick" title="Earth" session="q1" />)
+    expect(screen.queryByTestId('mode-quick')).toBeNull()
+    fireEvent.click(screen.getByTestId('mode-system'))
+    fireEvent.click(screen.getByTestId('quick-digest'))
+    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(1))
+    expect(askEngine.mock.calls[0]![0].message).toMatch(/SYSTEM MODE[\s\S]*Read today's most important scraped items/)
+    fireEvent.click(screen.getByTestId('mode-goals')); expect(screen.getByTestId('quick-plan-day')).toBeTruthy(); expect(screen.queryByTestId('quick-digest')).toBeNull()
+    fireEvent.click(screen.getByTestId('quick-plan-day'))
+    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(2))
+    expect(askEngine.mock.calls[1]![0].message).toMatch(/GOALS MODE[\s\S]*Plan my day around my goals/)
+  })
+
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {
     render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
     const claude = screen.getAllByTestId('engine-claude')[0] as HTMLButtonElement

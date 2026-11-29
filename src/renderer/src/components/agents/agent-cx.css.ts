@@ -45,6 +45,7 @@ export const AGENT_CX_CSS = `
 .cx-modes{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--pa-line);border-radius:999px;margin:4px 0}
 .cx-mode{border:0;background:transparent;color:var(--pa-muted);font:inherit;font-size:12px;padding:3px 12px;border-radius:999px;cursor:pointer}
 .cx-mode.on{background:var(--accent-soft);color:var(--text);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+.cx-quick{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}.cx-quick .cx-mode{border:1px solid var(--pa-line)}
 .cx-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--pa-bg)}
 .cx-head{display:flex;align-items:center;gap:12px;padding:0 20px;min-height:52px;border-bottom:1px solid var(--pa-line);flex:none}
 .cx-title{flex:1;min-width:0;font-size:14.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
