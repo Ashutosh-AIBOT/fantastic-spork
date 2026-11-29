@@ -49,3 +49,15 @@ describe('day brain in the app: a switch that is OFF, and a draft you approve', 
   })
   it('no draft, no banner', async () => { render(<DayDraft />); await new Promise((r) => setTimeout(r, 20)); expect(screen.queryByTestId('day-draft')).toBeNull() })
 })
+
+describe('re-plan and cancel (B-10)', () => {
+  it('a proposal shows its reason and tasks and needs a click; cancel asks first', async () => {
+    const withP = base({ proposal: { date: '2026-11-29', createdAt: 'x', engine: 'hermes', reason: '1 critical item arrived on the desk since the plan', text: 't', tasks: [{ title: 'Handle the deadline', minutes: 45, priority: 1 }] } }); state.mockResolvedValue({ ok: true, value: withP })
+    render(<DayBrainPanel />); const box = await screen.findByTestId('daybrain-proposal'); expect(box.textContent).toMatch(/critical item/); expect(box.textContent).toContain('Handle the deadline'); expect(act).not.toHaveBeenCalled()
+    act.mockResolvedValue({ ok: true, value: withP }); fireEvent.click(screen.getByTestId('daybrain-accept')); await waitFor(() => expect(act).toHaveBeenCalledWith({ action: 'acceptProposal' }))
+    fireEvent.click(screen.getByTestId('daybrain-dismiss')); await waitFor(() => expect(act).toHaveBeenCalledWith({ action: 'dismissProposal' }))
+    act.mockResolvedValue({ ok: true, value: base() })
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false); fireEvent.click(screen.getByTestId('daybrain-cancel')); expect(act).not.toHaveBeenCalledWith({ action: 'cancelToday' })
+    ask.mockReturnValue(true); fireEvent.click(screen.getByTestId('daybrain-cancel')); await waitFor(() => expect(act).toHaveBeenCalledWith({ action: 'cancelToday' }))
+  })
+})

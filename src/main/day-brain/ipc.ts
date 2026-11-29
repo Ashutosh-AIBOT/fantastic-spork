@@ -4,7 +4,7 @@ import { handleInvoke } from '../ipc/handle'
 import { IpcChannels } from '../../shared/ipc-contract'
 import { DayBrain, type DayBrainDeps, type DayEngine } from './service'
 
-export type DayBrainAct = { action: 'enable'; on: boolean } | { action: 'setTime'; time: string } | { action: 'setEngine'; engine: DayEngine } | { action: 'runNow' } | { action: 'discard' }
+export type DayBrainAct = { action: 'enable'; on: boolean } | { action: 'setTime'; time: string } | { action: 'setEngine'; engine: DayEngine } | { action: 'runNow' } | { action: 'discard' } | { action: 'acceptProposal' } | { action: 'dismissProposal' } | { action: 'cancelToday' }
 const TICK_MS = 5 * 60_000
 const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof Error ? e.message : String(e) })
 
@@ -18,6 +18,9 @@ export function registerDayBrain(deps: Omit<DayBrainDeps, 'dir'>, dir = join(hom
       if (a.action === 'setTime') return { ok: true as const, value: brain.set({ time: a.time }) }
       if (a.action === 'setEngine') return { ok: true as const, value: brain.set({ engine: a.engine }) }
       if (a.action === 'discard') return { ok: true as const, value: brain.discard() }
+      if (a.action === 'acceptProposal') return { ok: true as const, value: brain.acceptProposal() }
+      if (a.action === 'dismissProposal') return { ok: true as const, value: brain.dismissProposal() }
+      if (a.action === 'cancelToday') return { ok: true as const, value: brain.cancelToday() }
       void brain.runNow().catch(() => undefined) // runs in the background; the page polls the state
       return { ok: true as const, value: brain.state() }
     } catch (e) { return fail(e) }

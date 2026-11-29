@@ -22,6 +22,14 @@ export function DayBrainPanel(): React.JSX.Element {
         <button type="button" className="pa-info-btn" data-testid="daybrain-run" disabled={v.running} onClick={() => act({ action: 'runNow' })}>{v.running ? 'Running…' : 'Run now'}</button>
       </div>
       <p className="u-muted" data-testid="daybrain-status">Today: {v.runs}/{v.maxRunsPerDay} agent runs used · {v.draft?.text ? 'a draft plan is ready (open Xomni → Goals)' : 'no draft yet'}{v.waiting ? ` · waiting: ${v.waiting}` : ''}</p>
+      {v.proposal ? (
+        <div className="xs-sec" data-testid="daybrain-proposal" role="group" aria-label="Proposed re-plan">
+          <b>Proposed re-plan</b><p className="u-muted">{v.proposal.reason}. Nothing changes until you accept.</p>
+          <ol className="rc-list">{v.proposal.tasks.map((t, i) => <li key={`${i}-${t.title}`}>{t.title} · {t.minutes} min</li>)}</ol>
+          <div className="xs-bar"><button type="button" className="cx-mode on" data-testid="daybrain-accept" onClick={() => act({ action: 'acceptProposal' })}>Use this plan</button><button type="button" className="cx-mode" data-testid="daybrain-dismiss" onClick={() => act({ action: 'dismissProposal' })}>Keep the morning plan</button></div>
+        </div>
+      ) : null}
+      <div className="xs-bar"><button type="button" className="cx-mode" data-testid="daybrain-cancel" disabled={v.running} onClick={() => { if (window.confirm('Cancel today\'s plan? Open tasks are marked missed (nothing is deleted).')) act({ action: 'cancelToday' }) }}>Cancel today's plan</button></div>
       {v.lastError ? <p role="alert" data-testid="daybrain-error">Last problem: {v.lastError}</p> : null}
       {err ? <p role="alert" data-testid="daybrain-act-error">{err}</p> : null}
     </section>
