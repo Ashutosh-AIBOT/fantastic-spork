@@ -7,14 +7,14 @@ import { DEFAULT_SYNC, type SyncReport, type SyncView } from '../../src/shared/g
 const report = (o: Partial<SyncReport> = {}): SyncReport => ({ day: '2026-11-29', at: 1, pushed: [{ repo: 'jobs', path: 'jobs/2026/11/2026-11-22.related.jsonl', bytes: 5000 }], waiting: [], removed: 12, freedBytes: 4_000_000, errors: [], note: 'Pushed and cleaned.', ...o })
 const view = (o: Partial<SyncView> = {}): SyncView => ({ settings: { ...DEFAULT_SYNC, enabled: true }, pushedFiles: 3, pushedBytes: 20_000, outbox: 2, reports: [report()], ...o })
 const state = vi.fn(); const set = vi.fn(); const run = vi.fn(); const create = vi.fn()
-beforeEach(() => { state.mockReset().mockResolvedValue({ ok: true, value: view() }); set.mockReset().mockResolvedValue({ ok: true, value: {} }); run.mockReset().mockResolvedValue({ ok: true, value: report() }); create.mockReset().mockResolvedValue({ ok: true, value: { repo: 'yamiclaws/cosmic-private-logs', created: true } }); Object.assign(window, { api: { collections: { githubSyncState: state, githubSyncSet: set, githubSyncRun: run, githubSyncCreateRepo: create } } }) })
+beforeEach(() => { state.mockReset().mockResolvedValue({ ok: true, value: view() }); set.mockReset().mockResolvedValue({ ok: true, value: {} }); run.mockReset().mockResolvedValue({ ok: true, value: report() }); create.mockReset().mockResolvedValue({ ok: true, value: { repo: 'yamilogic/cosmic-private-logs', created: true } }); Object.assign(window, { api: { collections: { githubSyncState: state, githubSyncSet: set, githubSyncRun: run, githubSyncCreateRepo: create } } }) })
 afterEach(cleanup)
 
 describe('GitHub & cleaning', () => {
   it('is a page of the Scraper Controller dropdown', () => { expect(isCommonTab('card-sc-github')).toBe(true) })
   it('shows the switch, the three repos with public/private and the approval, the rules and the daily reports', async () => {
     render(<CardCommonPage tab="card-sc-github" />)
-    expect((await screen.findByTestId('gs-repo-private')).textContent).toMatch(/yamiclaws\/cosmic-private-logs · private/); expect(screen.getByTestId('gs-repo-public').textContent).toMatch(/· public/)
+    expect((await screen.findByTestId('gs-repo-private')).textContent).toMatch(/yamilogic\/cosmic-private-logs · private/); expect(screen.getByTestId('gs-repo-public').textContent).toMatch(/· public/)
     expect((screen.getByTestId('gs-approve-private') as HTMLInputElement).checked).toBe(false); expect(screen.getByText(/stay on this laptop 7 days/)).toBeTruthy(); expect(screen.getByText(/Keys, tokens, passwords, cookies and resumes never leave/)).toBeTruthy()
     expect(screen.getByTestId('gs-report-2026-11-29').textContent).toContain('1 files pushed'); expect(screen.getByText(/2 waiting in the local outbox/)).toBeTruthy()
   })
@@ -24,7 +24,7 @@ describe('GitHub & cleaning', () => {
     fireEvent.click(screen.getByTestId('gs-approve-jobs')); await waitFor(() => expect(set).toHaveBeenCalledWith({ approved: { jobs: true } }))
     fireEvent.change(screen.getByTestId('gs-mode-public'), { target: { value: 'encrypted' } }); await waitFor(() => expect(set).toHaveBeenCalledWith({ mode: { news: 'encrypted' } }))
     fireEvent.change(screen.getByTestId('gs-mode-private'), { target: { value: 'off' } }); await waitFor(() => expect(set).toHaveBeenCalledWith({ mode: { logs: 'off' } }))
-    fireEvent.click(screen.getByTestId('gs-create-private')); await waitFor(() => expect(create).toHaveBeenCalledWith('private')); expect((await screen.findByTestId('gs-msg')).textContent).toBe('Created yamiclaws/cosmic-private-logs.')
+    fireEvent.click(screen.getByTestId('gs-create-private')); await waitFor(() => expect(create).toHaveBeenCalledWith('private')); expect((await screen.findByTestId('gs-msg')).textContent).toBe('Created yamilogic/cosmic-private-logs.')
     expect(run).not.toHaveBeenCalled()
   })
   it('Run now shows the one-line result; a report with waiting files says why', async () => {

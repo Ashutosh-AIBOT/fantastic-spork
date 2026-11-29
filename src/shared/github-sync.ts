@@ -13,7 +13,7 @@ export interface SyncSettings {
   /** The daily run (push, check, clean) starts after this time; a laptop that was off catches up. */ pushTime: string; cleanScraperHistory: boolean
 }
 export const DEFAULT_SYNC: SyncSettings = {
-  enabled: false, account: 'yamiclaws', repos: { public: 'cosmic-public-data', jobs: 'cosmic-jobs-archive', private: 'cosmic-private-logs' },
+  enabled: false, account: 'yamilogic', repos: { public: 'cosmic-public-data', jobs: 'cosmic-jobs-archive', private: 'cosmic-private-logs' },
   approved: { public: false, jobs: false, private: false }, mode: { news: 'plain', jobs: 'plain', logs: 'encrypted' }, pushTime: '02:00', cleanScraperHistory: true
 }
 /** Retention in days (the owner's rules): related jobs/leads/news wait 7 days locally, everything else 2; important items go at once and are kept for all time. */
