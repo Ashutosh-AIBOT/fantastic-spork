@@ -93,7 +93,8 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       pathOf: (id) => cardActivity()?.pathOf(id) ?? null,
       schedules: (q) => schedules().list(q),
       addSchedule: (q) => schedules().add(q),
-      systemJobs: () => systemJobs()
+      systemJobs: () => systemJobs(),
+      setScheduleEnabled: (c, i, e) => schedules().setEnabled(c, i, e)
     },
     ...laptopControlDeps()
   }, auditToCardLog)

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import type { PersonEntry } from '../../../../../shared/contracts/ipc'
-import { STAGES, goalOf } from '../../../../../shared/person-home'
+import { STAGES } from '../../../../../shared/person-home'
+import { goalFrom } from '../../../../../shared/profile-schema'
 import { MORE_WAYS, WAYS, keyOf } from '../../../../../shared/person-pages'
 import { StageOneRunwayCard } from './StageOneRunwayCard'
 import { RunwayTargetModal } from './RunwayTargetModal'
@@ -62,7 +63,7 @@ export function Dashboard({
   for (; days.has(day(d.toISOString())); d.setDate(d.getDate() - 1)) streak++
   const tries = of('try')
   const open = of('target').filter((e) => e.data.done !== true)
-  const goal = goalOf(personId)
+  const goal = goalFrom(values, personId)
   const stages = Array.from({ length: STAGES }, (_, i) => ({
     n: i + 1,
     t: values[keyOf('stage', 'Target', i + 1)],

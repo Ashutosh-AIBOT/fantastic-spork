@@ -1,6 +1,8 @@
 import type { EntryKind, PersonEntry } from '../../../shared/ipc-contract'
 import type { CardControlDeps } from '../deps'
 import type { CardTool } from '../types'
+import { GOAL_HEADLINE, GOAL_LINES, checkValue, profileFields, stageKey } from '../../../shared/profile-schema'
+import { STAGE_STATUS } from '../../../shared/person-home'
 
 const KINDS: readonly EntryKind[] = ['target', 'wish', 'try', 'checkin']
 /** Chat turns are check-in entries tagged with this channel (older ones only start with `[Chat`). */
@@ -26,18 +28,65 @@ export function profileTools(d: CardControlDeps): CardTool[] {
     },
     {
       name: 'set_profile_value', title: 'Set one answer on the card', tier: 'write',
-      description: 'Save one answer of the card (key `<page>.<field>`, e.g. `about.bio` or `stage_2_target`). An empty value removes it.',
+      description: 'Save one answer of the card. The key must be a real field: call list_profile_fields for the keys (e.g. `about.one-line-status`, `stage.2.target`, `goal.headline`). An empty value clears it. To save several answers at once use set_profile_fields.',
       input: { type: 'object', properties: { key: { type: 'string', maxLength: 120 }, value: { type: 'string', maxLength: 4000 } }, required: ['key'] },
-      run: async (a, ctx) => (await d.people.setValue(ctx.personId, s(a.key), s(a.value))).values
+      run: async (a, ctx) => { const bad = checkValue(s(a.key), s(a.value)); if (bad) throw new Error(bad); return (await d.people.setValue(ctx.personId, s(a.key), s(a.value))).values }
     },
     {
       name: 'update_profile_stage', title: 'Update one of the 5 stages', tier: 'write',
-      description: 'Set the target text and/or done flag of stage 1–5 of the "5 Stages to Top 1".',
-      input: { type: 'object', properties: { stage: { type: 'integer', minimum: 1, maximum: 5 }, target: { type: 'string', maxLength: 2000 }, done: { type: 'boolean' } }, required: ['stage'] },
+      description: 'Change stage 1–5 of the "5 Stages to Top 1": its target text, unit, due date and/or status (Not started, On track, Behind, Done). `done: true` sets the status to Done. Only the fields you pass change.',
+      input: { type: 'object', properties: { stage: { type: 'integer', minimum: 1, maximum: 5 }, target: { type: 'string', maxLength: 2000 }, unit: { type: 'string', maxLength: 60 }, due: { type: 'string', maxLength: 60 }, status: { type: 'string', enum: STAGE_STATUS }, done: { type: 'boolean' } }, required: ['stage'] },
       run: async (a, ctx) => {
-        if (a.target !== undefined) await d.people.setValue(ctx.personId, `stage_${a.stage}_target`, s(a.target))
-        if (a.done !== undefined) await d.people.setValue(ctx.personId, `stage_${a.stage}_done`, String(a.done))
-        return { stage: a.stage, updated: true }
+        const n = Number(a.stage); const set = async (k: string, v: string): Promise<void> => { await d.people.setValue(ctx.personId, k, v) }
+        if (a.target !== undefined) await set(stageKey(n, 'Target'), s(a.target))
+        if (a.unit !== undefined) await set(stageKey(n, 'Unit'), s(a.unit))
+        if (a.due !== undefined) await set(stageKey(n, 'Due'), s(a.due))
+        if (a.status !== undefined) await set(stageKey(n, 'Status'), s(a.status))
+        else if (a.done === true) await set(stageKey(n, 'Status'), 'Done')
+        else if (a.done === false && (await d.people.get(ctx.personId)).values[stageKey(n, 'Status')] === 'Done') await set(stageKey(n, 'Status'), 'On track')
+        const v = (await d.people.get(ctx.personId)).values
+        return { stage: n, target: v[stageKey(n, 'Target')] ?? '', unit: v[stageKey(n, 'Unit')] ?? '', due: v[stageKey(n, 'Due')] ?? '', status: v[stageKey(n, 'Status')] || 'Not started' }
+      }
+    },
+    {
+      name: 'list_profile_fields', title: 'List every answer of the card', tier: 'read',
+      description: 'Every answer the card has, with its exact key, label, page, kind (text, long, number, select with options) and current value: About me, Home, School, College, the ways to earn, More ways, Money and risks, the 5 stages and the life goal. Use these keys with set_profile_fields. Filter by `page` (e.g. about, money, stage, goal) and/or `onlyEmpty`.',
+      input: { type: 'object', properties: { page: { type: 'string', maxLength: 40 }, onlyEmpty: { type: 'boolean' } } },
+      run: async (a, ctx) => {
+        const v = (await d.people.get(ctx.personId)).values
+        return profileFields().filter((f) => (!a.page || f.page === a.page) && (!a.onlyEmpty || !v[f.key])).map((f) => ({ ...f, value: v[f.key] ?? '' }))
+      }
+    },
+    {
+      name: 'set_profile_fields', title: 'Set several answers at once', tier: 'write',
+      description: 'Save many answers in one call. `fields` maps a key from list_profile_fields to its value (an empty string clears it). Every key is checked (unknown key, select option, number); the valid ones are saved, the others come back in `rejected` with the reason. `applied` lists the previous values so a change can be put back.',
+      input: { type: 'object', properties: { fields: { type: 'object' } }, required: ['fields'] },
+      run: async (a, ctx) => {
+        const applied: Array<{ key: string; previous: string; value: string }> = []; const rejected: Array<{ key: string; reason: string }> = []
+        const entries = Object.entries((a.fields && typeof a.fields === 'object' ? a.fields : {}) as Record<string, unknown>).slice(0, 60)
+        const before = { ...(await d.people.get(ctx.personId)).values } // a copy: the store may hand out its live object
+        for (const [key, raw] of entries) {
+          const value = typeof raw === 'string' ? raw : typeof raw === 'number' || typeof raw === 'boolean' ? String(raw) : null
+          if (value === null) { rejected.push({ key, reason: 'The value must be text, a number or true/false.' }); continue }
+          if (value.length > 4000) { rejected.push({ key, reason: 'The value is longer than 4000 characters.' }); continue }
+          const bad = checkValue(key, value)
+          if (bad) { rejected.push({ key, reason: bad }); continue }
+          await d.people.setValue(ctx.personId, key, value); applied.push({ key, previous: before[key] ?? '', value })
+        }
+        return { applied, rejected }
+      }
+    },
+    {
+      name: 'set_life_goal', title: 'Set the life goal', tier: 'write',
+      description: 'Write the life goal shown on the card and given to every agent: one headline and optional lines under it. Pass `reset: true` (no headline) to go back to the default goal.',
+      input: { type: 'object', properties: { headline: { type: 'string', maxLength: 600 }, lines: { type: 'array', items: { type: 'string' }, maxItems: 10 }, reset: { type: 'boolean' } } },
+      run: async (a, ctx) => {
+        if (a.reset === true) { await d.people.setValue(ctx.personId, GOAL_HEADLINE, ''); await d.people.setValue(ctx.personId, GOAL_LINES, ''); return { headline: '(default goal)', lines: [] } }
+        const headline = s(a.headline).trim()
+        if (!headline) throw new Error('Give a headline, or pass reset: true to go back to the default goal.')
+        const lines = Array.isArray(a.lines) ? (a.lines as unknown[]).filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean).slice(0, 10) : []
+        await d.people.setValue(ctx.personId, GOAL_HEADLINE, headline); await d.people.setValue(ctx.personId, GOAL_LINES, lines.join('\n'))
+        return { headline, lines }
       }
     },
     {

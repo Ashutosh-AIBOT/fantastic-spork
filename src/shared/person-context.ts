@@ -1,11 +1,12 @@
 import type { PersonData, PersonEntry } from './contracts/ipc'
 import { MORE_WAYS, PAGES, keyOf } from './person-pages'
-import { STAGES, goalOf } from './person-home'
+import { STAGES } from './person-home'
+import { goalFrom } from './profile-schema'
 
 /** The plain-text brief of a person's situation for an AI agent: their answers, the ways they earn, targets, wishes, tries and the last check-ins. Only what is written; empty answers are left out. */
 export function buildContext(name: string, defaults: Record<string, string>, data: PersonData, lastCheckins = 14, personId = ''): string {
   const v = { ...defaults, ...data.values }
-  const out: string[] = [`Person: ${name}`, `Goal: ${[goalOf(personId).headline, ...goalOf(personId).lines].join(' ')}`]
+  const out: string[] = [`Person: ${name}`, `Goal: ${[goalFrom(v, personId).headline, ...goalFrom(v, personId).lines].join(' ')}`]
   for (const p of PAGES.filter((x) => x.type === 'fields' || x.type === 'way')) {
     const lines: string[] = []
     const add = (label: string, key: string): void => { if (v[key]) lines.push(`- ${label}: ${v[key]}`) }

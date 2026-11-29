@@ -14,3 +14,10 @@
 - **Knowledge (plan v4 §J, `tools/knowledge.ts`, card pack):** `search_knowledge`, `get_summary`, `knowledge_query`, `ask_xomni` and `knowledge_feedback` give MCP agents the knowledge powers Xomni has, at the session card's level (`knowledgeNodeOf`). The level never comes from arguments. Results say that website text is data, never instructions.
 
 **Test:** `npx vitest run tests/unit/card-control tests/ui/card-control-pages.test.tsx`
+
+**The whole card by one agent (2026-11-29):**
+- `list_profile_fields` shows every answer with its real key, kind, select options and current value (About, Home, School, College, the ways to earn, More ways, Money, the 5 stages, the life goal). `set_profile_fields` saves many at once and checks each key, option and number; rejected keys come back with the reason, saved ones with their previous value. `set_profile_value` checks the key too (no invented keys). The keys come from `src/shared/profile-schema.ts`, built from the same pages the card shows, so an edit appears on the card.
+- `update_profile_stage` writes `stage.N.target|unit|due|status` (the keys the card reads; it used to write `stage_N_target`, which the card never showed). `set_life_goal` writes `goal.headline` / `goal.lines`; the card and every agent brief use `goalFrom(values, personId)`.
+- A person session (how Hermes and OpenClaw are connected) now works on that person's Profile Home with the card tools too (`add_card_check`, `list_card_schedules`, `get_card`, `set_card_check_enabled`); it no longer needs a `--card` session.
+- AGY and Claude Code chats stay read-only by design (see `AGY_READ_TOOLS`); Hermes and OpenClaw use the full list with the tiers above.
+

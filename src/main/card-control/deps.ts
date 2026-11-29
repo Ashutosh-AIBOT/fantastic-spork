@@ -54,6 +54,7 @@ export interface CardControlDeps {
     schedules: (q: { cardId: string; path?: Array<{ level: CardLevelId; id: string; name?: string }>; includeChildren?: boolean }) => UserSchedule[]
     addSchedule: (q: { cardId: string; cardPath?: Array<{ level: CardLevelId; id: string; name?: string }>; title: string; note?: string; cadence: Cadence }) => UserSchedule
     systemJobs: () => SystemJob[]
+    setScheduleEnabled?: (cardId: string, id: string, enabled: boolean) => UserSchedule
   }
   laptop: {
     host: () => Promise<unknown>

@@ -30,6 +30,7 @@ function control(): { c: CardControl; added: UserSchedule[]; audits: string[] } 
     pathOf: (id) => PATHS[id] ?? null,
     schedules: () => added,
     addSchedule: (q) => { const s = { id: `s${added.length}`, enabled: true, createdAt: 'now', ...q } as UserSchedule; added.push(s); return s },
+    setScheduleEnabled: (cardId, id, enabled) => { const s = added.find((x) => x.id === id && x.cardId === cardId); if (!s) throw new Error('No such schedule on this card.'); s.enabled = enabled; return s },
     systemJobs: () => []
   }
   return { c: buildCardControl(f.deps, (e) => audits.push(`${e.cardId ?? '-'} ${e.tool} ${e.status}`)), added, audits }
@@ -58,7 +59,7 @@ describe('P15: an MCP session can be any card, and reaches only that card and th
   it('a card session cannot use the person\'s laptop/profile tools; The Void and a person session still can', async () => {
     const { c } = control()
     const names = (cardId?: string) => c.listFor(cardId ? { card: card(cardId) } : {}).map((t) => t.name)
-    expect(names('L5:sol')).toEqual(['get_card', 'list_cards_in_scope', 'read_card_logs', 'list_card_schedules', 'add_card_check', 'list_keys', 'request_key_access', 'use_key', 'search_knowledge', 'get_summary', 'knowledge_query', 'ask_xomni', 'knowledge_feedback', 'find_public_api', 'find_mcp_server', 'connector_call', 'research_start', 'research_status', 'research_result', 'research_cancel', 'list_answer_modes'])
+    expect(names('L5:sol')).toEqual(['get_card', 'list_cards_in_scope', 'read_card_logs', 'list_card_schedules', 'add_card_check', 'set_card_check_enabled', 'list_keys', 'request_key_access', 'use_key', 'search_knowledge', 'get_summary', 'knowledge_query', 'ask_xomni', 'knowledge_feedback', 'find_public_api', 'find_mcp_server', 'connector_call', 'research_start', 'research_status', 'research_result', 'research_cancel', 'list_answer_modes'])
     expect(await call(c, 'get_project_card', {}, 'L5:sol')).toMatchObject({ status: 'error', error: expect.stringContaining('out_of_scope') })
     expect(names().length).toBeGreaterThan(40)
     expect(c.listFor({ card: { id: 'L1:the-void', level: 'L1', path: [MW[0]!] } }).length).toBe(names().length)
@@ -69,7 +70,13 @@ describe('P15: an MCP session can be any card, and reaches only that card and th
     expect(await call(c, 'add_card_check', { title: 'Look at Sol', type: 'daily', time: '09:00', cardId: 'L5:sol' }, 'L4:orion')).toMatchObject({ status: 'done' })
     expect(added[0]).toMatchObject({ cardId: 'L5:sol', cardPath: SOL })
     expect(await call(c, 'add_card_check', { title: 'x', type: 'daily', time: '09:00', cardId: 'L3:andromeda' }, 'L4:orion')).toMatchObject({ status: 'error' })
-    expect(await call(c, 'get_card', {})).toMatchObject({ status: 'error', error: expect.stringContaining('not_a_card_session') })
+    // a person session (how Hermes and OpenClaw are connected) works on that person's Profile Home card
+    expect(await call(c, 'get_card', {})).toMatchObject({ status: 'done' })
+    // ...and can add and pause a check there without launching a --card session
+    expect(await call(c, 'add_card_check', { title: 'Plan my day', type: 'daily', time: '08:00' })).toMatchObject({ status: 'done', result: { cardId: expect.stringContaining('card-profilehome'), enabled: true } })
+    expect(await call(c, 'set_card_check_enabled', { id: 's1', enabled: false })).toMatchObject({ status: 'done', result: { enabled: false } })
+    expect(await call(c, 'set_card_check_enabled', { id: 'nope', enabled: true })).toMatchObject({ status: 'error' })
+    expect(await call(c, 'set_card_check_enabled', { id: 's0', enabled: true }, 'L4:perseus')).toMatchObject({ status: 'error' }) // another card's schedule is not reachable
   })
 
   it('per-card tokens: rotating makes a new one and the old stops working', () => {
@@ -119,7 +126,7 @@ describe('P15 end to end: the MCP script with --card reaches only that card', ()
 
   it('tools/list over --card shows the card pack only; an unknown card is refused', async () => {
     const list = await rpc(['--card', 'L5:sol', '--agent', 'claude'], 'tools/list')
-    expect(((list.result as { tools: Array<{ name: string }> }).tools).map((t) => t.name)).toEqual(['get_card', 'list_cards_in_scope', 'read_card_logs', 'list_card_schedules', 'add_card_check', 'list_keys', 'request_key_access', 'use_key', 'search_knowledge', 'get_summary', 'knowledge_query', 'ask_xomni', 'knowledge_feedback', 'find_public_api', 'find_mcp_server', 'connector_call', 'research_start', 'research_status', 'research_result', 'research_cancel', 'list_answer_modes'])
+    expect(((list.result as { tools: Array<{ name: string }> }).tools).map((t) => t.name)).toEqual(['get_card', 'list_cards_in_scope', 'read_card_logs', 'list_card_schedules', 'add_card_check', 'set_card_check_enabled', 'list_keys', 'request_key_access', 'use_key', 'search_knowledge', 'get_summary', 'knowledge_query', 'ask_xomni', 'knowledge_feedback', 'find_public_api', 'find_mcp_server', 'connector_call', 'research_start', 'research_status', 'research_result', 'research_cancel', 'list_answer_modes'])
     const bad = await rpc(['--card', 'L9:nobody'], 'tools/list')
     expect(JSON.stringify(bad)).toContain('unknown_card')
     const init = await rpc(['--card', 'L5:sol'], 'initialize', { protocolVersion: '2025-06-18' })

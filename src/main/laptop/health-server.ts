@@ -1,3 +1,4 @@
+import { stageKey } from '../../shared/profile-schema'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -105,8 +106,8 @@ export function createHealthServer(mcpRoute?: McpRoute): Server {
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
         }
         if (path === '/api/profile/stage' && store && typeof body.stage === 'number') {
-          if (body.target !== undefined) await store.setValue(target, `stage_${body.stage}_target`, String(body.target))
-          if (body.done !== undefined) await store.setValue(target, `stage_${body.stage}_done`, String(body.done))
+          if (body.target !== undefined) await store.setValue(target, stageKey(Number(body.stage), 'Target'), String(body.target))
+          if (body.done !== undefined) await store.setValue(target, stageKey(Number(body.stage), 'Status'), body.done ? 'Done' : 'On track')
           res.writeHead(200, { 'content-type': 'application/json' }).end('{"ok":true}'); return
         }
         if (path === '/api/profile/target' && store) {

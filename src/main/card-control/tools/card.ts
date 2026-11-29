@@ -1,3 +1,5 @@
+import { profileHomeCardId } from '../../../shared/profile-home'
+import { resolvePersonSlug } from '../../../shared/person-cards'
 import { isInScope, SCOPE_TABLE } from '../../../shared/card-scope'
 import type { ActivityKind } from '../../../shared/card-activity'
 import type { Cadence } from '../../../shared/schedules'
@@ -10,14 +12,16 @@ import type { CardTool, ToolContext } from '../types'
  */
 type Seg = { level: string; id: string; name?: string }
 
-function session(ctx: ToolContext): NonNullable<ToolContext['card']> {
-  if (!ctx.card) throw new Error('not_a_card_session: start the MCP server with --card <card id> to use card tools')
-  return ctx.card
+/** The card a call works on: the session's card, or (a person session, which is how Hermes and OpenClaw are connected) the person's own Profile Home. */
+function session(d: CardControlDeps, ctx: ToolContext): NonNullable<ToolContext['card']> {
+  if (ctx.card) return ctx.card
+  const id = profileHomeCardId(resolvePersonSlug(ctx.personId))
+  return { id, level: 'L11', path: d.cards?.pathOf(id) ?? [{ level: 'L11', id, name: 'Profile Home' }] }
 }
 
 /** The target card's path, refused unless it is the session's card or below it. */
 function inScopePath(d: CardControlDeps, ctx: ToolContext, cardId: string | undefined): { id: string; path: Seg[] } {
-  const me = session(ctx)
+  const me = session(d, ctx)
   if (!cardId || cardId === me.id) return { id: me.id, path: me.path }
   const path = d.cards?.pathOf(cardId) ?? null
   if (!path || !isInScope(me.path, path)) throw new Error(`out_of_scope: ${cardId} is not inside ${me.id}`)
@@ -33,7 +37,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
       description: 'The card this session belongs to: id, level, name, its path from the top, and what it may reach.',
       input: { type: 'object', properties: {} },
       run: async (_a, ctx) => {
-        const c = session(ctx)
+        const c = session(d, ctx)
         return { id: c.id, level: c.level, name: c.path.at(-1)?.name ?? c.id, path: c.path.map((p) => `${p.level} ${p.name ?? p.id}`).join(' › '), scope: SCOPE_TABLE[c.level] }
       }
     },
@@ -42,7 +46,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
       description: 'Every card below this one that has a log (direct children first), with its level, last activity and event count.',
       input: { type: 'object', properties: { directOnly: { type: 'boolean', description: 'Only the direct children.' } } },
       run: async (a, ctx) => {
-        const me = session(ctx)
+        const me = session(d, ctx)
         const rows = d.activity.cards().flatMap((c) => {
           if (c.cardId === me.id) return []
           const path = d.cards?.pathOf(c.cardId)
@@ -97,6 +101,16 @@ export function cardTools(d: CardControlDeps): CardTool[] {
         if (!d.cards) throw new Error('schedules are not available')
         const cadence: Cadence = a.type === 'once' ? { type: 'once', at: String(a.at ?? '') } : a.type === 'weekly' ? { type: 'weekly', day: Number(a.day ?? 1), time: String(a.time ?? '') } : { type: 'daily', time: String(a.time ?? '') }
         return d.cards.addSchedule({ cardId: t.id, cardPath: t.path as never, title: String(a.title), note: a.note as string | undefined, cadence })
+      }
+    },
+    {
+      name: 'set_card_check_enabled', title: 'Pause or resume a check', tier: 'write', cardPack: true,
+      description: 'Pause or resume one of this card\'s own schedules/checks (id from list_card_schedules). Nothing is deleted.',
+      input: { type: 'object', required: ['id', 'enabled'], properties: { id: { type: 'string', maxLength: 80 }, enabled: { type: 'boolean' }, cardId: { type: 'string', maxLength: 300 } } },
+      run: async (a, ctx) => {
+        const t = inScopePath(d, ctx, a.cardId as string | undefined)
+        if (!d.cards?.setScheduleEnabled) throw new Error('schedules are not available')
+        return d.cards.setScheduleEnabled(t.id, String(a.id), a.enabled === true)
       }
     }
   ]

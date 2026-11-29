@@ -31,9 +31,9 @@ describe('profile tools', () => {
   it('reads the card and writes answers, stages and every kind of entry', async () => {
     const { c, data } = setup()
     expect(result(await c.call('get_project_card', {}, ASH))).toMatchObject({ brief: 'brief of vp-person-ashutosh' })
-    await c.call('set_profile_value', { key: 'about.bio', value: 'builder' }, ASH)
+    await c.call('set_profile_value', { key: 'about.one-line-status', value: 'builder' }, ASH)
     await c.call('update_profile_stage', { stage: 2, target: 'Scale', done: true }, ASH)
-    expect(data['vp-person-ashutosh'].values).toEqual({ 'about.bio': 'builder', stage_2_target: 'Scale', stage_2_done: 'true' })
+    expect(data['vp-person-ashutosh'].values).toEqual({ 'about.one-line-status': 'builder', 'stage.2.target': 'Scale', 'stage.2.status': 'Done' }) // the keys the card itself reads
     await c.call('add_card_target', { title: 'Earn $5k/mo' }, ASH)
     await c.call('add_card_try', { title: 'Upwork', result: 'won one', success: true }, ASH)
     await c.call('log_card_checkin', { note: 'shipped MCP' }, ASH)
@@ -178,5 +178,53 @@ describe('activity tools', () => {
     expect(await c.call('read_card_activity', { cardId: 'L1:the-void' }, THIAGO)).toMatchObject({ status: 'error' })
     expect(await c.call('read_card_activity', { cardId: 'vp-ashutosh-card-freelance-1', day: '26-11-2026' }, ASH)).toMatchObject({ status: 'error' })
     expect(await c.call('read_activity_combined', { cardIds: ['vp-thiago-card-content-1'] }, ASH)).toMatchObject({ status: 'error', error: 'One or more requested cards are not on this profile.' })
+  })
+})
+
+describe('the whole card through MCP: fields, stages, life goal (one agent can add everything)', () => {
+  it('list_profile_fields shows every real key with its kind, options and current value; filters by page and empty', async () => {
+    const { c } = setup()
+    await c.call('set_profile_value', { key: 'about.city', value: 'Pune' }, ASH)
+    const all = result(await c.call('list_profile_fields', {}, ASH)) as Array<{ key: string; kind: string; value: string; options?: string[] }>
+    expect(all.length).toBeGreaterThan(150)
+    expect(all.find((f) => f.key === 'about.city')).toMatchObject({ value: 'Pune', kind: 'text' })
+    expect(all.find((f) => f.key === 'stage.1.status')).toMatchObject({ kind: 'select', options: ['Not started', 'On track', 'Behind', 'Done'] })
+    expect(all.find((f) => f.key === 'goal.headline')).toBeTruthy()
+    const money = result(await c.call('list_profile_fields', { page: 'money', onlyEmpty: true }, ASH)) as Array<{ page: string; value: string }>
+    expect(money.length).toBeGreaterThan(3); expect(money.every((f) => f.page === 'money' && f.value === '')).toBe(true)
+  })
+  it('set_profile_fields saves the valid keys in one call and rejects the rest with the reason; previous values come back', async () => {
+    const { c, data } = setup()
+    await c.call('set_profile_value', { key: 'about.city', value: 'Pune' }, ASH)
+    const r = result(await c.call('set_profile_fields', { fields: { 'about.city': 'Mumbai', 'money.savings': 120000, 'money.runway-months': 'many', 'stage.1.status': 'Winning', 'nope.field': 'x', 'about.country': { a: 1 } } }, ASH)) as { applied: Array<{ key: string; previous: string; value: string }>; rejected: Array<{ key: string; reason: string }> }
+    expect(r.applied).toEqual([{ key: 'about.city', previous: 'Pune', value: 'Mumbai' }, { key: 'money.savings', previous: '', value: '120000' }])
+    expect(r.rejected.map((x) => x.key).sort()).toEqual(['about.country', 'money.runway-months', 'nope.field', 'stage.1.status'])
+    expect(r.rejected.find((x) => x.key === 'money.runway-months')!.reason).toContain('needs a number'); expect(r.rejected.find((x) => x.key === 'stage.1.status')!.reason).toContain('Options: Not started, On track, Behind, Done'); expect(r.rejected.find((x) => x.key === 'nope.field')!.reason).toContain('list_profile_fields')
+    expect(data['vp-person-ashutosh'].values).toMatchObject({ 'about.city': 'Mumbai', 'money.savings': '120000' }); expect(data['vp-person-ashutosh'].values['nope.field']).toBeUndefined()
+    expect(await c.call('set_profile_value', { key: 'made.up', value: 'x' }, ASH)).toMatchObject({ status: 'error' })
+  })
+  it('update_profile_stage writes the keys the card reads (target, unit, due, status) and returns the stage', async () => {
+    const { c, data } = setup()
+    expect(result(await c.call('update_profile_stage', { stage: 1, target: 'Runway', unit: 'USD/month', due: '2027-03', status: 'On track' }, ASH))).toEqual({ stage: 1, target: 'Runway', unit: 'USD/month', due: '2027-03', status: 'On track' })
+    expect(data['vp-person-ashutosh'].values).toMatchObject({ 'stage.1.target': 'Runway', 'stage.1.unit': 'USD/month', 'stage.1.due': '2027-03', 'stage.1.status': 'On track' })
+    await c.call('update_profile_stage', { stage: 1, done: true }, ASH); expect(data['vp-person-ashutosh'].values['stage.1.status']).toBe('Done')
+    await c.call('update_profile_stage', { stage: 1, done: false }, ASH); expect(data['vp-person-ashutosh'].values['stage.1.status']).toBe('On track')
+    expect(await c.call('update_profile_stage', { stage: 2, status: 'Winning' }, ASH)).toMatchObject({ status: 'error' })
+  })
+  it('set_life_goal changes the goal the card and every agent brief use; an empty headline goes back to the default', async () => {
+    const { c, data } = setup()
+    expect(result(await c.call('set_life_goal', { headline: 'Keep my family safe', lines: ['Money first', ' ', 'Then freedom'] }, ASH))).toEqual({ headline: 'Keep my family safe', lines: ['Money first', 'Then freedom'] })
+    expect(data['vp-person-ashutosh'].values).toMatchObject({ 'goal.headline': 'Keep my family safe', 'goal.lines': 'Money first\nThen freedom' })
+    const { goalFrom } = await import('../../../src/shared/profile-schema')
+    expect(goalFrom(data['vp-person-ashutosh'].values, 'vp-person-ashutosh')).toEqual({ headline: 'Keep my family safe', lines: ['Money first', 'Then freedom'] })
+    expect(await c.call('set_life_goal', {}, ASH)).toMatchObject({ status: 'error' })
+    await c.call('set_life_goal', { reset: true }, ASH)
+    expect(goalFrom(data['vp-person-ashutosh'].values, 'vp-person-ashutosh').headline).toContain('Protect my family')
+  })
+  it('the stage and goal the agent wrote appear in the brief that every agent reads', async () => {
+    const { buildContext } = await import('../../../src/shared/person-context')
+    const v = { 'goal.headline': 'Keep my family safe', 'stage.1.target': 'Runway', 'stage.1.unit': 'USD/month', 'stage.1.status': 'On track' }
+    const text = buildContext('Ashutosh', {}, { values: v, entries: [] } as never, 14, 'vp-person-ashutosh')
+    expect(text).toContain('Goal: Keep my family safe'); expect(text).toContain('Stage 1: Runway USD/month'); expect(text).toContain('(On track)')
   })
 })
