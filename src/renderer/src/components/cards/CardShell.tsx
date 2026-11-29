@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import { convKey, latestConvId, newConvId } from '../../lib/chats/conversations'
+import { newConvId } from '../../lib/chats/conversations'
 import { BASE_CARD_LEVELS, type CardLevelId } from '../../../../shared/card-levels'
 import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/collections'
-import { AnswerSources, engineSeed, RecentChats, ScopeAgentChat, type EngineType } from '../agents'
+import { AnswerSources, engineSeed, RecentChats, ScopeAgentChat, useChatSession, type EngineType } from '../agents'
 import { AgentBridgePanel } from '../smart-ai'
 
 const KEY = 'cosmic:smart-ai-panels'
@@ -44,7 +44,7 @@ export function CardXomniView({
 }: CardXomniViewProps): React.JSX.Element {
   const resolvedScope: AgentScope = scope ?? (level ? BASE_CARD_LEVELS[level].agentScope : 'planet')
   const [panels, setPanels] = useState(read)
-  const [session, setSession] = useState<string>(() => latestConvId(convKey(resolvedScope, id)) ?? newConvId())
+  const { mode, setMode, session, setSession, newChat } = useChatSession(resolvedScope, id)
   const [seed, setSeed] = useState<AgentAnswer | null>(null)
   const [active, setActive] = useState<AgentAnswer | null>(null)
   const [version, setVersion] = useState(0)
@@ -92,12 +92,12 @@ export function CardXomniView({
               type="button"
               className="cosmic-btn-secondary s-027d4b21"
               data-testid="new-chat"
-              onClick={() => { setSession(newConvId()); setSeed(null); setActive(null) }}
+              onClick={() => { newChat(); setSeed(null); setActive(null) }}
             >
               + New chat
             </button>
             <div className="cx-sec u-muted s-80bd27e1">This card's chats</div>
-            <RecentChats scope={resolvedScope} id={id} version={version} onOpen={openPast} activeConv={session} onPickConv={(c) => { setSeed(null); setActive(null); setSession(c) }} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession(newConvId()) }} />
+            <RecentChats scope={resolvedScope} id={id} mode={mode} version={version} onOpen={openPast} activeConv={session} onPickConv={(c) => { setSeed(null); setActive(null); setSession(c) }} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession(newConvId()) }} />
           </>
         ) : null}
       </aside>
@@ -106,6 +106,8 @@ export function CardXomniView({
         <ScopeAgentChat
           key={`${resolvedScope}|${id}|${session}`}
           session={session}
+          mode={mode}
+          onMode={setMode}
           seed={seed}
           scope={resolvedScope}
           id={id}

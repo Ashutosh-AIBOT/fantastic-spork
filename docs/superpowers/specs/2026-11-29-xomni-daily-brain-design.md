@@ -33,6 +33,19 @@ C. Let each agent plan for itself. Rejected: four plans, no single schedule.
 4. Review loop (every 3 h), important-only re-plan, carry-over question, approvals page entries.
 5. Goals/System jobs executed through Hermes (read-only first), results streamed into the chat, parallel with Normal chat.
 
+## Added 2026-11-29 (owner's second round) — decisions taken
+10. Each mode has its own chats, like Claude: Chat, Goals and System each list only their own conversations; switching mode switches the list and the open chat.
+11. System mode gets one chat per day, created automatically (`sys-YYYY-MM-DD`). Older days stay as rows with a one-line summary (first line of that day's last answer; the agent-written summary arrives with Stage 6).
+12. Weekly and monthly: each week's targets are archived (done / not done / why) and each month shows how much of its target was completed. (Stage 6)
+13. Day analysis (same day or next morning): find what slowed the day. Measured, not guessed: gaps between scheduled tasks, tokens spent per answer, answer quality (retries, "could not", empty answers, user re-asks). Output: a short improvement plan for the next day. Next planning uses it (smaller gaps, shorter prompts). (Stage 6)
+14. Xomni stats page inside Smart AI on every card: what the human did vs what Xomni did, day by day (tasks, time, tokens, answers, approvals), with the trend. (Stage 7)
+15. Honest limits: Xomni "improving itself" means better plans and prompts from measured numbers, not changing its own code.
+
+## Stages (extended)
+2b. Per-mode chats + one System chat per day (built).
+6. Day / week / month analysis, archive and the improvement plan.
+7. Xomni stats page (human vs Xomni).
+
 ## Constraints
 Files ≤ 300 lines (tests ≤ 400); no new dependency; local only; secrets never put into context files; the owner runs build/start.
 

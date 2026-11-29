@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
-import { convKey, latestConvId, newConvId } from '../../lib/chats/conversations'
+import { newConvId } from '../../lib/chats/conversations'
 import type { AgentAnswer } from '../../../../shared/contracts/collections'
 import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { slugOfCard } from '../../../../shared/profile-home'
-import { AnswerSources, engineSeed, RecentChats, ScopeAgentChat } from '../agents'
+import { AnswerSources, engineSeed, RecentChats, ScopeAgentChat, useChatSession } from '../agents'
 import { AgentBridgePanel } from './AgentBridgePanel'
 
 const KEY = 'cosmic:smart-ai-panels'
@@ -14,7 +14,7 @@ const toggle: React.CSSProperties = { width: 26, height: 26, fontSize: 18, curso
 export function SmartAiXomni({ project }: { project: DashboardProject }): React.JSX.Element {
   const isProfile = Boolean(slugOfCard(project.id))
   const [panels, setPanels] = useState(() => { const p = read(); return isProfile ? { ...p, r: true } : p })
-  const [session, setSession] = useState<string>(() => latestConvId(convKey('card', project.id)) ?? newConvId()); const [seed, setSeed] = useState<AgentAnswer | null>(null)
+  const { mode, setMode, session, setSession, newChat } = useChatSession('card', project.id); const [seed, setSeed] = useState<AgentAnswer | null>(null)
   const [active, setActive] = useState<AgentAnswer | null>(null); const [version, setVersion] = useState(0)
   const set = (p: Partial<{ l: boolean; r: boolean }>): void => setPanels((cur) => { const next = { ...cur, ...p }; try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* only a convenience */ } return next })
   const openPast = (n: number): void => { void window.api.collections.agentTrace(n).then((r) => { if (r.ok) { setSeed({ ...r.value.detail, question: r.value.row.question }); setSession(newConvId()) } }) }
@@ -22,10 +22,10 @@ export function SmartAiXomni({ project }: { project: DashboardProject }): React.
     <section className="ws-content is-bare" aria-label="Xomni" data-testid="smart-ai-xomni" style={{ flex: '1 1 0%', minHeight: 0, display: 'grid', gridTemplateColumns: `${panels.l ? '250px' : '40px'} minmax(0, 1fr) ${panels.r ? '320px' : '40px'}`, height: '100%' }}>
       <aside aria-label="This card's chats" data-testid="smart-ai-left" className="u-br s-2be3c7fa">
         <button type="button" className="btn-ghost" style={toggle} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>{panels.l ? '‹' : '›'}</button>
-        {panels.l ? <><button type="button" className="cosmic-btn-secondary s-027d4b21" data-testid="new-chat" onClick={() => { setSession(newConvId()); setSeed(null); setActive(null) }}>+ New chat</button><div className="cx-sec u-muted s-80bd27e1">This card's chats</div><RecentChats scope="card" id={project.id} version={version} onOpen={openPast} activeConv={session} onPickConv={(c) => { setSeed(null); setActive(null); setSession(c) }} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession(newConvId()) }} /></> : null}
+        {panels.l ? <><button type="button" className="cosmic-btn-secondary s-027d4b21" data-testid="new-chat" onClick={() => { newChat(); setSeed(null); setActive(null) }}>+ New chat</button><div className="cx-sec u-muted s-80bd27e1">This card's chats</div><RecentChats scope="card" id={project.id} mode={mode} version={version} onOpen={openPast} activeConv={session} onPickConv={(c) => { setSeed(null); setActive(null); setSession(c) }} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession(newConvId()) }} /></> : null}
       </aside>
       <div className="s-973eded3">
-        <ScopeAgentChat key={`${project.id}|${session}`} session={session} seed={seed} scope="card" id={project.id} title="Xomni" hint="Ask about this laptop and the agents on it." suggestions={['How is my laptop doing?', 'Which agents are running?', 'Is anything failing?']} onActive={(a) => { setActive(a); if (a) setVersion((v) => v + 1) }} />
+        <ScopeAgentChat key={`${project.id}|${session}`} session={session} mode={mode} onMode={setMode} seed={seed} scope="card" id={project.id} title="Xomni" hint="Ask about this laptop and the agents on it." suggestions={['How is my laptop doing?', 'Which agents are running?', 'Is anything failing?']} onActive={(a) => { setActive(a); if (a) setVersion((v) => v + 1) }} />
       </div>
       <aside aria-label="Sources" data-testid="smart-ai-right" className="u-bl" style={{ padding: 8, overflow: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: panels.r ? 'stretch' : 'center' }}>
         <button type="button" className="btn-ghost" style={toggle} aria-label={panels.r ? 'Minimise the sources' : 'Open the sources'} data-testid="toggle-right" onClick={() => set({ r: !panels.r })}>{panels.r ? '›' : '‹'}</button>

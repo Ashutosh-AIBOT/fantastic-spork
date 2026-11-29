@@ -4,7 +4,8 @@
  * never one row per question.
  */
 export interface StoredMsg { id: number; mine: boolean; text: string; ai?: boolean | string; answer?: unknown; job?: { mode: 'goals' | 'system'; status: 'working' | 'done' | 'error' } }
-export interface Conv { id: string; title: string; renamed?: boolean; createdAt: number; updatedAt: number; msgs: StoredMsg[] }
+export type ConvMode = 'normal' | 'goals' | 'system'
+export interface Conv { id: string; title: string; mode?: ConvMode; /** One line about how the chat went (System days). */ summary?: string; renamed?: boolean; createdAt: number; updatedAt: number; msgs: StoredMsg[] }
 
 const KEY = (k: string): string => `cosmic:convs:${k}`
 const SINCE = (k: string): string => `cosmic:convs-since:${k}`
@@ -25,16 +26,27 @@ function write(k: string, list: Conv[]): void {
 export const titleOf = (msgs: readonly StoredMsg[]): string => { const t = (msgs.find((m) => m.mine)?.text ?? 'New chat').replace(/\s+/g, ' ').trim(); return t.length > 48 ? `${t.slice(0, 47)}…` : t || 'New chat' }
 
 /** Newest first. */
-export const listConvs = (k: string): Conv[] => read(k).sort((a, b) => b.updatedAt - a.updatedAt)
+export const listConvs = (k: string, mode?: ConvMode): Conv[] => read(k).filter((c) => !mode || (c.mode ?? 'normal') === mode).sort((a, b) => b.updatedAt - a.updatedAt)
 export const getConv = (k: string, id: string): Conv | undefined => read(k).find((c) => c.id === id)
-export const latestConvId = (k: string): string | null => listConvs(k).find((c) => c.msgs.length)?.id ?? null
+export const latestConvId = (k: string, mode?: ConvMode): string | null => listConvs(k, mode).find((c) => c.msgs.length)?.id ?? null
+
+/** The System chat of one day: `sys-YYYY-MM-DD` (local date). */
+export const sysDayId = (d = new Date()): string => `sys-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** First line of the last answer, as the one-line summary of a day. */
+export function summaryOf(msgs: readonly StoredMsg[]): string {
+  const last = [...msgs].reverse().find((m) => !m.mine && m.job?.status !== 'working')?.text ?? ''
+  const line = last.replace(/[*#`>]/g, '').split('\n').map((l) => l.trim()).find(Boolean) ?? ''
+  return line.length > 90 ? `${line.slice(0, 89)}…` : line
+}
 
 /** Saves the messages of one conversation (created on its first message); a renamed title is kept. */
-export function saveConv(k: string, id: string, msgs: readonly StoredMsg[], now = Date.now()): void {
+export function saveConv(k: string, id: string, msgs: readonly StoredMsg[], now = Date.now(), mode: ConvMode = 'normal'): void {
   const list = read(k)
   const at = list.findIndex((c) => c.id === id)
   const prev = at >= 0 ? list[at] : undefined
-  const conv: Conv = { id, title: prev?.renamed ? prev.title : titleOf(msgs), renamed: prev?.renamed, createdAt: prev?.createdAt ?? now, updatedAt: now, msgs: [...msgs] }
+  const sys = mode === 'system'
+  const conv: Conv = { id, mode, summary: sys ? summaryOf(msgs) : undefined, title: prev?.renamed ? prev.title : sys ? `System · ${id.replace(/^sys-/, '')}` : titleOf(msgs), renamed: prev?.renamed, createdAt: prev?.createdAt ?? now, updatedAt: now, msgs: [...msgs] }
   if (at >= 0) list[at] = conv; else list.push(conv)
   try { if (!localStorage.getItem(SINCE(k))) localStorage.setItem(SINCE(k), String(prev?.createdAt ?? now)) } catch { /* only a convenience */ }
   write(k, list.sort((a, b) => b.updatedAt - a.updatedAt))

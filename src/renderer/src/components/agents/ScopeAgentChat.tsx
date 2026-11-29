@@ -36,7 +36,9 @@ export function ScopeAgentChat({
   session = '0',
   seed,
   onActive,
-  initialEngine = 'xomni'
+  initialEngine = 'xomni',
+  mode: modeProp,
+  onMode
 }: {
   scope: AgentScope
   id: string
@@ -48,6 +50,8 @@ export function ScopeAgentChat({
   seed?: AgentAnswer | null
   onActive?: (a: AgentAnswer | null) => void
   initialEngine?: EngineType
+  mode?: ChatMode // set when the page owns the mode (its chat list follows it); otherwise the chat keeps its own
+  onMode?: (m: ChatMode) => void
 }): React.JSX.Element {
   const [engine, setEngineState] = useState<EngineType>(() => readEngine(id, initialEngine))
   useEffect(() => { setEngineState(readEngine(id, initialEngine)) }, [id, initialEngine])
@@ -63,8 +67,9 @@ export function ScopeAgentChat({
   const [chosen, setChosen] = useAnswerMode(scope, id)
   const aiMode = useAiMode(messages.length)
   const [busy, setBusy] = useState(false)
-  const [mode, setModeState] = useState<ChatMode>(() => readMode(id))
-  const setMode = (m: ChatMode): void => { setModeState(m); saveMode(id, m) }
+  const [ownMode, setOwnMode] = useState<ChatMode>(() => readMode(id))
+  const mode = modeProp ?? ownMode
+  const setMode = (m: ChatMode): void => { if (onMode) onMode(m); else { setOwnMode(m); saveMode(id, m) } }
   const runJob = useModeJobs({ engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages) })
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
@@ -80,7 +85,7 @@ export function ScopeAgentChat({
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Every change of the conversation is saved, so it is still there after a restart and in the chat list.
-  useEffect(() => { if (messages.length && messages.length !== (stored()?.length ?? -1)) { saveConv(ck, session, messages); window.dispatchEvent(new Event(CHAT_SAVED)) } }, [messages]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (messages.length && messages.length !== (stored()?.length ?? -1)) { saveConv(ck, session, messages, undefined, mode); window.dispatchEvent(new Event(CHAT_SAVED)) } }, [messages]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' })
