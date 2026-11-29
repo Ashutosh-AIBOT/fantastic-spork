@@ -43,7 +43,7 @@ const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
 const withRunCopy = <T extends { addRun(site: string, run: InRun): Promise<void> }>(st: T, k: Knowledge): T => ({ ...st, addRun: async (site: string, run: InRun) => { await st.addRun(site, run); k.onRun(site, run); noteScrapeRun(run) } }) as T
 
 /** One service for the app, built on first use so a missing contact URL only affects the scraper page. */
-export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean } {
+export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean; toggleMany: (ids: string[], on: boolean) => Promise<void> } {
   // The scraper's documents (items, history, runs, stats, state, the owner's switches) live in one SQLite file; the old folder of ~50,000 files is moved into it once, at the first start.
   const opened = openKvAt(userData, 'website-scrapers').then((r) => { if (r.moved > 0) log.info('website scraper files moved into the database', { files: r.moved }); return r.kv })
   const io = {
@@ -144,5 +144,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   handleInvoke(IpcChannels.WebsiteScrapersRuns, (id: string) => reply(() => get().runs(siteOf(String(id)))))
   handleInvoke(IpcChannels.WebsiteScrapersItems, (id: string) => reply(() => get().items(siteOf(String(id)))))
   handleInvoke(IpcChannels.WebsiteScrapersSetEnabled, (p: { siteId: string; enabled: boolean }) => reply(async () => { await get().setEnabled(String(p?.siteId), p?.enabled === true); return null }))
-  return { stop: () => { if (timer) clearInterval(timer); service?.stop() }, service: () => service, scopeOn: () => (id) => scope?.on(id) ?? false }
+  /** What the Scraper Controller may do with the global scope: ask whether a site is on, and switch many on or off in one save (keys are `s:<id>`). */
+  const toggleMany = async (ids: string[], on: boolean): Promise<void> => { await (await ready).toggleMany(ids, on); if (on) get() }
+  return { stop: () => { if (timer) clearInterval(timer); service?.stop() }, service: () => service, scopeOn: () => (id) => scope?.on(id) ?? false, toggleMany }
 }

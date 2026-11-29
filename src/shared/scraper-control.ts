@@ -71,7 +71,7 @@ export function allowedSites(personId: string, controls: Readonly<Record<string,
 }
 
 /** What the Scraper Controller pages show for one person. */
-export interface ControlView { personId: string; control: ProfileControl; families: Array<{ id: FamilyId; title: string; icon: string; about: string; on: boolean; sites: number; ran: number; itemsToday: number; newToday: number; failedToday: number; lastAt: number | null }>; people: string[] }
+export interface ControlView { personId: string; control: ProfileControl; families: Array<{ id: FamilyId; title: string; icon: string; about: string; on: boolean; /** Sites of this family the scrapers can read (not link-only), how many of them are switched on in the scrapers' scope, and whether the switch rolls them out by itself. */ readable: number; inScope: number; auto: boolean; sites: number; ran: number; itemsToday: number; newToday: number; failedToday: number; lastAt: number | null }>; people: string[] }
 
 export interface JobsDay { day: string; runs: number; sites: number; read: number; fresh: number; failed: number; avgSec: number; matching: number }
 export interface JobsReport { sitesRan: number; registrySites: number; neverRun: number; distinctJobs: number; days: JobsDay[]; /** The wall-clock span of the busiest pass: first to last run of a day. */ longestPassMin: number }

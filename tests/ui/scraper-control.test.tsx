@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CardCommonPage, isCommonTab, withCommonRows } from '../../src/renderer/src/components/smart-ai'
 import { FAMILIES, defaultControl, OWNER_ID, SYSTEM_ID, type ControlView } from '../../src/shared/scraper-control'
 
-const view = (o: Partial<ControlView> = {}): ControlView => ({ personId: OWNER_ID, control: defaultControl(OWNER_ID), people: [], families: FAMILIES.map((f, i) => ({ id: f.id, title: f.title, icon: f.icon, about: f.about, on: f.id === 'jobs' || f.id === 'news', sites: i === 0 ? 1444 : 0, ran: i === 0 ? 1444 : 0, itemsToday: i === 0 ? 59016 : 0, newToday: i === 0 ? 16341 : 0, failedToday: i === 0 ? 6 : 0, lastAt: Date.now() - 600_000 })), ...o })
+const view = (o: Partial<ControlView> = {}): ControlView => ({ personId: OWNER_ID, control: defaultControl(OWNER_ID), people: [], families: FAMILIES.map((f, i) => ({ id: f.id, title: f.title, icon: f.icon, about: f.about, on: f.id === 'jobs' || f.id === 'news', readable: f.id === 'leads' ? 30 : 0, inScope: f.id === 'leads' ? 10 : 0, auto: f.id === 'leads' || f.id === 'events' || f.id === 'companies', sites: i === 0 ? 1444 : 0, ran: i === 0 ? 1444 : 0, itemsToday: i === 0 ? 59016 : 0, newToday: i === 0 ? 16341 : 0, failedToday: i === 0 ? 6 : 0, lastAt: Date.now() - 600_000 })), ...o })
 const state = vi.fn(); const set = vi.fn(); const report = vi.fn()
 beforeEach(() => {
   state.mockReset().mockResolvedValue({ ok: true, value: view() }); set.mockReset().mockImplementation(async () => ({ ok: true, value: view() }))
@@ -25,6 +25,7 @@ describe('Scraper Controller', () => {
     expect((screen.getByTestId('sc-switch-jobs') as HTMLInputElement).checked).toBe(true); expect((screen.getByTestId('sc-switch-leads') as HTMLInputElement).checked).toBe(false)
     fireEvent.click(screen.getByTestId('sc-switch-leads')); await waitFor(() => expect(set).toHaveBeenCalledWith({ personId: OWNER_ID, patch: { families: { leads: true } } }))
     expect(screen.getByTestId('sc-family-leads').textContent).toMatch(/No scraper of this family has run/)
+    expect(screen.getByTestId('sc-scope-leads').textContent).toMatch(/30 sites can be read · 10 are switched on in the scrapers/); expect(screen.getByTestId('sc-scope-news').textContent).toMatch(/chosen by domain in the Scraping page/)
   })
   it('access: tick a profile to let your agent read what its scrapers found', async () => {
     render(<CardCommonPage tab="card-sc-control" />)
