@@ -132,3 +132,21 @@ describe('when the vault is not set up', () => {
     expect(r.errors[0]).toMatch(/Set up the data vault/); expect(r.note).toMatch(/could be prepared/); expect(removed).toEqual([])
   })
 })
+
+describe('one account per repo (the owner\'s split)', () => {
+  it('scraped data and logs go to yamiclaws, research to yamilogic; each repo is pushed under its own account', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'gs-')); const names: string[] = []
+    const be = (name: string): PushBackend => ({ putFiles: async () => { names.push(name) }, verify: async () => true, isPrivate: async () => true })
+    const s = new SyncService({ dir, history: () => [{ key: 'h', site: 'jb-x', day: day(3), family: 'jobs', bytes: 1, items: [{ site: 'jb-x', title: 'Plain', url: 'u', seenAt: NOW }] }], related: () => false, important: () => [], privateDay: (d) => (d === day(1) ? [{ n: 1 }] : null), researchDay: (d) => (d === day(1) ? [{ question: 'q', answer: 'a' }] : null), seal: (id) => Buffer.from(`SEALED:${id}`), backend: async (_r, name) => be(name), removeHistory: () => 0, now: () => NOW })
+    expect(s.settings().accounts).toEqual({ public: 'yamiclaws', jobs: 'yamiclaws', private: 'yamiclaws', research: 'yamilogic' })
+    s.setSettings({ enabled: true, approved: { public: true, jobs: true, private: true, research: true } }); await s.run()
+    expect(names.sort()).toEqual(['yamiclaws/cosmic-jobs-archive', 'yamiclaws/cosmic-private-logs', 'yamilogic/cosmic-research'])
+    const f = s.plan(NOW).files.find((p) => p.repo === 'research')!; expect(f.path).toBe(dayPath('research', day(1), 'all', 'pack')); expect(f.content.toString()).toMatch(/^SEALED:research-/)
+  })
+  it('the research repo must be private too, an old settings file keeps working, and accounts are checked', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'gs-')); let pushed = 0
+    const s = new SyncService({ dir, history: () => [], related: () => false, important: () => [], privateDay: () => null, researchDay: (d) => (d === day(1) ? [{ q: 1 }] : null), seal: () => Buffer.from('x'), backend: async () => ({ putFiles: async () => { pushed++ }, verify: async () => true, isPrivate: async () => false }), removeHistory: () => 0, now: () => NOW })
+    s.setSettings({ enabled: true, approved: { research: true } }); const r = await s.run(); expect(pushed).toBe(0); expect(r.errors[0]).toMatch(/yamilogic\/cosmic-research is not a private repo/)
+    expect(s.setSettings({ accounts: { research: '../evil' } as never }).accounts.research).toBe('yamilogic'); expect(s.setSettings({ accounts: { research: 'Ashutosh-AIBOT' } as never }).accounts.research).toBe('Ashutosh-AIBOT')
+  })
+})

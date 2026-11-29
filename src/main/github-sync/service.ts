@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { atomicWriteFileSync } from '../storage/atomic-write'
-import { DEFAULT_SYNC, REPO_KEYS, dayPath, partDue, removable, reportLine, toPublicRecord, type Ledger, type PublicRecord, type RepoKey, type SyncReport, type SyncSettings } from '../../shared/github-sync'
+import { DEFAULT_SYNC, PRIVATE_REPOS, REPO_KEYS, dayPath, partDue, removable, reportLine, toPublicRecord, type Ledger, type PublicRecord, type RepoKey, type SyncReport, type SyncSettings } from '../../shared/github-sync'
 import { isDay, localDay } from '../../shared/report-centre'
 import type { FileToPush } from './files-backend'
 
@@ -17,6 +17,8 @@ export interface SyncDeps {
   important: () => Array<{ day: string; rec: PublicRecord & { kind: string; reason: string } }>
   /** Everything of one day that is private (activity, journal, analysis): sealed on the laptop before it leaves. null = nothing that day. */
   privateDay: (day: string) => unknown[] | null
+  /** Finished research jobs of one day (question, mode, answer): for the research repo. null = none. */
+  researchDay?: (day: string) => unknown[] | null
   seal: (day: string, records: unknown[]) => Buffer
   backend: (repo: RepoKey, repoName: string) => Promise<PushBackend | null>
   removeHistory: (keys: string[]) => number
@@ -34,15 +36,16 @@ export class SyncService {
   constructor(private readonly d: SyncDeps) {}
   private now = (): number => (this.d.now ?? Date.now)()
   private f = (n: string): string => join(this.d.dir, n)
-  settings(): SyncSettings { try { const s = JSON.parse(readFileSync(this.f('settings.json'), 'utf8')) as Partial<SyncSettings>; return { ...DEFAULT_SYNC, ...s, repos: { ...DEFAULT_SYNC.repos, ...s.repos }, approved: { ...DEFAULT_SYNC.approved, ...s.approved }, mode: { ...DEFAULT_SYNC.mode, ...s.mode } } } catch { return { ...DEFAULT_SYNC } } }
-  setSettings(p: Partial<SyncSettings> & { repos?: Partial<Record<RepoKey, string>>; approved?: Partial<Record<RepoKey, boolean>>; mode?: Partial<SyncSettings['mode']> }): SyncSettings {
+  settings(): SyncSettings { try { const s = JSON.parse(readFileSync(this.f('settings.json'), 'utf8')) as Partial<SyncSettings>; return { ...DEFAULT_SYNC, ...s, accounts: { ...DEFAULT_SYNC.accounts, ...s.accounts }, repos: { ...DEFAULT_SYNC.repos, ...s.repos }, approved: { ...DEFAULT_SYNC.approved, ...s.approved }, mode: { ...DEFAULT_SYNC.mode, ...s.mode } } } catch { return { ...DEFAULT_SYNC } } }
+  setSettings(p: Partial<Omit<SyncSettings, 'accounts' | 'repos' | 'approved' | 'mode'>> & { accounts?: Partial<Record<RepoKey, string>>; repos?: Partial<Record<RepoKey, string>>; approved?: Partial<Record<RepoKey, boolean>>; mode?: Partial<SyncSettings['mode']> }): SyncSettings {
     const s = this.settings(); const time = (v: unknown, d: string): string => (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : d)
     const repo = (v: unknown, d: string): string => (typeof v === 'string' && /^[\w.-]{1,100}$/.test(v) ? v : d)
     const pick = <T extends string>(v: unknown, ok: readonly T[], d: T): T => ok.find((x) => x === v) ?? d
-    const next: SyncSettings = { enabled: typeof p.enabled === 'boolean' ? p.enabled : s.enabled, account: typeof p.account === 'string' && /^[\w.-]{1,64}$/.test(p.account) ? p.account : s.account,
-      repos: { public: repo(p.repos?.public, s.repos.public), jobs: repo(p.repos?.jobs, s.repos.jobs), private: repo(p.repos?.private, s.repos.private) },
-      approved: { public: p.approved?.public ?? s.approved.public, jobs: p.approved?.jobs ?? s.approved.jobs, private: p.approved?.private ?? s.approved.private },
-      mode: { news: pick(p.mode?.news, ['plain', 'encrypted', 'off'], s.mode.news), jobs: pick(p.mode?.jobs, ['plain', 'encrypted', 'off'], s.mode.jobs), logs: pick(p.mode?.logs, ['encrypted', 'plain', 'off'], s.mode.logs) },
+    const next: SyncSettings = { enabled: typeof p.enabled === 'boolean' ? p.enabled : s.enabled,
+      accounts: Object.fromEntries(REPO_KEYS.map((k) => [k, typeof p.accounts?.[k] === 'string' && /^[\w.-]{1,64}$/.test(p.accounts[k]!) ? p.accounts[k]! : s.accounts[k]])) as Record<RepoKey, string>,
+      repos: Object.fromEntries(REPO_KEYS.map((k) => [k, repo(p.repos?.[k], s.repos[k])])) as Record<RepoKey, string>,
+      approved: Object.fromEntries(REPO_KEYS.map((k) => [k, p.approved?.[k] ?? s.approved[k]])) as Record<RepoKey, boolean>,
+      mode: { news: pick(p.mode?.news, ['plain', 'encrypted', 'off'], s.mode.news), jobs: pick(p.mode?.jobs, ['plain', 'encrypted', 'off'], s.mode.jobs), logs: pick(p.mode?.logs, ['encrypted', 'plain', 'off'], s.mode.logs), research: pick(p.mode?.research, ['encrypted', 'plain', 'off'], s.mode.research) },
       pushTime: time(p.pushTime, s.pushTime), cleanScraperHistory: typeof p.cleanScraperHistory === 'boolean' ? p.cleanScraperHistory : s.cleanScraperHistory }
     mkdirSync(this.d.dir, { recursive: true, mode: 0o700 }); atomicWriteFileSync(this.f('settings.json'), JSON.stringify(next, null, 2), { mode: 0o600 }); return next
   }
@@ -75,6 +78,10 @@ export class SyncService {
       const day = localDay(now - i * 86_400_000); const recs = this.d.privateDay(day); if (!recs?.length) continue
       files.push({ repo: 'private', path: dayPath('logs', day, 'all', s.mode.logs === 'plain' ? 'jsonl' : 'pack'), content: s.mode.logs === 'plain' ? jsonl(recs) : this.d.seal(`logs-${day}`, recs), sealed: s.mode.logs !== 'plain' })
     }
+    if (s.mode.research !== 'off' && this.d.researchDay) for (let i = 1; i <= PRIVATE_DAYS; i++) {
+      const day = localDay(now - i * 86_400_000); const recs = this.d.researchDay(day); if (!recs?.length) continue
+      files.push({ repo: 'research', path: dayPath('research', day, 'all', s.mode.research === 'plain' ? 'jsonl' : 'pack'), content: s.mode.research === 'plain' ? jsonl(recs) : this.d.seal(`research-${day}`, recs), sealed: s.mode.research !== 'plain' })
+    }
     return { files, days }
   }
 
@@ -89,11 +96,11 @@ export class SyncService {
     for (const f of todo) { const p = join(this.f('outbox'), f.repo, f.path); atomicWriteFileSync(p, f.content, { mode: 0o600 }) }
     for (const repo of REPO_KEYS) {
       const mine = todo.filter((f) => f.repo === repo); if (!mine.length) continue
-      if (!s.approved[repo]) { rep.waiting.push(...mine.map((f) => ({ repo, path: f.path, why: `Repo "${s.repos[repo]}" is not approved yet (Scraper Controller → GitHub & cleaning).` }))); continue }
+      if (!s.approved[repo]) { rep.waiting.push(...mine.map((f) => ({ repo, path: f.path, why: `Repo "${s.accounts[repo]}/${s.repos[repo]}" is not approved yet (Scraper Controller → GitHub & cleaning).` }))); continue }
       try {
-        const b = await this.d.backend(repo, `${s.account}/${s.repos[repo]}`)
+        const b = await this.d.backend(repo, `${s.accounts[repo]}/${s.repos[repo]}`)
         if (!b) { rep.waiting.push(...mine.map((f) => ({ repo, path: f.path, why: 'No GitHub sign-in found (run: gh auth login) or the repo does not exist yet.' }))); continue }
-        if (repo === 'private' && (await b.isPrivate()) !== true) { rep.errors.push(`${s.repos[repo]} is not a private repo: nothing was pushed to it.`); rep.waiting.push(...mine.map((f) => ({ repo, path: f.path, why: 'The repo is not private.' }))); continue }
+        if (PRIVATE_REPOS.includes(repo) && (await b.isPrivate()) !== true) { rep.errors.push(`${s.accounts[repo]}/${s.repos[repo]} is not a private repo: nothing was pushed to it.`); rep.waiting.push(...mine.map((f) => ({ repo, path: f.path, why: 'The repo is not private.' }))); continue }
         await b.putFiles(mine.map((f) => ({ path: f.path, content: f.content })), `${day} daily data (${mine.length} files)`)
         for (const f of mine) { const ok = await b.verify(f.path, f.content); if (ok) { ledger[f.path] = { repo, bytes: f.content.length, sha: '', at: now, verified: true }; rep.pushed.push({ repo, path: f.path, bytes: f.content.length }); rmSync(join(this.f('outbox'), repo, f.path), { force: true }) } else rep.errors.push(`Could not verify ${f.path} on GitHub; kept locally.`) }
       } catch (e) { rep.errors.push(`${repo}: ${e instanceof Error ? e.message : String(e)}`.slice(0, 200)); rep.waiting.push(...mine.map((f) => ({ repo, path: f.path, why: 'The push failed; it will be tried again.' }))) }

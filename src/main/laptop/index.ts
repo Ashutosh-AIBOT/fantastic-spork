@@ -39,6 +39,7 @@ import { registerWorkspace } from '../workspace'
 import { registerChatMirror } from '../chat-mirror'
 import { registerMirror, watchWindowEvents, eventsOf, mirror } from '../mirror'
 import { registerGithubSync } from '../github-sync'
+import { appResearch } from '../research'
 import { desk } from '../knowledge-desk'
 import { registerScraperControl, scraperControl, siteIdList, kindOfSite, useScraperData } from '../scraper-control'
 import { registerDesk } from '../knowledge-desk'
@@ -145,6 +146,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   setMorningSink(noteMorning)
   void import('electron').then(({ app }) => { useFeedFolder(app.getPath('userData')); useScraperData(app.getPath('userData'), (id) => siteById(id)?.kind); registerGithubSync({ userData: app.getPath('userData'), kindOf: kindOfSite, ownerJobs: () => scraperControl().get(OWNER_ID).jobs, ownerBrief: () => getPersonBrief(OWNER_ID), record: (e) => { workJournal().record(e) }, guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk } },
     important: () => desk().list(OWNER_ID, { limit: 500 }).filter((i) => (i.kind === 'important' || i.kind === 'critical') && /^https?:/.test(i.url)).map((i) => ({ day: i.day, rec: { site: i.source, title: i.title, snippet: i.summary, url: i.url, ...(i.publishedAt ? { publishedAt: i.publishedAt } : {}), seenAt: i.addedAt, kind: i.kind, reason: i.reason } })), // chat answers (cosmic://) are private: they go only in the sealed logs
+    researchDay: (day) => { const r = (appResearch()?.jobs.list(100) ?? []).filter((j) => (j.state === 'done' || j.state === 'partial') && j.endedAt && new Date(j.endedAt).toLocaleDateString('en-CA') === day).map((j) => ({ id: j.id, question: j.question, mode: j.mode, state: j.state, endedAt: j.endedAt, answer: j.answer ?? '', partialReason: j.partialReason })); return r.length ? r : null },
     privateDay: (day) => { const r = [...eventsOf(OWNER_ID, day).map((e) => ({ type: 'activity', ...e })), ...workJournal().readDay(day).map((e) => ({ type: 'journal', ...e })), ...desk().list(OWNER_ID, { day, limit: 500 }).map((i) => ({ type: 'desk', ...i })), ...[mirror()?.analysis(OWNER_ID, day)].filter(Boolean).map((a) => ({ type: 'analysis', ...a! }))]; return r.length ? r : null } })
   registerDesk({ userData: app.getPath('userData'), controls: () => ({ [OWNER_ID]: scraperControl().get(OWNER_ID), ...scraperControl().everyone() }), siteIds: siteIdList, kindOf: kindOfSite, brief: (p) => getPersonBrief(p), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } }) }).catch(() => undefined) // jobs and leads for the Report Centre
   registerDayBrain({ record: (e) => { workJournal().record(e) }, ask: (engine, message) => askAgentEngine(engine, message), saveDigest, guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, log: (d) => log.info(d) }) // opt-in: drafts today's plan at the chosen time; writes drafts only

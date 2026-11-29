@@ -1,20 +1,24 @@
 import { localDay } from './report-centre'
 
 /** Daily GitHub sync: three kinds of data, three repos, one file per day. */
-export type RepoKey = 'public' | 'jobs' | 'private'
-export const REPO_KEYS: readonly RepoKey[] = ['public', 'jobs', 'private']
+export type RepoKey = 'public' | 'jobs' | 'private' | 'research'
+export const REPO_KEYS: readonly RepoKey[] = ['public', 'jobs', 'private', 'research']
+/** Repos that must be private on GitHub (the app refuses to push to them otherwise). */
+export const PRIVATE_REPOS: readonly RepoKey[] = ['private', 'research']
 export interface SyncSettings {
-  enabled: boolean; account: string
+  enabled: boolean
+  /** The GitHub account that owns each repo (the owner's own split: scraped data and logs on one, research on another). */
+  accounts: Record<RepoKey, string>
   repos: Record<RepoKey, string>
   /** The owner's click for each repo: nothing is pushed to a repo until it is approved. */
   approved: Record<RepoKey, boolean>
   /** What to do per kind: push the plain public data, or encrypt it too, or do not push. `logs` is always sealed unless set to `plain` by the owner. */
-  mode: { news: 'plain' | 'encrypted' | 'off'; jobs: 'plain' | 'encrypted' | 'off'; logs: 'encrypted' | 'plain' | 'off' }
+  mode: { news: 'plain' | 'encrypted' | 'off'; jobs: 'plain' | 'encrypted' | 'off'; logs: 'encrypted' | 'plain' | 'off'; research: 'encrypted' | 'plain' | 'off' }
   /** The daily run (push, check, clean) starts after this time; a laptop that was off catches up. */ pushTime: string; cleanScraperHistory: boolean
 }
 export const DEFAULT_SYNC: SyncSettings = {
-  enabled: false, account: 'yamilogic', repos: { public: 'cosmic-public-data', jobs: 'cosmic-jobs-archive', private: 'cosmic-private-logs' },
-  approved: { public: false, jobs: false, private: false }, mode: { news: 'plain', jobs: 'plain', logs: 'encrypted' }, pushTime: '02:00', cleanScraperHistory: true
+  enabled: false, accounts: { public: 'yamiclaws', jobs: 'yamiclaws', private: 'yamiclaws', research: 'yamilogic' }, repos: { public: 'cosmic-public-data', jobs: 'cosmic-jobs-archive', private: 'cosmic-private-logs', research: 'cosmic-research' },
+  approved: { public: false, jobs: false, private: false, research: false }, mode: { news: 'plain', jobs: 'plain', logs: 'encrypted', research: 'encrypted' }, pushTime: '02:00', cleanScraperHistory: true
 }
 /** Retention in days (the owner's rules): related jobs/leads/news wait 7 days locally, everything else 2; important items go at once and are kept for all time. */
 export const RETENTION = { related: 7, other: 2 } as const

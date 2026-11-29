@@ -6,8 +6,11 @@ import { REPO_KEYS, RETENTION, reportLine, type RepoKey, type SyncView } from '.
 const REPO_TEXT: Record<RepoKey, { title: string; about: string }> = {
   public: { title: 'Public data', about: 'News, company and event items: title, short snippet, link. Public, readable by anyone.' },
   jobs: { title: 'Jobs & leads', about: 'Jobs and leads of all cards in one repo, one file a day. Public.' },
-  private: { title: 'Private logs', about: 'Your activity logs, work journal, analyses and kept answers. Private repo, and sealed (encrypted) before they leave.' }
+  private: { title: 'Private logs', about: 'Your activity logs, work journal, analyses and kept answers. Private repo, and sealed (encrypted) before they leave.' },
+  research: { title: 'Research', about: 'Finished deep-research answers with their question, one file a day. Private repo, sealed. Kept in the app too.' }
 }
+const MODE_KEY: Record<RepoKey, 'news' | 'jobs' | 'logs' | 'research'> = { public: 'news', jobs: 'jobs', private: 'logs', research: 'research' }
+const PRIV = (k: RepoKey): boolean => k === 'private' || k === 'research'
 const kb = (n: number): string => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`)
 
 /** Scraper Controller → GitHub & cleaning: what is pushed where, the owner's approval per repo, the rules, and the daily report. Nothing is pushed until a repo is approved here. */
@@ -25,13 +28,13 @@ export function GithubSyncPage(): React.JSX.Element {
       {msg ? <p role="status" className="u-muted" data-testid="gs-msg">{msg}</p> : null}
       {s ? <>
         <section className="xs-sec" aria-label="Switch"><label className="sc-head"><input type="checkbox" role="switch" checked={s.enabled} data-testid="gs-enabled" onChange={(e) => void set({ enabled: e.target.checked })} /><b>Daily sync and cleaning</b><span className={`rc-badge ${s.enabled ? 'sc-on' : ''}`}>{s.enabled ? 'ON' : 'OFF'}</span></label>
-          <p className="u-muted">Runs after <input aria-label="Daily time" className="rc-select rc-num" defaultValue={s.pushTime} data-testid="gs-time" onBlur={(e) => void set({ pushTime: e.target.value })} /> (a laptop that was off catches up). Account: <b>{s.account}</b>; sign in once with <code>gh auth login</code>. The token is read from your GitHub sign-in when needed and is never saved by the app.</p>
+          <p className="u-muted">Runs after <input aria-label="Daily time" className="rc-select rc-num" defaultValue={s.pushTime} data-testid="gs-time" onBlur={(e) => void set({ pushTime: e.target.value })} /> (a laptop that was off catches up). Each repo lives on its own account (shown on the repo); sign in to each once with <code>gh auth login</code>. The token is read from your GitHub sign-in when needed and is never saved by the app.</p>
           <div className="xs-bar"><button type="button" className="cx-mode" disabled={busy} data-testid="gs-run" onClick={() => void run()}>{busy ? 'Running…' : 'Run now'}</button><span className="u-muted">{v!.pushedFiles} files pushed so far ({kb(v!.pushedBytes)}) · {v!.outbox} waiting in the local outbox</span></div></section>
         {REPO_KEYS.map((k) => (
           <section key={k} className="xs-sec" aria-label={REPO_TEXT[k].title} data-testid={`gs-repo-${k}`}>
-            <label className="sc-head"><input type="checkbox" role="switch" checked={s.approved[k]} data-testid={`gs-approve-${k}`} onChange={(e) => void set({ approved: { [k]: e.target.checked } })} /><b>{REPO_TEXT[k].title}</b><span className="rc-badge">{s.account}/{s.repos[k]} · {k === 'private' ? 'private' : 'public'}</span></label>
+            <label className="sc-head"><input type="checkbox" role="switch" checked={s.approved[k]} data-testid={`gs-approve-${k}`} onChange={(e) => void set({ approved: { [k]: e.target.checked } })} /><b>{REPO_TEXT[k].title}</b><span className="rc-badge">{s.accounts[k]}/{s.repos[k]} · {k === 'private' || k === 'research' ? 'private' : 'public'}</span></label>
             <p className="u-muted">{REPO_TEXT[k].about}</p>
-            <div className="xs-bar"><label className="rc-check">How: <select className="rc-select" aria-label={`How to push ${k}`} data-testid={`gs-mode-${k}`} value={k === 'private' ? s.mode.logs : k === 'jobs' ? s.mode.jobs : s.mode.news} onChange={(e) => void set({ mode: { [k === 'private' ? 'logs' : k === 'jobs' ? 'jobs' : 'news']: e.target.value } })}><option value={k === 'private' ? 'encrypted' : 'plain'}>{k === 'private' ? 'Encrypted (only you can read)' : 'Plain (anyone can read)'}</option><option value={k === 'private' ? 'plain' : 'encrypted'}>{k === 'private' ? 'Plain text (private repo)' : 'Encrypted'}</option><option value="off">Do not push</option></select></label>
+            <div className="xs-bar"><label className="rc-check">How: <select className="rc-select" aria-label={`How to push ${k}`} data-testid={`gs-mode-${k}`} value={s.mode[MODE_KEY[k]]} onChange={(e) => void set({ mode: { [MODE_KEY[k]]: e.target.value } })}><option value={PRIV(k) ? 'encrypted' : 'plain'}>{PRIV(k) ? 'Encrypted (only you can read)' : 'Plain (anyone can read)'}</option><option value={PRIV(k) ? 'plain' : 'encrypted'}>{PRIV(k) ? 'Plain text (private repo)' : 'Encrypted'}</option><option value="off">Do not push</option></select></label>
               <button type="button" className="cx-mode" data-testid={`gs-create-${k}`} onClick={() => void create(k)}>Create this repo on GitHub</button></div>
           </section>))}
         <section className="xs-sec" aria-label="Rules"><h3>The rules</h3>
