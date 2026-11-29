@@ -5,6 +5,7 @@ import { Kpi } from '../stats/StatsCharts'
 import { useCurrentCard } from '../../../lib/activity/use-card-activity'
 import { usePerson } from '../person/use-person-data'
 import { ASHUTOSH_ID } from '../../../../../shared/persons'
+import { GoalEditBox } from './GoalEditBox'
 import { goalProgress, type WorkEvent } from '../../../../../shared/report-centre'
 
 /** `vp-<slug>-…` card ids belong to that person; every other card is the laptop owner's. */
@@ -33,6 +34,7 @@ export function ReportGoalsPage(): React.JSX.Element {
         {g.lines.length ? <ul className="rc-list">{g.lines.map((l) => <li key={l}>{l}</li>)}</ul> : null}
         <div className="xs-kpis"><Kpi label="overall" value={`${g.overallPct}%`} hint="Average of the 5 stages: Not started 0, Behind 25, On track 50, Done 100" /></div>
         {bar(g.overallPct)}
+        <GoalEditBox personId={personId} headline={values['goal.headline'] ?? ''} lines={(values['goal.lines'] ?? '').split('\n').filter(Boolean)} />
       </section>
       <section className="xs-sec" aria-label="Stages" data-testid="rg-stages">
         <h3>5 stages to Top 1</h3>

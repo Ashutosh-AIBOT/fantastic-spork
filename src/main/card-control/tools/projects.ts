@@ -1,4 +1,6 @@
-import type { DashboardProject } from '../../../shared/dashboard-contract'
+import type { DashboardProject, ProjectCardType } from '../../../shared/dashboard-contract'
+import { buildCardProject } from '../../../shared/create-card'
+import type { Profile } from '../../../shared/types'
 import { personCards } from '../../../shared/person-cards'
 import type { CardControlDeps } from '../deps'
 import type { CardTool } from '../types'
@@ -31,6 +33,25 @@ export async function ownProject(d: CardControlDeps, personId: string, projectId
 /** The project cards under the profile: list, read, change their safe fields, and (with approval) delete one. */
 export function projectTools(d: CardControlDeps): CardTool[] {
   return [
+    {
+      name: 'create_profile_project', title: 'Create a project card', tier: 'write',
+      description: 'Create a new project card (freelance by default; any built type except the system ones) in this profile, like the Create card button. It starts with no powers switched on. Never deletes anything.',
+      input: { type: 'object', properties: { name: { type: 'string', maxLength: 120 }, cardType: { type: 'string', maxLength: 60 }, profileId: { type: 'string', maxLength: 200 } }, required: ['name'] },
+      run: async (a, ctx) => {
+        const name = typeof a.name === 'string' ? a.name.trim() : ''
+        if (!name) throw new Error('Give the card a name.')
+        if (name.length > 120) throw new Error('The name is longer than 120 characters.')
+        const mine = personCards(await d.projects.list(), ctx.personId)
+        const profileId = typeof a.profileId === 'string' && a.profileId ? a.profileId : mine[0]?.profileId
+        if (!profileId) throw new Error('This person has no profile with cards yet; create the first card in the app.')
+        const sibling = mine.find((p) => p.profileId === profileId)
+        if (!sibling) throw new Error('That is not one of this person\'s profiles.')
+        const cardType = (typeof a.cardType === 'string' && a.cardType ? a.cardType : 'freelance') as ProjectCardType
+        const card = buildCardProject({ name, profile: { id: profileId } as Profile, cardType })
+        const real = sibling.teamId && !sibling.teamId.startsWith('pending-') && !sibling.teamId.startsWith('team-') ? sibling : null // the profile's real workspace, when its other cards have one
+        return projectView(await d.projects.upsert({ ...card, ...(real ? { teamId: real.teamId, teamName: real.teamName ?? card.teamName } : {}) }))
+      }
+    },
     {
       name: 'list_profile_projects', title: 'List the profile’s project cards', tier: 'read',
       description: 'Every active project card of this profile (freelance, content, trading, business…), optionally of one card type.',

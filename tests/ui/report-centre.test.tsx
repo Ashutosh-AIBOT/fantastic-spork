@@ -54,3 +54,18 @@ describe('Report Centre', () => {
     await waitFor(() => expect(screen.getByText(/Stage 2 target set/)).toBeTruthy())
   })
 })
+
+describe('the life goal can be written on the page (B-12)', () => {
+  const setValue = vi.fn(async () => ({ ok: true, value: { values: {}, entries: [] } }))
+  beforeEach(() => { setValue.mockClear(); const a = (window as unknown as { api: { people: object } }).api; Object.assign(a.people, { setValue }) })
+  it('Edit shows the headline and the lines; Save writes both keys', async () => {
+    render(<CardCommonPage tab="card-report-goals" />); fireEvent.click(await screen.findByTestId('rg-goal-edit'))
+    fireEvent.change(screen.getByTestId('rg-goal-headline'), { target: { value: 'Protect my family' } }); fireEvent.change(screen.getByTestId('rg-goal-lines'), { target: { value: 'Runway first\n\n  Then scale  ' } })
+    fireEvent.click(screen.getByTestId('rg-goal-save'))
+    await waitFor(() => expect(setValue).toHaveBeenCalledWith('vp-person-ashutosh', 'goal.headline', 'Protect my family')); expect(setValue).toHaveBeenCalledWith('vp-person-ashutosh', 'goal.lines', 'Runway first\nThen scale')
+  })
+  it('an empty headline goes back to the default goal (both keys cleared)', async () => {
+    render(<CardCommonPage tab="card-report-goals" />); fireEvent.click(await screen.findByTestId('rg-goal-edit')); fireEvent.change(screen.getByTestId('rg-goal-headline'), { target: { value: '' } }); fireEvent.click(screen.getByTestId('rg-goal-save'))
+    await waitFor(() => expect(setValue).toHaveBeenCalledWith('vp-person-ashutosh', 'goal.headline', '')); expect(setValue).toHaveBeenCalledWith('vp-person-ashutosh', 'goal.lines', '')
+  })
+})

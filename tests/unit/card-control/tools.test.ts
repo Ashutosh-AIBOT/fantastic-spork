@@ -228,3 +228,20 @@ describe('the whole card through MCP: fields, stages, life goal (one agent can a
     expect(text).toContain('Goal: Keep my family safe'); expect(text).toContain('Stage 1: Runway USD/month'); expect(text).toContain('(On track)')
   })
 })
+
+describe('create_profile_project (B-12)', () => {
+  it('makes a card of a built type in the caller\'s own profile; it shows up in the list and stays the caller\'s', async () => {
+    const { c } = setup()
+    const made = result(await c.call('create_profile_project', { name: '  Upwork gigs ', cardType: 'auto_job_apply' }, ASH)) as { id: string; name: string; cardType: string; profileId: string }
+    expect(made).toMatchObject({ name: 'Upwork gigs', cardType: 'auto_job_apply', profileId: 'p1' }); expect(made.id).toMatch(/^proj-/)
+    expect((result(await c.call('list_profile_projects', {}, ASH)) as Array<{ id: string }>).map((p) => p.id)).toContain(made.id)
+    expect((result(await c.call('list_profile_projects', {}, THIAGO)) as Array<{ id: string }>).map((p) => p.id)).not.toContain(made.id)
+  })
+  it('refuses an empty or long name, a type that is not built or is a system card, and a profile that is not the caller\'s', async () => {
+    const { c } = setup()
+    for (const a of [{ name: '   ' }, { name: 'x'.repeat(121) }, { name: 'ok', cardType: 'smart_ai' }, { name: 'ok', cardType: 'domain_scraper' }, { name: 'ok', cardType: 'nonsense' }, { name: 'ok', cardType: 'lead_generation' }, { name: 'ok', profileId: 'vp-thiago-p' }]) expect(await c.call('create_profile_project', a, ASH)).toMatchObject({ status: 'error' })
+  })
+  it('is a write (no approval): it adds, it never deletes', () => {
+    const t = setup().c.list().find((x) => x.name === 'create_profile_project')!; expect(t.annotations.destructiveHint).toBeFalsy(); expect(t.annotations.readOnlyHint).toBe(false)
+  })
+})

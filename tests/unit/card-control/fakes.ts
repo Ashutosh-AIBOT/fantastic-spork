@@ -37,7 +37,7 @@ export function fakeDeps(): { deps: CardControlDeps; data: Record<string, Person
     brief: async (id) => `brief of ${id}`,
     projects: {
       list: async () => projects.map((p) => ({ ...p })),
-      upsert: vi.fn(async (p: DashboardProject) => { const i = projects.findIndex((x) => x.id === p.id); projects[i] = p; return p }),
+      upsert: vi.fn(async (p: DashboardProject) => { const i = projects.findIndex((x) => x.id === p.id); if (i < 0) projects.push(p); else projects[i] = p; return p }),
       remove: vi.fn(async (id: string) => { const i = projects.findIndex((x) => x.id === id); if (i >= 0) projects.splice(i, 1) })
     },
     activity: { read: (q) => [{ t: 1, kind: 'click', cardId: q.cardId, level: 'L12' }], cards: () => [{ cardId: 'vp-ashutosh-card-freelance-1', days: ['2026-11-26'], lastAt: 1, events: 3 }, { cardId: 'vp-thiago-card-content-1', days: [], lastAt: null, events: 1 }, { cardId: 'L1:the-void', days: [], lastAt: null, events: 2 }] },
