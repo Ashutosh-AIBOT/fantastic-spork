@@ -32,7 +32,7 @@ Sizes: S ≤ ½ day, M ≈ 1 day, L ≈ 2+ days *(estimate)*. Every ticket: test
   *Files:* `src/main/scraper-control/apply-scope.ts` (new), `index.ts`, `src/main/website-scrapers/ipc.ts` (accessor only), tests.
   *Owner checklist:* switch Leads on, wait 10 min, the Leads page counts "sites ran" go up.
 
-- [ ] **B-03 (M) Never-run job sites, duplicate portals, scope keys (P0).**
+- [x] **B-03 (M) Never-run job sites, duplicate portals, scope keys (P0).**
   *Gap (checked/measured):* 1,444 job sites run; about 460–480 more exist and never ran; 4 portals are stored twice (`arbeitnow`, `himalayas`, `internshala`, `jobicy` and their `jb-` copies).
   *Do:* (1) On Scraper Controller → Jobs scrapers add a switch **"Also read the other job sites (≈480)"**, off by default, using B-02's batches; show how many are on. (2) De-duplicate the 4 portals at the **source**: keep one id per portal in the scope (prefer the custom portal reader) and stop the other; the feed de-duplication stays as a safety net. (3) **Verify** (unverified claim from a review): `scraping-handlers.ts` `KEY = /^(g:\d{2}|d:\d{3}|[sr]:…)$/` and `scope.ts` `RULE_KEY` accept only 3-digit domain keys while job/leader domains are numbered ≥ 1000 (`board-users.ts` bases 3000…8000; people from 1000). If confirmed, widen to `\d{2,5}` for `d:` and add a test that `d:3000` is accepted; sites use `s:` keys which already work.
   *Accept:* tests for the switch (never-run ids only), the portal de-dup (each portal id appears once in the scope), and the key regex (`d:3000`, `d:1000` accepted; `d:12abc` rejected).
@@ -118,3 +118,5 @@ Start: `cd ~/Desktop/Orbit-Dashboards/Cosmic-Browser && npm run build && npm run
 - B-00 verified no change needed; B-01 fixed (commit "Company info and Events info match the real site prefixes").
 
 - **B-04 done.** `src/main/card-control/tools/scraper.ts`: `scraper_control_get`/`set`, `job_prefs_get`/`set`, `sync_status`/`run` (read/write/act) and `scraper_control_grant`, `sync_settings` (approve: queued for the owner, nothing changes until approved). Wired in `card-control/wire.ts`; `syncViewOf` in `github-sync/index.ts` is shared by the page and the MCP. Tests: `tests/unit/card-control/scraper-tools.test.ts` (7), approve list in `tools.test.ts`. The new tools are not `cardPack`, so `card-sessions.test.ts` is unchanged. Not checked live: an agent calling them through the running MCP.
+
+- **B-03 verified done (Claude).** Built by the other agent, checked here: `moreJobSites` switch (planScope enables only never-run ids, 50 at a time; UI `sc-more-jobs`), `dedupePortals` (keeps the custom reader, switches off `jb-arbeitnow/himalayas/internshala/jobicy`, once), and `d:\d{3,5}` in `scraping-handlers.ts` and `website-scrapers/scope.ts` with a test for `d:3000`, `d:1000`, `d:012`. `tests/unit/scraper-scope.test.ts` + `tests/ui/scraper-control.test.tsx`: 16 pass. Not checked live: that the ~480 never-run sites really read (needs the app and the switch on).
