@@ -13,8 +13,10 @@ import { profileHomeCardId } from '../../shared/profile-home'
 import { resolvePersonSlug } from '../../shared/person-cards'
 import { out, parsePorts } from './health'
 import { atomicWriteFile } from '../storage/atomic-write'
+import { buildLayers, contextPreamble, writeLayerFiles } from './context-layers'
 
 const home = homedir()
+const localDate = (d = new Date()): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const HERMES_USER_MD = join(home, '.hermes', 'USER.md')
 const OPENCLAW_USER_MD = join(home, '.openclaw', 'workspace', 'USER.md')
 const HERMES_CONFIG = join(home, '.hermes', 'config.yaml')
@@ -122,8 +124,10 @@ export const scopedEngineMessage = (message: string, card?: EngineCardScope): st
   card ? `[Cosmic card "${card.label}" (${card.level}, id ${card.cardId}). Answer only about this card and the cards inside it; use the cosmic-card MCP tools for its data.]\n${message}` : message
 
 export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 'agy', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope, history?: string): Promise<string> {
-  // The agent sees the chat so far; the log keeps only the question itself.
-  const message = scopedEngineMessage(history ? `${history.slice(0, 9000)}\n\nNew question: ${rawMessage}` : rawMessage, card)
+  // The agent sees the answer style, the context layers and the chat so far; the log keeps only the question itself.
+  const layers = buildLayers({ brief: await getPersonBrief(personId).catch(() => ''), date: localDate() })
+  try { writeLayerFiles(layers) } catch { /* the files are a convenience for agents that read files */ }
+  const message = `${contextPreamble(layers)}\n\n${scopedEngineMessage(history ? `${history.slice(0, 9000)}\n\nNew question: ${rawMessage}` : rawMessage, card)}`
   let reply = ''
   if (engine === 'openclaw') {
     try {
