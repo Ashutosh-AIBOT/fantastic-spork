@@ -40,7 +40,9 @@ Rules for every ticket: files ≤ 300 lines (tests ≤ 400); `npm run typecheck 
 | D1/D2/D4 (reminders) | Daily rhythm: one click adds reminders for plan 08:00, reviews 12/15/18, analysis 21:00 | 1908f4c01 |
 | D7, E2 | Satisfied by existing mechanisms: nothing the planner creates runs by itself (reminders only), and writes by Hermes through the card MCP already wait for approval in the app | existing |
 
+| H1 | **Day brain**: opt-in automatic 08:00 digest + draft plan (drafts only), 2 agent runs a day, hardware guard, no retry storm; draft shown in Goals mode; switch and settings on the stats page | see git log |
+
 ### Still open (not built)
-- **Unattended agent runs**: an automatic 08:00 digest and draft plan made by the agent without you opening the app (spends tokens by itself, so it needs your explicit opt-in design first); automatic re-plan/cancel (today the agent follows the importance rules in the prompt when you click Review my plan).
+- **Automatic re-plan/cancel** (today the agent follows the importance rules in the prompt when you click Review my plan; the rhythm reminds you at 12/15/18).
 - **Running the real code-lane agent on this repo** (G2/G3 are tested with a fake agent and real temporary git repos; the first real run should be watched by you).
 - Hermes and OpenClaw cannot be limited to read-only tools from the command line (their own config), so the tool-list limit covers Claude Code and AGY only.

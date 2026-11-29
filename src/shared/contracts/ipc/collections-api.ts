@@ -1,6 +1,7 @@
 import type { ArchivePackView, ArchiveSettingsView, ArchiveView, KnowledgeHit, KnowledgeNode, KnowledgeStats, SummaryKind, SummaryPeriod, SummaryView } from '../../knowledge'
 import type { AiMode, AiPoolKeyView, AiPoolResult, AiPoolView, LocalAiView, LocalModelId, WorkFolderView } from '../../ai-pool'
 import type { LaneAct, LaneState } from '../../agent-lane'
+import type { DayBrainActReq, DayBrainView } from '../../day-brain'
 import type {
   AgentBridgeStatus,
   BackupCleanupPlan,
@@ -223,6 +224,8 @@ export interface CollectionsApi {
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSync: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
+  dayBrainState: () => Promise<CollectionsResult<DayBrainView>>
+  dayBrainAct: (req: DayBrainActReq) => Promise<CollectionsResult<DayBrainView>>
   contextSaveDigest: (req: { text: string }) => Promise<CollectionsResult<boolean>>
   agentLaneState: () => Promise<CollectionsResult<LaneState>>
   agentLaneAct: (req: LaneAct) => Promise<CollectionsResult<LaneState>>
