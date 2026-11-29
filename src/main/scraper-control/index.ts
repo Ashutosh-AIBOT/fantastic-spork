@@ -2,7 +2,9 @@ import { join } from 'node:path'
 import { homedir } from 'node:os'
 import { handleInvoke } from '../ipc/handle'
 import { IpcChannels } from '../../shared/ipc-contract'
-import { FAMILIES, allowedSites, personOfCardId, type ControlView } from '../../shared/scraper-control'
+import { FAMILIES, OWNER_ID, allowedSites, familyOf, personOfCardId, type ControlView } from '../../shared/scraper-control'
+import type { FeedItem } from '../../shared/report-feed'
+import { jobsReport } from './report'
 import { ControlStore } from './store'
 import { readSites, type FamilyStats } from './sites'
 
@@ -32,7 +34,9 @@ export function viewOf(personId: string, s: ControlStore = scraperControl()): Co
   return { personId, control, people: Object.keys({ 'vp-person-ashutosh': 1, ...s.everyone() }).filter((p) => p !== personId), families: FAMILIES.map((f) => ({ id: f.id, title: f.title, icon: f.icon, about: f.about, on: control.families[f.id], sites: stats.get(f.id)?.sites ?? 0, ran: stats.get(f.id)?.ran ?? 0, itemsToday: stats.get(f.id)?.itemsToday ?? 0, newToday: stats.get(f.id)?.newToday ?? 0, failedToday: stats.get(f.id)?.failedToday ?? 0, lastAt: stats.get(f.id)?.lastAt ?? null })) }
 }
 
-export function registerScraperControl(s: ControlStore = scraperControl()): void {
+export interface ReportDeps { jobItems: () => FeedItem[]; registryJobIds: () => string[] }
+export function registerScraperControl(s: ControlStore = scraperControl(), r?: ReportDeps): void {
+  handleInvoke(IpcChannels.ScraperJobsReport, async (personId: string) => { try { if (!userDataDir || !r) return { ok: false as const, error: 'The scrapers are not ready yet.' }; return { ok: true as const, value: jobsReport(userDataDir, (id) => familyOf(id, kindOf(id)) === 'jobs', r.registryJobIds(), r.jobItems(), s.get(String(personId || OWNER_ID)).jobs) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.ScraperControlState, async (personId: string) => { try { return { ok: true as const, value: viewOf(String(personId || 'vp-person-ashutosh'), s) } } catch (e) { return fail(e) } })
   handleInvoke(IpcChannels.ScraperControlSet, async (q: { personId: string; patch: unknown }) => { try { s.set(String(q?.personId), q?.patch); cache = null; return { ok: true as const, value: viewOf(String(q.personId), s) } } catch (e) { return fail(e) } })
 }

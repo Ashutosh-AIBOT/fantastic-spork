@@ -19,7 +19,7 @@ export function itemOf(raw: Raw, site: string, p: MatchProfile | null, applied: 
   const m = p ? scoreJob(job, p) : null
   const posted = ms(raw.postedAt) ?? ms(raw.publishedAt)
   const seen = ms(raw.fetchedAt) ?? ms(raw.firstSeen) ?? Date.now()
-  return { id: str(raw.hash, 40) || url, title, org, url, source: nameOf(site), location: job.location, remote: job.remote, salary: str(raw.salaryText, 80) || null, snippet: str(raw.snippet, 400), postedAt: posted, seenAt: seen, score: m ? m.score : null, why: m?.reasons ?? [], applied: applied.has(url) }
+  return { id: str(raw.hash, 40) || url, title, org, url, source: nameOf(site), location: job.location, remote: job.remote, salary: str(raw.salaryText, 80) || null, snippet: str(raw.snippet, 400), ...(job.experience ? { experience: job.experience } : {}), postedAt: posted, seenAt: seen, score: m ? m.score : null, why: m?.reasons ?? [], applied: applied.has(url) }
 }
 
 export interface FeedSources {

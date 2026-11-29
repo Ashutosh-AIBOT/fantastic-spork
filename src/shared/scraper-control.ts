@@ -23,11 +23,16 @@ export interface ProfileControl { families: Record<FamilyId, boolean>; grants: s
 export const DEFAULT_TIMES = ['07:30', '11:30', '15:30', '19:30', '22:30']
 export const DEFAULT_JOBS: JobPrefs = { roles: [], minYears: 0, maxYears: 1, remoteOnly: false, skipWords: [], places: [] }
 export const OWNER_ID = 'vp-person-ashutosh'
+/** The system-controlled profile (the WorldEScrapers world): the scrapers' own profile. */
+export const SYSTEM_ID = 'vp-person-system-controlled'
 
-/** The settings of a person with nothing saved: all families off, except the owner who keeps Jobs and News on so nothing that works today disappears. */
+import { ALL_ROLES } from './job-roles'
+
+/** The settings of a person with nothing saved: all families off, except the owner, who keeps Jobs and News on (so nothing that works today disappears) and starts with the roles of roles-list.txt at 0-1 years. Everyone else starts with no job filter until they choose one. */
 export function defaultControl(personId: string): ProfileControl {
   const on = personId === OWNER_ID
-  return { families: { jobs: on, companies: false, events: false, leads: false, news: on }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: { ...DEFAULT_JOBS } }
+  if (personId === SYSTEM_ID) return { families: { jobs: true, companies: true, events: true, leads: true, news: true }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: { ...DEFAULT_JOBS, maxYears: 40 } } // the profile that IS the scrapers: everything on, so a grant to it opens everything
+  return { families: { jobs: on, companies: false, events: false, leads: false, news: on }, grants: [], learning: { times: [...DEFAULT_TIMES], tokenBudget: 20_000 }, jobs: on ? { ...DEFAULT_JOBS, roles: [...ALL_ROLES] } : { ...DEFAULT_JOBS, maxYears: 40 } }
 }
 
 const clean = (v: unknown, n: number): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').map((x) => x.trim().slice(0, 80)).filter(Boolean).slice(0, n) : [])
@@ -67,3 +72,6 @@ export function allowedSites(personId: string, controls: Readonly<Record<string,
 
 /** What the Scraper Controller pages show for one person. */
 export interface ControlView { personId: string; control: ProfileControl; families: Array<{ id: FamilyId; title: string; icon: string; about: string; on: boolean; sites: number; ran: number; itemsToday: number; newToday: number; failedToday: number; lastAt: number | null }>; people: string[] }
+
+export interface JobsDay { day: string; runs: number; sites: number; read: number; fresh: number; failed: number; avgSec: number; matching: number }
+export interface JobsReport { sitesRan: number; registrySites: number; neverRun: number; distinctJobs: number; days: JobsDay[]; /** The wall-clock span of the busiest pass: first to last run of a day. */ longestPassMin: number }

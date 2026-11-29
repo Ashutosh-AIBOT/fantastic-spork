@@ -20,3 +20,10 @@
 .ws-page { grid-template-rows: auto 1fr; }
 .ws-frame { width: 100%; min-height: 420px; height: 100%; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-1); }
 .rc-ws { display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 10px; align-items: center; padding: 8px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 13px; }
+.sc-head { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.sc-on { color: var(--success); }
+.sc-family { gap: 6px; }
+.rc-num { width: 64px; }
+.rc-roles { border-top: 1px solid var(--border); padding: 6px 0; }
+.rc-role-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; padding: 6px 0 2px 22px; }
+.rc-note { color: var(--warning); }

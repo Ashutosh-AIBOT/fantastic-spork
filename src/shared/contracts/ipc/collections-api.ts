@@ -230,6 +230,7 @@ export interface CollectionsApi {
   reportWorkDays: () => Promise<CollectionsResult<string[]>>
   scraperControlState: (personId: string) => Promise<CollectionsResult<import('../../scraper-control').ControlView>>
   scraperControlSet: (q: { personId: string; patch: unknown }) => Promise<CollectionsResult<import('../../scraper-control').ControlView>>
+  scraperJobsReport: (personId: string) => Promise<CollectionsResult<import('../../scraper-control').JobsReport>>
   workspaceList: () => Promise<CollectionsResult<import('../../workspace').WorkItemMeta[]>>
   workspaceGet: (id: string) => Promise<CollectionsResult<import('../../workspace').WorkItem>>
   workspaceSave: (item: Partial<import('../../workspace').WorkItem>) => Promise<CollectionsResult<import('../../workspace').WorkItem>>

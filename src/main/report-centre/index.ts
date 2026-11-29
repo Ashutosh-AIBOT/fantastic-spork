@@ -7,6 +7,8 @@ import { rollupDay, isDay, localDay } from '../../shared/report-centre'
 import { queryFeed, type FeedItem, type FeedKind, type FeedQuery } from '../../shared/report-feed'
 import { ScrapeTally, researchLine, morningLines, type Line } from './adapters'
 import type { MorningRoutineReport } from '../../shared/laptop-routine'
+import { applyPrefs } from '../../shared/job-filter'
+import { scraperControl } from '../scraper-control'
 import { buildFeed, realSources, type FeedSources } from './feeds'
 
 export { WorkJournal } from './journal'
@@ -26,7 +28,12 @@ export function feedItems(kind: FeedKind, now = Date.now()): FeedItem[] {
   const items = sources ? buildFeed(kind, sources) : []
   cache.set(kind, { at: now, items }); return items
 }
-export const runFeed = (q: FeedQuery, now = Date.now()): ReturnType<typeof queryFeed> => ({ ...queryFeed(feedItems(q.kind, now), q, now), basis: sources?.basis?.() })
+/** Jobs the person's own choices (roles, years, places) leave, then the page's filters. Leads and a person with no saved choices see the whole feed. */
+export function runFeed(q: FeedQuery, now = Date.now()): ReturnType<typeof queryFeed> {
+  let items = feedItems(q.kind, now); let hidden: Record<string, number> | undefined
+  if (q.kind === 'jobs' && q.personId) { const p = scraperControl().get(q.personId).jobs; if (p.roles.length || p.skipWords.length || p.remoteOnly || p.places.length || p.maxYears < 40) { const r = applyPrefs(items, p); items = r.items; hidden = r.hidden } }
+  return { ...queryFeed(items, q, now), hidden, basis: sources?.basis?.() }
+}
 
 /** Tells the feeds where the scrapers' database and the Naukri state are (the app's user-data folder). */
 export const useFeedFolder = (userData: string): void => { sources = realSources(userData); cache.clear() }

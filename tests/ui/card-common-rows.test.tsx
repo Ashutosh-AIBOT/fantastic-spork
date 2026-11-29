@@ -118,7 +118,7 @@ describe('P13: every card has Permissions, Schedules & checks and Logs, in the P
     useSpecialCardUi.setState({ activeKind: 'place', placeId: 'people', activeTab: 'overview' })
     useCurrentCard.setState({ ctx: { cardId: 'L7:people', level: 'L7', label: 'Earthly Being' } })
     render(<PlaceCardRows />)
-    expect(groupTitles().map((t) => t.split(' ')[0])).toEqual(['Start', 'Smart', 'Our', '📑', '🧪', '🧰', 'Keys', 'Logs'])
+    expect(groupTitles().map((t) => t.split(' ')[0])).toEqual(['Start', 'Smart', 'Our', '📑', '🕸️', '🧪', '🧰', 'Keys', 'Logs'])
     expect(document.querySelector('[data-testid^="place-switch-"]')).toBeNull()
     expect(screen.queryByText('+ Create place')).toBeNull()
   })
@@ -148,7 +148,7 @@ describe('P13: every card has Permissions, Schedules & checks and Logs, in the P
     useCurrentCard.setState({ ctx: { cardId: 'proj-1', level: 'L12', label: 'Client work' } })
     const picked: string[] = []
     render(<ProjectCardRows projectId="proj-1" selected active="dashboard" onSelect={(_, t) => picked.push(t)} scope={[{ id: 'slack', icon: '💬', label: 'Slack', tab: 'slack' }]} />)
-    expect(groupTitles()).toEqual(['Start', 'Smart AI', 'Our Scope · Websites & apps (1)', '📑 Report Centre', '🧪 Xomni Workspace', '🧰 Toolbox', 'Keys & access', 'Logs'])
+    expect(groupTitles()).toEqual(['Start', 'Smart AI', 'Our Scope · Websites & apps (1)', '📑 Report Centre', '🕸️ Scraper Controller', '🧪 Xomni Workspace', '🧰 Toolbox', 'Keys & access', 'Logs'])
     for (const id of ['dashboard', 'about', 'permissions', 'schedules', 'xomni', 'openclaw', 'mcp', 'slack', 'keys', 'logs']) fireEvent.click(screen.getByTestId(id === 'slack' ? 'project-scope-slack' : `project-row-${id}`))
     expect(picked).toEqual(['dashboard', 'about', 'card-permissions', 'card-schedules', 'xomni', 'c:preset:openclaw', 'card-mcp', 'slack', 'card-keys', 'card-logs'])
   })

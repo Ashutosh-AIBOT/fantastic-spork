@@ -4,14 +4,16 @@ import { localDay } from './report-centre'
 export interface FeedItem {
   id: string; title: string; org: string; url: string; source: string; location: string; remote: boolean
   salary: string | null; snippet: string
+  /** What the job says about the years it wants ("1-3 Yrs"), and a note such as "experience not stated". */
+  experience?: string; note?: string
   /** When the source says it was posted (ms), or null. `seenAt` is when this app first read it. */
   postedAt: number | null; seenAt: number
   /** 0-100 against the person's profile, or null when there is no profile to score by. */
   score: number | null; why: string[]; applied: boolean
 }
 export type FeedKind = 'jobs' | 'leads'
-export interface FeedQuery { kind: FeedKind; day?: string; text?: string; source?: string; remote?: boolean; minScore?: number; sort?: 'best' | 'new'; page?: number; pageSize?: number }
-export interface FeedPage { items: FeedItem[]; total: number; page: number; pages: number; sources: Array<{ name: string; n: number }>; counts: { today: number; yesterday: number; all: number }; scored: boolean; /** What the scores are based on (set by main). */ basis?: string; updatedAt: number }
+export interface FeedQuery { kind: FeedKind; /** Whose choices apply (jobs only): the person's roles, years, places. */ personId?: string; day?: string; text?: string; source?: string; remote?: boolean; minScore?: number; sort?: 'best' | 'new'; page?: number; pageSize?: number }
+export interface FeedPage { items: FeedItem[]; total: number; page: number; pages: number; sources: Array<{ name: string; n: number }>; counts: { today: number; yesterday: number; all: number }; scored: boolean; /** Jobs hidden by the person's own choices, by reason. */ hidden?: Record<string, number>; /** What the scores are based on (set by main). */ basis?: string; updatedAt: number }
 
 export const PAGE_SIZE = 25
 /** The day an item counts for: when it was posted, else when it was first read. */

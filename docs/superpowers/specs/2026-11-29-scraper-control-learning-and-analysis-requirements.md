@@ -259,3 +259,9 @@ Status of each ticket is kept below as it is finished.
 - Learning times 07:30, 11:30, 15:30, 19:30, 22:30; analysis 23:30; cleaning 03:00; all hardware-guarded and editable.
 - The gate that decides *important* is rule-based first (zero tokens): profile goal and job-preference words, source trust, freshness. An agent step is only for a short list and is optional.
 - Public data keeps title, short snippet, link and metadata only.
+
+### 12.4 Progress
+- **T0a/T0b/T0c done:** activity files by local day; `scraper-control` store + per-profile site scope wired into the knowledge scope (non-system profiles now get their switched-on sites); per-profile goals for the "For you" summary.
+- **T1 done:** roles-list.txt in the app (7 groups, 105 roles), personal job choices (roles, years, places, remote, skip words), hidden-by-reason counts, "experience not stated" marks; jobs report (per day: runs, sites, read, new, failed, seconds per site, matches).
+- **T3 done (pages):** Scraper Controller dropdown on every card: Control (switches, grants, learning times + token budget) and one page per family. The learning times are stored; the learning job itself is T4.
+- Not yet: the duplicate-portal merge (4 portals stored as `<slug>` and `jb-<slug>`) is handled by the feed de-duplication today; the scrapers still fetch both. T2, T4–T7 below.

@@ -36,6 +36,16 @@ const REPORT_ROWS: readonly SmartRow[] = [
   { id: 'card-report-jobs', group: REPORT_GROUP, title: 'Best jobs', icon: '💼', kind: 'page' },
   { id: 'card-report-leads', group: REPORT_GROUP, title: 'Leads', icon: '🧲', kind: 'page' }
 ]
+/** The Scraper Controller group: Control first, then one page per family. */
+export const SCRAPER_GROUP = 'Scraper Controller'
+const SCRAPER_ROWS: readonly SmartRow[] = [
+  { id: 'card-sc-control', group: SCRAPER_GROUP, title: 'Control', icon: '🎛️', kind: 'page' },
+  { id: 'card-sc-jobs', group: SCRAPER_GROUP, title: 'Jobs scrapers', icon: '💼', kind: 'page' },
+  { id: 'card-sc-companies', group: SCRAPER_GROUP, title: 'Company info', icon: '🏢', kind: 'page' },
+  { id: 'card-sc-events', group: SCRAPER_GROUP, title: 'Events info', icon: '📅', kind: 'page' },
+  { id: 'card-sc-leads', group: SCRAPER_GROUP, title: 'Leads', icon: '🧲', kind: 'page' },
+  { id: 'card-sc-news', group: SCRAPER_GROUP, title: 'News & domains', icon: '📰', kind: 'page' }
+]
 /** The Xomni Workspace group: "All items"; each item pinned to the card adds its own row (SmartAiRows). */
 const WORKSPACE_ROWS: readonly SmartRow[] = [{ id: 'card-workspace', group: WORKSPACE_GROUP, title: 'All items', icon: '🗂️', kind: 'page' }]
 /** The Toolbox group of every card: what Xomni of this card may use (free APIs, MCP servers, connectors). */
@@ -60,6 +70,7 @@ export const SMART_ROWS: readonly SmartRow[] = [
   ...COMMON_START,
   ...SMART_AI_ROWS,
   ...REPORT_ROWS,
+  ...SCRAPER_ROWS,
   ...WORKSPACE_ROWS,
   ...CARDS_HUB_ROWS,
   ...PAGE_ROWS.filter((r) => r.group === CARDS_GROUP),

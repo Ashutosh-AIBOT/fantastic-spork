@@ -25,7 +25,7 @@ describe('Smart AI card', () => {
   it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
     const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
-    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '📊Xomni stats', '🧬Code lane', '🤖Xomni Work', '🎯Goals progress', '💼Best jobs', '🧲Leads', '🗂️All items', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔌Free APIs', '🧩MCP servers', '🐙Connectors'])
+    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '📊Xomni stats', '🧬Code lane', '🤖Xomni Work', '🎯Goals progress', '💼Best jobs', '🧲Leads', '🎛️Control', '💼Jobs scrapers', '🏢Company info', '📅Events info', '🧲Leads', '📰News & domains', '🗂️All items', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔌Free APIs', '🧩MCP servers', '🐙Connectors'])
     fireEvent.click(screen.getByTestId('smart-group-settings'))
     expect(screen.getByTestId('smart-row-card-keys').textContent).toBe('🔑Keys & access')
     expect(screen.getByTestId('smart-row-card-logs').textContent).toBe('📜Card logs')
@@ -37,7 +37,7 @@ describe('Smart AI card', () => {
     const picked: string[] = []
     render(<SmartAiRows projectId="vp-ashutosh-card-profilehome" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const groups = Array.from(document.querySelectorAll('[data-testid^="smart-group-"]')).map((b) => b.getAttribute('data-testid'))
-    expect(groups).toEqual(['smart-group-home', 'smart-group-smart-ai', 'smart-group-report-centre', 'smart-group-xomni-workspace', 'smart-group-cards', 'smart-group-life', 'smart-group-toolbox', 'smart-group-my-computer', 'smart-group-safety', 'smart-group-maintenance', 'smart-group-settings'])
+    expect(groups).toEqual(['smart-group-home', 'smart-group-smart-ai', 'smart-group-report-centre', 'smart-group-scraper-controller', 'smart-group-xomni-workspace', 'smart-group-cards', 'smart-group-life', 'smart-group-toolbox', 'smart-group-my-computer', 'smart-group-safety', 'smart-group-maintenance', 'smart-group-settings'])
     expect(screen.getByTestId('smart-group-maintenance').getAttribute('aria-expanded')).toBe('false')
     expect(screen.getByTestId('smart-group-settings').getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(screen.getByTestId('smart-group-maintenance'))

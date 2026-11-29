@@ -143,6 +143,7 @@ export const collectionsApi: CollectionsApi = {
   reportWorkDays: () => ipcRenderer.invoke(IpcChannels.ReportWorkDays),
   scraperControlState: (personId) => ipcRenderer.invoke(IpcChannels.ScraperControlState, personId),
   scraperControlSet: (q) => ipcRenderer.invoke(IpcChannels.ScraperControlSet, q),
+  scraperJobsReport: (personId) => ipcRenderer.invoke(IpcChannels.ScraperJobsReport, personId),
   workspaceList: () => ipcRenderer.invoke(IpcChannels.WorkspaceList),
   workspaceGet: (id) => ipcRenderer.invoke(IpcChannels.WorkspaceGet, id),
   workspaceSave: (item) => ipcRenderer.invoke(IpcChannels.WorkspaceSave, item),
