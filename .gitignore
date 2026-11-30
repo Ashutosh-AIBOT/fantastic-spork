@@ -17,6 +17,13 @@ dist-electron/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
 
 # Logs & caches
 *.log*
