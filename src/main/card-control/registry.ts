@@ -36,6 +36,8 @@ export interface CardControl {
   tiersFor: (ctx: Pick<ToolContext, 'card'>) => Array<{ name: string; title: string; tier: CardTool['tier'] }>
   call: (name: string, rawArgs: unknown, ctx: ToolContext) => Promise<ToolOutcome>
   approvals: () => { pending: PendingApproval[]; history: DecidedApproval[] }
+  /** Proposes an approval item from trusted main-process services (e.g. evening research). */
+  propose?: (tool: string, title: string, args: ToolArgs, ctx: ToolContext) => PendingApproval
   /** Only the card UI calls this (over IPC). There is no HTTP or MCP route to it. */
   decide: (approvalId: string, approved: boolean) => Promise<DecidedApproval>
 }
@@ -96,6 +98,7 @@ export function createCardControl(tools: readonly CardTool[], audit: (e: AuditEn
       }
     },
     approvals: () => queue.list(),
+    propose: (tool, title, args, ctx) => queue.propose(tool, title, args, ctx),
     async decide(approvalId, approved) {
       const item = queue.take(approvalId)
       if (!item) throw new Error('this approval is unknown or has expired')
