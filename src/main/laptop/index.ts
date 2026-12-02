@@ -55,6 +55,7 @@ import { setMorningSink } from './morning-sink'
 import { judge, readHardware } from '../hardware-guard'
 import { homedir } from 'node:os'
 import { saveDigest } from './context-layers'
+import { startSelfGrowingBoot } from './self-growing-boot'
 
 export { laptopAnswer } from './answer'
 export { smartCardContext, smartCardReply } from './card-chat'
@@ -74,6 +75,7 @@ export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgen
  * (once, a few seconds after the app starts; each with its one fixed command).
  */
 let stopScanSchedule: (() => void) | null = null
+let stopSelfGrowing: (() => void) | null = null
 
 /** P15: a card's MCP & access page: its tools for its level, whether it has its own token, and how to connect agents. */
 export function mcpCardStatus(control: CardControl, cardId: string, level: string): McpCardStatus {
@@ -94,7 +96,7 @@ export function mcpCardStatus(control: CardControl, cardId: string, level: strin
 }
 
 /** Stops the automatic scans (app quit). */
-export function stopLaptopSchedules(): void { stopScanSchedule?.(); stopScanSchedule = null }
+export function stopLaptopSchedules(): void { stopScanSchedule?.(); stopScanSchedule = null; stopSelfGrowing?.(); stopSelfGrowing = null }
 
 export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { control: CardControl; mcpRoute: McpRoute }): void {
   startHealthServer(card?.mcpRoute)
@@ -154,7 +156,9 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   registerDataPlaces()
   registerSystemTasks(() => { const g = githubSync()?.settings(); return { learning: scraperControl().get(OWNER_ID).learning.times, mirror: mirror()?.settings().time ?? '23:30', sync: g?.enabled ? g.pushTime : null, summary: '23:50' } })
   registerChatSummary({ desk: desk(), personId: OWNER_ID, research: () => appResearch()?.jobs.list(300) ?? [], ask: (prompt) => askAgentEngine(mirror()?.settings().engine ?? 'hermes', prompt), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
-  registerMirror({ work: (day) => workJournal().readDay(day), ask: (engine, prompt) => askAgentEngine(engine, prompt), people: () => [OWNER_ID, ...Object.keys(scraperControl().everyone())], guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
+  const mirrorSvc = registerMirror({ work: (day) => workJournal().readDay(day), ask: (engine, prompt) => askAgentEngine(engine, prompt), people: () => [OWNER_ID, ...Object.keys(scraperControl().everyone())], guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
+  stopSelfGrowing?.()
+  stopSelfGrowing = startSelfGrowingBoot(mirrorSvc).stop
   void import('electron').then(({ app, BrowserWindow }) => { app.on('browser-window-created', (_e, w) => watchWindowEvents(w)); for (const w of BrowserWindow.getAllWindows()) watchWindowEvents(w) }).catch(() => undefined) // the window's own changes, with their real time
   registerScraperControl(undefined, { jobItems: () => feedItems('jobs'), registryJobIds: () => sitesOf('job').map((s) => s.id) })
   setMorningSink(noteMorning)

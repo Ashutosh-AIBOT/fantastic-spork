@@ -25,6 +25,7 @@ import { a2aCardTools } from './tools/a2a-cards'
 import { myGoalsTools } from './tools/my-goals'
 import { systemModeTools } from './tools/system-mode'
 import { hierarchyTools } from './tools/hierarchy'
+import { memoryTools } from './tools/memory'
 import type { CardTool } from './types'
 
 /** Every tool of the card, in the order agents see them. */
@@ -53,6 +54,7 @@ export function cardTools(d: CardControlDeps, approvals: () => ReturnType<Approv
     ...myGoalsTools(d),
     ...systemModeTools(),
     ...hierarchyTools(),
+    ...memoryTools(d),
     {
       name: 'list_approvals', title: 'List approval requests', tier: 'read',
       description: 'Actions waiting for the person’s approval, and the outcome of recent ones (find your approvalId here).',

@@ -1,3 +1,4 @@
+import { isToolAllowedByRole, resolveRolePolicy } from '../../shared/card-roles'
 import { ApprovalQueue, type DecidedApproval, type PendingApproval } from './approvals'
 import type { CardTool, McpToolListing, ToolArgs, ToolContext, ToolOutcome } from './types'
 import { validateArgs } from './validate'
@@ -19,7 +20,9 @@ export interface AuditEntry {
  * P15: which tools a session may use. A person session (no card) and a card session on The Void (L1) or a Profile Home
  * (L11) get every tool; any other card gets the card pack only, scoped to itself and the cards inside it.
  */
-export function toolAllowed(t: Pick<CardTool, 'cardPack'>, ctx: Pick<ToolContext, 'card'>): boolean {
+export function toolAllowed(t: Pick<CardTool, 'cardPack'> & Partial<Pick<CardTool, 'name'>>, ctx: Pick<ToolContext, 'card'>): boolean {
+  const policy = resolveRolePolicy(ctx.card)
+  if (!isToolAllowedByRole(t.name, policy)) return false
   if (ctx.card?.hierarchy === 'observer' && ctx.card.level === 'L7') return true
   if (ctx.card?.hierarchy === 'identity' && ctx.card.level === 'L8') return true
   return Boolean(t.cardPack) || !ctx.card || ctx.card.level === 'L1' || ctx.card.level === 'L11'

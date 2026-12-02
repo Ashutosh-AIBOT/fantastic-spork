@@ -56,6 +56,13 @@ export class MirrorService {
   improvements(p: string): Improvement[] { try { const f = join(this.home(p), 'improvements.json'); return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Improvement[]) : [] } catch { return [] } }
   private saveImprovements(p: string, l: Improvement[]): void { mkdirSync(this.home(p), { recursive: true, mode: 0o700 }); atomicWriteFileSync(join(this.home(p), 'improvements.json'), JSON.stringify(l, null, 1), { mode: 0o600 }) }
 
+  /** Appends improvement proposals from per-card evening research into `improvements.json`. */
+  appendCardImprovements(p: string, advice: Array<{ text: string; why: string; who: Improvement['who'] }>, day: string, by: string): Improvement[] {
+    const merged = mergeImprovements(this.improvements(p), advice, day, by, this.now())
+    this.saveImprovements(p, merged.list)
+    return merged.added
+  }
+
   /** The owner or an agent marks advice: doing, done, ignored (or new again), with a note and the time. */
   mark(p: string, id: string, status: ImproveStatus, note: string | undefined, by: string): Improvement {
     if (!STATUS.includes(status)) throw new Error(`status must be one of: ${STATUS.join(', ')}`)

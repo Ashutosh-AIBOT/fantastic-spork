@@ -1,6 +1,7 @@
 import { noteScrapeRun } from '../report-centre'
 import { cardActivity, logTrigger } from '../card-activity'
-import { createKnowledge, type InRun, type Knowledge } from '../knowledge'
+import { createKnowledge, normalizeTimelineItem, type InRun, type Knowledge } from '../knowledge'
+import type { GoalScrapeSpec } from '../card-runtime/goal-subscriptions'
 import { IpcChannels, type ScraperResult, type ScraperSiteDetail } from '../../shared/ipc-contract'
 import {
   PARALLEL_SITES, RateLimiter, adaptSite, loadSources, createGenericScraper, createFetcher, createHealthLog, createLatestStore, createRawFetcher, createRobots, createHistoryStore, createScraperService, createStateStore, createStatsStore, hintOf, registry,
@@ -43,8 +44,20 @@ const reply = async <T>(fn: () => Promise<T>): Promise<ScraperResult<T>> => {
 /** The scrapers' store, with each run record also given to the knowledge store. */
 const withRunCopy = <T extends { addRun(site: string, run: InRun): Promise<void> }>(st: T, k: Knowledge): T => ({ ...st, addRun: async (site: string, run: InRun) => { await st.addRun(site, run); k.onRun(site, run); noteScrapeRun(run) } }) as T
 
+export interface WebsiteScrapersHandle {
+  stop: () => void
+  service: () => ScraperService | null
+  scopeOn: () => (siteId: string) => boolean
+  toggleMany: (ids: string[], on: boolean) => Promise<void>
+  registerGoalJob: (spec: GoalScrapeSpec) => void
+  goalJobs: () => GoalScrapeSpec[]
+}
+
+let active: WebsiteScrapersHandle | null = null
+export const websiteScrapers = (): WebsiteScrapersHandle | null => active
+
 /** One service for the app, built on first use so a missing contact URL only affects the scraper page. */
-export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): { stop: () => void; service: () => ScraperService | null; scopeOn: () => (siteId: string) => boolean; toggleMany: (ids: string[], on: boolean) => Promise<void> } {
+export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: () => Promise<ReadonlySet<string>>; /** The person's AI (their own key), for the agent of each website. */ chat?: SiteChat } = {}): WebsiteScrapersHandle {
   // The scraper's documents (items, history, runs, stats, state, the owner's switches) live in one SQLite file; the old folder of ~50,000 files is moved into it once, at the first start.
   const opened = openKvAt(userData, 'website-scrapers').then((r) => { if (r.moved > 0) log.info('website scraper files moved into the database', { files: r.moved }); return r.kv })
   const io = {
@@ -58,7 +71,7 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   const states = createStateStore(io); const stats = createStatsStore(io); const rawHistory = createHistoryStore(io); const healthLog = createHealthLog(io)
   // Plan v4 dual-write: every read and run also goes to the knowledge store (history kept beyond 120 days, gates, stories); the scrapers never wait for it.
   const knowledge = createKnowledge(userData)
-  const history: typeof rawHistory = { ...rawHistory, add: async (site, items) => { await rawHistory.add(site, items); knowledge.onRead(site, items) } }
+  const history: typeof rawHistory = { ...rawHistory, add: async (site, items) => { await rawHistory.add(site, items); knowledge.onRead(site, items.map((item) => normalizeTimelineItem({ ...item, siteId: item.siteId || site }))) } }
   setTimeout(() => { void knowledge.importFrom(io).then((r) => { if (r.items) log.info('knowledge store: imported the scrapers history', r) }).catch((e) => log.warn('knowledge import failed', { error: String(e) })) }, 60_000).unref?.()
   // The job portals run on their own; every website of the domains (also the ones with a reader of their own) runs only while it is switched on.
   const sites = registry.sites.filter((s) => s.status === 'custom' && s.kind === 'job' && loaders[s.id]) as SiteSummaryRecord[]
@@ -89,7 +102,13 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
     return service
   }
   // The scope is read at start; with websites switched on the scheduler runs without anyone opening the page.
-  const ready = Promise.all([createGlobalScope(io), contact.load()]).then(([s]) => { scope = s; if (s.anyOn()) { try { get() } catch (e) { log.warn('website scrapers wait for a contact address', { error: e instanceof Error ? e.message : String(e) }) } } return s })
+  const childGoalJobs = new Map<string, GoalScrapeSpec>()
+  const loadGoalJobs = io.read('goal-jobs.json').then((raw) => {
+    if (!raw) return
+    const parsed = JSON.parse(raw) as GoalScrapeSpec[]
+    if (Array.isArray(parsed)) for (const spec of parsed) if (spec?.id && !childGoalJobs.has(spec.id)) childGoalJobs.set(spec.id, spec)
+  }).catch(() => undefined)
+  const ready = Promise.all([createGlobalScope(io), contact.load(), loadGoalJobs]).then(([s]) => { scope = s; if (s.anyOn()) { try { get() } catch (e) { log.warn('website scrapers wait for a contact address', { error: e instanceof Error ? e.message : String(e) }) } } return s })
   /** One website's control data (its row, numbers, what was learned, the schedule in force), or null when there is no such website. */
   const siteDetail = async (id: string): Promise<ScraperSiteDetail | null> => {
     await ready; const d = await get().detail(id); if (!d) return null
@@ -147,5 +166,11 @@ export function registerWebsiteScrapersIpc(userData: string, opts: { followed?: 
   handleInvoke(IpcChannels.WebsiteScrapersSetEnabled, (p: { siteId: string; enabled: boolean }) => reply(async () => { await get().setEnabled(String(p?.siteId), p?.enabled === true); return null }))
   /** What the Scraper Controller may do with the global scope: ask whether a site is on, and switch many on or off in one save (keys are `s:<id>`). */
   const toggleMany = async (ids: string[], on: boolean): Promise<void> => { await (await ready).toggleMany(ids, on); if (on) get() }
-  return { stop: () => { if (timer) clearInterval(timer); service?.stop() }, service: () => service, scopeOn: () => (id) => scope?.on(id) ?? false, toggleMany }
+  const registerGoalJob = (spec: GoalScrapeSpec): void => {
+    childGoalJobs.set(spec.id, spec)
+    void loadGoalJobs.then(() => io.write('goal-jobs.json', JSON.stringify([...childGoalJobs.values()]))).catch(() => undefined)
+  }
+  const goalJobs = (): GoalScrapeSpec[] => [...childGoalJobs.values()]
+  active = { stop: () => { if (timer) clearInterval(timer); service?.stop(); active = null }, service: () => service, scopeOn: () => (id) => scope?.on(id) ?? false, toggleMany, registerGoalJob, goalJobs }
+  return active
 }

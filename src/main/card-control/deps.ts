@@ -143,4 +143,6 @@ export interface CardControlDeps {
     savePlan: (personId: string, plan: import('../../shared/my-goals').YearGoalPlan, author: string, changeNote: string) => Promise<import('../../shared/my-goals').MyGoalsDocument>
     upsertDayResult: (personId: string, date: string, patch: Partial<Omit<import('../../shared/my-goals').DayExecutionResult, 'date' | 'updatedAt' | 'updatedBy'>>, actor: string) => Promise<import('../../shared/my-goals').MyGoalsDocument>
   }
+  /** Two-tier scoped verbatim memory (MemPalace bridge, strictly partitioned by `wing = <personId>:<cardId>`). */
+  memory?: import('../mempalace-bridge/client').MemPalaceBridge
 }

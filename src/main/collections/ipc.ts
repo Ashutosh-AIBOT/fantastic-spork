@@ -31,7 +31,7 @@ import { registerSchedules } from '../schedules'
 import { registerXomniVoiceIpc } from '../xomni-voice/ipc'
 import { registerKeys } from '../keys'
 import { getPersonBrief } from '../people'
-import { CardProcessRegistry, createAppCardControl, createCardAgentRunner, handleCardControlHttp, resolveAppCard, type CardControl } from '../card-control'
+import { CardProcessRegistry, createAppCardControl, createCardAgentRunner, handleCardControlHttp, resolveAppCardWithProjects, type CardControl } from '../card-control'
 import { runContentStudio } from '../content-creation/studio'
 import { appKnowledge } from '../knowledge'
 import { workspace } from '../workspace'
@@ -107,7 +107,7 @@ function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRo
     processes
   })
   const control = createAppCardControl(projectsApi, { cardAgents, processes, ...(contentStudio ? { contentStudio } : {}) })
-  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId, resolveAppCard) }
+  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId, (id) => resolveAppCardWithProjects(id, () => deps.monitorStore.listProjects())) }
 }
 
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */

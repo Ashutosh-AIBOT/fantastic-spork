@@ -1,11 +1,13 @@
 import { DatabaseSync } from 'node:sqlite'
-import { canonicalUrl, cleanText, GATE_V, hashOf, metricNumber, publishedOf, sameStory, simhash, stripBoilerplate, validItem, wordsOf } from './gates'
+import { canonicalUrl, cleanText, fieldScoreOf, GATE_V, hashOf, metricNumber, publishedOf, sameStory, simhash, stripBoilerplate, validItem, wordsOf } from './gates'
 import { migrate } from './schema'
 
 /** What the scrapers hand over (the shape of their ScrapeItem). */
 export interface InItem {
   title: string; url: string; publishedAt: string | null; snippet: string; sourceId: string; siteId: string; hash: string; fetchedAt: string
   author?: string; lang?: string; metric?: { label: string; value: string }; rank?: number; tag?: string
+  first_seen_at?: number; last_seen_at?: number
+  item_versions?: Array<{ v: number; fetched_at: number; content_hash: string; title: string; snippet: string }>
 }
 export interface InRun { at: number; outcome: string; items: number; newItems: number; durationMs: number; reason?: string }
 export interface IngestResult { added: number; changed: number; same: number; dropped: number; stories: number }
@@ -57,7 +59,7 @@ export class KnowledgeStore {
   }
 
   /** G5 importance 0–100 with its reasons (recency is applied when searching, so stored scores stay stable). */
-  importanceOf(i: { title: string; snippet: string; sourcesN: number; metricNum: number | null; rank: number | null; conf: string }): { score: number; why: string[] } {
+  importanceOf(i: { title: string; snippet: string; sourcesN: number; metricNum: number | null; rank: number | null; conf: string; sourceId?: string; tag?: string; url?: string }): { score: number; why: string[] } {
     let s = 50; const why: string[] = []
     if (i.sourcesN > 1) { const b = Math.min(24, (i.sourcesN - 1) * 8); s += b; why.push(`reported by ${i.sourcesN} sites (+${b})`) }
     if (i.metricNum && i.metricNum > 0) { const b = Math.min(15, Math.round(Math.log10(i.metricNum) * 3)); s += b; why.push(`metric ${Math.round(i.metricNum)} (+${b})`) }
@@ -66,6 +68,8 @@ export class KnowledgeStore {
       const hit = wordsOf(`${i.title} ${i.snippet}`).filter((w) => this.watchWords.has(w))
       if (hit.length) { const b = Math.min(20, hit.length * 8); s += b; why.push(`about your goals: ${[...new Set(hit)].slice(0, 4).join(', ')} (+${b})`) }
     }
+    const fc = fieldScoreOf({ title: i.title, snippet: i.snippet, sourceId: i.sourceId, tag: i.tag, url: i.url, metricNum: i.metricNum, rank: i.rank, publishedConf: i.conf })
+    if (fc.delta !== 0) { s += fc.delta; why.push(...fc.reasons) }
     if (i.snippet.length < 20 && !i.metricNum) { s -= 10; why.push('almost no text (−10)') }
     if (i.conf === 'fallback') { s -= 2; why.push('no date from the site (−2)') }
     return { score: Math.max(0, Math.min(100, s)), why }
@@ -122,9 +126,14 @@ export class KnowledgeStore {
             this.log(itemId, source, 'G2', 'version', `changed on the site (version ${v})`, at); r.changed++
           } else r.same++
         } else {
-          itemId = Number(this.db.prepare('INSERT INTO items (source_id, feed, hash, canonical_url, title, snippet, author, lang, tag, first_seen_at, last_seen_at, published_at, published_conf) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-            .run(source, raw.sourceId, raw.hash, url, title, snippet, raw.author ?? null, raw.lang ?? null, raw.tag ?? null, at, at, pub.at, pub.conf).lastInsertRowid)
-          this.db.prepare('INSERT INTO item_versions (item_id, v, fetched_at, content_hash, title, snippet) VALUES (?, 1, ?, ?, ?, ?)').run(itemId, at, content, title, snippet)
+          const firstSeen = raw.first_seen_at && Number.isFinite(raw.first_seen_at) ? Math.min(at, raw.first_seen_at) : at
+          const lastSeen = raw.last_seen_at && Number.isFinite(raw.last_seen_at) ? Math.max(firstSeen, raw.last_seen_at) : at
+          const vers = raw.item_versions?.length ? raw.item_versions : [{ v: 1, fetched_at: at, content_hash: content, title, snippet }]
+          itemId = Number(this.db.prepare('INSERT INTO items (source_id, feed, hash, canonical_url, title, snippet, author, lang, tag, first_seen_at, last_seen_at, published_at, published_conf, versions) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+            .run(source, raw.sourceId, raw.hash, url, title, snippet, raw.author ?? null, raw.lang ?? null, raw.tag ?? null, firstSeen, lastSeen, pub.at, pub.conf, vers.length).lastInsertRowid)
+          for (const ver of vers) {
+            this.db.prepare('INSERT OR IGNORE INTO item_versions (item_id, v, fetched_at, content_hash, title, snippet) VALUES (?, ?, ?, ?, ?, ?)').run(itemId, ver.v, ver.fetched_at, ver.content_hash, ver.title, ver.snippet)
+          }
           this.db.prepare('INSERT INTO items_fts (rowid, title, snippet) VALUES (?, ?, ?)').run(itemId, title, snippet)
           this.storyFor(itemId, title, source, at); r.added++
         }
@@ -133,7 +142,7 @@ export class KnowledgeStore {
           if (!lastObs || lastObs.rank !== (raw.rank ?? null) || lastObs.metric_value !== (raw.metric?.value ?? null)) this.db.prepare('INSERT INTO observations (item_id, at, rank, metric_label, metric_value, metric_num) VALUES (?, ?, ?, ?, ?, ?)').run(itemId, at, raw.rank ?? null, raw.metric?.label ?? null, raw.metric?.value ?? null, metricNum)
         }
         const story = this.db.prepare('SELECT s.sources_n FROM items i JOIN stories s ON s.id = i.story_id WHERE i.id = ?').get(itemId) as { sources_n: number } | undefined
-        const imp = this.importanceOf({ title, snippet, sourcesN: story?.sources_n ?? 1, metricNum, rank: raw.rank ?? null, conf: pub.conf })
+        const imp = this.importanceOf({ title, snippet, sourcesN: story?.sources_n ?? 1, metricNum, rank: raw.rank ?? null, conf: pub.conf, sourceId: source, tag: raw.tag, url })
         const state = imp.score < 30 ? 'flag' : 'keep'
         const prev = this.db.prepare('SELECT state FROM items WHERE id = ?').get(itemId) as { state: string }
         this.db.prepare("UPDATE items SET importance = ?, importance_why = ?, state = CASE WHEN state = 'archive' THEN state ELSE ? END WHERE id = ?").run(imp.score, imp.why.join('; '), state, itemId)

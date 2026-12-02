@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { scoreFieldCriteria, type FieldScoreInput, type FieldScoreResult } from './field-criteria'
 
 /**
  * The cleaning gates (plan v4 §E), each with a version so a rule change re-checks only what it touches.
@@ -112,6 +113,11 @@ export function metricNumber(value: string | undefined): number | null {
   const n = Number(m[1]); if (!Number.isFinite(n)) return null
   const mult = { k: 1e3, m: 1e6, b: 1e9 }[(m[2] ?? '').toLowerCase() as 'k' | 'm' | 'b'] ?? 1
   return n * mult
+}
+
+/** G5 field-specific domain importance adjustment. */
+export function fieldScoreOf(input: FieldScoreInput): FieldScoreResult {
+  return scoreFieldCriteria(input)
 }
 
 export { tokens as wordsOf }

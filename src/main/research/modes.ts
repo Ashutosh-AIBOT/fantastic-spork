@@ -1,6 +1,8 @@
 import type { AgentAnswer, AgentScope, AgentStep, ModeResult, ModeRunner } from '../../shared/contracts/collections'
+import { deriveWing } from '../mempalace-bridge/wings'
 import type { Toolbox } from '../toolbox'
 import { route, type Action, type Observation } from './actions'
+import { browserReadPage } from './browser-read'
 import type { createResearch, ResearchCtx } from './engine'
 import { runJob, type LoopDeps, type Msg } from './loop'
 import { readPage, type PageDeps } from './read-page'
@@ -19,6 +21,9 @@ export interface ModePorts {
   askAgent?: LoopDeps['askAgent']
   /** The web search of the owner's key (already cleaned and logged by `guarded`), or null with no key. */
   search?: () => import('./search').SearchProvider | null
+  browserRead?: LoopDeps['browserRead']
+  researchGate?: LoopDeps['researchGate']
+  wingFor?: (ctx: ResearchCtx) => string
   now?: () => number
 }
 const TOOLKIT_ALLOW: Array<Action['action']> = ['search_rag', 'find_public_api', 'find_mcp_server', 'connector_call', 'ask_agent', 'finish']
@@ -33,6 +38,9 @@ export function loopDepsFor(p: ModePorts, ctx: ResearchCtx): LoopDeps {
     findApi: async (q, category) => lines(tb('findApi').findApi({ query: q, category, limit: 8 }).results),
     findMcp: async (q) => lines(tb('findMcp').findMcp({ query: q, limit: 8 }).results),
     readPage: (url, signal) => readPage(url, p.page, signal),
+    browserRead: p.browserRead ?? ((url, signal) => browserReadPage(url, { resolve: p.page.resolve, now: p.now }, signal)),
+    researchGate: p.researchGate,
+    wing: p.wingFor ? p.wingFor(ctx) : deriveWing({ personId: ctx.id, card: { id: ctx.id, level: 'L12', path: [] } }),
     webSearch: p.search?.() && p.toolbox()?.allowed('web', ctx.id) !== false ? async (q, signal) => (await p.search!()!.search(q, 8, signal)).map((r, i) => `${i + 1}. ${r.title} — ${r.url}\n${r.snippet}`).join('\n') || 'No results.' : undefined,
     askAgent: p.askAgent && p.toolbox()?.allowed('agents', ctx.id) ? p.askAgent : undefined,
     connector: p.connector, save: p.save ? (o, q) => p.save!(o, q, ctx) : undefined

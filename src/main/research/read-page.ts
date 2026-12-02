@@ -1,4 +1,5 @@
 import { assertPublic } from './ssrf'
+import { needsBrowserEscalation } from './browser-read'
 
 export interface WebResponse { status: number; location: string | null; contentType: string; text: string; truncated: boolean }
 export interface PageDeps {
@@ -50,4 +51,27 @@ export async function readPage(url: string, deps: PageDeps, signal?: AbortSignal
     return { url: u.href, title, text: text.slice(0, 40_000), sourceDate: pageDate(r.text), fetchedAt: now(), bytes: r.text.length, truncated: r.truncated }
   }
   throw new Error('Too many redirects.')
+}
+
+/** Reads a public page via HTTP first, escalating to isolated Chromium/Playwright when 403/empty/SPA is detected. */
+export async function readPageWithEscalation(
+  url: string,
+  deps: PageDeps & { browserRead?: (url: string, signal?: AbortSignal) => Promise<Page> },
+  signal?: AbortSignal
+): Promise<Page> {
+  try {
+    const pg = await readPage(url, deps, signal)
+    const check = needsBrowserEscalation({ extractedText: pg.text })
+    if (check.escalate && deps.browserRead) {
+      return await deps.browserRead(url, signal)
+    }
+    return pg
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    const check = needsBrowserEscalation({ error: msg })
+    if (check.escalate && deps.browserRead) {
+      return await deps.browserRead(url, signal)
+    }
+    throw err
+  }
 }
