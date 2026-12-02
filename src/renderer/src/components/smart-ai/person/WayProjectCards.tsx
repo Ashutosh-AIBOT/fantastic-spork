@@ -9,12 +9,12 @@ const EMPTY_ITEMS: never[] = []
 const typeMeta = new Map(CARD_TYPES.map((t) => [t.id, t]))
 
 /** Displays all project cards belonging to the active person for one Way to Earn, plus an "+ Add Card" button. */
-export function WayProjectCards({ personId, wayId }: { personId: string; wayId: string }): React.JSX.Element {
+export function WayProjectCards({ personId, profileId, wayId }: { personId: string; profileId?: string; wayId: string }): React.JSX.Element {
   const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
   const projects = React.useMemo(() => entries.map((e) => e.project), [entries])
   const { matchingCards, relatedTypes } = React.useMemo(
-    () => cardsForWay(projects, personId, wayId),
-    [projects, personId, wayId]
+    () => cardsForWay(projects, personId, wayId, profileId),
+    [projects, personId, wayId, profileId]
   )
 
   const openAddCard = (): void => {

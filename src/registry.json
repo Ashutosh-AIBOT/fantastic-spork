@@ -2,6 +2,7 @@
   "cards": [
     "freelancer",
     "content-creation",
+    "knowledge-scraper",
     "auto-job-apply",
     "domain-scraper",
     "social-media",
@@ -31,6 +32,7 @@
     "language-learning",
     "coding-skills",
     "research-study",
+    "personal-study-goal",
     "smart-ai"
   ],
   "suites": [

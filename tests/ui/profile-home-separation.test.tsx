@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { useChildPreview } from '../../src/renderer/src/components/smart-ai/card-common/ChildCardPage'
 import { SmartAiRows } from '../../src/renderer/src/components/smart-ai/SmartAiRows'
 import { isProfileHomeId, profileHomeIdForProfile } from '../../src/shared/profile-home'
 import { SYSTEM_CONTROLLED_ID, VOID_PLANS_CARDS, VOID_PLANS_PROFILES, VOID_PLANS_SEED_PEOPLE, VOID_PLANS_WORKSPACES } from '../../src/voidsplan'
@@ -113,15 +112,15 @@ describe('Profile Home separation & Void Plans System-Controlled', () => {
     expect(screen.getByTestId('smart-group-cards').textContent).toContain('Cards (1)')
     expect(screen.queryByTestId('smart-group-ways-to-earn')).toBeNull()
     expect(screen.getByTestId('smart-row-profile-cards-hub').textContent).toContain('All Profile Cards')
-    expect(screen.getByTestId('smart-hub-card-proj-content-1').textContent).toContain('Content Card 01')
+    expect(screen.getByTestId('smart-cardtype-content_creation').textContent).toContain('Content Creation')
+    expect(screen.queryByTestId('smart-hub-card-proj-content-1')).toBeNull()
   })
-  it('a project card in Profile Home\'s OUR SCOPE is shown inside Profile Home first, like every card\'s children', () => {
+  it('shows used card types cleanly in the sidebar and routes to their cardtype pages', () => {
     cleanup()
     const picked: string[] = []
     useDashboardStore.setState({ snapshot: { projects: [{ project: { id: 'proj-x', name: 'X card', profileId: 'prof-1', cardType: 'freelance' } }, { project: { id: 'profile-home-prof-1', name: 'Profile Home', profileId: 'prof-1', cardType: 'smart_ai' } }] as never, pinnedOrder: [], syncStatus: {} as never } as never })
     render(<SmartAiRows projectId="profile-home-prof-1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
-    fireEvent.click(screen.getByTestId('smart-hub-card-proj-x'))
-    expect(picked).toEqual(['smart:card-child'])
-    expect(useChildPreview.getState().child).toMatchObject({ cardId: 'proj-x', level: 'L12' })
+    fireEvent.click(screen.getByTestId('smart-cardtype-freelance'))
+    expect(picked).toEqual(['smart:cardtype:freelance'])
   })
 })

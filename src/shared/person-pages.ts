@@ -3,7 +3,7 @@ import { MAX_PROFILES } from './person-home'
 export type FieldKind = 'text' | 'long' | 'number' | 'select'
 export interface FieldDef { label: string; kind?: FieldKind; options?: readonly string[] }
 export interface SectionDef { title: string; fields: FieldDef[] }
-export type PageType = 'dashboard' | 'fields' | 'way' | 'more' | 'targets' | 'tries' | 'checkin'
+export type PageType = 'dashboard' | 'fields' | 'my-goals' | 'way' | 'more' | 'targets' | 'tries' | 'checkin'
 export interface PageDef { id: string; group: string; title: string; icon: string; blurb: string; type: PageType; sections: SectionDef[]; /** Repeated blocks, like the 7 profiles. */ slots?: { title: string; count: number; fields: FieldDef[] } }
 
 export const WAY_STATUS = ['Not started', 'Thinking', 'Trying', 'Earning', 'Paused', 'Stopped'] as const
@@ -28,6 +28,7 @@ export const PAGES: readonly PageDef[] = [
     { title: 'Skills', fields: long('Strengths', 'Weak points', 'Tools I use') },
     { title: 'About this page', fields: [...t('Real or fictional', 'Allowed activities'), ...long('Numbers that are estimates')] }
   ] },
+  { id: 'my-goals', group: 'Start', title: 'MyGoals', icon: '🎯', blurb: 'Year → 12 Months → Weeks → Day-by-day execution plan, version history, and daily results.', type: 'my-goals', sections: [] },
   { id: 'home', group: 'Life', title: 'Home', icon: '🏡', blurb: 'The place I live and work from.', type: 'fields', sections: [{ title: 'Where I live', fields: t('Housing', 'Rent or own', 'Internet quality', 'Power cuts', 'Workspace', 'Equipment') }, { title: 'People and health', fields: long('Family situation', 'Health and energy') }] },
   { id: 'school', group: 'Life', title: 'School', icon: '🏫', blurb: 'My school years.', type: 'fields', sections: [{ title: 'School', fields: [...t('School name', 'City', 'Years', 'Board or stream', 'Marks or grade', 'Best subject'), ...long('What I learned', 'What went wrong')] }] },
   { id: 'college', group: 'Life', title: 'College', icon: '🎓', blurb: 'College or university.', type: 'fields', sections: [{ title: 'College', fields: [{ label: 'Status', kind: 'select', options: ['Not started', 'Studying', 'Finished', 'Left'] }, ...t('Institute', 'Course', 'Years', 'Fees or loan'), ...long('What I learned', 'What went wrong')] }] },

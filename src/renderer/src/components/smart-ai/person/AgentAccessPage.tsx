@@ -21,7 +21,8 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
     void fn().then((res) => { if (res.ok) setTools(res.value); else setErr(res.error) })
   }, [])
 
-  const connect = (agent: string): string => `node ${SCRIPT} ${personId} --agent ${agent}`
+  const cardId = `vp-${personId.replace(/^vp-person-/, '')}-card-profilehome`
+  const connect = (agent: string): string => `node ${SCRIPT} --card ${cardId} --agent ${agent}`
 
   return (
     <div data-testid="agent-access-page" className="s-38adf837">
@@ -38,7 +39,7 @@ export function AgentAccessPage({ personId }: { personId: string }): React.JSX.E
       <section className="u-card">
         <strong>Connect an agent</strong>
         <span className="u-muted s-a5418807">Run from the Cosmic-Browser folder while the app is open. The token in ~/.cosmic-mcp.token is read automatically; never paste it anywhere.</span>
-        {['hermes', 'openclaw', 'claude-code'].map((a) => (
+        {['hermes', 'openclaw', 'claude-code', 'agy'].map((a) => (
           <code key={a} data-testid={`connect-${a}`} className="u-s2 s-4161418f">{connect(a)}</code>
         ))}
       </section>

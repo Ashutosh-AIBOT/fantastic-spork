@@ -34,8 +34,9 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
   const infoClass = useInfoClass()
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const profileKindValue = activeProfile ? profileKind(activeProfile) : null
+  const firstRealProfile = profiles.find((p) => profileKind(p) !== 'observer') ?? null
   const visibleCards = cardsOfCompany(activeCompany, companies, availableProjects).filter((p) => cardInDomain(domains, p.id) && cardInCountry(countries, p.id))
-  const displayProfile = activeProfile && profileKindValue !== 'observer' ? activeProfile : null
+  const displayProfile = (activeProfile && profileKindValue !== 'observer' ? activeProfile : null) ?? firstRealProfile
   const profileCards = visibleCards.filter((p) => !isProfileHomeId(p.id) && !isProfileHomeCard(p) && (!displayProfile || p.profileId === displayProfile.id))
   const isProfileHomeActive = isProfileHomeId(c.activeProjectId)
   return (
@@ -77,8 +78,7 @@ export function OmniboxBarCosmicTabStrip1({ c }: { c: OmniboxBarCtx }): React.JS
                     name="Profile Home" type={displayProfile ? `${displayProfile.customName || displayProfile.displayName} · Profile Home card` : 'Profile Home card'}
                     onOpen={() => {
                       close()
-                      if (displayProfile) void openProfileHomeForProfile(displayProfile)
-                      else useSpecialCardUi.getState().openProfileCard('overview')
+                      void openProfileHomeForProfile(displayProfile ?? activeProfile ?? null)
                     }}
                   />
                   {profileCards.length > 0 ? (

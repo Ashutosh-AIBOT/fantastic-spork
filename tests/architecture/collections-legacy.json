@@ -19,7 +19,7 @@
   "src/cards-collection/freelancer/renderer/AccordionSection.tsx": 403,
   "src/cards-collection/freelancer/renderer/accounts-hub/AccountsHubNav.tsx": 175,
   "src/cards-collection/freelancer/renderer/accounts-hub/ProjectCardsGrid.tsx": 179,
-  "src/cards-collection/freelancer/renderer/accounts-hub/useAccountsHub.ts": 175,
+  "src/cards-collection/freelancer/renderer/accounts-hub/useAccountsHub.ts": 172,
   "src/cards-collection/freelancer/renderer/agent-task-card.tsx": 234,
   "src/cards-collection/freelancer/renderer/AgentChatPanel.tsx": 878,
   "src/cards-collection/freelancer/renderer/AgentCockpitCard.tsx": 444,

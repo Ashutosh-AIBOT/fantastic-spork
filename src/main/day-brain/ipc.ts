@@ -21,6 +21,9 @@ export function registerDayBrain(deps: Omit<DayBrainDeps, 'dir'>, dir = join(hom
       if (a.action === 'acceptProposal') return { ok: true as const, value: brain.acceptProposal() }
       if (a.action === 'dismissProposal') return { ok: true as const, value: brain.dismissProposal() }
       if (a.action === 'cancelToday') return { ok: true as const, value: brain.cancelToday() }
+      const cur = brain.state()
+      if (cur.running) throw new Error('The day brain is already running.')
+      if (cur.runs + 2 > cur.maxRunsPerDay) throw new Error(`The daily budget of ${cur.maxRunsPerDay} agent runs is used up; it renews tomorrow.`)
       void brain.runNow().catch(() => undefined) // runs in the background; the page polls the state
       return { ok: true as const, value: brain.state() }
     } catch (e) { return fail(e) }

@@ -198,8 +198,8 @@ export class DashboardScheduler {
       const projects = await this.deps.listProjects()
       const stored = await this.store.read()
       const activeIds: string[] = []
-
       for (const project of projects) {
+        if (project.deletedAt || project.workflowStatus === 'removed') continue
         for (const source of project.sources ?? []) {
           if (source.kind !== 'browser' || source.enabled === false) continue
           if (source.scheduleEnabled === false) continue

@@ -22,7 +22,7 @@ export function RunwayTargetModal({
 }: RunwayTargetModalProps): React.JSX.Element {
   const [desc, setDesc] = useState(currentDesc || 'Secure $5,000/mo family safety runway & baseline independence')
   const [amount, setAmount] = useState<number>(currentAmount || 5000)
-  const [status, setStatus] = useState(currentStatus || 'In progress')
+  const [status, setStatus] = useState(currentStatus || 'On track')
   const [months, setMonths] = useState<number>(currentMonths || 6)
   const [saving, setSaving] = useState(false)
 

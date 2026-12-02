@@ -1,6 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { markCardTrashed } from '../../../../../shared/card-trash'
 import type { DashboardProject } from '../../../../../shared/dashboard-contract'
+import { useDashboardStore } from '../../../hooks/useDashboard'
 import { selectProjectFromNavbar } from '../../../layout/navbar-project'
+import { CardQuickEditModal } from './CardQuickEditModal'
 
 const formatShortDate = (iso?: string): string => {
   if (!iso) return '—'
@@ -24,6 +27,7 @@ export function CardTypeTile({
   accent: string
   profileName: string
 }): React.JSX.Element {
+  const [editing, setEditing] = useState(false)
   const enabledPowers = Object.values(project.powers ?? {}).filter((pw) => pw?.enabled).length
   const sourceCount = project.sources?.length ?? 0
   const monitorCount = project.monitors?.length ?? 0
@@ -55,6 +59,9 @@ export function CardTypeTile({
         {project.clientName && project.clientName !== project.name ? (
           <div className="u-sec s-11fcdc57">🏢 Client: {project.clientName}</div>
         ) : null}
+        {project.description ? (
+          <div className="u-muted s-65023415">{project.description}</div>
+        ) : null}
       </div>
 
       <div
@@ -69,14 +76,34 @@ export function CardTypeTile({
         <span className="u-muted s-338ea2e9">
           {project.appId || 'slack'}
         </span>
-        <button
-          type="button"
-          onClick={() => selectProjectFromNavbar(project.id, project.profileId)}
-          className="u-bd-accent-soft u-wash-accent u-text s-3d80be8b"
-        >
-          Open Card →
-        </button>
+        <div style={{ display: 'flex', gap: 6 }}>
+          <button
+            type="button"
+            data-testid={`card-trash-${project.id}`}
+            title="Move to 7-day Trash"
+            onClick={() => void useDashboardStore.getState().upsertProject(markCardTrashed(project, 'user'))}
+            className="u-bd u-s1 u-muted s-3d80be8b"
+          >
+            🗑️
+          </button>
+          <button
+            type="button"
+            data-testid={`card-edit-${project.id}`}
+            onClick={() => setEditing(true)}
+            className="u-bd u-s1 u-text s-3d80be8b"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            onClick={() => selectProjectFromNavbar(project.id, project.profileId)}
+            className="u-bd-accent-soft u-wash-accent u-text s-3d80be8b"
+          >
+            Open Card →
+          </button>
+        </div>
       </div>
+      {editing ? <CardQuickEditModal project={project} onClose={() => setEditing(false)} /> : null}
     </div>
   )
 }

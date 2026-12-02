@@ -239,7 +239,7 @@ describe('create_profile_project (B-12)', () => {
   })
   it('refuses an empty or long name, a type that is not built or is a system card, and a profile that is not the caller\'s', async () => {
     const { c } = setup()
-    for (const a of [{ name: '   ' }, { name: 'x'.repeat(121) }, { name: 'ok', cardType: 'smart_ai' }, { name: 'ok', cardType: 'domain_scraper' }, { name: 'ok', cardType: 'nonsense' }, { name: 'ok', cardType: 'lead_generation' }, { name: 'ok', profileId: 'vp-thiago-p' }]) expect(await c.call('create_profile_project', a, ASH)).toMatchObject({ status: 'error' })
+    for (const a of [{ name: '   ' }, { name: 'x'.repeat(121) }, { name: 'ok', cardType: 'smart_ai' }, { name: 'ok', cardType: 'domain_scraper' }, { name: 'ok', cardType: 'nonsense' }, { name: 'ok', profileId: 'vp-thiago-p' }]) expect(await c.call('create_profile_project', a, ASH)).toMatchObject({ status: 'error' })
   })
   it('is a write (no approval): it adds, it never deletes', () => {
     const t = setup().c.list().find((x) => x.name === 'create_profile_project')!; expect(t.annotations.destructiveHint).toBeFalsy(); expect(t.annotations.readOnlyHint).toBe(false)

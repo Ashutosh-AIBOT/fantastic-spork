@@ -36,11 +36,13 @@ export function handleCardControlHttp(control: CardControl, req: IncomingMessage
   if (path !== '/api/mcp/tools' && path !== '/api/mcp/call') return false
   // P15: a session launched with --card <id> is scoped to that card; an unknown or malformed card is refused, never widened.
   const cardHeader = req.headers['x-mcp-card'] ? String(req.headers['x-mcp-card']) : null
+  const hierHeader = String(req.headers['x-mcp-hierarchy'] ?? '')
   let card: ToolContext['card']
   if (cardHeader) {
     const found = CARD_ID.test(cardHeader) ? resolveCard?.(cardHeader) ?? null : null
     if (!found) { send(res, 404, { error: 'unknown_card: open the card once in the app so its place is known, then retry' }); return true }
-    card = found
+    const hierarchy = (hierHeader === 'observer' && found.level === 'L7') ? 'observer' : (hierHeader === 'identity' && found.level === 'L8') ? 'identity' : undefined
+    card = hierarchy ? { ...found, hierarchy } : found
   }
   if (path === '/api/mcp/tools' && req.method === 'GET') { send(res, 200, { tools: control.listFor({ card }) }); return true }
   if (req.method !== 'POST') { send(res, 405, { error: 'method_not_allowed' }); return true }

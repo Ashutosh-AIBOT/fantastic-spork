@@ -35,9 +35,9 @@ import { registerStorageIpc } from './ipc/storage.ipc'
 import { StorageCleanerService } from './storage/storage-cleaner'
 import { DashboardDeltaStore } from './dashboard/delta-store'
 import { WorkspaceMappingStore } from './dashboard/workspace-mapping-store'
-import { DashboardInsightSyncEngine } from './dashboard/sync-engine'
+import { DashboardInsightSyncEngine } from './dashboard/sync-engine'; import { generateHumanAutoReply } from './dashboard/auto-reply-llm'
 import { initSlackUserStore, normalizeHistoricalDeltaUsers } from '../All-Scrapping/suites-collection/full-control/slack'
-import { DashboardScheduler } from './dashboard/scheduler'
+import { DashboardScheduler } from './dashboard/scheduler'; import { startCardTrashSweeper } from './dashboard/card-trash-sweeper'
 import { runMorningCatchUpIfMissing, runMorningRoutine } from './laptop'
 import { DashboardSidebarStateStore } from './dashboard/sidebar-state'
 import { TeamWorkspaceStore } from './dashboard/team-workspace-store'
@@ -479,9 +479,8 @@ if (!app.requestSingleInstanceLock()) {
       chatService: dashboardChatService,
       workspaceMapping: workspaceMappingStore,
       oauthTokenProvider: { tryGet: (profileId, teamId) => tokenStore.tryGet(profileId, teamId) },
-      manualTokenProvider: {
-        getManualToken: (key: string) => dashboardMonitorStore.getManualToken(key)
-      },
+      manualTokenProvider: { getManualToken: (key: string) => dashboardMonitorStore.getManualToken(key) },
+      generateAutoReply: async (q) => { const p = await aiSettings.getProvider(q.project.id).catch(() => null); const h = await dashboardChatService.loadMessages({ projectId: q.project.id, channelId: q.channelId, limit: 15 }).catch(() => ({ messages: [] })); return generateHumanAutoReply({ ...q, history: h.messages, ...(p ? { llmGenerate: async (pr, sys) => (await p.chat([...(sys ? [{ role: 'system' as const, content: sys }] : []), { role: 'user' as const, content: pr }], { maxTokens: 400, temperature: 0.4 })).content } : {}) }) },
       teamWorkspace: teamWorkspaceReader,
       insightEngine,
       insightReader: {
@@ -691,7 +690,7 @@ if (!app.requestSingleInstanceLock()) {
       const manualTokens = (await dashboardMonitorStore.listManualTokens()).map((t) => ({ key: t.key, validated: t.persisted }))
       win.webContents.send(IpcChannels.DashboardSnapshotChanged, { projects, manualTokens, globalConfig: await configService.publicGlobalConfig() })
     }
-    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, broadcastSnapshot: broadcastDashboardSnapshot, chatService: dashboardChatService, dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id), agentNames: { profiles: () => (profileStore as unknown as { listAll?: () => ReturnType<typeof profileStore.list> }).listAll?.() ?? profileStore.list(), workspaces: () => (companyStore as unknown as { listAllCompanies?: () => ReturnType<typeof companyStore.listCompanies> }).listAllCompanies?.() ?? companyStore.listCompanies() }, aiKeyLevel: async (id) => (await aiSettings.resolveSettings(id)).keyLevel ?? 'none' }); const aiPool = appAiPool(); if (aiPool) registerAiPoolIpc(aiPool); registerLocalAiIpc(createLocalAi(userData, aiPool)); registerWorkFolderIpc(userData); wireKnowledge(userData, () => aiSettings.getProvider()); registerArchiveIpc(userData); registerAgentUiIpc()
+    registerCollectionsIpc({ monitorStore: dashboardMonitorStore, broadcastSnapshot: broadcastDashboardSnapshot, chatService: dashboardChatService, syncEngine: dashboardEngine, getInsight: (id) => insightEngine.existingInsight(id), dashboardRoot, profileStore, userData, companyStore, aiProvider: (id) => aiSettings.getProvider(id), agentNames: { profiles: () => (profileStore as unknown as { listAll?: () => ReturnType<typeof profileStore.list> }).listAll?.() ?? profileStore.list(), workspaces: () => (companyStore as unknown as { listAllCompanies?: () => ReturnType<typeof companyStore.listCompanies> }).listAllCompanies?.() ?? companyStore.listCompanies() }, aiKeyLevel: async (id) => (await aiSettings.resolveSettings(id)).keyLevel ?? 'none' }); const aiPool = appAiPool(); if (aiPool) registerAiPoolIpc(aiPool); registerLocalAiIpc(createLocalAi(userData, aiPool)); registerWorkFolderIpc(userData); wireKnowledge(userData, () => aiSettings.getProvider()); registerArchiveIpc(userData); registerAgentUiIpc()
     registerProfileIpc({
       profileStore,
       browserViewManager,
@@ -749,7 +748,7 @@ if (!app.requestSingleInstanceLock()) {
         browserViewManager.findViewForApp(appId as AppId, projectId, profileId)
     })
 
-    void runWorkspaceMigration()
+    void runWorkspaceMigration(); startCardTrashSweeper({ monitorStore: dashboardMonitorStore, aiSettings, clearPartition: (id) => Promise.all(APP_IDS.map((app) => session.fromPartition(partitionForCard(id, app)).clearStorageData().catch(() => undefined))).then(() => undefined), onPurged: () => broadcastDashboardSnapshot() })
 
     // Self-healing migration for corrupted workspace names (e.g. "1 new item" or "unknown")
     void (async () => {

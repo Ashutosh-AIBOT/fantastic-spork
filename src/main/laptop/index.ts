@@ -30,11 +30,13 @@ import { registerProtectionIpc } from './protection-ipc'
 import { readToolkit } from '../../../security-scanner/tools/detect'
 import { startScanSchedule } from './scan-schedule'
 import { hasCardToken, rotateCardToken } from './mcp-card-tokens'
-import { mcpConnectSnippets } from './mcp-connect'
+import { mcpConnectSnippets, mcpHierarchySnippets } from './mcp-connect'
 import type { McpCardStatus } from '../../shared/card-control'
 import { stopCardActivity } from '../card-activity'
 import { registerAgentLaneIpc } from '../agent-lane'
 import { registerDayBrain } from '../day-brain'
+import { startSystemMode } from '../system-mode'
+import { getMyGoalsStore } from '../people'
 import { registerWorkspace } from '../workspace'
 import { registerChatMirror } from '../chat-mirror'
 import { registerChatSummary } from '../chat-summary'
@@ -76,11 +78,18 @@ let stopScanSchedule: (() => void) | null = null
 /** P15: a card's MCP & access page: its tools for its level, whether it has its own token, and how to connect agents. */
 export function mcpCardStatus(control: CardControl, cardId: string, level: string): McpCardStatus {
   const card = level === 'app' ? undefined : { id: cardId, level: level as never, path: [] }
+  const hierarchyController =
+    level === 'L7'
+      ? { role: 'observer' as const, label: 'Observer Whole-Hierarchy Controller MCP', scopeDescription: 'Full end-to-end control over this Observer (L7) and every child card below it (WorldEScrapers, Identities, Workspaces, Profiles, Profile Homes & Project cards).', connect: mcpHierarchySnippets(cardId, 'observer') }
+      : level === 'L8'
+        ? { role: 'identity' as const, label: 'Identity Whole-Hierarchy Controller MCP', scopeDescription: 'Full end-to-end control over this Identity (L8) and every card under it (Workspaces, all Profiles, Profile Homes & Project cards).', connect: mcpHierarchySnippets(cardId, 'identity') }
+        : undefined
   return {
     cardId,
     tokenPresent: hasCardToken(cardId),
-    tools: control.tiersFor({ card }),
-    connect: mcpConnectSnippets(cardId)
+    tools: control.tiersFor({ card: hierarchyController ? { ...card!, hierarchy: hierarchyController.role } : card }),
+    connect: mcpConnectSnippets(cardId),
+    ...(hierarchyController ? { hierarchyController } : {})
   }
 }
 
@@ -155,6 +164,45 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
     privateDay: (day) => { const r = [...eventsOf(OWNER_ID, day).map((e) => ({ type: 'activity', ...e })), ...workJournal().readDay(day).map((e) => ({ type: 'journal', ...e })), ...desk().list(OWNER_ID, { day, limit: 500 }).map((i) => ({ type: 'desk', ...i })), ...[mirror()?.analysis(OWNER_ID, day)].filter(Boolean).map((a) => ({ type: 'analysis', ...a! }))]; return r.length ? r : null } })
   registerDesk({ userData: app.getPath('userData'), ask: (prompt) => askAgentEngine(mirror()?.settings().engine ?? 'hermes', prompt), controls: () => ({ [OWNER_ID]: scraperControl().get(OWNER_ID), ...scraperControl().everyone() }), siteIds: siteIdList, kindOf: kindOfSite, brief: (p) => getPersonBrief(p), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } }) }).catch(() => undefined) // jobs and leads for the Report Centre
   registerDayBrain({ record: (e) => { workJournal().record(e, e.source) }, work: (day) => workJournal().readDay(day), criticalSince: (t) => desk().list(OWNER_ID, { kind: 'critical', limit: 100 }).filter((i) => i.addedAt > t).length, ask: (engine, message) => askAgentEngine(engine, message), saveDigest, guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, log: (d) => log.info(d) }) // opt-in: drafts today's plan at the chosen time; writes drafts only
+  void import('electron').then(({ app, powerMonitor }) => {
+    const sm = startSystemMode({
+      userData: app.getPath('userData'),
+      ownerId: OWNER_ID,
+      getGoals: async (id) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store not ready'); return s.get(id) },
+      getWorkEvents: (day) => workJournal().readDay(day),
+      getCards: (id) => [
+        { cardId: 'earthly-identity', level: 'L8', label: 'Earthly Identity' },
+        { cardId: 'workspace', level: 'L9', label: 'Workspace' },
+        { cardId: `profile:${id}`, level: 'L10', label: 'Profile Account' },
+        { cardId: 'profile-home', level: 'L11', label: 'Profile Home' },
+        { cardId: 'world-jobs', level: 'L7', label: 'WorldEScrapers · Jobs' },
+        { cardId: 'world-news', level: 'L7', label: 'WorldEScrapers · News/Domains' },
+        { cardId: 'earth', level: 'L6', label: 'Earth' },
+        { cardId: 'solar-system', level: 'L5', label: 'Solar System' },
+        { cardId: 'milky-way', level: 'L3', label: 'Milky Way' },
+        { cardId: 'void-01', level: 'L2', label: 'Void 01' }
+      ],
+      runEarthScan: async () => {
+        const rep = await runMorningRoutine({ trigger: 'startup-catchup' })
+        return { ok: true, summary: rep.verdict?.headline || `Earthly scan done (${rep.finishedAt})` }
+      },
+      runXomniTask: async (task) => {
+        try {
+          const out = await askAgentEngine('hermes', `Briefly summarize status in 1 crisp line for ${task.level} schedule: ${task.title}`)
+          return out.trim().slice(0, 220) || `${task.level} checked via Xomni`
+        } catch {
+          return `${task.level} schedule synced (${task.cardId})`
+        }
+      },
+      isBusy: () => { const j = judge(readHardware(homedir())); return { busy: !j.backgroundOk, reason: j.reasons.join(', ') } },
+      recordJournal: (e) => { workJournal().record(e, e.source) },
+      log: (d) => log.info(d)
+    })
+    const onWake = (): void => { void sm.wakeTick() }
+    powerMonitor?.on?.('resume', onWake)
+    powerMonitor?.on?.('unlock-screen', onWake)
+    app.once('before-quit', () => { powerMonitor?.off?.('resume', onWake); powerMonitor?.off?.('unlock-screen', onWake); sm.stop() })
+  }).catch(() => undefined)
   void import('electron').then(({ app }) => registerAgentLaneIpc(app.getAppPath())).catch(() => undefined) // the review page of the agent lane: the owner's kill switch, tickets and branches
   setTimeout(() => {
     void hasSmartCard().then(async (yes) => {

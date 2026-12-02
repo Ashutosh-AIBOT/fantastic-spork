@@ -38,6 +38,7 @@ export type ProjectCardType =
   | 'language_learning'
   | 'coding_skills'
   | 'research_study'
+  | 'personal_study_goal'
 
 export interface ContentPostDraft {
   id: string
@@ -121,6 +122,8 @@ export interface DashboardProject {
   sessionScheme?: 'v1' | 'v2'
   /** Display name, e.g. "Acme redesign". */
   name: string
+  /** Optional project description / scope summary shown on tiles and given to the card agent. */
+  description?: string
   /** Client person/company shown on the card. */
   clientName: string
   profileId: string
@@ -183,6 +186,14 @@ export interface DashboardProject {
   documents?: ProjectDocument[]
   /** Project dashboard rules & overrides (inherit from global, force on, or force off) */
   dashboardRules?: ProjectDashboardRules
+  /** ISO timestamp when the card was moved to 7-day Trash. */
+  deletedAt?: string
+  /** ISO timestamp when the trashed card will be auto-deleted permanently (7 days after deletedAt). */
+  purgeAt?: string
+  /** Actor who moved the card to Trash ('user', 'mcp:...', 'xomni', etc.). */
+  deletedBy?: string
+  /** Workflow status prior to moving to Trash, restored on recovery. */
+  previousWorkflowStatus?: ProjectWorkflowStatus
   createdAt: string
 }
 

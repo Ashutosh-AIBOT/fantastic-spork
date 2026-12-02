@@ -31,7 +31,7 @@ export function PlanActions({ tasks }: { tasks: PlanTask[] }): React.JSX.Element
     const path = ctx.path?.map((p) => ({ level: p.level, id: p.id, name: p.name }))
     let n = 0; let failed = 0
     for (const p of mine) {
-      const r = await window.api.collections.schedulesAdd({ cardId: ctx.cardId, cardPath: path, title: p.title, note: [p.reason, p.goal ? `Goal: ${p.goal}` : '', `${p.minutes} min`].filter(Boolean).join(' · '), cadence: kind === 'daily' ? { type: 'daily', time: p.start } : { type: 'once', at: `${today()}T${p.start}` } }).catch(() => null)
+      const r = await window.api.collections.schedulesAdd({ cardId: ctx.cardId, cardPath: path, title: p.title, note: [p.card ? `Card: ${p.card}` : '', p.reason, p.goal ? `Goal: ${p.goal}` : '', `${p.minutes} min`].filter(Boolean).join(' · '), cadence: kind === 'daily' ? { type: 'daily', time: p.start } : { type: 'once', at: `${today()}T${p.start}` } }).catch(() => null)
       if (r?.ok) n++; else failed++
     }
     // Review points every 3 hours (D4): a reminder to run "Review my plan"; the plan only changes if something important changed.
@@ -50,7 +50,7 @@ export function PlanActions({ tasks }: { tasks: PlanTask[] }): React.JSX.Element
   return (
     <div data-testid="plan-actions" className="cx-plan">
       <div className="pa-note">Today's plan{existing.length ? ' (after what is already scheduled)' : ''}</div>
-      <ol>{mine.map((p) => <li key={p.title} data-testid="plan-task"><b>{p.start}–{p.end}</b> {p.title}{p.reason ? <span className="u-muted"> · {p.reason}</span> : null}</li>)}</ol>
+      <ol>{mine.map((p) => <li key={p.title} data-testid="plan-task"><b>{p.start}–{p.end}</b> {p.card ? <span className="mg-badge" style={{ marginRight: 6, background: 'rgba(99,102,241,0.16)', color: '#a5b4fc' }}>{p.card}</span> : null}{p.title}{p.reason ? <span className="u-muted"> · {p.reason}</span> : null}</li>)}</ol>
       {plan.dropped.length ? <div className="pa-note">Did not fit today: {plan.dropped.map((d) => d.title).join(', ')}</div> : null}
       <div className="pa-actions">
         <button type="button" className="pa-info-btn" data-testid="plan-add-today" disabled={busy !== null || !mine.length} onClick={() => void add('today')}>Add to today's schedule</button>

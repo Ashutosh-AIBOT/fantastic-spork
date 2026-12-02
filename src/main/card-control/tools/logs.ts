@@ -40,6 +40,26 @@ export function logsTools(d: CardControlDeps): CardTool[] {
         }
         return list.slice(-limit)
       }
+    },
+    {
+      name: 'get_card_full_logs', title: 'Read full card logs & live work', tier: 'read',
+      description: 'Full combined view of one project card: live running processes, recent scrape runs, app logs, card activity events, and agent traces.',
+      input: { type: 'object', properties: { projectId: { type: 'string', maxLength: 200 }, limit: { type: 'integer', minimum: 1, maximum: 200 } }, required: ['projectId'] },
+      run: async (a, ctx) => {
+        const p = await ownProject(d, ctx.personId, String(a.projectId))
+        const limit = typeof a.limit === 'number' ? a.limit : 50
+        return {
+          projectId: p.id,
+          cardName: p.name,
+          cardType: p.cardType ?? 'freelance',
+          workflowStatus: p.workflowStatus ?? 'active',
+          processes: d.processes ? d.processes.list(p.id) : [],
+          scrapeRuns: d.scrapeLogs ? d.scrapeLogs.forCard(p.id, limit) : [],
+          appLogs: d.logs.recent({ projectId: p.id }).slice(-limit),
+          activity: d.activity.read({ cardId: p.id, limit }),
+          traces: d.traces ? d.traces.recent(p.id, limit) : []
+        }
+      }
     }
   ]
 }

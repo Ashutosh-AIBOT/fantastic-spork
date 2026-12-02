@@ -31,7 +31,7 @@ export function AgentBridgePanel({
   const oConnected = Boolean(o?.connected && o?.online)
   const personArg = person?.id ? ` ${person.id}` : ''
   const scopeFlags = level || entityId ? `${level ? ` --level ${level}` : ''}${scope ? ` --scope ${scope}` : ''}${entityId ? ` --id ${entityId}` : ''}` : ''
-  const mcpCmd = `node ${mcp?.scriptPath || '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'}${personArg}${scopeFlags}`
+  const mcpCmd = `node ${mcp?.scriptPath || '/home/creator/Desktop/NewUniverse/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'}${personArg}${scopeFlags}`
 
   const copyConfig = (): void => {
     void navigator.clipboard.writeText(mcpCmd).then(() => {

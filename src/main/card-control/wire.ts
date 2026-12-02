@@ -10,7 +10,7 @@ import { profileHomeCardId } from '../../shared/profile-home'
 import { resolvePersonSlug } from '../../shared/person-cards'
 import { laptopControlDeps } from '../laptop'
 import { log } from '../logging'
-import { getPersonBrief, getPersonDataStore } from '../people'
+import { getMyGoalsStore, getPersonBrief, getPersonDataStore } from '../people'
 import { cardActivity, readCombined } from '../card-activity'
 import { getAppVaultService } from '../data-vault'
 import { buildCardControl } from './build'
@@ -41,6 +41,8 @@ function knowledgeDeps(): NonNullable<CardControlDeps['knowledge']> {
   }
 }
 import type { CardControlDeps } from './deps'
+import { CardProcessRegistry } from './process-registry'
+import { traceHub } from '../trace'
 import type { SyncService } from '../github-sync'
 const needSync = (): SyncService => { const s = githubSync(); if (!s) throw new Error('The GitHub sync is not ready yet.'); return s }
 import type { AuditEntry, CardControl } from './registry'
@@ -62,8 +64,10 @@ function auditToCardLog(e: AuditEntry): void {
   log.project(e.cardId ?? profileHomeCardId(resolvePersonSlug(e.personId)), level, 'a2a', `agent ${e.caller} · ${e.tool} · ${e.status}${e.error ? ` · ${maskSecrets(e.error).replace(/\s+/g, ' ').slice(0, 140)}` : ''}`, { tier: e.tier, args: e.argKeys, ...(e.error ? { error: e.error } : {}) })
 }
 
+const appProcesses = new CardProcessRegistry()
+
 /** The real card control of the app: card data, project cards, logs and every laptop module. */
-export function createAppCardControl(projects: CardControlDeps['projects']): CardControl {
+export function createAppCardControl(projects: CardControlDeps['projects'], extra?: Pick<CardControlDeps, 'cardAgents' | 'contentStudio' | 'processes'>): CardControl {
   return buildCardControl({
     people: {
       get: (id) => people().get(id),
@@ -112,6 +116,14 @@ export function createAppCardControl(projects: CardControlDeps['projects']): Car
       systemJobs: () => systemJobs(),
       setScheduleEnabled: (c, i, e) => schedules().setEnabled(c, i, e)
     },
+    processes: extra?.processes ?? appProcesses,
+    traces: { recent: (cardId, limit = 40) => traceHub.read(undefined, 'global').filter((e) => !cardId || e.cardId === cardId).slice(-limit) },
+    myGoals: {
+      get: (id) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store is not ready.'); return s.get(id) },
+      savePlan: (id, plan, author, note) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store is not ready.'); return s.savePlan(id, plan, author, note) },
+      upsertDayResult: (id, date, patch, actor) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store is not ready.'); return s.upsertDayResult(id, date, patch, actor) }
+    },
+    ...(extra ?? {}),
     ...laptopControlDeps()
   }, auditToCardLog)
 }

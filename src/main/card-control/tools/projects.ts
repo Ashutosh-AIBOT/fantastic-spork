@@ -1,7 +1,8 @@
 import type { DashboardProject, ProjectCardType } from '../../../shared/dashboard-contract'
+import { daysLeftInTrash, isCardTrashed, markCardTrashed, restoreTrashedCard } from '../../../shared/card-trash'
 import { buildCardProject } from '../../../shared/create-card'
 import type { Profile } from '../../../shared/types'
-import { personCards } from '../../../shared/person-cards'
+import { belongsToPerson, personCards, resolvePersonSlug, trashedCards } from '../../../shared/person-cards'
 import type { CardControlDeps } from '../deps'
 import type { CardTool } from '../types'
 
@@ -10,10 +11,11 @@ const STATUSES = ['active', 'stopped', 'removed', 'completed'] as const
 /** What an agent sees of a project card: identity, type, status and setup — never vault keys or session wiring. */
 export function projectView(p: DashboardProject): Record<string, unknown> {
   return {
-    id: p.id, name: p.name, clientName: p.clientName, cardType: p.cardType ?? 'freelance', profileId: p.profileId,
+    id: p.id, name: p.name, ...(p.description ? { description: p.description } : {}), clientName: p.clientName, cardType: p.cardType ?? 'freelance', profileId: p.profileId,
     companyId: p.companyId, workflowStatus: p.workflowStatus ?? 'active', muted: Boolean(p.muted), hiddenInSidebar: Boolean(p.hiddenInSidebar),
+    ...(p.deletedAt ? { deletedAt: p.deletedAt, purgeAt: p.purgeAt, deletedBy: p.deletedBy, daysLeft: daysLeftInTrash(p) } : {}),
     teamName: p.teamName, appId: p.appId, sources: (p.sources ?? []).map((s) => ({ id: s.id, kind: (s as { kind?: string }).kind })),
-    powers: p.powers, scrapeMode: p.scrapeMode, scrapeSchedule: p.scrapeSchedule, createdAt: p.createdAt
+    powers: p.powers, customFields: p.customFields, scrapeMode: p.scrapeMode, scrapeSchedule: p.scrapeSchedule, createdAt: p.createdAt
   }
 }
 
@@ -24,8 +26,8 @@ export async function ownProject(d: CardControlDeps, personId: string, projectId
   const mine = open.find((p) => p.id === projectId)
   if (mine) return mine
   if (includeClosed) {
-    const closed = all.find((p) => p.id === projectId && (p.workflowStatus === 'completed' || p.workflowStatus === 'removed'))
-    if (closed && personCards([{ ...closed, workflowStatus: 'active' }], personId).length === 1) return closed
+    const closed = all.find((p) => p.id === projectId && (p.workflowStatus === 'completed' || isCardTrashed(p)))
+    if (closed && personCards([{ ...closed, workflowStatus: 'active', deletedAt: undefined, purgeAt: undefined }], personId).length === 1) return closed
   }
   throw new Error('No such project card on this profile.')
 }
@@ -35,21 +37,47 @@ export function projectTools(d: CardControlDeps): CardTool[] {
   return [
     {
       name: 'create_profile_project', title: 'Create a project card', tier: 'write',
-      description: 'Create a new project card (freelance by default; any built type except the system ones) in this profile, like the Create card button. It starts with no powers switched on. Never deletes anything.',
-      input: { type: 'object', properties: { name: { type: 'string', maxLength: 120 }, cardType: { type: 'string', maxLength: 60 }, profileId: { type: 'string', maxLength: 200 } }, required: ['name'] },
+      description: 'Create any ready project card (freelance, content_creation, auto_job_apply, personal_study_goal…) in this profile. Optionally set clientName, description, platforms and a daily/weekly schedule. Call list_card_types first if unsure which of the 32 card types fits.',
+      input: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', maxLength: 120 }, cardType: { type: 'string', maxLength: 60 }, profileId: { type: 'string', maxLength: 200 },
+          clientName: { type: 'string', maxLength: 120 }, description: { type: 'string', maxLength: 2000 },
+          platforms: { type: 'array', items: { type: 'string' }, maxItems: 10, description: 'Optional platforms to enable (e.g. ["slack","whatsapp","teams"]).' },
+          schedule: { type: 'object', description: 'Optional initial schedule { title, type: "daily"|"weekly", time: "HH:MM", day?: 0-6 }.' }
+        },
+        required: ['name']
+      },
       run: async (a, ctx) => {
         const name = typeof a.name === 'string' ? a.name.trim() : ''
         if (!name) throw new Error('Give the card a name.')
         if (name.length > 120) throw new Error('The name is longer than 120 characters.')
-        const mine = personCards(await d.projects.list(), ctx.personId)
-        const profileId = typeof a.profileId === 'string' && a.profileId ? a.profileId : mine[0]?.profileId
-        if (!profileId) throw new Error('This person has no profile with cards yet; create the first card in the app.')
-        const sibling = mine.find((p) => p.profileId === profileId)
+        const all = await d.projects.list()
+        const mine = personCards(all, ctx.personId)
+        const slug = resolvePersonSlug(ctx.personId)
+        const ownHome = all.find((p) => p.cardType === 'smart_ai' && belongsToPerson(p, slug))
+        const profileId = typeof a.profileId === 'string' && a.profileId ? a.profileId : mine[0]?.profileId ?? ownHome?.profileId
+        if (!profileId) throw new Error('This person has no profile yet; open Profile Home once in the app.')
+        const sibling = mine.find((p) => p.profileId === profileId) ?? (ownHome?.profileId === profileId ? ownHome : undefined)
         if (!sibling) throw new Error('That is not one of this person\'s profiles.')
         const cardType = (typeof a.cardType === 'string' && a.cardType ? a.cardType : 'freelance') as ProjectCardType
-        const card = buildCardProject({ name, profile: { id: profileId } as Profile, cardType })
+        const platforms = Array.isArray(a.platforms) ? a.platforms.filter((x): x is string => typeof x === 'string') : undefined
+        const card = buildCardProject({
+          name, profile: { id: profileId } as Profile, cardType,
+          clientName: typeof a.clientName === 'string' ? a.clientName : undefined,
+          description: typeof a.description === 'string' ? a.description : undefined,
+          platforms
+        })
         const real = sibling.teamId && !sibling.teamId.startsWith('pending-') && !sibling.teamId.startsWith('team-') ? sibling : null // the profile's real workspace, when its other cards have one
-        return projectView(await d.projects.upsert({ ...card, ...(real ? { teamId: real.teamId, teamName: real.teamName ?? card.teamName } : {}) }))
+        const saved = await d.projects.upsert({ ...card, ...(sibling.companyId ? { companyId: sibling.companyId } : {}), ...(real ? { teamId: real.teamId, teamName: real.teamName ?? card.teamName } : {}) })
+        const sch = a.schedule && typeof a.schedule === 'object' ? (a.schedule as Record<string, unknown>) : null
+        if (sch && typeof sch.title === 'string' && sch.title.trim() && d.cards) {
+          const homePath = d.cards.pathOf(ownHome?.id ?? '') ?? []
+          const cardPath = [...homePath.filter((s) => s.level !== 'L11'), { level: 'L12' as const, id: saved.id, name: saved.name }]
+          const cadence = sch.type === 'weekly' ? { type: 'weekly' as const, day: Number(sch.day ?? 1), time: String(sch.time ?? '09:00') } : { type: 'daily' as const, time: String(sch.time ?? '09:00') }
+          d.cards.addSchedule({ cardId: saved.id, cardPath, title: sch.title.trim(), cadence })
+        }
+        return projectView(saved)
       }
     },
     {
@@ -70,11 +98,13 @@ export function projectTools(d: CardControlDeps): CardTool[] {
     },
     {
       name: 'update_profile_project', title: 'Change a project card', tier: 'write',
-      description: 'Rename a project card, change its client, status (active/stopped/completed/removed), mute it or hide it from the sidebar.',
+      description: 'Edit a project card: rename it, update its description/client/customFields, change scrape mode/schedule, status (active/stopped/completed/removed), mute it or hide it from the sidebar.',
       input: {
         type: 'object',
         properties: {
           projectId: { type: 'string', maxLength: 200 }, name: { type: 'string', maxLength: 200 }, clientName: { type: 'string', maxLength: 200 },
+          description: { type: 'string', maxLength: 2000 }, customFields: { type: 'object' },
+          scrapeMode: { type: 'string', enum: ['per_approval', 'autonomous', 'scheduled'] }, scrapeSchedule: { type: 'string', maxLength: 100 },
           workflowStatus: { type: 'string', enum: STATUSES }, muted: { type: 'boolean' }, hiddenInSidebar: { type: 'boolean' }
         },
         required: ['projectId']
@@ -85,7 +115,18 @@ export function projectTools(d: CardControlDeps): CardTool[] {
         const patch: Partial<DashboardProject> = {}
         if (typeof a.name === 'string' && a.name.trim()) patch.name = a.name.trim()
         if (typeof a.clientName === 'string') patch.clientName = a.clientName.trim()
-        if (typeof a.workflowStatus === 'string') patch.workflowStatus = a.workflowStatus as DashboardProject['workflowStatus']
+        if (typeof a.description === 'string') patch.description = a.description.trim()
+        if (a.customFields && typeof a.customFields === 'object') {
+          const cf = { ...(p.customFields ?? {}) }
+          for (const [k, v] of Object.entries(a.customFields as Record<string, unknown>).slice(0, 20)) if (typeof v === 'string') cf[k.slice(0, 60)] = v.slice(0, 1000)
+          patch.customFields = cf
+        }
+        if (typeof a.scrapeMode === 'string') patch.scrapeMode = a.scrapeMode as DashboardProject['scrapeMode']
+        if (typeof a.scrapeSchedule === 'string') patch.scrapeSchedule = a.scrapeSchedule.trim()
+        if (typeof a.workflowStatus === 'string') {
+          patch.workflowStatus = a.workflowStatus as DashboardProject['workflowStatus']
+          if (a.workflowStatus === 'active') { patch.deletedAt = undefined; patch.purgeAt = undefined; patch.deletedBy = undefined }
+        }
         if (typeof a.muted === 'boolean') patch.muted = a.muted
         if (typeof a.hiddenInSidebar === 'boolean') patch.hiddenInSidebar = a.hiddenInSidebar
         if (Object.keys(patch).length === 0) throw new Error('Nothing to change.')
@@ -93,8 +134,35 @@ export function projectTools(d: CardControlDeps): CardTool[] {
       }
     },
     {
-      name: 'delete_profile_project', title: 'Delete a project card', tier: 'approve',
-      description: 'Delete a project card for good. To only close it, use update_profile_project with workflowStatus "removed".',
+      name: 'trash_profile_project', title: 'Move a project card to 7-day Trash', tier: 'write',
+      description: 'Soft-delete a project card by moving it to Trash for 7 days (all chats, history, sources, and schedules stay safe). Auto-deletes permanently after 1 week unless restored from All Profile Cards.',
+      input: { type: 'object', properties: { projectId: { type: 'string', maxLength: 200 } }, required: ['projectId'] },
+      run: async (a, ctx) => {
+        const p = await ownProject(d, ctx.personId, String(a.projectId))
+        if (p.system) throw new Error('System cards cannot be deleted.')
+        const saved = await d.projects.upsert(markCardTrashed(p, ctx.caller))
+        return { trashed: saved.id, name: saved.name, deletedAt: saved.deletedAt, purgeAt: saved.purgeAt, daysLeft: daysLeftInTrash(saved) }
+      }
+    },
+    {
+      name: 'restore_profile_project', title: 'Restore a trashed project card', tier: 'write',
+      description: 'Restore a trashed project card back to active state with all its history, chats, sources, and schedules intact.',
+      input: { type: 'object', properties: { projectId: { type: 'string', maxLength: 200 } }, required: ['projectId'] },
+      run: async (a, ctx) => {
+        const p = await ownProject(d, ctx.personId, String(a.projectId))
+        if (!isCardTrashed(p)) return { ...projectView(p), alreadyActive: true }
+        return projectView(await d.projects.upsert(restoreTrashedCard(p)))
+      }
+    },
+    {
+      name: 'list_trashed_projects', title: 'List project cards in 7-day Trash', tier: 'read',
+      description: 'List trashed project cards for this profile, showing remaining days before permanent auto-deletion.',
+      input: { type: 'object', properties: {} },
+      run: async (_a, ctx) => trashedCards(await d.projects.list(), ctx.personId).map(projectView)
+    },
+    {
+      name: 'delete_profile_project', title: 'Permanently delete a project card', tier: 'approve',
+      description: 'Permanently delete a project card right away without 7-day Trash recovery (requires owner approval). Use trash_profile_project for normal reversible deletion.',
       input: { type: 'object', properties: { projectId: { type: 'string', maxLength: 200 } }, required: ['projectId'] },
       run: async (a, ctx) => {
         const p = await ownProject(d, ctx.personId, String(a.projectId))

@@ -1,16 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
-type Agent = 'hermes' | 'paperclip' | 'openclaw'
+type Agent = 'hermes' | 'paperclip' | 'openclaw' | 'openfang' | 'code-server'
 type Status = { agent: string; up: boolean; installed: boolean; url: string; how: string }
 const NAME: Record<Agent, { name: string; icon: string; what: string }> = {
   hermes: { name: 'Hermes', icon: '🪽', what: 'Hermes Agent dashboard (config, keys, sessions)' },
   paperclip: { name: 'Paperclip', icon: '📎', what: 'Paperclip (agent company: goals, org chart, tasks)' },
-  openclaw: { name: 'OpenClaw', icon: '🦞', what: 'OpenClaw gateway (chat, channels, skills)' }
+  openclaw: { name: 'OpenClaw', icon: '🦞', what: 'OpenClaw gateway (chat, channels, skills)' },
+  openfang: { name: 'OpenFang', icon: '🐍', what: 'OpenFang agent OS dashboard (kernel, agents, workflows)' },
+  'code-server': { name: 'VS Code', icon: '💻', what: 'VS Code in the browser (code-server)' }
 }
 
 /** The agent a tab shows (`c:preset:hermes` → hermes), or null. */
 export function agentOfTab(tab: string | null | undefined): Agent | null {
-  const m = /^c:preset:(hermes|paperclip|openclaw)$/.exec(tab ?? '')
+  const m = /^c:preset:(hermes|paperclip|openclaw|openfang|code-server)$/.exec(tab ?? '')
   return m ? (m[1] as Agent) : null
 }
 

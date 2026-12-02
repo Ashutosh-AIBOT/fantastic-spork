@@ -45,6 +45,7 @@ const positional = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.star
 const PERSON_ID = positional || process.env.COSMIC_PERSON_ID || 'vp-person-ashutosh'
 const AGENT = (flagVal('--agent') || process.env.COSMIC_AGENT || 'agent').replace(/[^a-z0-9._-]/gi, '').slice(0, 40) || 'agent'
 const CARD = (flagVal('--card') || process.env.COSMIC_CARD || '').trim()
+const HIERARCHY = (flagVal('--hierarchy') || process.env.COSMIC_HIERARCHY || '').trim()
 const SCOPE = {
   level: flagVal('--level') || process.env.COSMIC_LEVEL || 'L11',
   scope: flagVal('--scope') || process.env.COSMIC_SCOPE || 'profile',
@@ -70,6 +71,7 @@ function request(method, path, body) {
         'x-mcp-token': token(), 'x-mcp-person': PERSON_ID, 'x-mcp-agent': AGENT,
         'x-mcp-level': SCOPE.level, 'x-mcp-scope': SCOPE.scope, 'x-mcp-entity': SCOPE.entityId,
         ...(CARD ? { 'x-mcp-card': CARD } : {}),
+        ...(HIERARCHY === 'observer' || HIERARCHY === 'identity' ? { 'x-mcp-hierarchy': HIERARCHY } : {}),
         ...(payload ? { 'content-length': Buffer.byteLength(payload) } : {})
       }
     }, (res) => {
@@ -115,7 +117,7 @@ async function handle(msg) {
         serverInfo: SERVER_INFO,
         instructions: CARD
           ? `Controls the Cosmic card ${CARD} and the cards inside it (never its siblings or parents). Start with get_card and list_cards_in_scope. Destructive actions wait for the person's approval in the card.`
-          : `Controls the Cosmic Profile Home card of ${PERSON_ID}: profile, project cards, logs, laptop health, security scans, repo sync and cleanup. Destructive actions wait for the person's approval in the card.`
+          : `Controls the Cosmic Profile Home card of ${PERSON_ID}: inspect card architecture (describe_card_architecture), read full card logs & live processes (get_card_full_logs, list_card_processes), kill running card processes (kill_card_process), and ALWAYS delegate child-card actions/resumes to that card's own agent via run_card_agent_task or ask_card_agent. Destructive actions wait for approval.`
       })
       return
     }

@@ -5,7 +5,7 @@
  */
 import type { ChatMode } from '../../../../shared/chat-prompts'
 export type { ChatMode } from '../../../../shared/chat-prompts'
-export { QUICK, modePrompt, systemFacts } from '../../../../shared/chat-prompts'
+export { QUICK, goalCardFacts, modePrompt, systemFacts } from '../../../../shared/chat-prompts'
 export const CHAT_MODES: ReadonlyArray<{ id: ChatMode; label: string; hint: string }> = [
   { id: 'normal', label: 'Chat', hint: 'Ask anything, get an answer now' },
   { id: 'goals', label: 'Goals', hint: 'Say what you want to reach; Xomni drafts the plan' },

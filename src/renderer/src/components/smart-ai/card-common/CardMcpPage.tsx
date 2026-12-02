@@ -39,7 +39,7 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
         </span>
         <div className="s-6c9f0cb1">
           <h1 className="s-febf4dca">MCP &amp; access · {ctx.label}</h1>
-          <p className="u-muted s-dbbc2377">Agents (Claude Code, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
+          <p className="u-muted s-dbbc2377">Agents (Claude Code, AGY, Hermes, OpenClaw…) connected to this card can reach this card and the cards inside it — never its siblings or the cards above it. Anything that deletes waits for you in Permissions.</p>
         </div>
       </header>
       {err ? <div role="alert" className="u-bad">{err}</div> : null}
@@ -58,14 +58,29 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
       <section className="u-card">
         <strong>Connect an agent to this card</strong>
         <span className="u-muted s-11fcdc57">Copy into the agent's settings; the app does not edit other programs' files.</span>
-        {s ? (['claude', 'hermes', 'openclaw'] as const).map((k) => (
+        {s ? (['claude', 'agy', 'hermes', 'openclaw'] as const).map((k) => (
           <div key={k} className="s-5095f43b">
-            <span className="s-d69bb3ff"><span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
+            <span className="s-d69bb3ff"><span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'agy' ? 'AGY / Antigravity (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
               <button type="button" className="u-ghost" data-testid={`mcp-copy-${k}`} onClick={() => copy(k, s.connect[k])}>{copied === k ? 'Copied' : 'Copy'}</button></span>
             <pre data-testid={`mcp-connect-${k}`} className="u-s2 u-bd s-cc47aa08">{s.connect[k]}</pre>
           </div>
         )) : null}
       </section>
+      {s?.hierarchyController ? (
+        <section className="u-card" data-testid="mcp-hierarchy-controller">
+          <strong>👑 {s.hierarchyController.label}</strong>
+          <span className="u-muted s-11fcdc57">{s.hierarchyController.scopeDescription}</span>
+          {(['claude', 'agy', 'hermes', 'openclaw'] as const).map((k) => (
+            <div key={`hc-${k}`} className="s-5095f43b">
+              <span className="s-d69bb3ff">
+                <span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'agy' ? 'AGY / Antigravity (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
+                <button type="button" className="u-ghost" data-testid={`mcp-hc-copy-${k}`} onClick={() => copy(`hc-${k}`, s.hierarchyController!.connect[k])}>{copied === `hc-${k}` ? 'Copied' : 'Copy'}</button>
+              </span>
+              <pre data-testid={`mcp-hc-connect-${k}`} className="u-s2 u-bd s-cc47aa08">{s.hierarchyController!.connect[k]}</pre>
+            </div>
+          ))}
+        </section>
+      ) : null}
       <section className="u-card">
         <strong>What agents may do here ({s?.tools.length ?? 0} tools)</strong>
         <div data-testid="mcp-tools" className="s-2bf69bb6">

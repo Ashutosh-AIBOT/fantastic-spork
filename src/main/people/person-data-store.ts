@@ -6,7 +6,7 @@ import { seedEntriesOf } from '../../shared/persons'
 import { atomicWriteFile } from '../storage/atomic-write'
 
 const KINDS: readonly EntryKind[] = ['target', 'wish', 'try', 'checkin']
-const KEY = /^[A-Za-z0-9._-]{1,90}$/
+const KEY = /^[A-Za-z0-9.:_-]{1,90}$/
 const MAX_TEXT = 4000
 const MAX_ENTRIES = 5000
 

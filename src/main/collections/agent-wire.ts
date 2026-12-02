@@ -11,6 +11,8 @@ import { appAiPool } from '../ai-pool'
 import { wireResearch } from '../research'
 import type { CollectionsIpcDeps } from './ipc'
 import { askAcp, laptopAnswer, XOMNI_MISSION } from '../laptop'
+import type { CardControl } from '../card-control'
+import { orchestrateProfileXomni } from './profile-xomni-orchestrator'
 import { loadBoard } from '../../All-Scrapping/shared-leader-readers'
 import { BOARD_USERS } from '../../shared/system'
 import { registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
@@ -26,7 +28,7 @@ function profileAbout(profileId: string): string {
 }
 
 /** The agents of cards, profiles and workspaces: one question to a profile or workspace goes down to the agents below it and the replies come back as one answer. */
-export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskRequest) => Promise<{ ok: true; value: string } | { ok: false; error: string }>, chat?: HubChat, extra: { sites?: (projectId: string) => number; websites?: (projectId: string) => string[] } = {}): void {
+export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskRequest) => Promise<{ ok: true; value: string } | { ok: false; error: string }>, chat?: HubChat, extra: { sites?: (projectId: string) => number; websites?: (projectId: string) => string[]; cardControl?: CardControl } = {}): void {
   const names = async (kind: 'profiles' | 'workspaces'): Promise<Map<string, string>> => {
     try {
       if (kind === 'profiles') return new Map(((await deps.agentNames?.profiles()) ?? []).map((p) => [p.id, p.displayName]))
@@ -38,8 +40,9 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     const card = (await deps.monitorStore.listProjects()).find((x) => x.id === projectId)
     if (card?.cardType !== 'smart_ai') return other()
     const live = await laptopAnswer(message); if (live) return { ok: true, value: live.text }
-    if (chat) { try { const t = await chat([{ role: 'system', content: `${XOMNI_MISSION}\nYou are Xomni, the agent of the Smart AI card "${card.name}". You know this laptop and the agents on it: Hermes, Paperclip and OpenClaw. Answer briefly and never invent.` }, { role: 'user', content: `${deskLayer(personOfCardId(projectId), message)}${deskLayer(personOfCardId(projectId), message) ? '\n\n' : ''}${message}` }], projectId); if (t?.trim()) return { ok: true, value: t.trim() } } catch { /* the plain answer below */ } }
-    return { ok: true, value: 'Ask me about this laptop (CPU, memory, disk, temperature, services) or about the agents on it.' }
+    if (extra.cardControl) { try { const orch = await orchestrateProfileXomni({ control: extra.cardControl, projectId, message, chat }); if (orch) return { ok: true, value: orch } } catch (e) { return { ok: true, value: e instanceof Error ? e.message : String(e) } } }
+    if (chat) { try { const t = await chat([{ role: 'system', content: `${XOMNI_MISSION}\nYou are Xomni, the agent of the Smart AI card "${card.name}". You know this laptop, the agents on it (Hermes, Paperclip, OpenClaw), and you can create/edit/schedule project cards or delegate to child card agents over A2A. Answer briefly and never invent.` }, { role: 'user', content: `${deskLayer(personOfCardId(projectId), message)}${deskLayer(personOfCardId(projectId), message) ? '\n\n' : ''}${message}` }], projectId); if (t?.trim()) return { ok: true, value: t.trim() } } catch { /* the plain answer below */ } }
+    return { ok: true, value: 'Ask me about this laptop, your 32 card types, creating/editing a card, or delegating a task to any project card agent.' }
   }
   const memory = new AgentMemory(join(deps.userData ?? '.', 'agents', 'agents.sqlite'))
   const k = deps.userData ? createKnowledge(deps.userData) : null

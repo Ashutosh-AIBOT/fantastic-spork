@@ -10,7 +10,9 @@ import { IdentityCardRows } from '../components/identity-card'
 import { PlanetCardRows } from '../components/planet-card'
 import { PlaceCardRows } from '../components/place-card'
 import { CosmosCardRows } from '../components/cosmos-card'
-import { ProfileCardRows } from '../components/profile-card'
+import { profileKind } from '../../../shared/contracts/profiles'
+import { profileHomeOf } from '../lib/profile-home-open'
+import { SmartAiRows } from '../components/smart-ai'
 import { XomniLogo } from '../components/XomniLogo'
 import { useCreateCardUi } from '../lib/create-card-ui'
 import { useSpecialCardUi } from '../lib/special-card-ui'
@@ -139,7 +141,22 @@ export function SidebarContainer({ layout, auth, profiles, actions }: SidebarCon
                 : specialKind === 'planet' ? <PlanetCardRows />
                 : specialKind === 'place' ? <PlaceCardRows />
                 : specialKind === 'cosmos' ? <CosmosCardRows />
-                : specialKind === 'profile' ? <ProfileCardRows />
+                : specialKind === 'profile' ? (() => {
+                    const p = profiles.companyProfiles.find((x) => x.id === profiles.activeProfileId && profileKind(x) !== 'observer') ?? profiles.companyProfiles.find((x) => profileKind(x) !== 'observer') ?? profiles.companyProfiles[0] ?? null
+                    const homeId = profileHomeOf(p).cardId
+                    return (
+                      <SmartAiRows
+                        projectId={homeId}
+                        selected={true}
+                        active={useDashboardStore.getState().basicActiveTab}
+                        onSelect={(pId, tab) => {
+                          useSpecialCardUi.getState().closeSpecialCard()
+                          useDashboardStore.getState().setCosmicNavigation('all', pId)
+                          useDashboardStore.getState().setBasicNavigation(pId, tab)
+                        }}
+                      />
+                    )
+                  })()
                 : (
                 <ProfileSidebar
                   dashboardSlot={<DashboardRail />}

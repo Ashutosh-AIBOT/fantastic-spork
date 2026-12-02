@@ -115,10 +115,32 @@ export interface CardControlDeps {
     status: (personId: string) => Promise<unknown>
     syncProfile: (personId: string) => Promise<unknown>
   }
+  /** A2A delegation from Profile Home (L11) to a specific child L12 project card's own agent. */
+  cardAgents?: {
+    ask: (projectId: string, question: string, personId: string) => Promise<{ projectId: string; cardName: string; cardType: string; clientName?: string; agent: string; answer: string; contextStats: Record<string, unknown> }>
+    act?: (projectId: string, task: string, personId: string, opts?: { channel?: string; persona?: string }) => Promise<{ projectId: string; cardName: string; ok: boolean; reply: string; actionType?: string }>
+  }
+  /** Content Creation studio pipeline: trending research + LLM script + FFmpeg video/clip creation. */
+  contentStudio?: {
+    create: (input: { projectId: string; topic: string; niche?: string; format?: 'short' | 'landscape'; createClip?: boolean; personId: string }) => Promise<{ workspaceItemId: string; title: string; clipPath?: string; trendingUsed: number; scenes: number; summary: string }>
+  }
+  /** Live process registry + trace/scrape log readers for Profile Home full observability & kill controls. */
+  processes?: {
+    list: (cardId?: string) => Array<{ processId: string; cardId: string; kind: string; label: string; startedAt: string; status: string; killedBy?: string; endedAt?: string }>
+    kill: (processId: string, actor?: string) => Promise<{ processId: string; cardId: string; kind: string; label: string; status: string }>
+    killAllForCard: (cardId: string, actor?: string) => Promise<Array<{ processId: string; cardId: string; kind: string; label: string; status: string }>>
+  }
+  traces?: { recent: (cardId?: string, limit?: number) => unknown[] }
+  scrapeLogs?: { forCard: (cardId: string, limit?: number) => unknown[] }
   vault?: {
     status: () => Promise<unknown>
     listSnapshots: () => Promise<unknown>
     backup: (label?: string) => Promise<unknown>
     verify: (snapshotId: string) => Promise<unknown>
+  }
+  myGoals?: {
+    get: (personId: string) => Promise<import('../../shared/my-goals').MyGoalsDocument>
+    savePlan: (personId: string, plan: import('../../shared/my-goals').YearGoalPlan, author: string, changeNote: string) => Promise<import('../../shared/my-goals').MyGoalsDocument>
+    upsertDayResult: (personId: string, date: string, patch: Partial<Omit<import('../../shared/my-goals').DayExecutionResult, 'date' | 'updatedAt' | 'updatedBy'>>, actor: string) => Promise<import('../../shared/my-goals').MyGoalsDocument>
   }
 }

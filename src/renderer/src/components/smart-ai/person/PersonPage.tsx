@@ -21,6 +21,7 @@ import { CardActivityPage } from './CardActivityPage'
 import { Dashboard } from './Dashboard'
 import { Fields } from './Fields'
 import { More } from './More'
+import { MyGoalsPage } from './MyGoalsPage'
 import { Targets } from './Targets'
 import { TriesLog } from './TriesLog'
 import { WayProjectCards } from './WayProjectCards'
@@ -35,7 +36,7 @@ function personPageIcon(type: string): React.JSX.Element {
   return <UserIcon size={20} />
 }
 
-function PersonDetailPage({ personId, page, go }: { personId: string; page: string; go: (page: string) => void }): React.JSX.Element {
+function PersonDetailPage({ personId, profileId, page, go }: { personId: string; profileId?: string; page: string; go: (page: string) => void }): React.JSX.Element {
   const p = usePerson(personId)
   const def = pageOf(page)
   if (!def) return <p className="u-muted">This page does not exist.</p>
@@ -43,11 +44,12 @@ function PersonDetailPage({ personId, page, go }: { personId: string; page: stri
     <div data-testid="person-page" className="s-549cf686">
       <PageHeader icon={personPageIcon(def.type) ?? <CompassIcon size={20} />} title={def.title} subtitle={def.blurb} titleTestId="page-title" />
       {def.type === 'dashboard' ? <Dashboard personId={personId} values={p.values} entries={p.entries} go={go} />
-        : def.type === 'more' ? <><WayProjectCards personId={personId} wayId={def.id} /><More personId={personId} values={p.values} /></>
+        : def.type === 'my-goals' ? <MyGoalsPage personId={personId} values={p.values} entries={p.entries} go={go} />
+        : def.type === 'more' ? <><WayProjectCards personId={personId} profileId={profileId} wayId={def.id} /><More personId={personId} values={p.values} /></>
         : def.type === 'targets' ? <Targets personId={personId} entries={p.entries} values={p.values} />
         : def.type === 'tries' ? <TriesLog personId={personId} entries={p.entries} />
         : def.type === 'checkin' ? <CheckIn personId={personId} entries={p.entries} />
-        : <>{def.type === 'way' ? <WayProjectCards personId={personId} wayId={def.id} /> : null}<Fields personId={personId} page={def} values={p.values} />{def.type === 'way' ? <TriesLog personId={personId} entries={p.entries} way={def.id} /> : null}</>}
+        : <>{def.type === 'way' ? <WayProjectCards personId={personId} profileId={profileId} wayId={def.id} /> : null}<Fields personId={personId} page={def} values={p.values} />{def.type === 'way' ? <TriesLog personId={personId} entries={p.entries} way={def.id} /> : null}</>}
     </div>
   )
 }
@@ -71,5 +73,5 @@ export function PersonPage({ personId, profileId, page, go }: { personId: string
   if (page.startsWith('cardtype:')) {
     return <CardTypePage personId={personId} profileId={profileId} cardTypeId={page.slice('cardtype:'.length)} />
   }
-  return <PersonDetailPage personId={personId} page={page} go={go} />
+  return <PersonDetailPage personId={personId} profileId={profileId} page={page} go={go} />
 }

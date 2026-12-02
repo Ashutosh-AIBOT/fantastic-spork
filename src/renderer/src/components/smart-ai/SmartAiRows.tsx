@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useDashboardStore } from '../../hooks/useDashboard'
 import { useCreateCardUi } from '../../lib/create-card-ui'
 import { cardCountsByType, personCards } from './person/way-cards'
@@ -8,7 +8,6 @@ import { isProfileHomeId } from '../../../../shared/profile-home'
 import { ProfileComputerDropdowns } from './ProfileComputerDropdowns'
 import { SETTINGS_EXTRA_ROWS } from './computer-rows'
 import { CARDS_GROUP, MIRROR_GROUP, PAGE_KEY, SETTINGS_GROUP, SMART_ROWS, WORKSPACE_GROUP, slugOfCard } from './smart-pages'
-import { previewChild } from './card-common/ChildCardPage'
 import { useCardBadges } from './card-common/card-common'
 import { useCollapsedGroups } from '../../lib/cards/sidebar-memory'
 import { computerHits, SmartRowsSearch } from './SmartRowsSearch'
@@ -32,8 +31,6 @@ export function SmartAiRows({
 }): React.JSX.Element {
   const [collapsed, toggleGroup] = useCollapsedGroups(projectId)
   const [query, setQuery] = useState('')
-  const [cardLimit, setCardLimit] = useState(10)
-  useEffect(() => { setCardLimit(10) }, [projectId])
 
   const entries = useDashboardStore((s) => s.snapshot?.projects ?? EMPTY_ITEMS)
   const personSlug = slugOfCard(projectId) ?? 'ashutosh'
@@ -85,9 +82,6 @@ export function SmartAiRows({
       </button>
     )
   }
-
-  const visibleHubCards = hubCards.slice(0, cardLimit)
-  const remainingCards = Math.max(0, hubCards.length - visibleHubCards.length)
 
   return (
     <div data-testid="smart-ai-rows" className="side-shell">
@@ -144,30 +138,6 @@ export function SmartAiRows({
                       <span className="side-item-label">All Profile Cards</span>
                       {hubCards.length > 0 ? <span className="side-count-pill">{hubCards.length}</span> : null}
                     </button>
-                    {visibleHubCards.map((hc) => (
-                      <button
-                        key={hc.id}
-                        type="button"
-                        data-testid={`smart-hub-card-${hc.id}`}
-                        className="side-row"
-                        title={cardLabel(hc) || hc.name}
-                        onClick={previewChild((t) => onSelect(projectId, `${PAGE_KEY}${t}`), { cardId: hc.id, level: 'L12', name: cardLabel(hc) || hc.name, icon: '📁', subtitle: 'project card', open: () => selectProjectFromNavbar(hc.id, hc.profileId) })}
-                      >
-                        <span className="side-item-icon" aria-hidden>📁</span>
-                        <span className="side-item-label">{cardLabel(hc) || hc.name}</span>
-                      </button>
-                    ))}
-                    {remainingCards > 0 ? (
-                      <button
-                        type="button"
-                        data-testid="smart-cards-show-more"
-                        className="side-row"
-                        onClick={() => setCardLimit((n) => n + 10)}
-                      >
-                        <span className="side-item-icon" aria-hidden>▾</span>
-                        <span className="side-item-label-muted">Show more ({remainingCards})</span>
-                      </button>
-                    ) : null}
                     {SMART_ROWS.filter((r) => r.group === CARDS_GROUP && r.id !== 'profile-cards-hub').map(renderRow)}
                     <button
                       type="button"

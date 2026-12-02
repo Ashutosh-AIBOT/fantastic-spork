@@ -70,6 +70,13 @@
           "type": "link",
           "icon": "🎨",
           "url": "https://www.canva.com"
+        },
+        {
+          "id": "youtube-studio",
+          "name": "YouTube Studio",
+          "type": "link",
+          "icon": "▶️",
+          "url": "https://studio.youtube.com"
         }
       ]
     }

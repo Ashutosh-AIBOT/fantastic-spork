@@ -1,0 +1,91 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createInitialMyGoalsDocument } from '../../src/shared/my-goals'
+import { LEVEL_SYSTEM_SCHEDULES } from '../../src/shared/system-mode'
+import { systemModeTools } from '../../src/main/card-control/tools/system-mode'
+import { SystemModeService } from '../../src/main/system-mode'
+import { buildDailySystemQueue, processQueueStep } from '../../src/main/system-mode/queue'
+
+describe('System Mode: Identity-first, L1-L12 jittered schedules, Card MCP & 2h-2h30m delta', () => {
+  const dirs: string[] = []
+  const mkDir = (): string => { const d = mkdtempSync(join(tmpdir(), 'sys-mode-')); dirs.push(d); return d }
+  afterEach(() => { while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true }) })
+
+  it('orders L8 Identity FIRST, gives L1 The Void 0 schedules, and exposes cardPack:true MCP tools', () => {
+    expect(LEVEL_SYSTEM_SCHEDULES.L1).toHaveLength(0)
+    const queue = buildDailySystemQueue('2026-12-02', [{ cardId: 'the-void', level: 'L1', label: 'The Void' }], [])
+    expect(queue.some((t) => t.level === 'L1')).toBe(false)
+    expect(queue[0]!.level).toBe('L8')
+    expect(queue[1]!.level).toBe('L9')
+    expect(queue.some((t) => t.level === 'L7')).toBe(true)
+    expect(queue.some((t) => t.level === 'L10')).toBe(true)
+    expect(queue.some((t) => t.level === 'L12')).toBe(true)
+
+    const tools = systemModeTools()
+    expect(tools).toHaveLength(5)
+    expect(tools.every((t) => t.cardPack === true)).toBe(true)
+  })
+
+  it('staggers per-card nextRunAt by 120-150m jitter and skips busy/deferred tasks without blocking', async () => {
+    const queue = buildDailySystemQueue('2026-12-02', [], []).slice(0, 3)
+    let firstCalls = 0
+    let seq = 0
+    const rng = () => { seq += 0.35; return seq % 1 }
+    const afterPass1 = await processQueueStep(queue, async (t) => {
+      if (t.id === queue[0]!.id) {
+        firstCalls++
+        return firstCalls === 1 ? { status: 'deferred', reason: 'Busy' } : { status: 'done', response: 'OK' }
+      }
+      return { status: 'done', response: `Done ${t.level}` }
+    }, new Date('2026-12-02T10:00:00Z'), rng)
+
+    expect(afterPass1[0]!.status).toBe('deferred')
+    expect(afterPass1[1]!.status).toBe('done')
+    expect(afterPass1[2]!.status).toBe('done')
+    expect(afterPass1[1]!.nextRunAt).not.toBe(afterPass1[2]!.nextRunAt)
+
+    const afterPass2 = await processQueueStep(afterPass1, async () => ({ status: 'done', response: 'Retried OK' }), new Date('2026-12-02T10:03:00Z'), rng)
+    expect(afterPass2[0]!.status).toBe('done')
+  })
+
+  it('runs Identity scan first on startup/wake, routes via Workspace, toggles tasks, and logs delta-only improvements', async () => {
+    const dir = mkDir()
+    const now = new Date('2026-12-02T14:00:00')
+    const doc = createInitialMyGoalsDocument(2026, 'Runway')
+    doc.versions[0]!.plan.months[11]!.weeks = [{
+      week: 1, title: 'W1', startDate: '2026-12-01', endDate: '2026-12-07', target: 'Ship', deliverables: [], comments: [],
+      days: [{ date: '2026-12-02', title: 'D2', objective: 'Ship', points: [{ id: 'p1', text: 'Task A', done: true }], resources: [], comments: [] }]
+    }]
+
+    const runEarthScan = vi.fn(async () => ({ ok: true, summary: 'Laptop clean' }))
+    const svc = new SystemModeService({
+      userData: dir,
+      ownerId: 'ashutosh',
+      getGoals: async () => doc,
+      getWorkEvents: () => [],
+      getCards: () => [{ cardId: 'world-jobs', level: 'L7', label: 'WorldEScrapers · Jobs' }],
+      runEarthScan,
+      runXomniTask: async (t) => `Xomni checked ${t.cardId}`,
+      isBusy: () => ({ busy: false }),
+      now: () => now
+    })
+
+    await svc.startupTick()
+    expect(runEarthScan).toHaveBeenCalledTimes(1)
+    const st1 = svc.getState('ashutosh')
+    expect(st1.earthScan.routedToWorkspace).toBe(true)
+    expect(st1.deltasByDate['2026-12-02']?.[0]?.summaryPoints[0]).toContain('Task A')
+    expect(st1.queue.find((t) => t.cardId === 'world-jobs')?.response).toContain('Xomni checked world-jobs')
+
+    const toggled = svc.setTaskEnabled('ashutosh', st1.queue[0]!.id, false)
+    expect(toggled.queue[0]!.enabled).toBe(false)
+
+    doc.versions[0]!.plan.months[11]!.weeks[0]!.days[0]!.points.push({ id: 'p2', text: 'Task B', done: true })
+    const st2 = await svc.runDelta('ashutosh', 'wake')
+    const latestPts = st2.deltasByDate['2026-12-02']?.[0]?.summaryPoints.join(' ') ?? ''
+    expect(latestPts).toContain('Task B')
+    expect(latestPts).not.toContain('Task A')
+  })
+})

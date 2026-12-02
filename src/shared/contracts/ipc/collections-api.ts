@@ -201,9 +201,9 @@ export interface CollectionsApi {
   openSourceFetch: (q: { url: string; why: string }) => Promise<AiPoolResult<{ dir: string }>>
   openSourceRelease: (q: { name: string; topic: string }) => Promise<AiPoolResult<string>>
   knowledgeExport: (q: { node: KnowledgeNode; month?: string }) => Promise<AiPoolResult<string>>
-  /** Is the local web page of Hermes / Paperclip / OpenClaw up; start it on the person's click. */
-  agentUiStatus: (q: { agent: 'hermes' | 'paperclip' | 'openclaw' }) => Promise<AiPoolResult<{ agent: string; up: boolean; installed: boolean; url: string; how: string }>>
-  agentUiStart: (q: { agent: 'hermes' | 'paperclip' | 'openclaw' }) => Promise<AiPoolResult<string>>
+  /** Is the local web page of Hermes / OpenClaw / OpenFang / Paperclip / VS Code (code-server) up; start it on the person's click. */
+  agentUiStatus: (q: { agent: 'hermes' | 'paperclip' | 'openclaw' | 'openfang' | 'code-server' }) => Promise<AiPoolResult<{ agent: string; up: boolean; installed: boolean; url: string; how: string }>>
+  agentUiStart: (q: { agent: 'hermes' | 'paperclip' | 'openclaw' | 'openfang' | 'code-server' }) => Promise<AiPoolResult<string>>
   schedulesList: (q: { cardId: string; path?: UserSchedule['cardPath']; includeChildren?: boolean }) => Promise<CollectionsResult<UserSchedule[]>>
   schedulesAdd: (q: { cardId: string; cardPath?: UserSchedule['cardPath']; title: string; note?: string; cadence: Cadence }) => Promise<CollectionsResult<UserSchedule>>
   schedulesSetEnabled: (q: { cardId: string; id: string; enabled: boolean }) => Promise<CollectionsResult<UserSchedule>>
@@ -261,4 +261,7 @@ export interface CollectionsApi {
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>
   /** Check that every card holds its profile's Google login and that open tabs use the card's session. */
   auditSessions: () => Promise<CollectionsResult<SessionCheck[]>>
+  xomniVoiceGet: () => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceConfigView>>
+  xomniVoiceSave: (patch: import('../../xomni-voice').XomniVoiceConfigSave) => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceConfigView>>
+  xomniVoiceTurn: (req: import('../../xomni-voice').XomniVoiceTurnReq) => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceTurnRes>>
 }

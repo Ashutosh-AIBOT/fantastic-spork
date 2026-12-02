@@ -47,10 +47,21 @@ export interface TrashItemView {
   purgeAfter: string
 }
 
+export type HierarchyControllerRole = 'observer' | 'identity'
+
+export interface HierarchyControllerConnect {
+  role: HierarchyControllerRole
+  label: string
+  scopeDescription: string
+  connect: { claude: string; agy: string; hermes: string; openclaw: string }
+}
+
 /** P15: what the card's MCP & access page shows. Never a token: only whether the card has its own. */
 export interface McpCardStatus {
   cardId: string
   tokenPresent: boolean
   tools: Array<{ name: string; title: string; tier: 'read' | 'write' | 'act' | 'approve' }>
-  connect: { claude: string; hermes: string; openclaw: string }
+  connect: { claude: string; agy: string; hermes: string; openclaw: string }
+  /** Present on L7 (Observer) and L8 (Identity) cards: a dedicated single MCP controlling the entire subtree. */
+  hierarchyController?: HierarchyControllerConnect
 }

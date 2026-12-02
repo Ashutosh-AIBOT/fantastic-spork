@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import type { CardLevelId } from '../../../../shared/card-levels'
-import { modePrompt, QUICK, systemFacts, type ChatMode } from '../../lib/chats/chat-mode'
+import { goalCardFacts, modePrompt, QUICK, systemFacts, type ChatMode } from '../../lib/chats/chat-mode'
 import { convKey } from '../../lib/chats/conversations'
 import { liveJobs, runLimited, settleStored } from '../../lib/chats/jobs'
 import { extractPlan } from '../../lib/planner/day-plan'
@@ -28,7 +28,7 @@ export function useModeJobs(opts: { scope: string; id: string; session: string; 
     void runLimited(async () => {
       try {
         const c = window.api.collections
-        let facts = ''
+        let facts = mode === 'goals' ? goalCardFacts() : ''
         if (mode === 'system') {
           const [jobs, morning] = await Promise.all([c.schedulesSystem?.().catch(() => null), c.laptopMorningReport?.().catch(() => null)])
           facts = systemFacts(jobs?.ok ? jobs.value : [], morning?.ok ? morning.value?.verdict?.headline : undefined)

@@ -2,6 +2,7 @@
 import type { Company } from '../../../../shared/company-contract'
 import { useScopedProfiles } from './use-scoped-profiles'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { restoreTrashedCard } from '../../../../shared/card-trash'
 import type { DashboardProject, ProjectWorkflowStatus } from '../../../../shared/dashboard-contract'
 import { CustomLink, Profile, isGlobalAccountProfile, isIndividualProfile } from '../../../../shared/types'
 import { useDashboardStore } from '../../../../renderer/src/hooks/useDashboard'
@@ -144,11 +145,7 @@ export function useAccountsHub(props: AccountsManagementModalProps) {
       try {
         const isHidden = project.hiddenInSidebar || project.workflowStatus === 'removed'
         const nextHidden = !isHidden
-        await upsertProject({
-          ...project,
-          hiddenInSidebar: nextHidden,
-          workflowStatus: !nextHidden && project.workflowStatus === 'removed' ? 'active' : project.workflowStatus
-        })
+        await upsertProject(!nextHidden && project.workflowStatus === 'removed' ? restoreTrashedCard(project) : { ...project, hiddenInSidebar: nextHidden })
       } catch (err) {
         console.error('Failed to toggle card sidebar visibility:', err)
       }

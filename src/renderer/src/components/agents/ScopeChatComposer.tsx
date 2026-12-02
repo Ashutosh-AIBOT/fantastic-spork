@@ -15,7 +15,8 @@ export function ScopeChatComposer({
   onKeyDown,
   onSubmit,
   onSelectSlash,
-  onCloseSlash
+  onCloseSlash,
+  voiceSlot
 }: {
   boxRef: RefObject<HTMLTextAreaElement | null>
   text: string
@@ -29,6 +30,7 @@ export function ScopeChatComposer({
   onSubmit: (e: React.FormEvent) => void
   onSelectSlash: (cmd: SlashCommand) => void
   onCloseSlash: () => void
+  voiceSlot?: React.ReactNode
 }): React.JSX.Element {
   return (
     <div className="s-9864299d">
@@ -51,6 +53,7 @@ export function ScopeChatComposer({
           onChange={(e) => onInputChange(e.target.value)}
           onKeyDown={onKeyDown}
         />
+        {voiceSlot}
         <button
           type="submit"
           className="pa-send u-dyn-bg"

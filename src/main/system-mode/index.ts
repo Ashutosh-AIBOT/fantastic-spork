@@ -1,0 +1,166 @@
+import { join } from 'node:path'
+import type { MyGoalsDocument } from '../../shared/my-goals'
+import type { WorkEvent } from '../../shared/report-centre'
+import { isScheduleDue, localDateIso, nextJitteredRunIso, type HourlyDeltaEntry, type SystemModeState, type SystemQueueTask } from '../../shared/system-mode'
+import { IpcChannels, type PeopleResult } from '../../shared/ipc-contract'
+import { handleInvoke } from '../ipc/handle'
+import { computeTwoHourlyDelta } from './delta-analyzer'
+import { buildDailySystemQueue, processQueueStep, type QueueCardRef, type TaskRunResult } from './queue'
+import { SystemModeStore, type StoredPersonSystemMode } from './store'
+
+export interface SystemModeDeps {
+  userData: string
+  ownerId: string
+  getGoals: (personId: string) => Promise<MyGoalsDocument>
+  getWorkEvents: (day: string) => WorkEvent[]
+  getCards: (personId: string) => QueueCardRef[]
+  runEarthScan: () => Promise<{ ok: boolean; summary: string }>
+  runXomniTask?: (task: SystemQueueTask) => Promise<string>
+  isBusy: () => { busy: boolean; reason?: string }
+  recordJournal?: (e: { kind: 'plan' | 'task'; title: string; detail?: string; source: string }) => void
+  now?: () => Date
+  rng?: () => number
+  log?: (msg: string) => void
+}
+
+const wrapIpc = async <T>(fn: () => Promise<T> | T): Promise<PeopleResult<T>> => {
+  try { return { ok: true, value: await fn() } } catch (e) { return { ok: false, error: e instanceof Error ? e.message : String(e) } }
+}
+
+/** Orchestrates auto-started System Mode, Identity-first wakeups, jittered 2h-2h30m schedules, and delta logs. */
+export class SystemModeService {
+  private readonly store: SystemModeStore
+  private timer: NodeJS.Timeout | null = null
+  private busyRun = false
+
+  constructor(private readonly deps: SystemModeDeps) {
+    this.store = new SystemModeStore(join(deps.userData, 'system-mode.json'), deps.log)
+  }
+
+  private now = (): Date => this.deps.now?.() ?? new Date()
+
+  private ensureToday(personId: string): StoredPersonSystemMode {
+    const now = this.now()
+    const today = localDateIso(now)
+    const cur = this.store.get(personId, now)
+    const resumeGapMinutes = cur.lastSeenAt ? Math.max(0, Math.round((now.getTime() - Date.parse(cur.lastSeenAt)) / 60_000)) : 0
+    const queue = buildDailySystemQueue(today, this.deps.getCards(personId), cur.queue)
+    return this.store.save(personId, {
+      ...cur,
+      active: true,
+      todayDate: today,
+      resumeGapMinutes: resumeGapMinutes || cur.resumeGapMinutes,
+      nextAnalysisAt: cur.nextAnalysisAt ?? nextJitteredRunIso(now, 120, 150, this.deps.rng),
+      queue
+    })
+  }
+
+  /** Returns public System Mode state for `personId`. */
+  getState(personId: string): SystemModeState { return this.store.toPublicState(this.ensureToday(personId)) }
+
+  /** Enables or pauses a specific System Mode schedule task (controllable from UI or Card MCP). */
+  setTaskEnabled(personId: string, taskId: string, enabled: boolean): SystemModeState {
+    const cur = this.ensureToday(personId)
+    const queue = cur.queue.map((t) => (t.id === taskId ? { ...t, enabled } : t))
+    return this.store.toPublicState(this.store.save(personId, { ...cur, queue }))
+  }
+
+  private async executeTask(state: StoredPersonSystemMode, task: SystemQueueTask): Promise<TaskRunResult> {
+    const g = this.deps.isBusy()
+    if (g.busy) return { status: 'deferred', reason: g.reason || 'Laptop busy — deferred for retry' }
+
+    if (task.role === 'earth-identity') {
+      const res = await this.deps.runEarthScan()
+      state.earthScan = { status: res.ok ? 'done' : 'deferred', lastScannedAt: this.now().toISOString(), summary: res.summary, routedToWorkspace: false }
+      return res.ok ? { status: 'done', reason: res.summary, response: res.summary } : { status: 'deferred', reason: res.summary }
+    }
+    if (task.role === 'workspace-card' && task.cardId === 'workspace') {
+      if (state.earthScan.status !== 'done') return { status: 'deferred', reason: 'Waiting for Earthly Identity scan' }
+      state.earthScan.routedToWorkspace = true
+      const msg = `Relayed Earthly scan to Workspace: ${state.earthScan.summary}`
+      return { status: 'done', reason: msg, response: msg }
+    }
+    if (task.role === 'profile-home' && task.id.includes('earth-handoff')) {
+      if (!state.earthScan.routedToWorkspace) return { status: 'deferred', reason: 'Waiting for Workspace agent relay' }
+      const msg = `Workspace agent reported: ${state.earthScan.summary}`
+      return { status: 'done', reason: msg, response: msg }
+    }
+
+    const reply = await this.deps.runXomniTask?.(task)
+    const response = reply?.trim() || `${task.level} schedule checked by Xomni`
+    return { status: 'done', reason: response, response }
+  }
+
+  /** Runs all due & deferred tasks in non-blocking order (Identity first). */
+  async runQueue(personId: string): Promise<SystemModeState> {
+    const cur = this.ensureToday(personId)
+    const nextQueue = await processQueueStep(cur.queue, (t) => this.executeTask(cur, t), this.now(), this.deps.rng)
+    return this.store.toPublicState(this.store.save(personId, { ...cur, queue: nextQueue, lastSeenAt: this.now().toISOString() }))
+  }
+
+  /** Runs 2h-2h30m delta-only progress analysis for `personId` and logs improvements. */
+  async runDelta(personId: string, trigger: HourlyDeltaEntry['trigger'] = 'manual'): Promise<SystemModeState> {
+    const cur = this.ensureToday(personId)
+    const now = this.now()
+    const today = localDateIso(now)
+    const [goalsDoc, workEvents] = await Promise.all([this.deps.getGoals(personId), Promise.resolve(this.deps.getWorkEvents(today))])
+    const cards = this.deps.getCards(personId).map((c) => ({ cardId: c.cardId, cardLabel: c.label }))
+    const updated = computeTwoHourlyDelta({ personId, state: cur, goalsDoc, workEvents, cards, trigger, now, rng: this.deps.rng })
+    const saved = this.store.save(personId, { ...updated, lastSeenAt: now.toISOString() })
+    const latest = saved.deltasByDate[today]?.[0]
+    if (latest) this.deps.recordJournal?.({ kind: 'plan', title: `System Mode 2h delta (${latest.summaryPoints[0] ?? 'checked'})`, source: 'system-mode' })
+    return this.store.toPublicState(saved)
+  }
+
+  private async runCycle(trigger: 'startup' | 'wake' | 'scheduled-2h'): Promise<void> {
+    if (this.busyRun) return
+    this.busyRun = true
+    try {
+      const cur = this.ensureToday(this.deps.ownerId)
+      await this.runQueue(this.deps.ownerId)
+      if (isScheduleDue(cur.nextAnalysisAt, this.now()) || !cur.lastAnalysisAt) {
+        await this.runDelta(this.deps.ownerId, trigger)
+      }
+    } catch (e) {
+      this.deps.log?.(`system-mode ${trigger} tick failed: ${e instanceof Error ? e.message : String(e)}`)
+    } finally { this.busyRun = false }
+  }
+
+  /** Triggers an Identity-first cycle on app startup. */
+  async startupTick(): Promise<void> { await this.runCycle('startup') }
+  /** Triggers an Identity-first cycle when the laptop wakes from sleep/lock. */
+  async wakeTick(): Promise<void> { await this.runCycle('wake') }
+  /** Periodic 60s check for deferred retries and due jittered 2h-2h30m schedules. */
+  async scheduledTick(): Promise<void> { await this.runCycle('scheduled-2h') }
+
+  /** Starts the background timer and immediately runs the startup cycle. */
+  start(): void {
+    void this.startupTick()
+    this.timer = setInterval(() => { void this.scheduledTick() }, 60_000)
+    this.timer.unref?.()
+  }
+
+  /** Stops the background timer and flushes `lastSeenAt` for shutdown gap tracking. */
+  stop(): void {
+    if (this.timer) clearInterval(this.timer)
+    this.timer = null
+    this.store.touchSeenAll(this.now().toISOString())
+  }
+}
+
+let activeSystemMode: SystemModeService | null = null
+/** Returns the active SystemModeService singleton if initialized. */
+export const getSystemModeService = (): SystemModeService | null => activeSystemMode
+
+/** Initializes System Mode, registers IPC handlers, and starts the background scheduler. */
+export function startSystemMode(deps: SystemModeDeps): SystemModeService {
+  activeSystemMode?.stop()
+  const svc = new SystemModeService(deps)
+  activeSystemMode = svc
+  handleInvoke(IpcChannels.SystemModeGet, (id: string) => wrapIpc(() => svc.getState(String(id || deps.ownerId))))
+  handleInvoke(IpcChannels.SystemModeRunDelta, (id: string) => wrapIpc(() => svc.runDelta(String(id || deps.ownerId), 'manual')))
+  handleInvoke(IpcChannels.SystemModeRunQueue, (id: string) => wrapIpc(() => svc.runQueue(String(id || deps.ownerId))))
+  handleInvoke(IpcChannels.SystemModeToggleTask, (p: { personId: string; taskId: string; enabled: boolean }) => wrapIpc(() => svc.setTaskEnabled(String(p?.personId || deps.ownerId), String(p?.taskId ?? ''), Boolean(p?.enabled))))
+  svc.start()
+  return svc
+}

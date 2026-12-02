@@ -60,6 +60,10 @@ export async function navigateCosmicUrl(
     targetTab = 'c:preset:paperclip'
   } else if (lower.includes('openclaw')) {
     targetTab = 'c:preset:openclaw'
+  } else if (lower.includes('openfang')) {
+    targetTab = 'c:preset:openfang'
+  } else if (lower.includes('code-server') || lower.includes('vscode')) {
+    targetTab = 'c:preset:code-server'
   } else if (lower.includes('system-health') || lower.includes('health')) {
     targetTab = 'c:preset:system-health'
   }

@@ -95,6 +95,7 @@ describe('P15: an MCP session can be any card, and reaches only that card and th
   it('connect snippets name the card, use the found script path, and contain no token', () => {
     const s = mcpConnectSnippets('L5:sol', '/opt/cosmic/scripts/cosmic-card-mcp.mjs')
     expect(s.claude).toBe('claude mcp add cosmic-l5-sol -- node "/opt/cosmic/scripts/cosmic-card-mcp.mjs" --card "L5:sol" --agent claude')
+    expect(s.agy).toBe('agy mcp add cosmic-l5-sol -- node "/opt/cosmic/scripts/cosmic-card-mcp.mjs" --card "L5:sol" --agent agy')
     expect(JSON.parse(s.openclaw).mcpServers['cosmic-l5-sol'].args).toEqual(['/opt/cosmic/scripts/cosmic-card-mcp.mjs', '--card', 'L5:sol', '--agent', 'openclaw'])
     expect(s.hermes).toContain('--card')
     for (const v of Object.values(s)) expect(v).not.toMatch(/token/i)

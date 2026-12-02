@@ -6,6 +6,7 @@ import { useProfileStore } from '../../../hooks/useProfiles'
 import { useNavChain } from '../../../lib/nav-chain'
 import { useNavMode } from '../../../lib/nav-mode'
 import { useSpecialCardUi } from '../../../lib/special-card-ui'
+import { openProfileHomeForProfile } from '../../../lib/profile-home-open'
 import { Dropdown, DropdownCardHeader, DropdownItem, DropdownSection } from '../../dropdown'
 
 /** D10 Workspace/Company dropdown: L9 Workspace Card at top (Overview + Xomni = Observer), followed by Profiles / Accounts (L10) and + New Profile below. */
@@ -42,14 +43,14 @@ export function CompanyButton({ companies, activeCompany, onSelectProfile, onOpe
               testId={`company-profile-${p.id}`}
               selected={p.id === activeProfileId && profilePicked && specialKind !== 'workspace'}
               onSelect={() => {
-                // The picked profile: D11 shows and its Profile card opens (Profile Home only when picked in D11).
+                // Picking a profile selects it and opens its Profile Home (L11) directly.
                 useNavChain.getState().reach('profile')
-                useSpecialCardUi.getState().openProfileCard('overview')
                 if (onSelectProfile) {
                   onSelectProfile(p.id)
                 } else {
                   void activateProfile(p.id, { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight })
                 }
+                void openProfileHomeForProfile(p)
                 close()
               }}
             >

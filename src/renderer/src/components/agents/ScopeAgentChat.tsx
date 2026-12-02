@@ -21,6 +21,7 @@ import { readMode, saveMode, type ChatMode } from '../../lib/chats/chat-mode'
 import { useAiMode, useAnswerMode } from './use-answer-mode'
 import { parseSlash } from '../../../../shared/answer-modes'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
+import { XomniVoiceControls } from '../xomni-voice/XomniVoiceControls'
 
 const NONE: ChatMsg[] = []
 
@@ -72,6 +73,7 @@ export function ScopeAgentChat({
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
   const theme = getEngineTheme(engine)
+  const voiceSlot = <XomniVoiceControls cardId={card.cardId === 'app' ? undefined : card.cardId} cardLabel={card.label} history={() => messages.slice(-6).map((m) => ({ role: m.mine ? 'user' as const : 'assistant' as const, content: m.text }))} onTurn={(r) => setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: true, text: `🎙️ ${r.transcript}` }, { id: (l.at(-1)?.id ?? 0) + 2, mine: false, text: r.reply, ai: engine }])} />
   const end = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLTextAreaElement>(null)
 
@@ -249,14 +251,9 @@ export function ScopeAgentChat({
             onSubmit={(e) => { e.preventDefault(); void send(text) }}
             onSelectSlash={handleSelectSlash}
             onCloseSlash={() => setSlashQuery(null)}
+            voiceSlot={voiceSlot}
           />
-          <div className="pa-sugg">
-            {suggestions.map((s) => (
-              <button key={s} type="button" onClick={() => void send(s)}>
-                {s}
-              </button>
-            ))}
-          </div>
+          <div className="pa-sugg">{suggestions.map((s) => <button key={s} type="button" onClick={() => void send(s)}>{s}</button>)}</div>
         </div>
       ) : (
         <>
@@ -288,6 +285,7 @@ export function ScopeAgentChat({
               onSubmit={(e) => { e.preventDefault(); void send(text) }}
               onSelectSlash={handleSelectSlash}
               onCloseSlash={() => setSlashQuery(null)}
+              voiceSlot={voiceSlot}
             />
           </div>
         </>

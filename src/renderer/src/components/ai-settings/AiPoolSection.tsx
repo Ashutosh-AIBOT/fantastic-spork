@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { AI_MODES, type AiMode, type AiPoolKeyStats, type AiPoolView } from '../../../../shared/ai-pool'
+import { XomniVoiceGlobalSettings } from '../xomni-voice/XomniVoiceGlobalSettings'
 
 const api = (): Window['api']['collections'] => window.api.collections
 
@@ -117,6 +118,7 @@ export function AiPoolSection(): React.JSX.Element {
       )}
       {note && <span className="settings-hint s-2a0ca835">{note}</span>}
       {error && <span role="alert" className="u-bad s-a5418807">{error}</span>}
+      <XomniVoiceGlobalSettings />
     </section>
   )
 }

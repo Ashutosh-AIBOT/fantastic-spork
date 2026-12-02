@@ -172,5 +172,8 @@ export const collectionsApi: CollectionsApi = {
   traceRead: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTraceRead, req),
   tabKeysList: (projectId) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeysList, projectId),
   tabKeySet: (req) => ipcRenderer.invoke(IpcChannels.CollectionsTabKeySet, req),
-  auditSessions: () => ipcRenderer.invoke(IpcChannels.CollectionsSessionsAudit)
+  auditSessions: () => ipcRenderer.invoke(IpcChannels.CollectionsSessionsAudit),
+  xomniVoiceGet: () => ipcRenderer.invoke('xomni-voice:config-get'),
+  xomniVoiceSave: (patch) => ipcRenderer.invoke('xomni-voice:config-save', patch),
+  xomniVoiceTurn: (req) => ipcRenderer.invoke('xomni-voice:turn', req)
 }

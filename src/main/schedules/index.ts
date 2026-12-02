@@ -51,6 +51,8 @@ export function registerSchedules(userData: string): UserScheduleStore {
     void import('electron').then(({ Notification }) => { if (Notification.isSupported()) new Notification({ title, body }).show() }).catch(() => undefined)
   }
   if (!timer) {
+    const startup = setTimeout(() => { try { fireDue(store, notify) } catch (e) { log.warn('schedule startup check failed', { error: String(e) }) } }, 10_000)
+    startup.unref?.()
     timer = setInterval(() => { try { fireDue(store, notify) } catch (e) { log.warn('schedule runner failed', { error: String(e) }) } }, 60_000)
     timer.unref?.()
     void import('electron').then(({ app }) => app?.once?.('before-quit', stopSchedules)).catch(() => undefined)

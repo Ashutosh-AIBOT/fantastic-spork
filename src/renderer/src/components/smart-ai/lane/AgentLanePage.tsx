@@ -6,7 +6,7 @@ import { LayersIcon } from '../../common/ShellIcons'
 const LABEL: Record<LaneTicket['status'], string> = { proposed: 'waiting for you', approved: 'approved', rejected: 'rejected', running: 'running…', committed: 'committed, ready to review', dropped: 'dropped' }
 const copy = (t: string): void => { void navigator.clipboard?.writeText(t) }
 const wt = (b: LaneBranch, tickets: LaneTicket[]): string => `~/.cosmic/agent-lane/worktree/${tickets.find((t) => t.branch === b.branch)?.id ?? ''}`
-const CD = 'cd ~/Desktop/Orbit-Dashboards/Cosmic-Browser'
+const CD = 'cd ~/Desktop/NewUniverse/Cosmic-Browser'
 
 /**
  * The agent lane, for the owner: the kill switch (off by default), tickets to approve, and the agent branches to review.

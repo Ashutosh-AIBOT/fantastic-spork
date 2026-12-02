@@ -1,0 +1,105 @@
+/* MyGoals hierarchical Year -> Month -> Week -> Day UI */
+.mg-page { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.mg-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0.008) 100%), var(--surface-1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.mg-card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; width: 100%; min-width: 0; }
+.mg-card-head-main { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 0; max-width: 100%; overflow: hidden; }
+.mg-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 10px; min-width: 0; }
+.mg-kpi {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mg-kpi-val { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.mg-month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 8px; min-width: 0; }
+.mg-month-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
+}
+.mg-month-btn:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); transform: translateY(-1px); }
+.mg-month-btn.is-active { border-color: var(--accent); background: rgba(235, 118, 66, 0.14); box-shadow: 0 0 0 1px var(--accent) inset; }
+.mg-month-preview { font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+.mg-trail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg, var(--radius-md));
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.mg-day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; width: 100%; min-width: 0; }
+.mg-trail-step { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mg-trail-text { font-size: 12.5px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
+.mg-pill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; width: 100%; min-width: 0; }
+.mg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+.mg-pill:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.07); }
+.mg-pill.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-label); font-weight: 600; }
+.mg-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.mg-point {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+.mg-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.mg-collapsed-preview { font-size: 12.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 0; }
+.mg-toggle-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mg-toggle-btn:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.08); }
+.mg-today-chip { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgba(51, 230, 161, 0.18); color: #33e6a1; font-weight: 700; }

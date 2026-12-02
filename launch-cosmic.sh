@@ -22,8 +22,13 @@ if [ -n "$APPIMAGE" ] && [ -f "$APPIMAGE" ]; then
   exec "$APPIMAGE" --no-sandbox "$@"
 fi
 
-# 3. Otherwise, build and run directly via electron dist
+# 3. Otherwise, build (if needed) and run directly via electron dist
 echo "Building and launching Cosmic in development mode..."
-pnpm run build || npm run build
-exec ./node_modules/.pnpm/electron@*/node_modules/electron/dist/electron out/main/index.js --no-sandbox --disable-dev-shm-usage --disable-gpu --disable-gpu-compositing --ozone-platform=x11 "$@"
+npm run build
+ELECTRON_BIN="$(ls -1 ./node_modules/electron/dist/electron ./node_modules/.pnpm/electron@*/node_modules/electron/dist/electron 2>/dev/null | head -n 1 || true)"
+if [ -z "$ELECTRON_BIN" ]; then
+  echo "Error: electron binary not found in node_modules." >&2
+  exit 1
+fi
+exec "$ELECTRON_BIN" out/main/index.js --no-sandbox --disable-dev-shm-usage --disable-gpu --disable-gpu-compositing --ozone-platform=x11 "$@"
 

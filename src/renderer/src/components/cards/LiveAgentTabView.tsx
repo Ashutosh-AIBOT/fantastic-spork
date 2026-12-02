@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
-import { HERMES_ITEM, OPENCLAW_ITEM, PAPERCLIP_ITEM } from '../../../../shared/base-app-presets'
+import { CODE_SERVER_ITEM, HERMES_ITEM, OPENCLAW_ITEM, OPENFANG_ITEM, PAPERCLIP_ITEM } from '../../../../shared/base-app-presets'
 import { CardLiveWebEmbed } from '../../../../cards-collection/freelancer/renderer'
 
 const AGENT_PRESETS = {
   hermes: HERMES_ITEM,
   paperclip: PAPERCLIP_ITEM,
-  openclaw: OPENCLAW_ITEM
+  openclaw: OPENCLAW_ITEM,
+  openfang: OPENFANG_ITEM,
+  'code-server': CODE_SERVER_ITEM
 } as const
 
 export type LiveAgentKind = keyof typeof AGENT_PRESETS

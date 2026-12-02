@@ -36,7 +36,7 @@ export interface ToolContext {
    * P15: the card an MCP session was launched for (`--card <id>`), with its hierarchy path (root first, the card last).
    * Absent for the classic person session (`--person`), which acts as that person's Profile Home.
    */
-  card?: { id: string; level: CardLevelId; path: Array<{ level: CardLevelId; id: string; name?: string }> }
+  card?: { id: string; level: CardLevelId; path: Array<{ level: CardLevelId; id: string; name?: string }>; hierarchy?: 'observer' | 'identity' }
 }
 
 export type ToolArgs = Record<string, unknown>

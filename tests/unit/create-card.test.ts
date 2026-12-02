@@ -36,10 +36,11 @@ describe('buildCardProject', () => {
     const real = buildCardProject({ name: 'X', profile: p('i', 'individual', slack), ...fixed })
     expect(real).toMatchObject({ teamId: 'T123', teamName: 'Acme' })
   })
-  it('builds only card types that are built; a Coming soon type is refused', () => {
+  it('builds all 32 user card types and refuses system card types', () => {
     expect(buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'freelance', ...fixed }).cardType).toBe('freelance')
     expect(buildCardProject({ name: 'Jobs', profile: p('i', 'individual'), cardType: 'auto_job_apply', ...fixed })).toMatchObject({ cardType: 'auto_job_apply', powers: { naukri: { enabled: true } } })
-    expect(() => buildCardProject({ name: 'X', profile: p('i', 'individual'), cardType: 'blog_writing', ...fixed })).toThrow(/coming soon/i)
+    expect(buildCardProject({ name: 'Blog', profile: p('i', 'individual'), cardType: 'blog_writing', ...fixed }).cardType).toBe('blog_writing')
+    expect(() => buildCardProject({ name: 'Sys', profile: p('i', 'individual'), cardType: 'smart_ai', ...fixed })).toThrow(/coming soon|system/i)
   })
   it('starts every new card with no powers on, so no site is integrated until Add Power', () => {
     const c = buildCardProject({ name: 'X', profile: p('i', 'individual'), ...fixed })

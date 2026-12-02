@@ -24,7 +24,8 @@ import { IdentityCardContent } from '../components/identity-card'
 import { PlanetCardContent } from '../components/planet-card'
 import { PlaceCardContent } from '../components/place-card'
 import { CosmosCardContent } from '../components/cosmos-card'
-import { ProfileCardContent } from '../components/profile-card'
+import { profileKind } from '../../../shared/contracts/profiles'
+import { profileHomeOf } from '../lib/profile-home-open'
 import { SmartAiContent } from '../components/smart-ai/SmartAiContent'
 import { CardCommonPage, CardPassport, CardTodayStrip, isCommonTab } from '../components/smart-ai'
 import { ProjectAboutPage } from '../components/project-card'
@@ -132,33 +133,37 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
         <PlaceCardContent />
       ) : specialKind === 'cosmos' ? (
         <CosmosCardContent />
-      ) : specialKind === 'profile' ? (
-        <ProfileCardContent activeProfile={activeProfile} />
+      ) : (specialKind === 'profile' || (isProfileHome && cosmicSelectedCardId)) && !basicActiveTab?.startsWith('c:preset:') && !basicActiveTab?.startsWith('c:link:') ? (
+        (() => {
+          const targetProfile = (activeProfile && profileKind(activeProfile) !== 'observer' ? activeProfile : null) ?? companyProfiles.find((p) => profileKind(p) !== 'observer') ?? activeProfile ?? companyProfiles[0] ?? null
+          const homeCardId = isProfileHome && cosmicSelectedCardId ? cosmicSelectedCardId : profileHomeOf(targetProfile).cardId
+          return (
+            <SmartAiContent
+              project={
+                projectsList.find((p) => p.id === homeCardId) ?? {
+                  id: homeCardId,
+                  name: 'Profile Home',
+                  clientName: 'Profile Home',
+                  profileId: targetProfile?.id ?? 'vp-ashutosh-pr-content-1',
+                  teamId: `pending-${homeCardId}`,
+                  teamName: 'Profile Home',
+                  appId: 'slack',
+                  tokenSource: 'oauth',
+                  sourcePreference: 'browser_only',
+                  sources: [],
+                  monitors: [],
+                  powers: {},
+                  cardType: 'smart_ai',
+                  createdAt: new Date().toISOString()
+                }
+              }
+              openGroup={basicActiveTab === 'xomni' ? 'xomni' : 'dash'}
+            />
+          )
+        })()
       ) : cosmicSelectedCardId && !isProfileHome && (isCommonTab(basicActiveTab) || basicActiveTab === 'about') ? (
         // An L12 Project card's START / SMART AI / Keys / Logs pages: the same pages as every card.
         <section className="ws-content is-bare s-9f5515c8">{basicActiveTab === 'about' ? <ProjectAboutPage project={projectsList.find((p) => p.id === cosmicSelectedCardId)} /> : <CardCommonPage tab={basicActiveTab!} />}</section>
-      ) : isProfileHome && cosmicSelectedCardId && !basicActiveTab?.startsWith('c:preset:') && !basicActiveTab?.startsWith('c:link:') ? (
-        <SmartAiContent
-          project={
-            projectsList.find((p) => p.id === cosmicSelectedCardId) ?? {
-              id: cosmicSelectedCardId,
-              name: 'Profile Home',
-              clientName: 'Profile Home',
-              profileId: activeProfile?.id ?? 'vp-ashutosh-pr-content-1',
-              teamId: `pending-${cosmicSelectedCardId}`,
-              teamName: 'Profile Home',
-              appId: 'slack',
-              tokenSource: 'oauth',
-              sourcePreference: 'browser_only',
-              sources: [],
-              monitors: [],
-              powers: {},
-              cardType: 'smart_ai',
-              createdAt: new Date().toISOString()
-            }
-          }
-          openGroup={basicActiveTab === 'xomni' ? 'xomni' : 'dash'}
-        />
       ) : hubsPage ? (
         <HubsPage companyId={hubsPage.companyId} readOnly={hubsPage.readOnly} />
       ) : showCompanyObservability ? (

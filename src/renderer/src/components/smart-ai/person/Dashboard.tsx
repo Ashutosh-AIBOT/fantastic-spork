@@ -1,11 +1,10 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import type { PersonEntry } from '../../../../../shared/contracts/ipc'
-import { STAGES } from '../../../../../shared/person-home'
-import { goalFrom } from '../../../../../shared/profile-schema'
+import type { DayExecutionResult, DayGoalNode } from '../../../../../shared/my-goals'
 import { MORE_WAYS, WAYS, keyOf } from '../../../../../shared/person-pages'
 import { StageOneRunwayCard } from './StageOneRunwayCard'
 import { RunwayTargetModal } from './RunwayTargetModal'
-import { GoalAndStagesSection } from './GoalAndStagesSection'
+import { RESULT_STATUS_META } from './MyGoalsWidgets'
 const day = (iso: string): string => new Date(iso).toLocaleDateString('en-CA')
 
 const num = (s: string | undefined): number => {
@@ -34,6 +33,19 @@ export function Dashboard({
   go: (page: string) => void
 }): React.JSX.Element {
   const [modalOpen, setModalOpen] = useState(false)
+  const [todayGoal, setTodayGoal] = useState<{ day: DayGoalNode | null; result?: DayExecutionResult; yearTarget: string }>({ day: null, yearTarget: '' })
+
+  useEffect(() => {
+    let active = true
+    const todayKey = new Date().toLocaleDateString('en-CA')
+    void window.api?.people?.getMyGoals?.(personId)?.then((res) => {
+      if (!active || !res?.ok) return
+      const cur = res.value.versions.find((v) => v.version === res.value.currentVersion) ?? res.value.versions.at(-1)
+      const found = cur?.plan.months.flatMap((m) => m.weeks.flatMap((w) => w.days)).find((x) => x.date === todayKey) ?? null
+      setTodayGoal({ day: found, result: res.value.resultsByDate[todayKey], yearTarget: cur?.plan.yearTarget ?? '' })
+    })
+    return () => { active = false }
+  }, [personId])
   const rows = [
     ...WAYS.map((w) => ({
       id: w.id,
@@ -63,12 +75,6 @@ export function Dashboard({
   for (; days.has(day(d.toISOString())); d.setDate(d.getDate() - 1)) streak++
   const tries = of('try')
   const open = of('target').filter((e) => e.data.done !== true)
-  const goal = goalFrom(values, personId)
-  const stages = Array.from({ length: STAGES }, (_, i) => ({
-    n: i + 1,
-    t: values[keyOf('stage', 'Target', i + 1)],
-    s: values[keyOf('stage', 'Status', i + 1)] || 'Not started'
-  }))
 
   return (
     <>
@@ -76,9 +82,36 @@ export function Dashboard({
         className="s-a0442a3c"
         data-testid="command-center-grid"
       >
-        {/* Left Column: Mission, Stages, Numbers, Ways to Earn (~63%) */}
+        {/* Left Column: Today's Execution Snapshot, Numbers, Ways to Earn (~63%) */}
         <div className="s-593d63b5">
-          <GoalAndStagesSection goal={goal} stages={stages} onSetStages={() => go('targets')} />
+          <section className="u-card" data-testid="dash-today-focus">
+            <div className="s-f120801a">
+              <h3 className="s-a270944d">Today&apos;s Execution Focus</h3>
+              <button type="button" onClick={() => go('my-goals')} className="btn btn-primary btn-sm" data-testid="dash-open-my-goals">
+                Open MyGoals →
+              </button>
+            </div>
+            {todayGoal.day ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 6 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+                  <b className="u-text" style={{ fontSize: 13.5 }}>{todayGoal.day.title}</b>
+                  <span className="mg-badge" style={{ color: RESULT_STATUS_META[todayGoal.result?.status ?? 'pending'].color, background: RESULT_STATUS_META[todayGoal.result?.status ?? 'pending'].bg }}>
+                    {RESULT_STATUS_META[todayGoal.result?.status ?? 'pending'].label}
+                    {typeof todayGoal.result?.score === 'number' ? ` · ${todayGoal.result.score}/100` : ''}
+                  </span>
+                </div>
+                {todayGoal.day.objective ? <p className="u-muted" style={{ margin: 0, fontSize: 12.5 }}>{todayGoal.day.objective}</p> : null}
+                <small className="u-muted">
+                  {todayGoal.day.points.filter((p) => p.done).length}/{todayGoal.day.points.length} planned points done
+                  {typeof todayGoal.result?.hoursSpent === 'number' ? ` · ${todayGoal.result.hoursSpent}h logged` : ''}
+                </small>
+              </div>
+            ) : (
+              <p className="u-muted" style={{ margin: '6px 0 0', fontSize: 13 }}>
+                Goals, 12-month roadmap, weekly/daily plans, version history, and daily results live in <strong>MyGoals</strong>.
+              </p>
+            )}
+          </section>
 
           {/* Metrics Bento Row */}
           <div

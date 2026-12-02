@@ -5,9 +5,9 @@ import { ALL_HARDCODED_COUNTRIES, TOTAL_HARDCODED_COUNTRIES } from '../../src/ma
 import { ALL_HARDCODED_COSMOS } from '../../src/main/cosmos-data'
 
 describe('Card Types, Domains, Countries & Cosmos Backup Integrity', () => {
-  it('has exactly 32 backed up card types with valid schema and presets', () => {
-    expect(TOTAL_HARDCODED_CARD_TYPES).toBe(32)
-    expect(ALL_HARDCODED_CARD_TYPES).toHaveLength(32)
+  it('has exactly 33 backed up card types with valid schema and presets', () => {
+    expect(TOTAL_HARDCODED_CARD_TYPES).toBe(33)
+    expect(ALL_HARDCODED_CARD_TYPES).toHaveLength(33)
     for (const card of ALL_HARDCODED_CARD_TYPES) {
       expect(card.id).toBeTruthy()
       expect(card.folder).toBeTruthy()

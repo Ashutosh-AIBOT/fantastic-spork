@@ -25,13 +25,13 @@ describe('Smart AI card', () => {
   it('the sidebar has every page of the old profile Home, then Xomni and the four tabs, and picking a row selects the right key', () => {
     const picked: string[] = []; render(<SmartAiRows projectId="c1" selected active="dashboard" onSelect={(_, k) => picked.push(k)} />)
     const titles = Array.from(document.querySelectorAll('[data-testid^="smart-row-"]')).map((b) => b.textContent)
-    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '📎Paperclip', '🦞OpenClaw', '🔌MCP & access', '📊Xomni stats', '🧬Code lane', '🤖Xomni Work', '🎯Goals progress', '💼Best jobs', '🧲Leads', '📰Today news', '⭐Important info', '🚨Critical learning', '🗓️History', '🎛️Control', '💼Jobs scrapers', '🏢Company info', '📅Events info', '🧲Leads', '📰News & domains', '☁️GitHub & cleaning', '🗂️All items', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔌Free APIs', '🧩MCP servers', '🐙Connectors', '📈Today analysis', '🗓️History'])
+    expect(titles).toEqual(['🧭Dashboard', '🪪About', '🎯MyGoals', '🛂Permissions', '⏰Schedules & checks', '🪐Xomni', '🪽Hermes', '🦞OpenClaw', '🐍OpenFang', '📎Paperclip', '💻VS Code', '🔌MCP & access', '📊Xomni stats', '🧬Code lane', '🤖Xomni Work', '🎯Goals progress', '💼Best jobs', '🧲Leads', '📰Today news', '⭐Important info', '🚨Critical learning', '🗓️History', '🎛️Control', '💼Jobs scrapers', '🏢Company info', '📅Events info', '🧲Leads', '📰News & domains', '☁️GitHub & cleaning', '🗂️All items', '🗂️All Profile Cards', '🏡Home', '🏫School', '🎓College', '💰Money and risks', '🎯Targets and wishes', '🧪Tries and failures', '🗓️Daily check-in', '🔌Free APIs', '🧩MCP servers', '🐙Connectors', '📈Today analysis', '🗓️History'])
     fireEvent.click(screen.getByTestId('smart-group-settings'))
     expect(screen.getByTestId('smart-row-card-keys').textContent).toBe('🔑Keys & access')
     expect(screen.getByTestId('smart-row-card-logs').textContent).toBe('📜Card logs')
     for (const g of ['my-computer', 'safety', 'maintenance']) expect(screen.queryByTestId(`smart-group-${g}`)).toBeNull()
-    for (const id of ['dashboard', 'about', 'xomni', 'hermes']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
-    expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes'])
+    for (const id of ['dashboard', 'about', 'xomni', 'hermes', 'openclaw', 'openfang', 'paperclip', 'code-server']) fireEvent.click(screen.getByTestId(`smart-row-${id}`))
+    expect(picked).toEqual(['dashboard', 'smart:about', 'xomni', 'c:preset:hermes', 'c:preset:openclaw', 'c:preset:openfang', 'c:preset:paperclip', 'c:preset:code-server'])
   })
   it('Profile Home groups sections into the T-40 9-group order with Maintenance and Settings collapsed initially', async () => {
     const picked: string[] = []
@@ -64,7 +64,7 @@ describe('Smart AI card', () => {
   it('the Dashboard shows the person\'s goal and the laptop with its agents; About me is the old page', async () => {
     const mine = { ...(project as object), id: 'vp-ashutosh-card-profilehome' } as never
     const { unmount } = render(<SmartAiContent project={mine} openGroup="dash" />); await act(async () => undefined)
-    expect(screen.getByTestId('dash-goal').textContent).toContain('Protect my family and all my loved ones'); expect(screen.getByTestId('smart-ai-health').textContent).toContain('90%')
+    expect(screen.getByTestId('dash-today-focus').textContent).toContain('MyGoals'); expect(screen.getByTestId('smart-ai-health').textContent).toContain('90%')
     expect(screen.getByTestId('agent-tile-hermes').textContent).toContain('running'); expect(screen.queryByTestId('agent-tile-ollama')).toBeNull()
     fireEvent.click(screen.getByText('Open Paperclip')); expect(useDashboardStore.getState().basicActiveTab).toBe('c:preset:paperclip'); unmount()
     useDashboardStore.setState({ basicActiveTab: 'smart:about' }); render(<SmartAiContent project={mine} openGroup="dash" />); await act(async () => undefined)
@@ -92,7 +92,7 @@ describe('Profile Home pages hide the native page of the tab that was open', () 
     vi.useRealTimers()
   })
 
-  it('sets aria-current="page" on active row, pins toolbox footer outside .side-scroll, and pages hub cards in 10s', () => {
+  it('sets aria-current="page" on active row, pins toolbox footer outside .side-scroll, and shows count under All Profile Cards without flat duplicate buttons', () => {
     const cards = Array.from({ length: 13 }, (_, i) => ({
       project: { id: `hc-${i}`, name: `Card ${i}`, clientName: `Client ${i}`, profileId: 'p1', cardType: 'freelance', teamId: `t-${i}`, appId: 'slack', tokenSource: 'oauth', monitors: [], createdAt: '' }
     }))
@@ -104,11 +104,9 @@ describe('Profile Home pages hide the native page of the tab that was open', () 
     const footer = screen.getByTestId('toolbox-dropdown')
     expect(scroll).toBeTruthy()
     expect(scroll?.contains(footer)).toBe(false)
-    expect(container.querySelectorAll('[data-testid^="smart-hub-card-"]')).toHaveLength(10)
-    expect(screen.getByTestId('smart-hub-card-hc-0').getAttribute('title')).toBe('Card 0')
+    expect(screen.getByTestId('smart-cardtype-freelance').textContent).toContain('13')
+    expect(screen.getByTestId('smart-row-profile-cards-hub').textContent).toContain('13')
+    expect(container.querySelectorAll('[data-testid^="smart-hub-card-"]')).toHaveLength(0)
     expect(screen.getByTestId('smart-row-dashboard').classList.contains('basic-project-tab-btn')).toBe(false)
-    fireEvent.click(screen.getByTestId('smart-cards-show-more'))
-    expect(container.querySelectorAll('[data-testid^="smart-hub-card-"]')).toHaveLength(13)
-    expect(screen.queryByTestId('smart-cards-show-more')).toBeNull()
   })
 })

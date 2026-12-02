@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-const LEGACY_SCRIPT = '/home/creator/Desktop/Orbit-Dashboards/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'
+const LEGACY_SCRIPT = '/home/creator/Desktop/NewUniverse/Cosmic-Browser/scripts/cosmic-card-mcp.mjs'
 
 /** Where the MCP forwarder script is on this computer (dev checkout or packaged app), any OS. */
 export function mcpScriptPath(cands: string[] = [
@@ -21,12 +21,24 @@ export const mcpServerName = (cardId: string): string => `cosmic-${cardId.toLowe
  * MCP & access page for the person to copy; the app never edits those agents' files by itself. No token inside:
  * the forwarder reads it from its own file.
  */
-export function mcpConnectSnippets(cardId: string, script = mcpScriptPath()): { claude: string; hermes: string; openclaw: string } {
-  const name = mcpServerName(cardId)
+function buildSnippets(name: string, extraArgs: string[], script: string): { claude: string; agy: string; hermes: string; openclaw: string } {
   const q = (s: string): string => JSON.stringify(s)
+  const cliArgs = extraArgs.map(q).join(' ')
+  const yamlArgs = extraArgs.map((a) => `      - ${q(a)}`).join('\n')
   return {
-    claude: `claude mcp add ${name} -- node ${q(script)} --card ${q(cardId)} --agent claude`,
-    hermes: `mcp_servers:\n  ${name.replace(/-/g, '_')}:\n    command: node\n    args:\n      - ${q(script)}\n      - --card\n      - ${q(cardId)}\n      - --agent\n      - hermes\n`,
-    openclaw: JSON.stringify({ mcpServers: { [name]: { command: 'node', args: [script, '--card', cardId, '--agent', 'openclaw'] } } }, null, 2)
+    claude: `claude mcp add ${name} -- node ${q(script)} ${cliArgs} --agent claude`,
+    agy: `agy mcp add ${name} -- node ${q(script)} ${cliArgs} --agent agy`,
+    hermes: `mcp_servers:\n  ${name.replace(/-/g, '_')}:\n    command: node\n    args:\n      - ${q(script)}\n${yamlArgs}\n      - --agent\n      - hermes\n`,
+    openclaw: JSON.stringify({ mcpServers: { [name]: { command: 'node', args: [script, ...extraArgs, '--agent', 'openclaw'] } } }, null, 2)
   }
+}
+
+export function mcpConnectSnippets(cardId: string, script = mcpScriptPath()): { claude: string; agy: string; hermes: string; openclaw: string } {
+  return buildSnippets(mcpServerName(cardId), ['--card', cardId], script)
+}
+
+/** Generates connection snippets for a Whole-Hierarchy Controller MCP (Observer L7 or Identity L8). */
+export function mcpHierarchySnippets(cardId: string, role: 'observer' | 'identity', script = mcpScriptPath()): { claude: string; agy: string; hermes: string; openclaw: string } {
+  const name = role === 'observer' ? 'cosmic-observer-controller' : 'cosmic-identity-controller'
+  return buildSnippets(name, ['--card', cardId, '--hierarchy', role], script)
 }

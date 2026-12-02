@@ -1,0 +1,15 @@
+{
+  "id": "knowledge-scraper",
+  "name": "Auto Knowledge Scraper",
+  "icon": "🔍",
+  "version": "1.0.0",
+  "powers": {
+    "allowed": ["domains-scrapper/*", "website-scrapers/*"]
+  },
+  "agent": { "name": "Xomni" },
+  "presets": [
+    { "id": "none", "label": "Option 0: Minimal", "tabs": [] },
+    { "id": "standard", "label": "Option 1: Standard", "tabs": [{ "id": "rss", "name": "Feedly", "type": "link", "icon": "📰", "url": "https://feedly.com" }] }
+  ],
+  "defaultPreset": "standard"
+}

@@ -36,6 +36,7 @@ import { summarizeProject } from './summary-engine'
 import { log } from '../logging'
 import { computeMetrics } from './metrics'
 import { shouldAutoReplyToMessage } from './agent-action-engine'
+import { fallbackPersonaReply, type AutoReplyGenerate } from './auto-reply-llm'
 import { platformOfSourceId } from '../../shared/platforms/platform-of-source'
 
 export interface DashboardPoller {
@@ -130,6 +131,8 @@ export interface DashboardSyncEngineDeps {
   getScrapePersonalDms?: () => boolean | Promise<boolean>
   /** Persist a source's last run so the scheduler survives restarts. */
   onSourceRun?: (sourceId: string, atIso: string) => void
+  /** Optional LLM-powered human auto-reply synthesizer; falls back to persona template when absent. */
+  generateAutoReply?: AutoReplyGenerate
   /** Invalidate chat service activity cache when new messages arrive and dispatch auto-replies */
   chatService?: {
     invalidateActivityCache(projectId?: string): void
@@ -171,6 +174,7 @@ export class DashboardSyncEngine {
   protected readonly onSynced: ((snapshots: DashboardProjectSnapshot[]) => void) | undefined
   private readonly getScrapePersonalDms: () => boolean | Promise<boolean>
   private readonly onSourceRun?: (sourceId: string, atIso: string) => void
+  private readonly generateAutoReply?: AutoReplyGenerate
   private readonly getExistingBrowserView?: (profileId: string, appId: AppId) => any
   private readonly getExistingCardView?: (projectId: string, appId: AppId) => any
   private readonly getOrCreateCardView?: (projectId: string, appId: AppId) => any
@@ -210,6 +214,7 @@ export class DashboardSyncEngine {
     this.onSynced = deps.onSynced
     this.getScrapePersonalDms = deps.getScrapePersonalDms ?? (() => false)
     this.onSourceRun = deps.onSourceRun
+    this.generateAutoReply = deps.generateAutoReply
     this.getExistingBrowserView = deps.getExistingBrowserView
     this.getExistingCardView = deps.getExistingCardView
     this.getOrCreateCardView = deps.getOrCreateCardView
@@ -438,7 +443,7 @@ export class DashboardSyncEngine {
   ): Promise<DashboardProjectSnapshot | null> {
     const projects = await this.monitorStore.listProjects()
     const project = projects.find((p) => p.id === projectId)
-    if (!project || project.system) return null // a system card reads websites, not Slack: nothing to sync (each one used to log a failure)
+    if (!project || project.system || project.deletedAt || project.workflowStatus === 'removed') return null // a system or trashed card skips sync
     // Phase 3: if project is mapped to a workspace, use that workspace ID
     // for token resolution instead of project.teamId. Channels stay as the
     // project's own monitors.
@@ -1544,27 +1549,10 @@ export class DashboardSyncEngine {
       const sender = latestMsg.user ? `@${latestMsg.user}` : 'there'
 
       const persona = check.channel?.autoReplyPersona || 'professional'
-      let replyText = ''
-      if (persona === 'friendly') {
-        replyText =
-          check.reason === 'dm'
-            ? `Hi ${sender}! Thanks for reaching out 😊 I received your message and I'm already looking into this for you!`
-            : `Hello ${sender}! Thanks for reaching out! Noted, I am on it.`
-      } else if (persona === 'concise') {
-        replyText = `Received. Reviewing now.`
-      } else if (persona === 'empathetic') {
-        replyText = `Hi ${sender}, thank you so much for reaching out! I want to reassure you that I've received your note and am prioritizing it right away. Will follow up shortly.`
-      } else if (persona === 'technical') {
-        replyText = `Message acknowledged. Technical context and parameters recorded. Reviewing specifications and initiating follow-up.`
-      } else if (persona === 'executive') {
-        replyText = `Status update: Message received and logged. Action items will be tracked against current milestone deliverables.`
-      } else {
-        // professional default
-        replyText =
-          check.reason === 'dm'
-            ? `Hi ${sender}! I received your message. Thanks for reaching out — I am reviewing this and will get back to you shortly.`
-            : `Hello ${sender}! Thanks for mentioning me. Noted, I am looking into this right away.`
-      }
+      const replyText =
+        (this.generateAutoReply &&
+          (await this.generateAutoReply({ project, channelId, channel: check.channel, latestMsg, persona, reason: check.reason }).catch(() => null))) ||
+        fallbackPersonaReply(persona, check.reason, sender)
 
       try {
         const res = await this.chatService.sendMessage({

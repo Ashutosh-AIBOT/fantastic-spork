@@ -23,6 +23,8 @@ export function profileFields(): ProfileField[] {
   }
   for (const w of MORE_WAYS) { add('more', 'More ways', w, keyOf('more', `${w} status`), `${w} · status`, 'select', WAY_STATUS); add('more', 'More ways', w, keyOf('more', `${w} income`), `${w} · monthly income`, 'number'); add('more', 'More ways', w, keyOf('more', `${w} note`), `${w} · note`, 'text') }
   for (let n = 1; n <= STAGES; n++) { add('stage', 'Stages to Top 1', `Stage ${n}`, keyOf('stage', 'Target', n), `Stage ${n} · target`, 'long'); add('stage', 'Stages to Top 1', `Stage ${n}`, keyOf('stage', 'Unit', n), `Stage ${n} · unit`, 'text'); add('stage', 'Stages to Top 1', `Stage ${n}`, keyOf('stage', 'Due', n), `Stage ${n} · due`, 'text'); add('stage', 'Stages to Top 1', `Stage ${n}`, keyOf('stage', 'Status', n), `Stage ${n} · status`, 'select', STAGE_STATUS) }
+  add('stage', 'Stages to Top 1', 'Stage 1', 'stage:1:target_monthly_amount', 'Stage 1 · target monthly amount ($)', 'number')
+  add('stage', 'Stages to Top 1', 'Stage 1', 'stage:1:runway_months_saved', 'Stage 1 · runway months saved', 'number')
   cache = out
   return out
 }

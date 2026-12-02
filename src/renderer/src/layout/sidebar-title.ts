@@ -33,6 +33,6 @@ export function useSidebarTitle(selectedCardId: string | null): string {
   if (specialKind === 'place') return PLACE_META.find((p) => p.id === placeId)?.name ?? planetName
   if (specialKind === 'identity') return `${isVoidPlans ? 'Void Plans Identity' : 'Earthly Being Identity'}: ${personName}`
   if (specialKind === 'workspace') return 'Working Space'
-  if (specialKind === 'profile') return 'L10 · Profile Card'
+  if (specialKind === 'profile') return 'Profile Home Card'
   return isProfileHomeId(selectedCardId) ? 'Profile Home Card' : 'Projects & Workspaces'
 }

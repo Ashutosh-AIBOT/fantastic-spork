@@ -24,6 +24,12 @@ export function Targets({ personId, entries, values }: { personId: string; entri
           <div key={n} className="u-bt s-ef8df17f">
             <b className="s-6f6522a1">Stage {n}</b>
             {([{ name: 'Target' }, { name: 'Unit' }, { name: 'Due' }, { name: 'Status', options: STAGE_STATUS }] as Array<{ name: string; options?: readonly string[] }>).map((f) => { const k = keyOf('stage', f.name, n); return <Answer key={k} personId={personId} def={{ label: f.name, kind: f.options ? 'select' : 'text', options: f.options }} k={k} value={values[k] ?? ''} /> })}
+            {n === 1 ? (
+              <>
+                <Answer personId={personId} def={{ label: 'Target monthly amount ($)', kind: 'number' }} k="stage:1:target_monthly_amount" value={values['stage:1:target_monthly_amount'] ?? ''} />
+                <Answer personId={personId} def={{ label: 'Runway months saved', kind: 'number' }} k="stage:1:runway_months_saved" value={values['stage:1:runway_months_saved'] ?? ''} />
+              </>
+            ) : null}
           </div>
         ))}
       </section>

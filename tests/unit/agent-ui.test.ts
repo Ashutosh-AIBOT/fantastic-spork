@@ -18,6 +18,9 @@ describe('agent pages: up or not, and how to start them', () => {
   it('down + installed → the start command; not installed → the pinned install command', async () => {
     const down = vi.fn(async () => { throw new Error('ECONNREFUSED') })
     expect(await agentUiStatus('hermes', down as never, () => '/x/hermes')).toMatchObject({ up: false, installed: true, how: expect.stringContaining('hermes dashboard --host 127.0.0.1 --port 9119') })
+    expect(await agentUiStatus('openfang', down as never, () => '/x/openfang')).toMatchObject({ up: false, installed: true, url: 'http://127.0.0.1:4200/', how: 'openfang start' })
+    expect(await agentUiStatus('code-server', down as never, () => '/usr/bin/code-server')).toMatchObject({ up: false, installed: true, url: 'http://127.0.0.1:8080/', how: 'code-server --bind-addr 127.0.0.1:8080' })
+    expect((await agentUiStatus('code-server', down as never, () => null)).how).toContain('code-server.dev/install.sh')
     expect((await agentUiStatus('paperclip', down as never, () => null)).how).toContain(`paperclipai@${PAPERCLIP_VERSION}`)
     expect((await agentUiStatus('openclaw', (async () => new Response('ok')) as never, () => null)).up).toBe(true)
   })

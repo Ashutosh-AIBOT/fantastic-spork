@@ -23,8 +23,10 @@ const PAGE_ROWS: readonly SmartRow[] = PAGES.map((p): SmartRow => ({
 const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'xomni', group: SMART_AI_GROUP, title: 'Xomni', icon: '🪐', kind: 'xomni' },
   { id: 'hermes', group: SMART_AI_GROUP, title: 'Hermes', icon: '🪽', kind: 'tab' },
-  { id: 'paperclip', group: SMART_AI_GROUP, title: 'Paperclip', icon: '📎', kind: 'tab' },
   { id: 'openclaw', group: SMART_AI_GROUP, title: 'OpenClaw', icon: '🦞', kind: 'tab' },
+  { id: 'openfang', group: SMART_AI_GROUP, title: 'OpenFang', icon: '🐍', kind: 'tab' },
+  { id: 'paperclip', group: SMART_AI_GROUP, title: 'Paperclip', icon: '📎', kind: 'tab' },
+  { id: 'code-server', group: SMART_AI_GROUP, title: 'VS Code', icon: '💻', kind: 'tab' },
   { id: 'card-mcp', group: SMART_AI_GROUP, title: 'MCP & access', icon: '🔌', kind: 'page' },
   { id: 'card-xomni-stats', group: SMART_AI_GROUP, title: 'Xomni stats', icon: '📊', kind: 'page' },
   { id: 'card-agent-lane', group: SMART_AI_GROUP, title: 'Code lane', icon: '🧬', kind: 'page' }

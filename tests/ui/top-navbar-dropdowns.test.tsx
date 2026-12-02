@@ -265,9 +265,9 @@ describe('Top navbar: mode, working space, profile and card buttons', () => {
     expect(tick('nav-mode-workspace-comp-1')).toBe(true)
     fireEvent.keyDown(document, { key: 'Escape' })
 
-    // D10 → a profile: D11 shows and the Profile card opens.
+    // D10 → a profile: D11 shows and Profile Home opens directly (never L10 Profile Card).
     fireEvent.click(screen.getByTestId('company-btn')); fireEvent.click(screen.getByTestId('company-profile-prof-1'))
-    expect(useSpecialCardUi.getState().activeKind).toBe('profile')
+    expect(useSpecialCardUi.getState().activeKind).toBeNull()
     expect(screen.getByTestId('profile-selector-btn')).toBeTruthy()
 
     // Re-opening Observatory clears every pick below it again.

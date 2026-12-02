@@ -1,5 +1,7 @@
 /** Card control: the tools agents use (over MCP) to read and change a Profile Home card. See AGENTS.md. */
 export { buildCardControl, cardTools } from './build'
+export { createCardAgentRunner } from './card-agent-runner'
+export { CardProcessRegistry } from './process-registry'
 export { createAppCardControl, resolveAppCard } from './wire'
 export { handleCardControlHttp, type CardResolver } from './http'
 export { toolAllowed } from './registry'

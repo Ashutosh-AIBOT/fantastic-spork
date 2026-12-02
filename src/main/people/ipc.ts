@@ -4,6 +4,7 @@ import { handleInvoke } from '../ipc/handle'
 import { buildContext } from '../../shared/person-context'
 import { defaultsOf } from '../../shared/persons'
 import { PersonDataStore } from './person-data-store'
+import { MyGoalsStore } from './my-goals-store'
 import { PeopleStore } from './people-store'
 
 const reply = async <T>(fn: () => Promise<T>): Promise<PeopleResult<T>> => {
@@ -12,8 +13,10 @@ const reply = async <T>(fn: () => Promise<T>): Promise<PeopleResult<T>> => {
 
 let activePeopleStore: PeopleStore | null = null
 let activePersonDataStore: PersonDataStore | null = null
+let activeMyGoalsStore: MyGoalsStore | null = null
 export const getPeopleStore = (): PeopleStore | null => activePeopleStore
 export const getPersonDataStore = (): PersonDataStore | null => activePersonDataStore
+export const getMyGoalsStore = (): MyGoalsStore | null => activeMyGoalsStore
 
 export async function getPersonBrief(personId: string): Promise<string> {
   const store = activePeopleStore; const data = activePersonDataStore
@@ -40,5 +43,10 @@ export function registerPeopleIpc(userData: string): PeopleStore {
   handleInvoke(IpcChannels.PeopleUpdateEntry, (p: { personId: string; entryId: string; patch: Record<string, string | number | boolean> }) => reply(() => data.updateEntry(p?.personId, String(p?.entryId), p?.patch)))
   handleInvoke(IpcChannels.PeopleRemoveEntry, (p: { personId: string; entryId: string }) => reply(() => data.removeEntry(p?.personId, String(p?.entryId))))
   handleInvoke(IpcChannels.PeopleContext, (id: string) => reply(async () => { const who = (await store.listAll()).find((x) => x.id === id); return buildContext(who?.name ?? 'Unknown', defaultsOf(String(id)), await data.get(String(id)), 14, String(id)) }))
+  const myGoals = new MyGoalsStore(join(userData, 'my-goals.json'))
+  activeMyGoalsStore = myGoals
+  handleInvoke(IpcChannels.PeopleMyGoalsGet, (id: string) => reply(() => myGoals.get(String(id))))
+  handleInvoke(IpcChannels.PeopleMyGoalsSavePlan, (p: { personId: string; plan: Parameters<MyGoalsStore['savePlan']>[1]; changeNote: string }) => reply(() => myGoals.savePlan(String(p?.personId), p?.plan, 'user', String(p?.changeNote ?? 'Updated in UI'))))
+  handleInvoke(IpcChannels.PeopleMyGoalsLogResult, (p: { personId: string; date: string; patch: Parameters<MyGoalsStore['upsertDayResult']>[2] }) => reply(() => myGoals.upsertDayResult(String(p?.personId), String(p?.date), p?.patch ?? {}, 'user')))
   return store
 }

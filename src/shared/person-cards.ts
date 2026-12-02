@@ -1,4 +1,5 @@
 import type { DashboardProject, ProjectCardType } from './dashboard-contract'
+import { isCardTrashed } from './card-trash'
 import { personById, personBySlug } from '../voidsplan'
 
 /** The slug of a person from any of their ids (`vp-person-thiago`, `thiago`, a Voids Plans person id); Ashutosh when unknown. */
@@ -21,14 +22,26 @@ export function belongsToPerson(project: Pick<DashboardProject, 'id' | 'companyI
   return !isOtherVoidPerson && slug === 'ashutosh'
 }
 
+function ownsUserProjectCard(p: DashboardProject, slug: string, profileId?: string): boolean {
+  const cardType: ProjectCardType = p.cardType ?? 'freelance'
+  if (cardType === 'smart_ai' || cardType === 'domain_scraper') return false
+  if (profileId) return p.profileId === profileId
+  return belongsToPerson(p, slug)
+}
+
 /** All non-system, active project cards of the person (or strictly of `profileId` when given). Smart AI and scraper cards are never "projects". */
 export function personCards(projects: readonly DashboardProject[], personId: string, profileId?: string): DashboardProject[] {
   const slug = resolvePersonSlug(personId)
   return projects.filter((p) => {
-    if (p.workflowStatus === 'completed' || p.workflowStatus === 'removed') return false
-    const cardType: ProjectCardType = p.cardType ?? 'freelance'
-    if (cardType === 'smart_ai' || cardType === 'domain_scraper') return false
-    if (profileId) return p.profileId === profileId
-    return belongsToPerson(p, slug)
+    if (p.workflowStatus === 'completed' || isCardTrashed(p)) return false
+    return ownsUserProjectCard(p, slug, profileId)
   })
+}
+
+/** Trashed project cards of the person (1-week recovery window before automatic permanent delete). */
+export function trashedCards(projects: readonly DashboardProject[], personId: string, profileId?: string): DashboardProject[] {
+  const slug = resolvePersonSlug(personId)
+  return projects
+    .filter((p) => !p.system && isCardTrashed(p) && ownsUserProjectCard(p, slug, profileId))
+    .sort((a, b) => (b.deletedAt ?? b.createdAt).localeCompare(a.deletedAt ?? a.createdAt))
 }

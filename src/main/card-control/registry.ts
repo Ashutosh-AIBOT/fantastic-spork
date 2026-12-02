@@ -20,6 +20,8 @@ export interface AuditEntry {
  * (L11) get every tool; any other card gets the card pack only, scoped to itself and the cards inside it.
  */
 export function toolAllowed(t: Pick<CardTool, 'cardPack'>, ctx: Pick<ToolContext, 'card'>): boolean {
+  if (ctx.card?.hierarchy === 'observer' && ctx.card.level === 'L7') return true
+  if (ctx.card?.hierarchy === 'identity' && ctx.card.level === 'L8') return true
   return Boolean(t.cardPack) || !ctx.card || ctx.card.level === 'L1' || ctx.card.level === 'L11'
 }
 

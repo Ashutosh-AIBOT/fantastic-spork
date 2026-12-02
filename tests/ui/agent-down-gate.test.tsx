@@ -16,8 +16,10 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('Hermes / Paperclip / OpenClaw tabs are never just blank', () => {
-  it('only the three agent tabs', () => {
+  it('only the five agent/code-server tabs', () => {
     expect(agentOfTab('c:preset:hermes')).toBe('hermes')
+    expect(agentOfTab('c:preset:openfang')).toBe('openfang')
+    expect(agentOfTab('c:preset:code-server')).toBe('code-server')
     expect(agentOfTab('c:preset:slack')).toBeNull()
     expect(agentOfTab(null)).toBeNull()
   })

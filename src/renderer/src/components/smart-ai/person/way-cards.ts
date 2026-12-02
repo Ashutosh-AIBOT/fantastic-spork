@@ -22,13 +22,14 @@ const WAY_CARD_TYPES: Record<string, readonly ProjectCardType[]> = {
     'exam_prep',
     'language_learning',
     'coding_skills',
-    'research_study'
+    'research_study',
+    'personal_study_goal'
   ]
 }
 
 const DEFAULT_ADD_TYPE: Record<string, ProjectCardType> = {
   company: 'auto_job_apply',
-  content: 'freelance',
+  content: 'content_creation',
   social: 'freelance',
   trader: 'freelance',
   freelancer: 'freelance',
