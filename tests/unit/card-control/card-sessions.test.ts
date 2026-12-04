@@ -42,7 +42,7 @@ const EXPECTED_L5_CARD_PACK = [
   'research_result', 'research_cancel', 'list_answer_modes', 'report_work_log', 'report_task_update', 'report_work_day',
   'report_work_days', 'report_jobs', 'report_leads', 'workspace_bindings', 'workspace_list', 'workspace_read',
   'workspace_create', 'workspace_update', 'workspace_pin', 'workspace_delete', 'desk_list', 'desk_today', 'desk_history',
-  'desk_add', 'desk_learn_now', 'analysis_today', 'analysis_improvements', 'analysis_history', 'analysis_run', 'analysis_mark',
+  'desk_add', 'desk_learn_now', 'analysis_today', 'analysis_improvements', 'analysis_history', 'analysis_run', 'analysis_mark', 'assign_card_task_to_agent', 'card_agent_report_to_xomni',
   'system_mode_level_schedules', 'system_mode_status', 'memory_recall', 'memory_remember', 'computer_use_status',
   'computer_use_toggle', 'computer_use_a2a_request', 'computer_use_action', 'computer_use_vscode_task',
   'card_guardrails_read', 'card_guardrails_improve', 'skill_evaluate_bar', 'skill_propose_to_parent',

@@ -13,26 +13,39 @@ describe('ensureMidnightDailyPlan', () => {
     })
     const recordJournal = vi.fn()
 
+    const onRolloverSummary = vi.fn()
+    doc = upsertDayResultInDoc(doc, '2026-12-02', { status: 'pending', actualDonePoints: ['Shipped feature', '[AI] Fixed unit tests'], notes: [{ id: 'y1', at: '2026-12-02T00:00:00Z', author: 'system', text: 'Plan' }, { id: 'y2', at: '2026-12-02T00:00:00Z', author: 'system', text: '1. Ship' }, { id: 'y3', at: '2026-12-02T00:00:00Z', author: 'system', text: '2. Test' }, { id: 'y4', at: '2026-12-02T00:00:00Z', author: 'system', text: '3. Deploy' }] }, 'user')
+
     const first = await ensureMidnightDailyPlan({
       personId: 'vp-person-ashutosh',
       today: '2026-12-03',
       getGoals: async () => doc,
       saveDayResult,
-      recordJournal
+      recordJournal,
+      onRolloverSummary
     })
     expect(first).toBe(true)
-    expect(saveDayResult).toHaveBeenCalledTimes(1)
-    expect(savedNotes.length).toBeGreaterThanOrEqual(4)
+    expect(saveDayResult).toHaveBeenCalledTimes(2)
+    expect(doc.resultsByDate?.['2026-12-02']?.status).toBe('partial')
+    expect(savedNotes.length).toBeGreaterThanOrEqual(5)
     expect(recordJournal).toHaveBeenCalledTimes(1)
+    expect(onRolloverSummary).toHaveBeenCalledWith(expect.objectContaining({
+      today: '2026-12-03',
+      yesterday: '2026-12-02',
+      yesterdayStatus: 'partial',
+      humanDoneCount: 1,
+      aiDoneCount: 1
+    }))
 
     const second = await ensureMidnightDailyPlan({
       personId: 'vp-person-ashutosh',
       today: '2026-12-03',
       getGoals: async () => doc,
       saveDayResult,
-      recordJournal
+      recordJournal,
+      onRolloverSummary
     })
     expect(second).toBe(false)
-    expect(saveDayResult).toHaveBeenCalledTimes(1)
+    expect(saveDayResult).toHaveBeenCalledTimes(2)
   })
 })
