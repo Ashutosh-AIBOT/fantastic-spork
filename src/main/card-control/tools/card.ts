@@ -1,5 +1,4 @@
-import { profileHomeCardId } from '../../../shared/profile-home'
-import { resolvePersonSlug } from '../../../shared/person-cards'
+import { resolveProfileHomeCardId } from '../../../shared/person-cards'
 import { isInScope, SCOPE_TABLE } from '../../../shared/card-scope'
 import type { ActivityKind } from '../../../shared/card-activity'
 import type { Cadence } from '../../../shared/schedules'
@@ -13,15 +12,19 @@ import type { CardTool, ToolContext } from '../types'
 type Seg = { level: string; id: string; name?: string }
 
 /** The card a call works on: the session's card, or (a person session, which is how Hermes and OpenClaw are connected) the person's own Profile Home. */
-function session(d: CardControlDeps, ctx: ToolContext): NonNullable<ToolContext['card']> {
+async function session(d: CardControlDeps, ctx: ToolContext): Promise<NonNullable<ToolContext['card']>> {
   if (ctx.card) return ctx.card
-  const id = profileHomeCardId(resolvePersonSlug(ctx.personId))
+  const [projects, people] = await Promise.all([
+    d.projects.list().catch(() => []),
+    d.listPeople?.().catch(() => []) ?? []
+  ])
+  const id = resolveProfileHomeCardId(ctx.personId, projects, people)
   return { id, level: 'L11', path: d.cards?.pathOf(id) ?? [{ level: 'L11', id, name: 'Profile Home' }] }
 }
 
 /** The target card's path, refused unless it is the session's card or below it. */
-function inScopePath(d: CardControlDeps, ctx: ToolContext, cardId: string | undefined): { id: string; path: Seg[] } {
-  const me = session(d, ctx)
+async function inScopePath(d: CardControlDeps, ctx: ToolContext, cardId: string | undefined): Promise<{ id: string; path: Seg[] }> {
+  const me = await session(d, ctx)
   if (!cardId || cardId === me.id) return { id: me.id, path: me.path }
   const path = d.cards?.pathOf(cardId) ?? null
   if (!path || !isInScope(me.path, path)) throw new Error(`out_of_scope: ${cardId} is not inside ${me.id}`)
@@ -37,7 +40,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
       description: 'The card this session belongs to: id, level, name, its path from the top, and what it may reach.',
       input: { type: 'object', properties: {} },
       run: async (_a, ctx) => {
-        const c = session(d, ctx)
+        const c = await session(d, ctx)
         return { id: c.id, level: c.level, name: c.path.at(-1)?.name ?? c.id, path: c.path.map((p) => `${p.level} ${p.name ?? p.id}`).join(' › '), scope: SCOPE_TABLE[c.level] }
       }
     },
@@ -46,7 +49,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
       description: 'Every card below this one that has a log (direct children first), with its level, last activity and event count.',
       input: { type: 'object', properties: { directOnly: { type: 'boolean', description: 'Only the direct children.' } } },
       run: async (a, ctx) => {
-        const me = session(d, ctx)
+        const me = await session(d, ctx)
         const rows = d.activity.cards().flatMap((c) => {
           if (c.cardId === me.id) return []
           const path = d.cards?.pathOf(c.cardId)
@@ -68,7 +71,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
         limit: { type: 'integer', minimum: 1, maximum: 2000 }
       } },
       run: async (a, ctx) => {
-        const t = inScopePath(d, ctx, a.cardId as string | undefined)
+        const t = await inScopePath(d, ctx, a.cardId as string | undefined)
         const kinds = Array.isArray(a.kinds) ? (a.kinds as string[]).filter((k): k is ActivityKind => (KINDS as readonly string[]).includes(k)) : undefined
         const limit = typeof a.limit === 'number' ? a.limit : 200
         if (a.includeChildren === true) {
@@ -83,7 +86,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
       description: 'The person’s schedules on this card (and, with includeChildren, the cards inside it) and the jobs the app runs by itself.',
       input: { type: 'object', properties: { cardId: { type: 'string', maxLength: 300 }, includeChildren: { type: 'boolean' } } },
       run: async (a, ctx) => {
-        const t = inScopePath(d, ctx, a.cardId as string | undefined)
+        const t = await inScopePath(d, ctx, a.cardId as string | undefined)
         if (!d.cards) throw new Error('schedules are not available')
         return { user: d.cards.schedules({ cardId: t.id, path: t.path as never, includeChildren: a.includeChildren === true }), system: d.cards.systemJobs() }
       }
@@ -97,7 +100,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
         day: { type: 'integer', minimum: 0, maximum: 6 }, at: { type: 'string', maxLength: 40 }
       } },
       run: async (a, ctx) => {
-        const t = inScopePath(d, ctx, a.cardId as string | undefined)
+        const t = await inScopePath(d, ctx, a.cardId as string | undefined)
         if (!d.cards) throw new Error('schedules are not available')
         const cadence: Cadence = a.type === 'once' ? { type: 'once', at: String(a.at ?? '') } : a.type === 'weekly' ? { type: 'weekly', day: Number(a.day ?? 1), time: String(a.time ?? '') } : { type: 'daily', time: String(a.time ?? '') }
         return d.cards.addSchedule({ cardId: t.id, cardPath: t.path as never, title: String(a.title), note: a.note as string | undefined, cadence })
@@ -108,7 +111,7 @@ export function cardTools(d: CardControlDeps): CardTool[] {
       description: 'Pause or resume one of this card\'s own schedules/checks (id from list_card_schedules). Nothing is deleted.',
       input: { type: 'object', required: ['id', 'enabled'], properties: { id: { type: 'string', maxLength: 80 }, enabled: { type: 'boolean' }, cardId: { type: 'string', maxLength: 300 } } },
       run: async (a, ctx) => {
-        const t = inScopePath(d, ctx, a.cardId as string | undefined)
+        const t = await inScopePath(d, ctx, a.cardId as string | undefined)
         if (!d.cards?.setScheduleEnabled) throw new Error('schedules are not available')
         return d.cards.setScheduleEnabled(t.id, String(a.id), a.enabled === true)
       }

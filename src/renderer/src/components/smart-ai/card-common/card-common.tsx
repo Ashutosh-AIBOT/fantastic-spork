@@ -6,6 +6,7 @@ import { AgentApprovalsPage } from '../person/AgentApprovalsPage'
 import { CardLogsPage } from './CardLogsPage'
 import { CardSchedulesPage, systemJobsFor } from './CardSchedulesPage'
 import { CardMcpPage } from './CardMcpPage'
+import { ComputerUseHubPage } from '../pages/ComputerUseHubPage'
 import { CardKeysPage } from './CardKeysPage'
 import { ChildCardPage } from './ChildCardPage'
 import { XomniStatsPage } from '../stats/XomniStatsPage'
@@ -14,6 +15,9 @@ import { ReportWorkPage } from '../report/ReportWorkPage'
 import { ReportGoalsPage } from '../report/ReportGoalsPage'
 import { ReportFeedPage } from '../report/ReportFeedPage'
 import { WorkspaceHomePage, WorkspaceItemPage } from '../report/WorkspacePages'
+import { WorkspaceSkillsPage } from '../report/WorkspaceSkillsPage'
+import { WorkspaceIssuesPage } from '../report/WorkspaceIssuesPage'
+import { WorkspaceFilesPage } from '../report/WorkspaceFilesPage'
 import { MirrorTodayPage, MirrorHistoryPage } from '../mirror/MirrorPages'
 import { GithubSyncPage } from '../sync/GithubSyncPage'
 import { DeskPage } from '../desk/DeskPage'
@@ -26,7 +30,7 @@ import { ToolboxConnectorsPage, ToolboxListPage } from '../../toolbox'
 import type { SidebarGroup, SidebarRowItem } from '../../cards/LevelCardSidebar'
 
 /** The tabs every L1–L11 card has (P13); L12 has Logs. The same ids on every level so one page serves all. */
-export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news', scGithub: 'card-sc-github', dNews: 'card-desk-news', dImportant: 'card-desk-important', dCritical: 'card-desk-critical', dHistory: 'card-desk-history', mToday: 'card-mirror-today', mHistory: 'card-mirror-history' } as const
+export const COMMON_TABS = { knowledge: 'card-knowledge', permissions: 'card-permissions', schedules: 'card-schedules', logs: 'card-logs', mcp: 'card-mcp', cuaHub: 'card-cua-hub', tbApis: 'card-toolbox-apis', tbMcp: 'card-toolbox-mcp', tbConnectors: 'card-toolbox-connectors', keys: 'card-keys', child: 'card-child', stats: 'card-xomni-stats', lane: 'card-agent-lane', rWork: 'card-report-work', rGoals: 'card-report-goals', rJobs: 'card-report-jobs', rLeads: 'card-report-leads', wsHome: 'card-workspace', wsSkills: 'card-workspace-skills', wsIssues: 'card-workspace-issues', wsFiles: 'card-workspace-files', scControl: 'card-sc-control', scJobs: 'card-sc-jobs', scCompanies: 'card-sc-companies', scEvents: 'card-sc-events', scLeads: 'card-sc-leads', scNews: 'card-sc-news', scGithub: 'card-sc-github', dNews: 'card-desk-news', dImportant: 'card-desk-important', dCritical: 'card-desk-critical', dHistory: 'card-desk-history', mToday: 'card-mirror-today', mHistory: 'card-mirror-history' } as const
 const ALL = new Set<string>(Object.values(COMMON_TABS))
 /** A workspace item's own page: `card-ws:<id>`. */
 export const WS_PREFIX = 'card-ws:'
@@ -105,7 +109,7 @@ export function withCommonRows(groups: SidebarGroup[], activeTab: string | null 
   out.push({ id: 'report-centre', title: '📑 Report Centre', items: REPORT_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-report-${k}`, onClick: () => setTab(id) })) })
   out.push({ id: 'knowledge-desk', title: '🧠 Knowledge Desk', items: DESK_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-desk-${k}`, onClick: () => setTab(id) })) })
   out.push({ id: 'scraper-controller', title: '🕸️ Scraper Controller', items: SCRAPER_ROWS.map(([id, icon, label, k]) => ({ id, icon, label, active: activeTab === id, testId: `${prefix}-row-sc-${k}`, onClick: () => setTab(id) })) })
-  out.push({ id: 'xomni-workspace', title: '🧪 Xomni Workspace', items: [{ id: COMMON_TABS.wsHome, icon: '🗂️', label: 'All items', active: activeTab === COMMON_TABS.wsHome, testId: `${prefix}-row-workspace`, onClick: () => setTab(COMMON_TABS.wsHome) }, ...(asBadges(badges).workspace ?? []).map((w) => ({ id: w.id, icon: w.icon, label: w.title, active: activeTab === w.id, testId: `${prefix}-row-ws-${w.id.slice(8)}`, onClick: () => setTab(w.id) }))] })
+  out.push({ id: 'xomni-workspace', title: '🧪 Xomni Workspace', items: [{ id: COMMON_TABS.wsHome, icon: '🗂️', label: 'All items', active: activeTab === COMMON_TABS.wsHome, testId: `${prefix}-row-workspace`, onClick: () => setTab(COMMON_TABS.wsHome) }, { id: COMMON_TABS.wsSkills, icon: '🧬', label: 'Skills & Evolution', active: activeTab === COMMON_TABS.wsSkills, testId: `${prefix}-row-ws-skills`, onClick: () => setTab(COMMON_TABS.wsSkills) }, { id: COMMON_TABS.wsIssues, icon: '🩺', label: 'Issues & Improvements', active: activeTab === COMMON_TABS.wsIssues, testId: `${prefix}-row-ws-issues`, onClick: () => setTab(COMMON_TABS.wsIssues) }, { id: COMMON_TABS.wsFiles, icon: '📁', label: 'Agent Files', active: activeTab === COMMON_TABS.wsFiles, testId: `${prefix}-row-ws-files`, onClick: () => setTab(COMMON_TABS.wsFiles) }, ...(asBadges(badges).workspace ?? []).map((w) => ({ id: w.id, icon: w.icon, label: w.title, active: activeTab === w.id, testId: `${prefix}-row-ws-${w.id.slice(8)}`, onClick: () => setTab(w.id) }))] })
   out.push({ id: 'toolbox', title: '🧰 Toolbox', items: [[COMMON_TABS.tbApis, '🔌', 'Free APIs', 'apis'], [COMMON_TABS.tbMcp, '🧩', 'MCP servers', 'mcp'], [COMMON_TABS.tbConnectors, '🐙', 'Connectors', 'connectors']].map(([id, icon, label, k]) => ({ id: id!, icon: icon!, label: label!, active: activeTab === id, testId: `${prefix}-row-toolbox-${k}`, onClick: () => setTab(id!) })) })
   out.push({ id: 'keys', title: 'Keys & access', items: [{ id: COMMON_TABS.keys, icon: '🔑', label: 'Keys & access', active: activeTab === COMMON_TABS.keys, testId: `${prefix}-row-keys`, onClick: () => setTab(COMMON_TABS.keys) }] })
   out.push({ id: 'logs', title: 'Logs', items: [{ id: COMMON_TABS.logs, icon: '📜', label: 'Card logs', ...alert(asBadges(badges).errorsToday), active: activeTab === COMMON_TABS.logs, testId: `${prefix}-row-logs`, onClick: () => setTab(COMMON_TABS.logs) }] })
@@ -131,6 +135,7 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.knowledge) return <KnowledgePage ctx={ctx} />
   if (tab === COMMON_TABS.logs) return <CardLogsPage ctx={ctx} />
   if (tab === COMMON_TABS.mcp) return <CardMcpPage ctx={ctx} />
+  if (tab === COMMON_TABS.cuaHub) return <ComputerUseHubPage ctx={ctx} />
   if (tab === COMMON_TABS.stats) return <XomniStatsPage />
   if (tab === COMMON_TABS.lane) return <AgentLanePage />
   if (tab === COMMON_TABS.rWork) return <ReportWorkPage />
@@ -151,6 +156,9 @@ export function CardCommonPage({ tab }: { tab: string }): React.JSX.Element | nu
   if (tab === COMMON_TABS.scLeads) return <ScraperFamilyPage family="leads" />
   if (tab === COMMON_TABS.scNews) return <ScraperFamilyPage family="news" />
   if (tab === COMMON_TABS.wsHome) return <WorkspaceHomePage />
+  if (tab === COMMON_TABS.wsSkills) return <WorkspaceSkillsPage />
+  if (tab === COMMON_TABS.wsIssues) return <WorkspaceIssuesPage />
+  if (tab === COMMON_TABS.wsFiles) return <WorkspaceFilesPage />
   if (tab?.startsWith(WS_PREFIX)) return <WorkspaceItemPage id={tab.slice(WS_PREFIX.length)} />
   if (tab === COMMON_TABS.tbApis) return <ToolboxListPage kind="api" />
   if (tab === COMMON_TABS.tbMcp) return <ToolboxListPage kind="mcp" />

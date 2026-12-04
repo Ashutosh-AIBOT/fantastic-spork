@@ -4,6 +4,6 @@ export function mirrorChats(key: string, convs: readonly unknown[]): void {
   try {
     const api = window.api?.collections?.chatMirror; if (!api) return
     clearTimeout(timers.get(key))
-    timers.set(key, setTimeout(() => { timers.delete(key); void api({ key, convs: [...convs] }).catch(() => undefined) }, 2500))
+    timers.set(key, setTimeout(() => { timers.delete(key); void api({ key, convs: [...convs] }).catch(() => undefined) }, 400))
   } catch { /* a convenience */ }
 }

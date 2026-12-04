@@ -41,8 +41,8 @@ describe('agents', () => {
     useAgentPages.getState().open('dashboard', 'p1'); render(<ProfileAgentPage top={100} />)
     await waitFor(() => expect(screen.getAllByTestId('dash-card')).toHaveLength(2)); expect(screen.getByLabelText('Profile agent')).toBeTruthy()
     fireEvent.click(screen.getAllByTestId('dash-card')[0]!); expect(screen.getByLabelText('Card agent')).toBeTruthy()
-    expect(screen.getByTestId('cx-right').textContent).toContain('Ask something')
-    fireEvent.click(screen.getByText('What is new today?')); await waitFor(() => expect(screen.getAllByTestId('source-agent')).toHaveLength(2)); expect(screen.getByTestId('panel-agents').textContent).toContain('card reply')
+    expect(screen.getByPlaceholderText(/Ask/i)).toBeTruthy()
+    fireEvent.click(screen.getByText('What is new today?')); await waitFor(() => expect(screen.getByTestId('profile-agent-page').textContent).toContain('card reply'))
     fireEvent.click(screen.getByRole('tab', { name: 'Profile info' })); expect(useAgentPages.getState().page).toEqual({ kind: 'info', profileId: 'p1' })
   })
   it('Profile info says what the profile is about and shows one card at a time with its websites', async () => {

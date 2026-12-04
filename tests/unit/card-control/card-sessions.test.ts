@@ -35,6 +35,20 @@ function control(): { c: CardControl; added: UserSchedule[]; audits: string[] } 
   }
   return { c: buildCardControl(f.deps, (e) => audits.push(`${e.cardId ?? '-'} ${e.tool} ${e.status}`)), added, audits }
 }
+const EXPECTED_L5_CARD_PACK = [
+  'get_card', 'list_cards_in_scope', 'read_card_logs', 'list_card_schedules', 'add_card_check', 'set_card_check_enabled',
+  'list_keys', 'request_key_access', 'use_key', 'search_knowledge', 'get_summary', 'knowledge_query', 'ask_xomni',
+  'knowledge_feedback', 'find_public_api', 'find_mcp_server', 'connector_call', 'research_start', 'research_status',
+  'research_result', 'research_cancel', 'list_answer_modes', 'report_work_log', 'report_task_update', 'report_work_day',
+  'report_work_days', 'report_jobs', 'report_leads', 'workspace_bindings', 'workspace_list', 'workspace_read',
+  'workspace_create', 'workspace_update', 'workspace_pin', 'workspace_delete', 'desk_list', 'desk_today', 'desk_history',
+  'desk_add', 'desk_learn_now', 'analysis_today', 'analysis_improvements', 'analysis_history', 'analysis_run', 'analysis_mark',
+  'system_mode_level_schedules', 'system_mode_status', 'memory_recall', 'memory_remember', 'computer_use_status',
+  'computer_use_toggle', 'computer_use_a2a_request', 'computer_use_action', 'computer_use_vscode_task',
+  'card_guardrails_read', 'card_guardrails_improve', 'skill_evaluate_bar', 'skill_propose_to_parent',
+  'skill_vault_list', 'skill_retire_inherited', 'mirror_evening_improvement', 'xomni_files_list', 'xomni_file_read',
+  'xomni_suggest_rule', 'list_approvals'
+]
 const call = async (c: CardControl, name: string, args: Record<string, unknown>, cardId?: string) =>
   c.call(name, args, { personId: 'vp-person-ashutosh', caller: 'mcp:test', ...(cardId ? { card: card(cardId) } : {}) })
 
@@ -59,7 +73,7 @@ describe('P15: an MCP session can be any card, and reaches only that card and th
   it('a card session cannot use the person\'s laptop/profile tools; The Void and a person session still can', async () => {
     const { c } = control()
     const names = (cardId?: string) => c.listFor(cardId ? { card: card(cardId) } : {}).map((t) => t.name)
-    expect(names('L5:sol')).toEqual(['get_card', 'list_cards_in_scope', 'read_card_logs', 'list_card_schedules', 'add_card_check', 'set_card_check_enabled', 'list_keys', 'request_key_access', 'use_key', 'search_knowledge', 'get_summary', 'knowledge_query', 'ask_xomni', 'knowledge_feedback', 'find_public_api', 'find_mcp_server', 'connector_call', 'research_start', 'research_status', 'research_result', 'research_cancel', 'list_answer_modes', 'report_work_log', 'report_task_update', 'report_work_day', 'report_work_days', 'report_jobs', 'report_leads', 'workspace_bindings', 'workspace_list', 'workspace_read', 'workspace_create', 'workspace_update', 'workspace_pin', 'workspace_delete', 'desk_list', 'desk_today', 'desk_history', 'desk_add', 'desk_learn_now', 'analysis_today', 'analysis_improvements', 'analysis_history', 'analysis_run', 'analysis_mark'])
+    expect(names('L5:sol')).toEqual(EXPECTED_L5_CARD_PACK)
     expect(await call(c, 'get_project_card', {}, 'L5:sol')).toMatchObject({ status: 'error', error: expect.stringContaining('out_of_scope') })
     expect(names().length).toBeGreaterThan(40)
     expect(c.listFor({ card: { id: 'L1:the-void', level: 'L1', path: [MW[0]!] } }).length).toBe(names().length)
@@ -94,8 +108,8 @@ describe('P15: an MCP session can be any card, and reaches only that card and th
 
   it('connect snippets name the card, use the found script path, and contain no token', () => {
     const s = mcpConnectSnippets('L5:sol', '/opt/cosmic/scripts/cosmic-card-mcp.mjs')
-    expect(s.claude).toBe('claude mcp add cosmic-l5-sol -- node "/opt/cosmic/scripts/cosmic-card-mcp.mjs" --card "L5:sol" --agent claude')
-    expect(s.agy).toBe('agy mcp add cosmic-l5-sol -- node "/opt/cosmic/scripts/cosmic-card-mcp.mjs" --card "L5:sol" --agent agy')
+    expect(s.claude).toBe('claude mcp add cosmic-l5-sol -- node "/opt/cosmic/scripts/cosmic-card-mcp.mjs" "--card" "L5:sol" --agent claude')
+    expect(s.agy).toBe('agy mcp add cosmic-l5-sol -- node "/opt/cosmic/scripts/cosmic-card-mcp.mjs" "--card" "L5:sol" --agent agy')
     expect(JSON.parse(s.openclaw).mcpServers['cosmic-l5-sol'].args).toEqual(['/opt/cosmic/scripts/cosmic-card-mcp.mjs', '--card', 'L5:sol', '--agent', 'openclaw'])
     expect(s.hermes).toContain('--card')
     for (const v of Object.values(s)) expect(v).not.toMatch(/token/i)
@@ -127,7 +141,7 @@ describe('P15 end to end: the MCP script with --card reaches only that card', ()
 
   it('tools/list over --card shows the card pack only; an unknown card is refused', async () => {
     const list = await rpc(['--card', 'L5:sol', '--agent', 'claude'], 'tools/list')
-    expect(((list.result as { tools: Array<{ name: string }> }).tools).map((t) => t.name)).toEqual(['get_card', 'list_cards_in_scope', 'read_card_logs', 'list_card_schedules', 'add_card_check', 'set_card_check_enabled', 'list_keys', 'request_key_access', 'use_key', 'search_knowledge', 'get_summary', 'knowledge_query', 'ask_xomni', 'knowledge_feedback', 'find_public_api', 'find_mcp_server', 'connector_call', 'research_start', 'research_status', 'research_result', 'research_cancel', 'list_answer_modes', 'report_work_log', 'report_task_update', 'report_work_day', 'report_work_days', 'report_jobs', 'report_leads', 'workspace_bindings', 'workspace_list', 'workspace_read', 'workspace_create', 'workspace_update', 'workspace_pin', 'workspace_delete', 'desk_list', 'desk_today', 'desk_history', 'desk_add', 'desk_learn_now', 'analysis_today', 'analysis_improvements', 'analysis_history', 'analysis_run', 'analysis_mark'])
+    expect(((list.result as { tools: Array<{ name: string }> }).tools).map((t) => t.name)).toEqual(EXPECTED_L5_CARD_PACK)
     const bad = await rpc(['--card', 'L9:nobody'], 'tools/list')
     expect(JSON.stringify(bad)).toContain('unknown_card')
     const init = await rpc(['--card', 'L5:sol'], 'initialize', { protocolVersion: '2025-06-18' })

@@ -44,27 +44,27 @@ describe('AgentBridgePanel', () => {
 
     expect(screen.getByTestId('agent-bridge-panel')).toBeTruthy()
     expect(screen.getByTestId('bridge-hermes-card').textContent).toContain('● Connected')
-    expect(screen.getByTestId('bridge-openclaw-card').textContent).toContain('○ Available (:18789)')
+    expect(screen.getByTestId('bridge-openclaw-card').textContent).toContain('○ Available')
     expect(screen.getByText('Disconnect')).toBeTruthy()
-    expect(screen.getByText('Connect to OpenClaw')).toBeTruthy()
+    expect(screen.getByText('Connect')).toBeTruthy()
   })
 
-  it('clicking Connect to OpenClaw invokes agentBridgeSet with openclaw and true', async () => {
+  it('clicking Connect on OpenClaw invokes agentBridgeSet with openclaw and true', async () => {
     render(<AgentBridgePanel project={project} />)
     await act(async () => undefined)
 
-    const connectBtn = screen.getByText('Connect to OpenClaw')
+    const connectBtn = screen.getByText('Connect')
     fireEvent.click(connectBtn)
     await act(async () => undefined)
 
     expect(agentBridgeSet).toHaveBeenCalledWith('openclaw', true, 'vp-person-ashutosh')
   })
 
-  it('clicking Sync Profile invokes agentBridgeSync', async () => {
+  it('clicking Sync invokes agentBridgeSync', async () => {
     render(<AgentBridgePanel project={project} />)
     await act(async () => undefined)
 
-    const syncBtn = screen.getByText('Sync Profile')
+    const syncBtn = screen.getByText('Sync')
     fireEvent.click(syncBtn)
     await act(async () => undefined)
 
@@ -75,7 +75,7 @@ describe('AgentBridgePanel', () => {
     render(<AgentBridgePanel project={project} />)
     await act(async () => undefined)
 
-    const regBtn = screen.getByText('Register in OpenClaw')
+    const regBtn = screen.getAllByText('Register')[0]!
     fireEvent.click(regBtn)
     await act(async () => undefined)
 

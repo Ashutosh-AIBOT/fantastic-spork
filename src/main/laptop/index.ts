@@ -1,4 +1,7 @@
 import { IpcChannels } from '../../shared/ipc-contract'
+import { resolveRolePolicy } from '../../shared/card-roles'
+import { cuaCoordinator, type CuaUrgency } from '../card-control/cua-coordinator'
+import { type CodingController, handoverGoalsController, listAllFreelancerGoals, readFreelancerGoals } from '../card-control/freelancer-goals'
 import { handleInvoke } from '../ipc/handle'
 import { detectAgents, setAgent } from './agents'
 import { log } from '../logging'
@@ -55,6 +58,9 @@ import { setMorningSink } from './morning-sink'
 import { judge, readHardware } from '../hardware-guard'
 import { homedir } from 'node:os'
 import { saveDigest } from './context-layers'
+import { startSelfGrowingBoot } from './self-growing-boot'
+import { cardActivity } from '../card-activity'
+import { registerSkillsEvolutionIpc } from '../skills-evolution/ipc'
 
 export { laptopAnswer } from './answer'
 export { smartCardContext, smartCardReply } from './card-chat'
@@ -74,10 +80,11 @@ export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgen
  * (once, a few seconds after the app starts; each with its one fixed command).
  */
 let stopScanSchedule: (() => void) | null = null
+let stopSelfGrowing: (() => void) | null = null
 
 /** P15: a card's MCP & access page: its tools for its level, whether it has its own token, and how to connect agents. */
-export function mcpCardStatus(control: CardControl, cardId: string, level: string): McpCardStatus {
-  const card = level === 'app' ? undefined : { id: cardId, level: level as never, path: [] }
+export function mcpCardStatus(control: CardControl, cardId: string, level: string, cardType?: string): McpCardStatus {
+  const card = level === 'app' ? undefined : { id: cardId, level: level as never, path: [], ...(cardType ? { cardType } : {}) }
   const hierarchyController =
     level === 'L7'
       ? { role: 'observer' as const, label: 'Observer Whole-Hierarchy Controller MCP', scopeDescription: 'Full end-to-end control over this Observer (L7) and every child card below it (WorldEScrapers, Identities, Workspaces, Profiles, Profile Homes & Project cards).', connect: mcpHierarchySnippets(cardId, 'observer') }
@@ -94,11 +101,12 @@ export function mcpCardStatus(control: CardControl, cardId: string, level: strin
 }
 
 /** Stops the automatic scans (app quit). */
-export function stopLaptopSchedules(): void { stopScanSchedule?.(); stopScanSchedule = null }
+export function stopLaptopSchedules(): void { stopScanSchedule?.(); stopScanSchedule = null; stopSelfGrowing?.(); stopSelfGrowing = null }
 
 export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { control: CardControl; mcpRoute: McpRoute }): void {
   startHealthServer(card?.mcpRoute)
   registerProtectionIpc()
+  registerSkillsEvolutionIpc(card?.control)
   stopScanSchedule?.()
   stopScanSchedule = startScanSchedule()
   // Stop the scan schedule and the activity log timers when the app quits (kept here so src/main/index.ts stays at its size).
@@ -108,9 +116,40 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
     const { control } = card
     handleInvoke(IpcChannels.CardControlTools, async () => ({ ok: true as const, value: control.list() }))
     handleInvoke(IpcChannels.CardControlApprovals, async () => ({ ok: true as const, value: control.approvals() }))
-    handleInvoke(IpcChannels.McpCardStatus, async (q: { cardId: string; level: string }) => { try { return { ok: true as const, value: mcpCardStatus(control, String(q?.cardId ?? ''), String(q?.level ?? 'app')) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+    handleInvoke(IpcChannels.McpCardStatus, async (q: { cardId: string; level: string; cardType?: string }) => { try { return { ok: true as const, value: mcpCardStatus(control, String(q?.cardId ?? ''), String(q?.level ?? 'app'), q?.cardType ? String(q.cardType) : undefined) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
     handleInvoke(IpcChannels.McpCardRotate, async (q: { cardId: string }) => { try { if (!q?.cardId) throw new Error('no card'); rotateCardToken(String(q.cardId)); return { ok: true as const, value: true } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
     handleInvoke(IpcChannels.CardControlDecide, async (req: { approvalId: string; approved: boolean }) => { try { return { ok: true as const, value: await control.decide(String(req?.approvalId), req?.approved === true) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+    handleInvoke(IpcChannels.CuaHubState, async () => ({ ok: true as const, value: cuaCoordinator.getState() }))
+    handleInvoke(IpcChannels.CuaHubToggle, async (q: { cardId: string; cardName?: string; level?: string; cardType?: string; agent?: string; enabled: boolean; task?: string; resource?: string; urgency?: string; estimatedTimeSec?: number }) => {
+      try {
+        const cid = String(q?.cardId ?? 'app')
+        if (!q?.enabled) return { ok: true as const, value: { enabled: false, ...cuaCoordinator.finishSession(cid), state: cuaCoordinator.getState() } }
+        const lvl = String(q.level ?? 'L11') as never
+        const ct = q?.cardType ? String(q.cardType) : undefined
+        if (!resolveRolePolicy({ id: cid, level: lvl, ...(ct ? { cardType: ct } : {}) }).canUseComputerUse) {
+          return { ok: false as const, error: 'Computer Use is only available on L0-L11 cards and Freelancer Coding Project (L12) cards.' }
+        }
+        const res = cuaCoordinator.requestStart({ cardId: cid, cardName: String(q.cardName ?? cid), level: String(q.level ?? 'L11'), agent: String(q.agent ?? 'Xomni'), source: 'sidebar', task: String(q.task ?? 'Computer Use active'), resource: q.resource, urgency: (q.urgency as CuaUrgency) ?? 'normal', estimatedTimeSec: q.estimatedTimeSec })
+        return { ok: true as const, value: { enabled: true, ...res, state: cuaCoordinator.getState() } }
+      } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } }
+    })
+    handleInvoke(IpcChannels.CuaHubUpdateSettings, async (q: { ramLimitPercent?: number; autoKillEnabled?: boolean }) => ({ ok: true as const, value: { settings: cuaCoordinator.updateSettings(q ?? {}), state: cuaCoordinator.getState() } }))
+    handleInvoke(IpcChannels.CuaHubKillSession, async (q: { cardId: string }) => ({ ok: true as const, value: { ...cuaCoordinator.finishSession(String(q?.cardId ?? '')), state: cuaCoordinator.getState() } }))
+    handleInvoke(IpcChannels.CuaHubForceStart, async (q: { cardId: string }) => ({ ok: true as const, value: { session: cuaCoordinator.forceStart(String(q?.cardId ?? '')), state: cuaCoordinator.getState() } }))
+    handleInvoke(IpcChannels.FreelancerGoalsGet, async (q: { cardId: string }) => ({ ok: true as const, value: { current: readFreelancerGoals(String(q?.cardId ?? '')), all: listAllFreelancerGoals() } }))
+    handleInvoke(IpcChannels.FreelancerGoalsHandover, async (q: { cardId: string; controller: CodingController }) => {
+      try {
+        const cid = String(q?.cardId ?? '')
+        const ctrl = q?.controller ?? 'Xomni'
+        const goals = handoverGoalsController(cid, ctrl)
+        const session = cuaCoordinator.handoverSession(cid, ctrl, goals.cardName, 'L12')
+        if (ctrl === 'Hermes' || ctrl === 'OpenClaw') {
+          const eng = ctrl === 'Hermes' ? 'hermes' : 'openclaw'
+          void registerAgentMcp(eng, OWNER_ID, cid).then(() => askAgentEngine(eng, `Resume Freelancer card "${goals.cardName}" (${cid}) at ${goals.completionPercent}% completion in ${goals.workspacePath}.`, OWNER_ID, { cardId: cid, level: 'L12', label: goals.cardName, cardType: 'freelancer', workspacePath: goals.workspacePath })).catch(() => undefined)
+        }
+        return { ok: true as const, value: { goals, session } }
+      } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } }
+    })
   }
   handleInvoke(IpcChannels.LaptopStatus, async () => { try { const [health, agents, host] = await Promise.all([readLaptopHealth(), detectAgents(), getHost()]); return { ok: true as const, value: { health, agents, host } } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.LaptopStorage, async (force?: boolean) => { try { return { ok: true as const, value: await readStorageAnalysis(Boolean(force)) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
@@ -141,12 +180,13 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   handleInvoke(IpcChannels.AgentBridgeStatus, async (personId?: string) => { try { return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSet, async (p: { agent: 'hermes' | 'openclaw'; connected: boolean; personId?: string }) => { try { return { ok: true as const, value: await setAgentBridge(p.agent, p.connected, p.personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.AgentBridgeSync, async (personId?: string) => { try { await syncProfileToAgents(personId); return { ok: true as const, value: await getAgentBridgeStatus(personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
-  handleInvoke(IpcChannels.AgentBridgeMcpRegister, async (payload: { agent: 'openclaw' | 'hermes'; personId?: string } | 'openclaw' | 'hermes') => {
+  handleInvoke(IpcChannels.AgentBridgeMcpRegister, async (payload: { agent: 'openclaw' | 'hermes' | 'opencode'; personId?: string; cardId?: string } | 'openclaw' | 'hermes' | 'opencode') => {
     const agent = typeof payload === 'string' ? payload : payload.agent
     const personId = typeof payload === 'string' ? undefined : payload.personId
-    try { return { ok: true as const, value: await registerAgentMcp(agent, personId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } }
+    const cardId = typeof payload === 'string' ? undefined : payload.cardId
+    try { return { ok: true as const, value: await registerAgentMcp(agent, personId, cardId) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } }
   })
-  handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: EngineCardScope }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId, p.card && typeof p.card.cardId === 'string' ? { cardId: p.card.cardId, level: p.card.level, label: String(p.card.label ?? p.card.cardId) } : undefined, typeof p.history === 'string' ? p.history : undefined) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.AgentBridgeAskEngine, async (p: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: EngineCardScope }) => { try { return { ok: true as const, value: await askAgentEngine(p.engine, p.message, p.personId, p.card && typeof p.card.cardId === 'string' ? { cardId: p.card.cardId, level: p.card.level, label: String(p.card.label ?? p.card.cardId), ...(typeof p.card.cardType === 'string' ? { cardType: p.card.cardType } : {}), ...(typeof p.card.workspacePath === 'string' ? { workspacePath: p.card.workspacePath } : {}) } : undefined, typeof p.history === 'string' ? p.history : undefined) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   handleInvoke(IpcChannels.ContextSaveDigest, async (p: { text?: string }) => { try { const d = new Date(); saveDigest(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, String(p?.text ?? '')); return { ok: true as const, value: true } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   registerReportCentre()
   registerWorkspace()
@@ -154,7 +194,9 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   registerDataPlaces()
   registerSystemTasks(() => { const g = githubSync()?.settings(); return { learning: scraperControl().get(OWNER_ID).learning.times, mirror: mirror()?.settings().time ?? '23:30', sync: g?.enabled ? g.pushTime : null, summary: '23:50' } })
   registerChatSummary({ desk: desk(), personId: OWNER_ID, research: () => appResearch()?.jobs.list(300) ?? [], ask: (prompt) => askAgentEngine(mirror()?.settings().engine ?? 'hermes', prompt), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
-  registerMirror({ work: (day) => workJournal().readDay(day), ask: (engine, prompt) => askAgentEngine(engine, prompt), people: () => [OWNER_ID, ...Object.keys(scraperControl().everyone())], guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
+  const mirrorSvc = registerMirror({ work: (day) => workJournal().readDay(day), ask: (engine, prompt) => askAgentEngine(engine, prompt), people: () => [OWNER_ID, ...Object.keys(scraperControl().everyone())], guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } })
+  stopSelfGrowing?.()
+  stopSelfGrowing = startSelfGrowingBoot(mirrorSvc, { cardControl: card?.control }).stop
   void import('electron').then(({ app, BrowserWindow }) => { app.on('browser-window-created', (_e, w) => watchWindowEvents(w)); for (const w of BrowserWindow.getAllWindows()) watchWindowEvents(w) }).catch(() => undefined) // the window's own changes, with their real time
   registerScraperControl(undefined, { jobItems: () => feedItems('jobs'), registryJobIds: () => sitesOf('job').map((s) => s.id) })
   setMorningSink(noteMorning)
@@ -169,26 +211,39 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
       userData: app.getPath('userData'),
       ownerId: OWNER_ID,
       getGoals: async (id) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store not ready'); return s.get(id) },
+      saveDayResult: async (id, date, patch, actor) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store not ready'); return s.upsertDayResult(id, date, patch, actor) },
       getWorkEvents: (day) => workJournal().readDay(day),
-      getCards: (id) => [
-        { cardId: 'earthly-identity', level: 'L8', label: 'Earthly Identity' },
-        { cardId: 'workspace', level: 'L9', label: 'Workspace' },
-        { cardId: `profile:${id}`, level: 'L10', label: 'Profile Account' },
-        { cardId: 'profile-home', level: 'L11', label: 'Profile Home' },
-        { cardId: 'world-jobs', level: 'L7', label: 'WorldEScrapers · Jobs' },
-        { cardId: 'world-news', level: 'L7', label: 'WorldEScrapers · News/Domains' },
-        { cardId: 'earth', level: 'L6', label: 'Earth' },
-        { cardId: 'solar-system', level: 'L5', label: 'Solar System' },
-        { cardId: 'milky-way', level: 'L3', label: 'Milky Way' },
-        { cardId: 'void-01', level: 'L2', label: 'Void 01' }
-      ],
+      getCards: (id) => {
+        const base: Array<{ cardId: string; level: 'L2' | 'L3' | 'L4' | 'L5' | 'L6' | 'L7' | 'L8' | 'L9' | 'L10' | 'L11' | 'L12'; label: string }> = [
+          { cardId: 'earthly-identity', level: 'L8', label: 'Earthly Identity' },
+          { cardId: 'workspace', level: 'L9', label: 'Workspace' },
+          { cardId: `profile:${id}`, level: 'L10', label: 'Profile Account' },
+          { cardId: 'profile-home', level: 'L11', label: 'Profile Home' },
+          { cardId: 'world-jobs', level: 'L7', label: 'WorldEScrapers · Jobs' },
+          { cardId: 'world-news', level: 'L7', label: 'WorldEScrapers · News/Domains' },
+          { cardId: 'earth', level: 'L6', label: 'Earth' },
+          { cardId: 'solar-system', level: 'L5', label: 'Solar System' },
+          { cardId: 'orion-spur', level: 'L4', label: 'Orion Spur' },
+          { cardId: 'milky-way', level: 'L3', label: 'Milky Way' },
+          { cardId: 'void-01', level: 'L2', label: 'Void 01' }
+        ]
+        const seen = new Set(base.map((b) => b.cardId))
+        for (const c of cardActivity()?.cards() ?? []) {
+          if (!c.cardId || c.cardId === 'app' || c.cardId === '-' || seen.has(c.cardId)) continue
+          if (/^proj-|^L12:/i.test(c.cardId)) {
+            seen.add(c.cardId)
+            base.push({ cardId: c.cardId, level: 'L12', label: c.cardId })
+          }
+        }
+        return base
+      },
       runEarthScan: async () => {
         const rep = await runMorningRoutine({ trigger: 'startup-catchup' })
         return { ok: true, summary: rep.verdict?.headline || `Earthly scan done (${rep.finishedAt})` }
       },
       runXomniTask: async (task) => {
         try {
-          const out = await askAgentEngine('hermes', `Briefly summarize status in 1 crisp line for ${task.level} schedule: ${task.title}`)
+          const out = await askAgentEngine('hermes', `Briefly summarize status in 1 crisp line for ${task.level} schedule: ${task.title}`, OWNER_ID, { cardId: task.cardId, level: task.level, label: task.title })
           return out.trim().slice(0, 220) || `${task.level} checked via Xomni`
         } catch {
           return `${task.level} schedule synced (${task.cardId})`

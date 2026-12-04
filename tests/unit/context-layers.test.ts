@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildLayers, contextPreamble, digestLayer, HOUSE_STYLE, morningLayer, saveDigest, writeLayerFiles } from '../../src/main/laptop/context-layers'
+import { buildLayers, CODING_HOUSE_STYLE, contextPreamble, digestLayer, HOUSE_STYLE, morningLayer, saveDigest, writeLayerFiles } from '../../src/main/laptop/context-layers'
 
 const dir = (): string => mkdtempSync(join(tmpdir(), 'ctx-'))
 
@@ -38,5 +38,12 @@ describe('Xomni context layers and answer style', () => {
     expect(l.morning).toContain('Morning digest 2026-11-29'); expect(l.morning).toContain('a famous repo today')
     expect(contextPreamble(l)).toContain('## Today'); expect(buildLayers({ brief: '', date: '2026-11-30', morningDir: rep, contextDir: ctx }).morning).toBe('')
     saveDigest('2026-11-29', 'x'.repeat(9000), ctx); expect(digestLayer('2026-11-29', ctx).length).toBeLessThan(1700)
+  })
+  it('exempts Freelancer coding agents from the read-only house style and includes workspacePath', () => {
+    const l = buildLayers({ brief: 'Build apps', date: '2026-11-29', morningDir: dir(), contextDir: dir() })
+    const p = contextPreamble(l, ['basic', 'goals'], { coding: true, workspacePath: '/home/u/Desktop/my-app' })
+    expect(p.startsWith(CODING_HOUSE_STYLE)).toBe(true)
+    expect(p).not.toContain('You are read-only here')
+    expect(p).toContain('## Workspace\n/home/u/Desktop/my-app')
   })
 })

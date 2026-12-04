@@ -20,7 +20,7 @@ export interface DayBrainDeps { dir: string; ask: (engine: DayEngine, message: s
   /** How many critical desk items arrived after this time. */ criticalSince?: (t: number) => number }
 
 const DIGEST = QUICK.system.find((q) => q.id === 'digest')!.text
-const PLAN = QUICK.goals.find((q) => q.id === 'plan-day')!.text
+const PLAN = QUICK.goals.find((q) => q.id === 'plan-day')?.text ?? 'Plan my day around my goals and current stage. Use the morning report and what is already scheduled today.'
 const localDate = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const hm = (d: Date): string => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 const DEFAULT: Omit<DayBrainState, 'draft' | 'running' | 'proposal'> = { enabled: false, time: '08:00', engine: 'hermes', maxRunsPerDay: 2, date: '', runs: 0 }

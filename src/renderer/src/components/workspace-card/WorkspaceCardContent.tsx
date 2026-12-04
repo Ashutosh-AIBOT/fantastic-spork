@@ -64,7 +64,7 @@ export function WorkspaceCardContent({ activeCompany, overrideTab }: WorkspaceCa
   if (activeTab === 'xomni') {
     // Observer = Xomni: what it watches on top, then the chat with it, all inside this card.
     return (
-      <div className="s-50e1e740">
+      <div className="s-50e1e740" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0, height: '100%', gap: 0, padding: 0 }}>
       <ObserverStrip />
       <CardXomniView
         testId="workspace-card-xomni"

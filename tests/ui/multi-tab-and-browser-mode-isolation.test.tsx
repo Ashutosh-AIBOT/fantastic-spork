@@ -199,7 +199,7 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
       }
     ]
 
-    const { getByLabelText, getByText } = render(
+    const { getByLabelText } = render(
       <OmniboxBar
         {...baseProps}
         currentUrl="cosmic://dashboard"
@@ -218,7 +218,7 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
     const companyBtn = screen.getByTestId('company-btn')
     expect(companyBtn).toBeDefined()
     fireEvent.click(companyBtn)
-    const profileOption = getByText(/Alpha Profile/)
+    const profileOption = screen.getByTestId('company-profile-prof-alpha')
     expect(profileOption).toBeDefined()
     fireEvent.click(profileOption)
     expect(handleSelectProfile).toHaveBeenCalledWith(mockProfiles[0])
@@ -227,10 +227,10 @@ describe('Multi-Tab Creation & Browser Mode Isolation', () => {
     const profileBtn = getByLabelText('Profile selector')
     expect(profileBtn).toBeDefined()
     fireEvent.click(profileBtn)
-    const cardOption = getByText(/Beta Project 2/)
+    const cardOption = screen.getAllByText(/Alpha Project 1/).at(-1)!
     expect(cardOption).toBeDefined()
     fireEvent.click(cardOption)
-    expect(handleSelectProject).toHaveBeenCalledWith('proj-2')
+    expect(handleSelectProject).toHaveBeenCalledWith('proj-1')
   })
 
   it('renders dynamic tab strip with flex expansion, locked controls, and auto-scrolling', () => {

@@ -22,7 +22,8 @@ import { join } from 'node:path'
 import { createSystem, wireSystem } from '../system'
 import { wireScraping } from './scraping-wire'
 import { wireAgents } from './agent-wire'
-import { registerPeopleIpc } from '../people'
+import { getPeopleStore, getPersonBrief, registerPeopleIpc } from '../people'
+import { belongsToPerson, resolvePersonIdFromHomeCard, resolvePersonSlug } from '../../shared/person-cards'
 import { createCollectionsHandlers } from './handlers'
 import { electronVault } from './vault'
 import { startLaptop } from '../laptop'
@@ -30,8 +31,7 @@ import { registerCardActivity } from '../card-activity'
 import { registerSchedules } from '../schedules'
 import { registerXomniVoiceIpc } from '../xomni-voice/ipc'
 import { registerKeys } from '../keys'
-import { getPersonBrief } from '../people'
-import { CardProcessRegistry, createAppCardControl, createCardAgentRunner, handleCardControlHttp, resolveAppCard, type CardControl } from '../card-control'
+import { CardProcessRegistry, createAppCardControl, createCardAgentRunner, handleCardControlHttp, resolveAppCardWithProjects, type CardControl } from '../card-control'
 import { runContentStudio } from '../content-creation/studio'
 import { appKnowledge } from '../knowledge'
 import { workspace } from '../workspace'
@@ -107,7 +107,31 @@ function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRo
     processes
   })
   const control = createAppCardControl(projectsApi, { cardAgents, processes, ...(contentStudio ? { contentStudio } : {}) })
-  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId, resolveAppCard) }
+  const resolvePerson = async (card: NonNullable<import('../card-control/types').ToolContext['card']>): Promise<string | null> => {
+    const [projects, people] = await Promise.all([deps.monitorStore.listProjects().catch(() => []), getPeopleStore()?.listAll().catch(() => []) ?? []])
+    const cardProj = projects.find((p) => p.id === card.id)
+    if (card.level === 'L12') {
+      if (cardProj?.personId) return cardProj.personId
+      if (cardProj) {
+        const owner = people.find((p) => belongsToPerson(cardProj, resolvePersonSlug(p.id, people), p.id))
+        if (owner) return owner.id
+      }
+      return null
+    }
+    const direct = resolvePersonIdFromHomeCard(card.id, projects, people)
+    if (direct) return direct
+    if (deps.profileStore) {
+      const profId = cardProj?.profileId ?? (card.id.startsWith('profile-home-') ? card.id.slice('profile-home-'.length) : undefined)
+      if (profId) {
+        const prof = await deps.profileStore.get(profId).catch(() => null) as { id: string; companyId?: string; personId?: string } | null
+        if (prof?.personId && people.some((p) => p.id === prof.personId)) return prof.personId
+        const byCompany = people.find((p) => prof?.companyId?.startsWith(`vp-${resolvePersonSlug(p.id, people)}-`))
+        if (byCompany) return byCompany.id
+      }
+    }
+    return null
+  }
+  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId, (id) => resolveAppCardWithProjects(id, () => deps.monitorStore.listProjects()), resolvePerson) }
 }
 
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */

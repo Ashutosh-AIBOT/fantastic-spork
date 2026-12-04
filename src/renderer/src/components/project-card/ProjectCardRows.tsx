@@ -36,6 +36,7 @@ export function ProjectCardRows({ projectId, selected, active, onSelect, scope }
       items: [
         ...SMART_AI_AGENTS.map((a) => row(a.id, a.icon, a.label, projectAgentTab(a.id), a.id === 'xomni' ? tab === 'xomni' || tab === 'ai' : tab === projectAgentTab(a.id))),
         row('mcp', '🔌', 'MCP & access', 'card-mcp'),
+        row('cua-hub', '🖥️', 'Computer Use Hub', 'card-cua-hub'),
         row('stats', '📊', 'Xomni stats', 'card-xomni-stats'),
         row('lane', '🧬', 'Code lane', 'card-agent-lane')
       ]

@@ -15,6 +15,7 @@ const MAX_HISTORY = 100
  */
 export class ApprovalQueue {
   private pending = new Map<string, PendingApproval>()
+  private cards = new Map<string, ToolContext['card']>()
   private history: DecidedApproval[] = []
 
   constructor(private readonly now: () => number = Date.now, private readonly newId: () => string = randomUUID) {}
@@ -25,6 +26,7 @@ export class ApprovalQueue {
     const t = this.now()
     const item: PendingApproval = { id: this.newId(), tool, title, args, personId: ctx.personId, caller: ctx.caller, requestedAt: new Date(t).toISOString(), expiresAt: new Date(t + TTL_MS).toISOString() }
     this.pending.set(item.id, item)
+    if (ctx.card) this.cards.set(item.id, ctx.card)
     return item
   }
 
@@ -41,7 +43,17 @@ export class ApprovalQueue {
     return item
   }
 
+  /** Takes a pending approval along with the originating card context (`ctx.card`). */
+  takeWithContext(id: string): { item: PendingApproval; card?: ToolContext['card'] } | null {
+    const item = this.take(id)
+    if (!item) return null
+    const card = this.cards.get(id)
+    this.cards.delete(id)
+    return { item, ...(card ? { card } : {}) }
+  }
+
   record(item: PendingApproval, decision: DecidedApproval['decision'], outcome?: DecidedApproval['outcome']): DecidedApproval {
+    this.cards.delete(item.id)
     const done: DecidedApproval = { ...item, decision, decidedAt: new Date(this.now()).toISOString(), ...(outcome ? { outcome } : {}) }
     this.history.push(done)
     if (this.history.length > MAX_HISTORY) this.history.splice(0, this.history.length - MAX_HISTORY)
@@ -51,7 +63,7 @@ export class ApprovalQueue {
   private expire(): void {
     const t = this.now()
     for (const [id, item] of this.pending) {
-      if (Date.parse(item.expiresAt) <= t) { this.pending.delete(id); this.record(item, 'expired') }
+      if (Date.parse(item.expiresAt) <= t) { this.pending.delete(id); this.cards.delete(id); this.record(item, 'expired') }
     }
   }
 }

@@ -5,6 +5,7 @@ import { isScheduleDue, localDateIso, nextJitteredRunIso, type HourlyDeltaEntry,
 import { IpcChannels, type PeopleResult } from '../../shared/ipc-contract'
 import { handleInvoke } from '../ipc/handle'
 import { computeTwoHourlyDelta } from './delta-analyzer'
+import { ensureMidnightDailyPlan } from './midnight-planner'
 import { buildDailySystemQueue, processQueueStep, type QueueCardRef, type TaskRunResult } from './queue'
 import { SystemModeStore, type StoredPersonSystemMode } from './store'
 
@@ -12,6 +13,12 @@ export interface SystemModeDeps {
   userData: string
   ownerId: string
   getGoals: (personId: string) => Promise<MyGoalsDocument>
+  saveDayResult?: (
+    personId: string,
+    date: string,
+    patch: Partial<Omit<import('../../shared/my-goals').DayExecutionResult, 'date' | 'updatedAt' | 'updatedBy'>>,
+    actor: string
+  ) => Promise<MyGoalsDocument>
   getWorkEvents: (day: string) => WorkEvent[]
   getCards: (personId: string) => QueueCardRef[]
   runEarthScan: () => Promise<{ ok: boolean; summary: string }>
@@ -45,14 +52,26 @@ export class SystemModeService {
     const cur = this.store.get(personId, now)
     const resumeGapMinutes = cur.lastSeenAt ? Math.max(0, Math.round((now.getTime() - Date.parse(cur.lastSeenAt)) / 60_000)) : 0
     const queue = buildDailySystemQueue(today, this.deps.getCards(personId), cur.queue)
-    return this.store.save(personId, {
+    const needsMidnightPlan = cur.midnightPlannedDate !== today
+    const saved = this.store.save(personId, {
       ...cur,
       active: true,
       todayDate: today,
+      midnightPlannedDate: today,
       resumeGapMinutes: resumeGapMinutes || cur.resumeGapMinutes,
       nextAnalysisAt: cur.nextAnalysisAt ?? nextJitteredRunIso(now, 120, 150, this.deps.rng),
       queue
     })
+    if (needsMidnightPlan) {
+      void ensureMidnightDailyPlan({
+        personId,
+        today,
+        getGoals: this.deps.getGoals,
+        saveDayResult: this.deps.saveDayResult,
+        recordJournal: this.deps.recordJournal
+      })
+    }
+    return saved
   }
 
   /** Returns public System Mode state for `personId`. */

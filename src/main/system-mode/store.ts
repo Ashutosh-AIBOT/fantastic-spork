@@ -10,6 +10,7 @@ import { atomicWriteFileSync } from '../storage/atomic-write'
 
 export interface StoredPersonSystemMode extends SystemModeState {
   snapshotsByCard: Record<string, CardProgressSnapshot>
+  midnightPlannedDate?: string
 }
 
 const emptyState = (now = new Date()): StoredPersonSystemMode => ({

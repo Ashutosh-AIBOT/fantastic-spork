@@ -2,8 +2,10 @@ import React, { useState } from 'react'
 import { newConvId } from '../../lib/chats/conversations'
 import { BASE_CARD_LEVELS, type CardLevelId } from '../../../../shared/card-levels'
 import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/collections'
-import { AnswerSources, engineSeed, ModeSwitch, RecentChats, ScopeAgentChat, useChatSession, type EngineType } from '../agents'
+import { engineSeed, ModeSwitch, RecentChats, ScopeAgentChat, useChatSession, type EngineType } from '../agents'
 import { AgentBridgePanel } from '../smart-ai'
+import { RightSidebarControls } from '../smart-ai/RightSidebarControls'
+import { usePanelResize } from '../smart-ai/usePanelResize'
 
 const KEY = 'cosmic:smart-ai-panels'
 const read = (): { l: boolean; r: boolean } => {
@@ -44,9 +46,10 @@ export function CardXomniView({
 }: CardXomniViewProps): React.JSX.Element {
   const resolvedScope: AgentScope = scope ?? (level ? BASE_CARD_LEVELS[level].agentScope : 'planet')
   const [panels, setPanels] = useState(read)
+  const { leftW, rightW, startLeftDrag, startRightDrag } = usePanelResize()
   const { mode, setMode, session, setSession, newChat } = useChatSession(resolvedScope, id)
   const [seed, setSeed] = useState<AgentAnswer | null>(null)
-  const [active, setActive] = useState<AgentAnswer | null>(null)
+  const [, setActive] = useState<AgentAnswer | null>(null)
   const [version, setVersion] = useState(0)
 
   const set = (p: Partial<{ l: boolean; r: boolean }>): void =>
@@ -74,7 +77,7 @@ export function CardXomniView({
         flex: '1 1 0%',
         minHeight: 0,
         display: 'grid',
-        gridTemplateColumns: `${panels.l ? '250px' : '40px'} minmax(0, 1fr) ${panels.r ? '320px' : '40px'}`,
+        gridTemplateColumns: `${panels.l ? `${leftW}px` : '40px'} minmax(0, 1fr) ${panels.r ? `${rightW}px` : '40px'}`,
         height: '100%'
       }}
     >
@@ -82,7 +85,9 @@ export function CardXomniView({
         aria-label="This card's chats"
         data-testid="card-xomni-left"
         className="u-br s-2be3c7fa"
+        style={{ position: 'relative' }}
       >
+        {panels.l ? <div role="separator" aria-orientation="vertical" title="Drag to resize left sidebar" onPointerDown={startLeftDrag} style={{ position: 'absolute', top: 0, right: -3, bottom: 0, width: 6, cursor: 'col-resize', zIndex: 10 }} /> : null}
         <button type="button" className="btn-ghost" style={toggleBtn} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>
           {panels.l ? '‹' : '›'}
         </button>
@@ -123,8 +128,9 @@ export function CardXomniView({
       <aside
         aria-label="Sources"
         data-testid="card-xomni-right"
-        className="u-bl" style={{ padding: 8, overflow: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: panels.r ? 'stretch' : 'center' }}
+        className="u-bl" style={{ position: 'relative', padding: 10, overflow: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: panels.r ? 'stretch' : 'center' }}
       >
+        {panels.r ? <div role="separator" aria-orientation="vertical" title="Drag to resize right sidebar" onPointerDown={startRightDrag} style={{ position: 'absolute', top: 0, left: -3, bottom: 0, width: 6, cursor: 'col-resize', zIndex: 10 }} /> : null}
         <button type="button" className="btn-ghost" style={toggleBtn} aria-label={panels.r ? 'Minimise the sources' : 'Open the sources'} data-testid="toggle-right" onClick={() => set({ r: !panels.r })}>
           {panels.r ? '›' : '‹'}
         </button>
@@ -140,8 +146,8 @@ export function CardXomniView({
         ) : null}
         {panels.r ? (
           <>
+            <RightSidebarControls scope={resolvedScope} id={id} title={title} />
             <AgentBridgePanel level={level} scope={resolvedScope} entityId={id} entityTitle={title} />
-            <AnswerSources answer={active} />
           </>
         ) : null}
       </aside>

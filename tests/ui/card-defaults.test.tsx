@@ -18,12 +18,12 @@ describe('Global Settings → Card Defaults', () => {
     expect(job.value).toBe('standard')
     const tabs = screen.getByLabelText('Auto Job Apply tabs').textContent ?? ''
     expect(tabs).toMatch(/Dashboard/); expect(tabs).toMatch(/Agent/); expect(tabs).toMatch(/Naukri/); expect(tabs).toMatch(/Indeed/); expect(tabs).not.toMatch(/Foundit/)
-    expect((screen.getByLabelText('Freelancing Project layout') as HTMLSelectElement).options).toHaveLength(5)
+    expect((screen.getByLabelText('Freelancer Coding Project layout') as HTMLSelectElement).options).toHaveLength(5)
   })
   it('choosing an option saves it; the default is Option 2', () => {
     const save = vi.fn(); render(<CardDefaultsTab c={ctx({}, save)} />)
     expect((screen.getByLabelText('Auto Job Apply layout') as HTMLSelectElement).value).toBe('extended')
     fireEvent.change(screen.getByLabelText('Auto Job Apply layout'), { target: { value: 'focus' } }); expect(save).toHaveBeenCalledWith({ jobCardLayout: 'focus' })
-    fireEvent.change(screen.getByLabelText('Freelancing Project layout'), { target: { value: 'none' } }); expect(save).toHaveBeenCalledWith({ baseAppLayout: 'none' })
+    fireEvent.change(screen.getByLabelText('Freelancer Coding Project layout'), { target: { value: 'none' } }); expect(save).toHaveBeenCalledWith({ baseAppLayout: 'none' })
   })
 })

@@ -14,27 +14,35 @@ import { resolvePersonSlug } from '../../shared/person-cards'
 import { out, parsePorts } from './health'
 import { atomicWriteFile } from '../storage/atomic-write'
 import { deskLayer } from '../knowledge-desk'
+import { retrieveCardXomniRag } from '../research/xomni-rag'
 import { buildLayers, contextPreamble, writeLayerFiles } from './context-layers'
+import { readFreelancerGoals } from '../card-control/freelancer-goals'
+import { cosmicHermesHome, ensureCosmicHermesProfile, hermesEnv, probeHermesHealth } from './hermes-profile'
+import { extractHermesCosmicMcpEntries, upsertHermesMcpConfig, upsertJsonMcpServer, upsertOpencodeMcpConfig } from './mcp-config-register'
 
 const home = homedir()
 const localDate = (d = new Date()): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-const HERMES_USER_MD = join(home, '.hermes', 'USER.md')
 const OPENCLAW_USER_MD = join(home, '.openclaw', 'workspace', 'USER.md')
-const HERMES_CONFIG = join(home, '.hermes', 'config.yaml')
 const OPENCLAW_CONFIG = join(home, '.openclaw', 'openclaw.json')
 const MCP_SCRIPT = mcpScriptPath()
 
-/** The cosmic-card tools AGY and Claude Code may call in a chat: reads only. Anything that writes, deletes, runs scans or uses keys stays refused (headless mode cannot ask, so it is denied). */
-export const AGY_READ_TOOLS = ['get_card', 'get_project_card', 'get_summary', 'get_card_chat_history', 'list_card_activity', 'list_card_entries', 'list_card_schedules', 'list_cards_in_scope', 'list_profile_projects', 'get_profile_project', 'list_card_types', 'ask_card_agent', 'read_card_activity', 'read_card_logs', 'read_activity_combined', 'read_logs', 'search_knowledge', 'knowledge_query', 'get_laptop_health', 'get_laptop_storage', 'get_laptop_security', 'get_morning_report', 'get_agent_bridge_status', 'list_answer_modes', 'get_host_info'] as const
-/**
- * One turn with Claude Code, like Hermes and OpenClaw: its non-interactive mode (`claude -p`), run in the home
- * folder (not inside any repo), at most 8 steps, JSON out. In this mode anything that needs a permission (editing
- * files, shell commands) is refused, so a chat can read and use its MCP tools (the card's cosmic-card) but never
- * change the laptop. The message goes after `--`, so it can never be read as an option.
- */
-export function askClaudeCode(message: string, run: typeof execFile = execFile): Promise<string> {
+/** The cosmic-card tools AGY and Claude Code may call in headless mode: read tools plus safe card-scoped self-improvement / MCP-suggestion tools (shell, delete, and key-use stay refused). */
+export const AGY_READ_TOOLS = [
+  'get_card', 'get_project_card', 'get_summary', 'get_card_chat_history', 'list_card_activity', 'list_card_entries', 'list_card_schedules', 'list_cards_in_scope', 'list_profile_projects', 'get_profile_project', 'list_card_types', 'ask_card_agent', 'read_card_activity', 'read_card_logs', 'read_activity_combined', 'read_logs', 'search_knowledge', 'knowledge_query', 'get_laptop_health', 'get_laptop_storage', 'get_laptop_security', 'get_morning_report', 'get_agent_bridge_status', 'list_answer_modes', 'get_host_info',
+  'card_guardrails_read', 'card_guardrails_improve', 'memory_recall', 'memory_remember', 'desk_list', 'desk_today', 'desk_add', 'browser_use_task', 'computer_use_vscode_task', 'hierarchy_overview', 'hierarchy_run_all_schedules',
+  'skill_evaluate_bar', 'skill_propose_to_parent', 'skill_parent_review_distribute', 'skill_vault_list', 'skill_retire_inherited',
+  'xomni_files_list', 'xomni_file_read', 'xomni_suggest_rule'
+] as const
+const CODING_TOOLS = [
+  ...AGY_READ_TOOLS, 'create_profile_project', 'add_card_check', 'freelancer_set_goals', 'freelancer_get_goals',
+  'freelancer_handover_controller', 'freelancer_step_execute', 'freelancer_step_report', 'freelancer_coding_harness',
+  'computer_use_status', 'computer_use_toggle', 'computer_use_action', 'computer_use_a2a_request'
+] as const
+
+export function askClaudeCode(message: string, run: typeof execFile = execFile, opts?: { cwd?: string; coding?: boolean }): Promise<string> {
+  const tools = (opts?.coding ? CODING_TOOLS : AGY_READ_TOOLS).map((t) => `mcp__cosmic-card__${t}`).join(',')
   return new Promise((resolve, reject) => {
-    run('claude', ['-p', '--output-format', 'json', '--max-turns', '8', '--allowedTools', AGY_READ_TOOLS.map((t) => `mcp__cosmic-card__${t}`).join(','), '--', message], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000, env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: 'cosmic-xomni' } }, (err, stdout) => {
+    run('claude', ['-p', '--output-format', 'json', '--max-turns', opts?.coding ? '16' : '8', '--allowedTools', tools, '--', message], { cwd: opts?.cwd || home, timeout: 180_000, maxBuffer: 8_000_000, env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: 'cosmic-xomni' } }, (err, stdout) => {
       const text = String(stdout ?? '')
       try {
         const j = JSON.parse(text) as { result?: string; is_error?: boolean; subtype?: string }
@@ -45,16 +53,11 @@ export function askClaudeCode(message: string, run: typeof execFile = execFile):
   })
 }
 
-const agySettings = (): string => JSON.stringify({ permissions: { allow: AGY_READ_TOOLS.map((t) => `mcp(cosmic-card/${t})`) } })
+const agySettings = (coding = false): string => JSON.stringify({ permissions: { allow: (coding ? CODING_TOOLS : AGY_READ_TOOLS).map((t) => `mcp(cosmic-card/${t})`) } })
 
-/**
- * One turn with AGY (Antigravity CLI): `agy --print` in the home folder, JSON out. A headless run cannot ask for permission,
- * so only the card's read tools are allowed (this turn only, nothing saved); editing files, shell commands and every write
- * tool are refused: a chat can answer but never change the laptop. The prompt is attached to `--print=` so it can never be read as an option.
- */
-export function askAgy(message: string, run: typeof execFile = execFile): Promise<string> {
+export function askAgy(message: string, run: typeof execFile = execFile, opts?: { cwd?: string; coding?: boolean }): Promise<string> {
   return new Promise((resolve, reject) => {
-    run('agy', ['--output-format', 'json', `--settings=${agySettings()}`, `--print=${message}`], { cwd: home, timeout: 180_000, maxBuffer: 8_000_000 }, (err, stdout) => {
+    run('agy', ['--output-format', 'json', `--settings=${agySettings(opts?.coding)}`, ...(opts?.coding ? ['--mode=auto'] : []), `--print=${message}`], { cwd: opts?.cwd || home, timeout: 180_000, maxBuffer: 8_000_000 }, (err, stdout) => {
       const text = String(stdout ?? '')
       try {
         const j = JSON.parse(text.slice(text.indexOf('{'))) as { response?: string; status?: string; denied_actions?: Array<{ action?: string; display_name?: string }> }
@@ -69,56 +72,95 @@ export function askAgy(message: string, run: typeof execFile = execFile): Promis
 interface BridgeState { hermesConnected: boolean; openclawConnected: boolean; lastSyncedAt: string | null }
 let state: BridgeState = { hermesConnected: true, openclawConnected: true, lastSyncedAt: null }
 
-/** Check which agent ports are open. */
-async function checkPorts(): Promise<{ hermesOnline: boolean; openclawOnline: boolean }> {
+/** Check which agent ports / gateway / ACP are online. */
+async function checkPorts(h = home): Promise<{ hermesOnline: boolean; openclawOnline: boolean }> {
+  let ports = new Set<number>()
   try {
     const ss = await out('ss', ['-ltnpH'], 3000)
-    const ports = new Set(parsePorts(ss).map((p) => p.port))
-    return { hermesOnline: ports.has(9119), openclawOnline: ports.has(18789) }
-  } catch {
-    return { hermesOnline: false, openclawOnline: false }
-  }
+    ports = new Set(parsePorts(ss).map((p) => p.port))
+  } catch { /* ignore */ }
+  const hermesProbe = await probeHermesHealth(ports, { home: h }).catch(() => ({ online: ports.has(9119) }))
+  return { hermesOnline: hermesProbe.online, openclawOnline: ports.has(18789) }
 }
 
-/** Check if MCP server is registered in OpenClaw and Hermes configs. */
-async function checkMcpStatus(): Promise<{ openclawRegistered: boolean; hermesRegistered: boolean; scriptPath: string }> {
+/** Check if MCP server is registered in OpenClaw, Hermes and OpenCode configs. */
+async function checkMcpStatus(h = home): Promise<{ openclawRegistered: boolean; hermesRegistered: boolean; opencodeRegistered: boolean; scriptPath: string }> {
   let openclawRegistered = false
   let hermesRegistered = false
+  let opencodeRegistered = false
+  const openclawCfg = h === home ? OPENCLAW_CONFIG : join(h, '.openclaw', 'openclaw.json')
+  const hermesProfileCfg = join(cosmicHermesHome(h), 'config.yaml')
+  const hermesBaseCfg = join(h, '.hermes', 'config.yaml')
+  const opencodeCfg = join(h, '.config', 'opencode', 'opencode.jsonc')
   try {
-    if (existsSync(OPENCLAW_CONFIG)) {
-      const txt = await fs.readFile(OPENCLAW_CONFIG, 'utf8')
-      openclawRegistered = txt.includes('cosmic-card')
-    }
+    if (existsSync(openclawCfg)) openclawRegistered = (await fs.readFile(openclawCfg, 'utf8')).includes('cosmic-card')
   } catch { /* ignore */ }
   try {
-    if (existsSync(HERMES_CONFIG)) {
-      const txt = await fs.readFile(HERMES_CONFIG, 'utf8')
-      hermesRegistered = txt.includes('cosmic_card')
-    }
+    const cfgPath = existsSync(hermesProfileCfg) ? hermesProfileCfg : hermesBaseCfg
+    if (existsSync(cfgPath)) hermesRegistered = extractHermesCosmicMcpEntries(await fs.readFile(cfgPath, 'utf8')).length > 0
   } catch { /* ignore */ }
-  return { openclawRegistered, hermesRegistered, scriptPath: MCP_SCRIPT }
+  try {
+    if (existsSync(opencodeCfg)) opencodeRegistered = (await fs.readFile(opencodeCfg, 'utf8')).includes('cosmic-card')
+  } catch { /* ignore */ }
+  return { openclawRegistered, hermesRegistered, opencodeRegistered, scriptPath: MCP_SCRIPT }
 }
 
-/** Register Cosmic Card MCP server into OpenClaw or Hermes for a specific person profile. */
-export async function registerAgentMcp(agent: 'openclaw' | 'hermes', personId = ASHUTOSH_ID): Promise<AgentBridgeStatus> {
+/** Register Cosmic Card MCP server into OpenClaw, Hermes (isolated cosmic profile + base config) or OpenCode for a specific person/card. */
+export async function registerAgentMcp(
+  agent: 'openclaw' | 'hermes' | 'opencode' | 'agy' | 'claude',
+  personId = ASHUTOSH_ID,
+  cardId?: string,
+  opts?: { home?: string; scriptPath?: string }
+): Promise<AgentBridgeStatus> {
+  const h = opts?.home ?? home
+  const script = opts?.scriptPath ?? MCP_SCRIPT
+  const args = [script, personId, '--agent', agent, ...(cardId ? ['--card', cardId] : [])]
+  const serverKey = cardId ? `cosmic-card-${cardId.replace(/[^a-z0-9_-]/gi, '_').slice(0, 32)}` : 'cosmic-card'
   if (agent === 'openclaw') {
     try {
-      await out('openclaw', ['mcp', 'set', 'cosmic-card', JSON.stringify({ command: 'node', args: [MCP_SCRIPT, personId, '--agent', 'openclaw'] })], 15000)
+      await out('openclaw', ['mcp', 'set', serverKey, JSON.stringify({ command: 'node', args })], 15000)
     } catch { /* fallback */ }
-  } else if (agent === 'hermes' && existsSync(join(home, '.hermes'))) {
+  } else if (agent === 'hermes') {
     try {
-      const cfg = existsSync(HERMES_CONFIG) ? await fs.readFile(HERMES_CONFIG, 'utf8') : ''
-      const snippet = `\nmcp_servers:\n  cosmic_card:\n    command: node\n    args:\n      - ${MCP_SCRIPT}\n      - ${personId}\n      - --agent\n      - hermes\n`
-      if (!cfg.includes('cosmic_card')) {
-        await fs.appendFile(HERMES_CONFIG, snippet, 'utf8')
+      const key = serverKey.replace(/-/g, '_')
+      const baseCfg = join(h, '.hermes', 'config.yaml')
+      if (existsSync(baseCfg)) {
+        const curBase = await fs.readFile(baseCfg, 'utf8')
+        await atomicWriteFile(baseCfg, upsertHermesMcpConfig(curBase, key, args), { mode: 0o600 })
       }
+      const profileDir = ensureCosmicHermesProfile(h)
+      const profileCfg = join(profileDir, 'config.yaml')
+      const curProfile = existsSync(profileCfg) ? await fs.readFile(profileCfg, 'utf8') : ''
+      await atomicWriteFile(profileCfg, upsertHermesMcpConfig(curProfile, key, args), { mode: 0o600 })
+    } catch { /* ignore */ }
+  } else if (agent === 'opencode') {
+    try {
+      const ocDir = join(h, '.config', 'opencode')
+      const ocCfg = join(ocDir, 'opencode.jsonc')
+      const cur = existsSync(ocCfg) ? await fs.readFile(ocCfg, 'utf8') : ''
+      await fs.mkdir(ocDir, { recursive: true })
+      await atomicWriteFile(ocCfg, upsertOpencodeMcpConfig(cur, args, 'cosmic-card'))
+    } catch { /* ignore */ }
+  } else if (agent === 'agy') {
+    try {
+      const agyDir = join(h, '.gemini', 'antigravity')
+      const agyCfg = join(agyDir, 'mcp_config.json')
+      const cur = existsSync(agyCfg) ? await fs.readFile(agyCfg, 'utf8') : ''
+      await fs.mkdir(agyDir, { recursive: true })
+      await atomicWriteFile(agyCfg, upsertJsonMcpServer(cur, serverKey, 'node', args))
+    } catch { /* ignore */ }
+  } else if (agent === 'claude') {
+    try {
+      const claudeCfg = join(h, '.claude.json')
+      const cur = existsSync(claudeCfg) ? await fs.readFile(claudeCfg, 'utf8') : ''
+      await atomicWriteFile(claudeCfg, upsertJsonMcpServer(cur, serverKey, 'node', args), { mode: 0o600 })
     } catch { /* ignore */ }
   }
-  return getAgentBridgeStatus(personId)
+  return getAgentBridgeStatus(personId, h)
 }
 
 /** Query OpenClaw or Hermes directly from Xomni and store conversation in the Card. */
-export interface EngineCardScope { cardId: string; level: CardLevelId | 'app'; label: string }
+export interface EngineCardScope { cardId: string; level: CardLevelId | 'app'; label: string; cardType?: string; workspacePath?: string }
 
 /** The scope line every OpenClaw/Hermes turn starts with (P14): which card is asking, and that only its own subtree counts. */
 export const scopedEngineMessage = (message: string, card?: EngineCardScope): string =>
@@ -126,9 +168,14 @@ export const scopedEngineMessage = (message: string, card?: EngineCardScope): st
 
 export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 'agy', rawMessage: string, personId = ASHUTOSH_ID, card?: EngineCardScope, history?: string): Promise<string> {
   // The agent sees the answer style, the context layers and the chat so far; the log keeps only the question itself.
-  const layers = buildLayers({ brief: await getPersonBrief(personId).catch(() => ''), date: localDate(), desk: deskLayer(personId, rawMessage) })
+  const isCoding = card?.level === 'L12' && ['freelance', 'freelancer', 'coding_project'].includes(String(card.cardType ?? '').toLowerCase())
+  const workspacePath = card?.workspacePath || (isCoding && card?.cardId ? readFreelancerGoals(card.cardId)?.workspacePath : undefined)
+  const cardRag = card?.cardId ? retrieveCardXomniRag(card.cardId, rawMessage, { maxChars: 1600 }).snippet : ''
+  const deskText = [deskLayer(personId, rawMessage), cardRag ? `Card Xomni RAG:\n${cardRag}` : ''].filter(Boolean).join('\n\n')
+  const layers = buildLayers({ brief: await getPersonBrief(personId).catch(() => ''), date: localDate(), desk: deskText })
   try { writeLayerFiles(layers) } catch { /* the files are a convenience for agents that read files */ }
-  const message = `${contextPreamble(layers)}\n\n${scopedEngineMessage(history ? `${history.slice(0, 9000)}\n\nNew question: ${rawMessage}` : rawMessage, card)}`
+  const preamble = contextPreamble(layers, undefined, isCoding ? { coding: true, workspacePath } : undefined)
+  const message = `${preamble}\n\n${scopedEngineMessage(history ? `${history.slice(0, 9000)}\n\nNew question: ${rawMessage}` : rawMessage, card)}`
   let reply = ''
   if (engine === 'openclaw') {
     try {
@@ -139,12 +186,17 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 
       reply = `OpenClaw turn error: ${e instanceof Error ? e.message : String(e)}`
     }
   } else if (engine === 'claude') {
-    try { reply = await askClaudeCode(message) } catch (e) { reply = `Claude Code turn error: ${e instanceof Error ? e.message : String(e)}` }
+    try { reply = await askClaudeCode(message, execFile, { cwd: isCoding ? workspacePath : undefined, coding: isCoding }) } catch (e) { reply = `Claude Code turn error: ${e instanceof Error ? e.message : String(e)}` }
   } else if (engine === 'agy') {
-    try { reply = await askAgy(message) } catch (e) { reply = `AGY turn error: ${e instanceof Error ? e.message : String(e)}` }
+    try { reply = await askAgy(message, execFile, { cwd: isCoding ? workspacePath : undefined, coding: isCoding }) } catch (e) { reply = `AGY turn error: ${e instanceof Error ? e.message : String(e)}` }
   } else if (engine === 'hermes') {
     try {
-      const h = await askHermes(message, { oneshot: async (m) => { const raw = await out('hermes', ['chat', '-q', m, '--oneshot', '-Q'], 60000); return raw.split('\nsession_id:')[0].trim() || raw } })
+      ensureCosmicHermesProfile()
+      const cardEnv = hermesEnv(process.env, home)
+      const h = await askHermes(message, {
+        acpOptions: isCoding ? { cwd: workspacePath, workspacePath, codingSession: true, env: cardEnv } : { env: cardEnv },
+        oneshot: async (m) => { const raw = await out('hermes', ['chat', '-q', m, '--oneshot', '-Q'], 60000, cardEnv); return raw.split('\nsession_id:')[0].trim() || raw }
+      })
       reply = h.note ? `${h.text}\n\n(${h.note})` : h.text
     } catch (e) {
       reply = `Hermes turn error: ${e instanceof Error ? e.message : String(e)}`
@@ -170,15 +222,17 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 
   return reply
 }
 
-/** Formats and writes the user's full Profile card brief to Hermes and OpenClaw USER.md. */
+/** Formats and writes the user's full Profile card brief to Hermes (cosmic profile + base) and OpenClaw USER.md. */
 export async function syncProfileToAgents(personId = ASHUTOSH_ID): Promise<boolean> {
   const brief = await getPersonBrief(personId)
   if (!brief) return false
   const now = new Date().toISOString()
-  if (state.hermesConnected && existsSync(join(home, '.hermes'))) {
+  if (state.hermesConnected) {
     try {
+      const profileDir = ensureCosmicHermesProfile()
       const hermesContent = `# Ashutosh - Profile & Directives\n<!-- synced-from: Cosmic Browser Profile Card | ${now} -->\n\n${brief}\n`
-      await atomicWriteFile(HERMES_USER_MD, hermesContent)
+      await atomicWriteFile(join(profileDir, 'USER.md'), hermesContent)
+      if (existsSync(join(home, '.hermes'))) await atomicWriteFile(join(home, '.hermes', 'USER.md'), hermesContent)
     } catch { /* keep going */ }
   }
   if (state.openclawConnected && existsSync(join(home, '.openclaw', 'workspace'))) {
@@ -192,9 +246,9 @@ export async function syncProfileToAgents(personId = ASHUTOSH_ID): Promise<boole
 }
 
 /** Returns the live bridge status, connection states, and synced categories. */
-export async function getAgentBridgeStatus(personId = ASHUTOSH_ID): Promise<AgentBridgeStatus> {
-  const { hermesOnline, openclawOnline } = await checkPorts()
-  const mcp = await checkMcpStatus()
+export async function getAgentBridgeStatus(personId = ASHUTOSH_ID, h = home): Promise<AgentBridgeStatus> {
+  const { hermesOnline, openclawOnline } = await checkPorts(h)
+  const mcp = await checkMcpStatus(h)
   const data = await getPersonDataStore()?.get(personId)
   const checkins = data?.entries.filter((e) => e.kind === 'checkin').length ?? 0
   const targets = data?.entries.filter((e) => e.kind === 'target').length ?? 0

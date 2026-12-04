@@ -54,10 +54,16 @@
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@ricky0123/vad-web": "^0.0.31",
     "dotenv": "^17.4.2",
+    "edge-tts-universal": "^1.4.0",
     "electron-updater": "^6.8.9",
+    "onnxruntime-web": "^1.31.1",
+    "playwright": "^1.65.2",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
+    "sherpa-onnx-node": "^2.0.3",
     "zustand": "^5.0.15"
   },
   "devDependencies": {

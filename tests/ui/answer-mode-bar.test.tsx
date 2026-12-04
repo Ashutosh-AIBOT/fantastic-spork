@@ -2,16 +2,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import { RightSidebarControls } from '../../src/renderer/src/components/smart-ai/RightSidebarControls'
 
 const ask = vi.fn()
 const setup = (aiMode: 'cloud' | 'local' = 'cloud', answer: Record<string, unknown> = {}): void => {
   ask.mockReset(); ask.mockResolvedValue({ ok: true, value: { answer: 'reply', steps: [], ai: true, mode: 'fast', ...answer } })
   ;(window as unknown as { api: unknown }).api = { collections: { agentAsk: ask, aiPoolView: async () => ({ ok: true, value: { mode: aiMode, keys: [], stats: { capacityRpm: 0, ready: 0 }, local: null, lastAnswer: null } }), aiPoolSetMode: async () => ({ ok: true }), activityRead: async () => ({ ok: true, value: [] }) } }
 }
-const box = (): HTMLTextAreaElement => screen.getByRole('textbox') as HTMLTextAreaElement
+const box = (): HTMLTextAreaElement => document.querySelector('textarea') as HTMLTextAreaElement
 const type = (v: string): void => { fireEvent.change(box(), { target: { value: v } }) }
 const sendKey = (): void => { fireEvent.keyDown(box(), { key: 'Enter' }) }
-const mount = (): ReturnType<typeof render> => render(<ScopeAgentChat scope="profile" id="p1" title="x" />)
+const mount = (): ReturnType<typeof render> => render(<><RightSidebarControls scope="profile" id="p1" title="x" /><ScopeAgentChat scope="profile" id="p1" title="x" /></>)
 
 beforeEach(() => { try { localStorage.clear() } catch { /* none */ } })
 afterEach(cleanup)
@@ -49,7 +50,7 @@ describe('answer mode bar and / commands', () => {
   it('a weak fast answer offers Research deeper, which switches the chip to Deep', async () => {
     setup('cloud', { weak: true }); mount(); type('hello'); sendKey()
     fireEvent.click(await screen.findByTestId('research-deeper'))
-    expect(screen.getByTestId('answer-mode-deep').getAttribute('aria-pressed')).toBe('true')
+    await waitFor(() => expect(screen.getByTestId('answer-mode-deep').getAttribute('aria-pressed')).toBe('true'))
   })
 })
 

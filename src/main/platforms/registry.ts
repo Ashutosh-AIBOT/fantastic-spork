@@ -13,7 +13,7 @@ import type {
 import * as suites from '../../All-Scrapping/suites-collection'
 import { log } from '../logging'
 
-const DEFAULT_FALLBACK_ID = 'slack'
+export const DEFAULT_FALLBACK_ID = 'slack'
 
 export class PlatformBackendRegistry {
   private static instance: PlatformBackendRegistry | null = null

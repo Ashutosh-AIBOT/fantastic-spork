@@ -4,6 +4,7 @@ import { homedir } from 'node:os'
 import { atomicWriteFileSync } from '../storage/atomic-write'
 import { handleInvoke } from '../ipc/handle'
 import { IpcChannels } from '../../shared/ipc-contract'
+import { broadcastWebCompanionEvent } from '../web-companion/server'
 
 const MAX = 8_000_000
 export const safeKey = (k: string): string => k.replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 120) || 'chat'
@@ -17,5 +18,5 @@ export function mirrorChats(key: string, convs: unknown, dir = join(homedir(), '
   return { ok: true }
 }
 export function registerChatMirror(): void {
-  handleInvoke(IpcChannels.ChatMirror, async (q: { key: string; convs: unknown }) => { try { const r = mirrorChats(String(q?.key ?? ''), q?.convs); return r.ok ? { ok: true as const, value: true } : r } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
+  handleInvoke(IpcChannels.ChatMirror, async (q: { key: string; convs: unknown }) => { try { const key = String(q?.key ?? ''); const r = mirrorChats(key, q?.convs); if (r.ok) broadcastWebCompanionEvent(key); return r.ok ? { ok: true as const, value: true } : r } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
 }

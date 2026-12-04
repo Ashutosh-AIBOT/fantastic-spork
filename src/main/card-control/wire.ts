@@ -10,7 +10,7 @@ import { profileHomeCardId } from '../../shared/profile-home'
 import { resolvePersonSlug } from '../../shared/person-cards'
 import { laptopControlDeps } from '../laptop'
 import { log } from '../logging'
-import { getMyGoalsStore, getPersonBrief, getPersonDataStore } from '../people'
+import { getMyGoalsStore, getPeopleStore, getPersonBrief, getPersonDataStore } from '../people'
 import { cardActivity, readCombined } from '../card-activity'
 import { getAppVaultService } from '../data-vault'
 import { buildCardControl } from './build'
@@ -22,6 +22,7 @@ import { appToolbox } from '../toolbox'
 import { appResearch } from '../research'
 import { appAiPool } from '../ai-pool'
 import { appKnowledge, tools as kTools, type Scope as KScope, type ToolName as KTool } from '../knowledge'
+import { appMemPalace, initMemPalaceBridge } from '../mempalace-bridge/ipc'
 
 /** Plan v4 §J: the knowledge store for MCP agents (looked up per call: it starts with the scrapers). */
 function knowledgeDeps(): NonNullable<CardControlDeps['knowledge']> {
@@ -83,8 +84,10 @@ export function createAppCardControl(projects: CardControlDeps['projects'], extr
       read: (q) => cardActivity()?.read(q) ?? [],
       cards: () => cardActivity()?.cards() ?? [],
       readCombined: (q) => (cardActivity() ? readCombined(cardActivity()!.dir, q) : []),
+      savePath: (cardId, path) => cardActivity()?.savePath(cardId, path),
       dir: cardActivity()?.dir
     },
+    listPeople: async () => (await getPeopleStore()?.listAll()) ?? [],
     vault: {
       status: () => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.status() },
       listSnapshots: () => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.listSnapshots() },
@@ -123,6 +126,7 @@ export function createAppCardControl(projects: CardControlDeps['projects'], extr
       savePlan: (id, plan, author, note) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store is not ready.'); return s.savePlan(id, plan, author, note) },
       upsertDayResult: (id, date, patch, actor) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store is not ready.'); return s.upsertDayResult(id, date, patch, actor) }
     },
+    get memory() { return appMemPalace() ?? initMemPalaceBridge(app.getPath('userData')) },
     ...(extra ?? {}),
     ...laptopControlDeps()
   }, auditToCardLog)
@@ -132,10 +136,55 @@ export function createAppCardControl(projects: CardControlDeps['projects'], extr
  * P15: a card for a `--card` session. Its level and path come from what the app recorded when the card was on screen
  * (the activity log's path.json); The Void is always known. Never guessed: an unseen card is refused.
  */
-export function resolveAppCard(cardId: string): NonNullable<ToolContext['card']> | null {
+export function resolveAppCard(cardId: string, cardType?: string): NonNullable<ToolContext['card']> | null {
   if (cardId === 'L1:the-void') return { id: cardId, level: 'L1', path: [{ level: 'L1', id: cardId, name: 'The Void' }] }
   const path = cardActivity()?.pathOf(cardId)
   const me = path?.at(-1)
   if (!path || !me || me.id !== cardId) return null
-  return { id: cardId, level: me.level, path: path.map((p) => ({ level: p.level, id: p.id, name: p.name })) }
+  return { id: cardId, level: me.level, path: path.map((p) => ({ level: p.level, id: p.id, name: p.name })), ...(cardType ? { cardType } : {}) }
+}
+
+const KNOWN_SYSTEM_CARDS: Record<string, { level: NonNullable<ToolContext['card']>['level']; name: string }> = {
+  'void-01': { level: 'L2', name: 'Void 01' },
+  'milky-way': { level: 'L3', name: 'Milky Way' },
+  'orion-spur': { level: 'L4', name: 'Orion Spur' },
+  'solar-system': { level: 'L5', name: 'Solar System' },
+  earth: { level: 'L6', name: 'Earth' },
+  'world-jobs': { level: 'L7', name: 'WorldEScrapers · Jobs' },
+  'world-news': { level: 'L7', name: 'WorldEScrapers · News/Domains' },
+  'earthly-identity': { level: 'L8', name: 'Earthly Identity' },
+  workspace: { level: 'L9', name: 'Workspace' },
+  'profile-home': { level: 'L11', name: 'Profile Home' }
+}
+
+/** Enriches `resolveAppCard` with `cardType` from the project store (and resolves unseen L2–L12 cards directly). */
+export async function resolveAppCardWithProjects(
+  cardId: string,
+  listProjects: () => Promise<Array<{ id: string; name?: string; level?: string; cardType?: string }>>
+): Promise<NonNullable<ToolContext['card']> | null> {
+  const base = resolveAppCard(cardId)
+  if (base && base.level !== 'L12') return base
+  try {
+    const found = (await listProjects()).find((p) => p.id === cardId)
+    if (!base) {
+      if (found) {
+        const lvl = (found.level ?? 'L12') as NonNullable<ToolContext['card']>['level']
+        return { id: cardId, level: lvl, path: [{ level: lvl, id: cardId, name: found.name }], ...(found.cardType ? { cardType: found.cardType } : {}) }
+      }
+      const known = KNOWN_SYSTEM_CARDS[cardId]
+      if (known) return { id: cardId, level: known.level, path: [{ level: known.level, id: cardId, name: known.name }] }
+      const prefix = /^(L(?:[2-9]|1[0-2])):/i.exec(cardId)
+      if (prefix) {
+        const lvl = prefix[1].toUpperCase() as NonNullable<ToolContext['card']>['level']
+        return { id: cardId, level: lvl, path: [{ level: lvl, id: cardId, name: cardId }] }
+      }
+      if (cardId.startsWith('profile:')) {
+        return { id: cardId, level: 'L10', path: [{ level: 'L10', id: cardId, name: 'Profile Account' }] }
+      }
+      return null
+    }
+    return found?.cardType ? { ...base, cardType: found.cardType } : base
+  } catch {
+    return base
+  }
 }

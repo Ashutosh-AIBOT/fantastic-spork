@@ -2,7 +2,7 @@
 export { buildCardControl, cardTools } from './build'
 export { createCardAgentRunner } from './card-agent-runner'
 export { CardProcessRegistry } from './process-registry'
-export { createAppCardControl, resolveAppCard } from './wire'
+export { createAppCardControl, resolveAppCard, resolveAppCardWithProjects } from './wire'
 export { handleCardControlHttp, type CardResolver } from './http'
 export { toolAllowed } from './registry'
 export type { CardControl, AuditEntry } from './registry'

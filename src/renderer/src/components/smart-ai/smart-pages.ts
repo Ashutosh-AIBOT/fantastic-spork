@@ -27,7 +27,8 @@ const SMART_AI_ROWS: readonly SmartRow[] = [
   { id: 'openfang', group: SMART_AI_GROUP, title: 'OpenFang', icon: '🐍', kind: 'tab' },
   { id: 'paperclip', group: SMART_AI_GROUP, title: 'Paperclip', icon: '📎', kind: 'tab' },
   { id: 'code-server', group: SMART_AI_GROUP, title: 'VS Code', icon: '💻', kind: 'tab' },
-  { id: 'card-mcp', group: SMART_AI_GROUP, title: 'MCP & access', icon: '🔌', kind: 'page' },
+  { id: 'card-mcp', group: SMART_AI_GROUP, title: 'MCP', icon: '🧩', kind: 'page' },
+  { id: 'card-cua-hub', group: SMART_AI_GROUP, title: 'Computer Use Hub', icon: '🖥️', kind: 'page' },
   { id: 'card-xomni-stats', group: SMART_AI_GROUP, title: 'Xomni stats', icon: '📊', kind: 'page' },
   { id: 'card-agent-lane', group: SMART_AI_GROUP, title: 'Code lane', icon: '🧬', kind: 'page' }
 ]
@@ -64,7 +65,12 @@ const SCRAPER_ROWS: readonly SmartRow[] = [
   { id: 'card-sc-github', group: SCRAPER_GROUP, title: 'GitHub & cleaning', icon: '☁️', kind: 'page' }
 ]
 /** The Xomni Workspace group: "All items"; each item pinned to the card adds its own row (SmartAiRows). */
-const WORKSPACE_ROWS: readonly SmartRow[] = [{ id: 'card-workspace', group: WORKSPACE_GROUP, title: 'All items', icon: '🗂️', kind: 'page' }]
+const WORKSPACE_ROWS: readonly SmartRow[] = [
+  { id: 'card-workspace', group: WORKSPACE_GROUP, title: 'All items', icon: '🗂️', kind: 'page' },
+  { id: 'card-workspace-skills', group: WORKSPACE_GROUP, title: 'Skills & Evolution', icon: '🧬', kind: 'page' },
+  { id: 'card-workspace-issues', group: WORKSPACE_GROUP, title: 'Issues & Improvements', icon: '🩺', kind: 'page' },
+  { id: 'card-workspace-files', group: WORKSPACE_GROUP, title: 'Agent Files', icon: '📁', kind: 'page' }
+]
 /** The Toolbox group of every card: what Xomni of this card may use (free APIs, MCP servers, connectors). */
 const TOOLBOX_ROWS: readonly SmartRow[] = [
   { id: 'card-toolbox-apis', group: TOOLBOX_GROUP, title: 'Free APIs', icon: '🔌', kind: 'page' },

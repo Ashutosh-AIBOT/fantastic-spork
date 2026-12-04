@@ -33,6 +33,7 @@ import { ChatHistoryFiles } from './chat-history-file'
 import { makeLlmGenerate, parentPostingGuard } from '../../xomni'
 import type { DashboardScheduleStore } from './schedule-store'
 import { detectAgentAction, executeAgentAction, formatChannelPermissionsContext } from './agent-action-engine'
+import { freelancerChatContext, maybeRunFreelancerChatAction } from './freelancer-chat-actions'
 
 const PROJECT_ID_RE = /^[A-Za-z0-9_-]{1,100}$/
 
@@ -328,9 +329,9 @@ export class ProjectChatService {
         )
       }
 
-      // Check if user prompt is an autonomous agent command (e.g. Slack post, read channel, scrape, schedule)
       const project = (await this.monitorStore.listProjects()).find((p) => p.id === projectId)
       const directAction = project ? detectAgentAction(question, project, channelId) : null
+      if (!directAction && project) { const freeReply = await maybeRunFreelancerChatAction(question, project, history); if (freeReply) { await this.appendMessage(projectId, { role: 'assistant', content: freeReply, atIso: new Date().toISOString() }, channelId, sourceId); sink.chunk({ projectId, runId, chunk: freeReply }); sink.done({ projectId, runId, content: freeReply, sources: [], stopped: false, actionOk: true }); return } }
       const guidance = parentPostingGuard(directAction, channelId, sourceId)
       if (guidance) {
         // Parent scope never posts: answer with guidance, persist it, and stop (nothing is sent).
@@ -417,15 +418,7 @@ export class ProjectChatService {
         }
       }
 
-      const built = buildChatMessages({
-        insight,
-        manualCompletion,
-        retrieval,
-        history: contextHistory,
-        question,
-        channelPermissionsContext,
-        platform
-      })
+      const built = buildChatMessages({ insight, manualCompletion, retrieval, history: contextHistory, question, channelPermissionsContext: [channelPermissionsContext, freelancerChatContext(project)].filter(Boolean).join('\n\n'), platform })
 
       if (controller.signal.aborted) {
         sink.done({ projectId, runId, content: '', sources: [], stopped: true })

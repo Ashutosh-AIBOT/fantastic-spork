@@ -1,5 +1,7 @@
 import type { ResearchJob, ResearchStep } from '../../shared/research'
+import type { ResearchGate } from '../knowledge/research-gate'
 import { parseAction, buildAnswer, finalAnswer, type Action, type Observation } from './actions'
+import { needsBrowserEscalation } from './browser-read'
 import type { Page } from './read-page'
 import { buildTimeline, timelineText } from './timeline'
 
@@ -21,6 +23,12 @@ export interface LoopDeps {
   connector?: (provider: string, operation: string, input: Record<string, unknown>) => Promise<string>
   /** Research results kept in the knowledge store (tag `research`, with sourceDate and fetchedAt). */
   save?: (o: Observation, question: string) => void
+  /** Cache-first RAG gate (catalog.db + MemPalace wing) and sanitized DATA_NOTE dual-write. */
+  researchGate?: Pick<ResearchGate, 'checkCache' | 'dualWriteDataNote'>
+  /** MemPalace wing for cache-first lookup & dual-write. */
+  wing?: string
+  /** Isolated Chromium/Playwright escalation when HTTP readPage returns 403/empty/SPA. */
+  browserRead?: (url: string, signal: AbortSignal) => Promise<Page>
   /** Actions this run may use (Toolkit has no read_page); default all. */
   allow?: ReadonlyArray<Action['action']>
   /** Steps this run may take; default 12. */
@@ -62,6 +70,17 @@ export async function runJob(job: ResearchJob, d: LoopDeps, signal: AbortSignal)
   }
   const messages = (): Msg[] => [{ role: 'system', content: SYSTEM(job, Math.max(0, Math.round((deadline - now()) / 1000)), d.hint, Boolean(d.webSearch), Boolean(d.askAgent), d.allow) }, { role: 'user', content: `Question: ${job.question}\n\n${obs.length ? obs.map(wrap).join('\n') : '(no observations yet)'}\n\nNext action?` }]
   try {
+    if (d.researchGate) {
+      const tGate = now()
+      const gate = await d.researchGate.checkCache(job.question, { wing: d.wing })
+      if (gate.status === 'hit') {
+        const o = add('search_rag', gate.answer)
+        record({ action: 'search_rag', argKeys: ['query'], startedAt: tGate, endedAt: now(), ok: true, note: `cache hit (${gate.fromCatalog} catalog, ${gate.fromMemPalace} mempalace) observation ${o.id}` })
+        finishWith(`${gate.answer} [${o.id}]`)
+        state = 'done'
+        return out()
+      }
+    }
     const cap = Math.min(d.maxSteps ?? MAX_STEPS, MAX_STEPS)
     for (let i = 0; i < cap; i++) {
       if (signal.aborted) { state = 'cancelled'; reason = 'Stopped by you.'; if (obs.length) finishWith(obs.map((o) => `${o.text.slice(0, 120)} [${o.id}]`).join('. ')); return out() }
@@ -83,7 +102,24 @@ export async function runJob(job: ResearchJob, d: LoopDeps, signal: AbortSignal)
         else if (action.action === 'web_search') { if (!d.webSearch) throw new Error('Web search is off: no search key is saved, or this card switched it off.'); text = await d.webSearch(action.query, signal) }
         else if (action.action === 'read_page') {
           if (pages >= MAX_PAGES) throw new Error(`At most ${MAX_PAGES} pages per question.`); pages++
-          const pg = await d.readPage(action.url, signal); text = `${pg.title}\n${pg.text}`; extra = { url: pg.url, sourceDate: pg.sourceDate, fetchedAt: pg.fetchedAt }; bytes = pg.bytes
+          let pg: Page
+          try {
+            pg = await d.readPage(action.url, signal)
+            if (d.browserRead && needsBrowserEscalation({ extractedText: pg.text }).escalate) {
+              pg = await d.browserRead(action.url, signal)
+            }
+          } catch (readErr) {
+            const msg = readErr instanceof Error ? readErr.message : String(readErr)
+            if (d.browserRead && needsBrowserEscalation({ error: msg }).escalate) {
+              pg = await d.browserRead(action.url, signal)
+            } else {
+              throw readErr
+            }
+          }
+          text = `${pg.title}\n${pg.text}`; extra = { url: pg.url, sourceDate: pg.sourceDate, fetchedAt: pg.fetchedAt }; bytes = pg.bytes
+          if (d.researchGate && pg.text.trim()) {
+            await d.researchGate.dualWriteDataNote({ question: job.question, url: pg.url, title: pg.title, text: pg.text, sourceDate: pg.sourceDate, fetchedAt: pg.fetchedAt, wing: d.wing }).catch(() => undefined)
+          }
         } else text = d.connector ? await d.connector(action.provider, action.operation, action.input) : 'The connector is off.'
         const o = add(action.action, text || '(nothing found)', extra); if (action.action !== 'read_page' && text) d.save?.(o, job.question)
         if (action.action === 'read_page' && text) d.save?.(o, job.question)

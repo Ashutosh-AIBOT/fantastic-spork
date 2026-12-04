@@ -55,6 +55,6 @@ export function useCardActivity(view: ViewState): CardContext {
         detail: ctx.label
       })
     }
-  }, [ctx.cardId, ctx.level, ctx.label, pathKey])
+  }, [ctx.cardId, ctx.level, ctx.label, ctx.cardType, pathKey])
   return ctx
 }

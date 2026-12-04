@@ -6,8 +6,8 @@ import type { HealthSnapshot } from '../../shared/laptop'
 
 const run = promisify(execFile)
 /** Runs one program (never a shell) and returns its output, or '' when it is missing, fails or is slow. */
-export async function out(cmd: string, args: string[] = [], ms = 4000): Promise<string> {
-  try { return (await run(cmd, args, { timeout: ms, maxBuffer: 4_000_000 })).stdout } catch (e) { return typeof (e as { stdout?: unknown }).stdout === 'string' ? (e as { stdout: string }).stdout : '' }
+export async function out(cmd: string, args: string[] = [], ms = 4000, env?: NodeJS.ProcessEnv): Promise<string> {
+  try { return (await run(cmd, args, { timeout: ms, maxBuffer: 4_000_000, ...(env ? { env } : {}) })).stdout } catch (e) { return typeof (e as { stdout?: unknown }).stdout === 'string' ? (e as { stdout: string }).stdout : '' }
 }
 const read = (p: string): string => { try { return readFileSync(p, 'utf8') } catch { return '' } }
 

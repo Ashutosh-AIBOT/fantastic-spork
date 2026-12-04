@@ -75,7 +75,7 @@ async function planWithChat(chat: XomniChatFn | undefined, message: string, card
     '{"op":"none|list_cards|create_card|update_card|trash_card|restore_card|list_trash|add_schedule|ask_card|run_task|content_studio|suggest_card", ...}',
     'Use create_card ONLY for ready card types: freelance, content_creation, auto_job_apply, personal_study_goal. If the request fits a Coming Soon card or none of the 32 cards, use suggest_card with requirement.',
     'Use trash_card when asked to delete or remove a card (moves to 7-day Trash), restore_card to bring back a trashed card with history, list_trash to view Trash.',
-    'Fields: name, cardType, clientName, description, platforms (["slack","whatsapp","teams"]), schedule ({title,type,time}), projectId, cardName, workflowStatus, question, task, channel, topic, requirement.',
+    'Fields: name, cardType, clientName, description, platforms (array of platform IDs), schedule ({title,type,time}), projectId, cardName, workflowStatus, question, task, channel, topic, requirement.',
     'If the user is just asking a general question unrelated to cards/projects/tasks, return {"op":"none"}.'
   ].join('\n')
   const cardList = cards.map((c) => `- ${c.name} (id=${c.id}, type=${c.cardType ?? 'freelance'}, client=${c.clientName ?? c.name})`).join('\n') || '(no L12 cards yet)'
@@ -109,6 +109,16 @@ function deterministicOp(message: string, cards: Array<{ id: string; name: strin
   if (askMatch) {
     const pid = findCardByRef(cards, askMatch[1])
     if (pid) return { op: 'ask_card', projectId: pid, question: askMatch[2]!.trim() }
+  }
+  const runMatch = /^(?:run|delegate|execute)\s+([^:]+):\s*(.+)$/i.exec(trimmed)
+  if (runMatch) {
+    const pid = findCardByRef(cards, runMatch[1])
+    if (pid) return { op: 'run_task', projectId: pid, task: runMatch[2]!.trim() }
+  }
+  const handoverMatch = /^handover\s+(.+?)\s+to\s+(xomni|hermes|openclaw)\b/i.exec(trimmed)
+  if (handoverMatch) {
+    const pid = findCardByRef(cards, handoverMatch[1])
+    if (pid) return { op: 'run_task', projectId: pid, task: `handover to ${handoverMatch[2]}` }
   }
   return { op: 'none' }
 }

@@ -17,9 +17,9 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
   const [copied, setCopied] = useState<string | null>(null)
   const api = window.api?.collections
   const load = useCallback(async (): Promise<void> => {
-    const r = await api?.mcpCardStatus?.({ cardId: ctx.cardId, level: ctx.level })
+    const r = await api?.mcpCardStatus?.({ cardId: ctx.cardId, level: ctx.level, ...(ctx.cardType ? { cardType: ctx.cardType } : {}) })
     if (r?.ok) { setS(r.value); setErr(null) } else if (r) setErr(r.error)
-  }, [api, ctx.cardId, ctx.level])
+  }, [api, ctx.cardId, ctx.level, ctx.cardType])
   useEffect(() => { void load() }, [load])
 
   const rotate = async (): Promise<void> => {

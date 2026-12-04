@@ -24,3 +24,4 @@
   - Live API: `http://127.0.0.1:47321/api/profile/context`
   - MCP Server: `scripts/cosmic-card-mcp.mjs`
   - Workspace Directive: `USER.md`
+  - Self-Growing Architecture, Hierarchy MCPs & L12 Scope Matrix: [docs/SELF_GROWING_AND_L12_SCOPES.md](docs/SELF_GROWING_AND_L12_SCOPES.md)

@@ -6,6 +6,7 @@ import { useCurrentCard } from '../../../lib/activity/use-card-activity'
 import { usePerson } from '../person/use-person-data'
 import { ASHUTOSH_ID } from '../../../../../shared/persons'
 import { GoalEditBox } from './GoalEditBox'
+import { FreelancerGoalsPanel } from './FreelancerGoalsPanel'
 import { goalProgress, type WorkEvent } from '../../../../../shared/report-centre'
 
 /** `vp-<slug>-…` card ids belong to that person; every other card is the laptop owner's. */
@@ -28,6 +29,7 @@ export function ReportGoalsPage(): React.JSX.Element {
   return (
     <div data-testid="report-goals" className="u-text xs-page">
       <PageHeader icon={<LayersIcon size={20} />} title="Goals progress" />
+      <FreelancerGoalsPanel cardId={ctx.cardId} />
       <section className="xs-sec" aria-label="Life goal">
         <h3>Life goal</h3>
         <p className="rc-goal">{g.headline}</p>

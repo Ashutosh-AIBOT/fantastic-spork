@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
+import { useState } from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DayBrainPanel } from '../../src/renderer/src/components/smart-ai/stats/DayBrainPanel'
 import { DayDraft } from '../../src/renderer/src/components/agents/DayDraft'
-import { ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import { ModeSwitch, ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import type { ChatMode } from '../../src/renderer/src/lib/chats/chat-mode'
+import { useCardChatControls } from '../../src/renderer/src/components/agents/use-card-chat-controls'
+import { RightSidebarControls } from '../../src/renderer/src/components/smart-ai/RightSidebarControls'
 import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-activity'
 import type { DayBrainView } from '../../src/shared/day-brain'
 
@@ -38,7 +42,11 @@ describe('day brain in the app: a switch that is OFF, and a draft you approve', 
     const draft = { date: '2026-11-29', createdAt: '2026-11-29T08:03:00', engine: 'hermes', text: '**Goal** earn', tasks: [{ title: 'Check the repo', minutes: 30, priority: 1 as const }] }
     state.mockResolvedValue({ ok: true, value: base({ draft, runs: 2 }) })
     localStorage.setItem('cosmic:engine:l6:dd', 'agy')
-    render(<ScopeAgentChat scope="planet" id="l6:dd" title="Dd" session="s" />)
+    function Harness(): React.JSX.Element {
+      const [mode, setMode] = useState<ChatMode>('normal')
+      return (<><ModeSwitch mode={mode} onChange={(m) => { setMode(m); useCardChatControls.getState().setEntry('l6:dd', { mode: m }) }} /><RightSidebarControls scope="planet" id="l6:dd" title="Dd" /><ScopeAgentChat scope="planet" id="l6:dd" title="Dd" session="s" mode={mode} /></>)
+    }
+    render(<Harness />)
     expect(screen.queryByTestId('day-draft')).toBeNull() // Chat mode: not shown
     fireEvent.click(screen.getByTestId('mode-goals'))
     expect(await screen.findByTestId('day-draft')).toBeTruthy(); expect(document.body.textContent).toContain('It is only a draft')

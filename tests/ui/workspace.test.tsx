@@ -20,7 +20,7 @@ afterEach(cleanup)
 describe('Xomni Workspace', () => {
   it('is its own sidebar group on every card, All items first, then one row per pinned item', () => {
     const g = withCommonRows([{ id: 'start', title: 'Start', items: [] }], 'x', () => undefined, { pending: 0, failedJobs: 0, errorsToday: 0, workspace: [{ id: 'card-ws:paper', title: 'Morning paper', icon: '📰' }] }, 'p').find((x) => x.id === 'xomni-workspace')!
-    expect(g.title).toMatch(/Xomni Workspace/); expect(g.items.map((i) => i.label)).toEqual(['All items', 'Morning paper'])
+    expect(g.title).toMatch(/Xomni Workspace/); expect(g.items.map((i) => i.label)).toEqual(['All items', 'Skills & Evolution', 'Issues & Improvements', 'Agent Files', 'Morning paper'])
     expect(isCommonTab('card-workspace') && isCommonTab('card-ws:paper')).toBe(true)
   })
   it('lists the items, lets you choose where each shows, and deletes only after a second click', async () => {

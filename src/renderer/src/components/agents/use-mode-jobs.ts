@@ -10,7 +10,7 @@ import type { ChatMsg } from './ChatMessageThread'
 import type { EngineType } from './engine-themes'
 
 const AGENTS: readonly string[] = ['openclaw', 'hermes', 'claude', 'agy']
-type Scope = { cardId: string; level: CardLevelId | 'app'; label: string } | undefined
+type Scope = { cardId: string; level: CardLevelId | 'app'; label: string; cardType?: string; workspacePath?: string } | undefined
 
 /**
  * Goals and System messages run as background jobs: the question is posted, a "working" answer appears at once, and the

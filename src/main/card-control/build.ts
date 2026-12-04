@@ -25,6 +25,11 @@ import { a2aCardTools } from './tools/a2a-cards'
 import { myGoalsTools } from './tools/my-goals'
 import { systemModeTools } from './tools/system-mode'
 import { hierarchyTools } from './tools/hierarchy'
+import { memoryTools } from './tools/memory'
+import { skillsUseTools } from './tools/skills-use'
+import { skillsEvolutionTools } from './tools/skills-evolution'
+import { xomniFilesTools } from './tools/xomni-files'
+import { freelancerHarnessTools } from './tools/freelancer-harness'
 import type { CardTool } from './types'
 
 /** Every tool of the card, in the order agents see them. */
@@ -53,13 +58,23 @@ export function cardTools(d: CardControlDeps, approvals: () => ReturnType<Approv
     ...myGoalsTools(d),
     ...systemModeTools(),
     ...hierarchyTools(),
+    ...memoryTools(d),
+    ...skillsUseTools(),
+    ...skillsEvolutionTools(d),
+    ...xomniFilesTools(),
+    ...freelancerHarnessTools(d),
     {
-      name: 'list_approvals', title: 'List approval requests', tier: 'read',
+      name: 'list_approvals', title: 'List approval requests', tier: 'read', cardPack: true,
       description: 'Actions waiting for the person’s approval, and the outcome of recent ones (find your approvalId here).',
       input: { type: 'object', properties: {} },
       run: async (_a, ctx) => {
         const all = approvals()
-        const mine = <T extends { personId: string }>(xs: T[]): T[] => xs.filter((x) => x.personId === ctx.personId)
+        const mine = <T extends { personId: string; args?: Record<string, unknown> }>(xs: T[]): T[] => xs.filter((x) => {
+          if (x.personId !== ctx.personId) return false
+          if (!ctx.card || ctx.card.level === 'L1' || ctx.card.level === 'L11') return true
+          const targetId = typeof x.args?.cardId === 'string' ? x.args.cardId : typeof x.args?.projectId === 'string' ? x.args.projectId : undefined
+          return targetId === ctx.card.id
+        })
         return { pending: mine(all.pending), history: mine(all.history).slice(0, 30) }
       }
     }

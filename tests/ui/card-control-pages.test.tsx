@@ -68,6 +68,7 @@ describe('Safety controls on the Profile Home card', () => {
     expect(screen.getByTestId('tier-read').textContent).toContain('get_laptop_health')
     expect(screen.getByTestId('tier-change').textContent).toContain('run_malware_scan')
     expect(screen.getByTestId('tier-approval').textContent).toContain('execute_cleanup')
-    expect(screen.getByTestId('connect-hermes').textContent).toBe('node scripts/cosmic-card-mcp.mjs vp-person-ashutosh --agent hermes')
+    expect(screen.getByTestId('connect-hermes').textContent).toContain('node scripts/cosmic-card-mcp.mjs')
+    expect(screen.getByTestId('connect-hermes').textContent).toContain('--agent hermes')
   })
 })

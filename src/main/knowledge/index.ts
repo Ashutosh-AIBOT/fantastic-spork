@@ -19,6 +19,8 @@ export * as gates from './gates'
 export { quantize, dot, nearest, needingVectors, saveVectors } from './vectors'
 export { evaluate, type Golden, type EvalReport } from './eval'
 export { wireKnowledge } from './wire'
+export { detectFieldDomain, scoreFieldCriteria, type FieldDomain, type FieldScoreInput, type FieldScoreResult } from './field-criteria'
+export { extractPersonTags, normalizeDossierTimeline, normalizeTimelineItem, personEntityTag, slugifyPerson, type NormalizedTimelineItem, type PersonDossierInput } from './person-timeline'
 
 /** Minimal key-value view of the scrapers' database (their `history/`, `items/`, `runs/` documents). */
 export interface KvLike { read(k: string): string | null | Promise<string | null>; list(prefix: string): string[] | Promise<string[]> }

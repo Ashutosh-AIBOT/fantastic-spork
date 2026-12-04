@@ -1,12 +1,10 @@
 import type { LogEntry, LogFilter } from '../../../shared/ipc-contract'
-import { personCards, resolvePersonSlug } from '../../../shared/person-cards'
+import { personCards, resolveOwnerSlug, resolvePersonSlug, resolveProfileHomeCardId } from '../../../shared/person-cards'
 import type { CardControlDeps } from '../deps'
 import type { CardTool } from '../types'
 import { ownProject } from './projects'
 
 const LEVELS = ['debug', 'info', 'warn', 'error'] as const
-/** Ashutosh owns this laptop, so the app-wide logs (no card attached) are his to read. */
-const LAPTOP_OWNER = 'ashutosh'
 
 /** Logs the person may read: their own cards' logs, plus the app-wide ones when they own the laptop. */
 export function logsTools(d: CardControlDeps): CardTool[] {
@@ -25,17 +23,21 @@ export function logsTools(d: CardControlDeps): CardTool[] {
       run: async (a, ctx) => {
         const base: LogFilter = { ...(a.level ? { level: a.level as LogFilter['level'] } : {}), ...(a.category ? { category: a.category as LogFilter['category'] } : {}), ...(a.query ? { query: String(a.query) } : {}) }
         const limit = typeof a.limit === 'number' ? a.limit : 100
-        const slug = resolvePersonSlug(ctx.personId)
+        const people = (await d.listPeople?.().catch(() => [])) ?? []
+        const slug = resolvePersonSlug(ctx.personId, people)
+        const ownerSlug = resolveOwnerSlug(people)
         const scope = a.scope ?? (a.projectId ? 'project' : 'card')
         let list: LogEntry[]
         if (scope === 'project') {
           if (!a.projectId) throw new Error('projectId is needed for scope "project".')
           list = d.logs.recent({ ...base, projectId: (await ownProject(d, ctx.personId, String(a.projectId))).id })
         } else if (scope === 'laptop') {
-          if (slug !== LAPTOP_OWNER) throw new Error('Only the laptop owner’s card can read app-wide logs.')
+          if (slug !== ownerSlug) throw new Error('Only the laptop owner’s card can read app-wide logs.')
           list = d.logs.recent(base).filter((e) => !e.projectId)
         } else {
-          const ids = new Set(personCards(await d.projects.list(), ctx.personId).map((p) => p.id))
+          const allProjects = await d.projects.list()
+          const ids = new Set(personCards(allProjects, ctx.personId, undefined, people).map((p) => p.id))
+          ids.add(resolveProfileHomeCardId(ctx.personId, allProjects, people))
           list = d.logs.recent(base).filter((e) => !!e.projectId && (ids.has(e.projectId) || e.projectId.startsWith(`vp-${slug}-`)))
         }
         return list.slice(-limit)

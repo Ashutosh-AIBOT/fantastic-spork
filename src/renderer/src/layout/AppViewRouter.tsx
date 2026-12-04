@@ -104,7 +104,8 @@ export const AppViewRouter: React.FC<AppViewRouterProps> = ({
   const cosmosPath = useCosmos((s) => s.path)
   const currentVoid = useVoidUi((s) => s.current)
   const personId = usePeople((s) => s.activeId)
-  const activityCtx = useCardActivity({ specialKind, cosmosLevel, placeId, voidId: currentVoid, path: cosmosPath, personId, companyId: activeCompany?.id ?? null, profileId: activeProfile?.id ?? null, selectedCardId: cosmicSelectedCardId, isProfileHome })
+  const selectedCardType = cosmicSelectedCardId ? projectsList.find((p) => p.id === cosmicSelectedCardId)?.cardType : undefined
+  const activityCtx = useCardActivity({ specialKind, cosmosLevel, placeId, voidId: currentVoid, path: cosmosPath, personId, companyId: activeCompany?.id ?? null, profileId: activeProfile?.id ?? null, selectedCardId: cosmicSelectedCardId, isProfileHome, cardType: selectedCardType })
   return (
     <main className={`main-column${splitOn ? ' is-split' : ''} u-bg`}>
       {browserAuthBusy && authPhase ? (

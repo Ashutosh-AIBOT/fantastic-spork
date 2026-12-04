@@ -56,7 +56,7 @@ export const AGENT_PAGE_CSS = `
 .pa-hello h3{margin:6px 0 0;font-family:var(--font-title);font-size:24px;font-weight:600;letter-spacing:-.01em}
 .pa-hello p{margin:0 0 8px;color:var(--pa-muted);font-size:14px;line-height:1.55;max-width:56ch}
 .pa-hello .pa-composer{width:100%;margin-top:6px}
-.pa-thread{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;overflow:auto;padding:20px 4px 12px;width:min(760px,100%);margin:0 auto;box-sizing:border-box}
+.pa-thread{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;overflow-y:auto;overflow-x:hidden;padding:20px max(20px,calc((100% - 760px) / 2)) 12px;width:100%;margin:0;box-sizing:border-box}
 .pa-row{display:flex;gap:12px;align-items:flex-start}
 .pa-row.me{justify-content:flex-end}
 .pa-row.me .pa-bub{max-width:80%;padding:10px 16px;border-radius:18px;background:var(--surface-2);line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}

@@ -31,10 +31,13 @@ export function engineTurns(events: readonly ActivityEvent[], engine: 'openclaw'
   const out: EngineTurn[] = []
   for (const e of events) {
     if (e.kind !== 'agent' || !e.detail?.startsWith(tag)) continue
+    if (e.source?.method && /^(mirror-evening:|system-mode:)/.test(e.source.method)) continue
     const rest = e.detail.slice(tag.length)
     const cut = rest.indexOf(' | A: ')
     if (cut === -1) continue
-    out.push({ t: e.t, question: rest.slice(0, cut), answer: rest.slice(cut + ' | A: '.length) })
+    const question = rest.slice(0, cut)
+    if (/^Evening log research for /i.test(question)) continue
+    out.push({ t: e.t, question, answer: rest.slice(cut + ' | A: '.length) })
   }
   return out.sort((a, b) => a.t - b.t)
 }

@@ -9,6 +9,7 @@ import type { ImproveStatus } from '../../shared/mirror'
 import { MirrorService, type MirrorDeps } from './service'
 
 export { MirrorService, parseAgentReply } from './service'
+export { CardEveningResearch, formatSlotTime, randomEveningSlot, type CardEveningDeps, type CardEveningResult, type EveningCardTarget } from './card-evening-research'
 let svc: MirrorService | null = null
 export const mirror = (): MirrorService | null => svc
 const fail = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof Error ? e.message : String(e) })

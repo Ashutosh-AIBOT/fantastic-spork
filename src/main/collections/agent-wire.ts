@@ -1,7 +1,10 @@
+import type { DatabaseSync } from 'node:sqlite'
 import { deskLayer } from '../knowledge-desk'
 import { personOfCardId } from '../../shared/scraper-control'
+import { resolveRolePolicy } from '../../shared/card-roles'
 import { IpcChannels } from '../../shared/ipc-contract'
 import type { AgentAskRequest, AgentScope, ScrapingAskRequest } from '../../shared/contracts/collections'
+import type { KnowledgeNode } from '../../shared/knowledge'
 import { handleInvoke } from '../ipc/handle'
 import { join } from 'node:path'
 import { AgentMemory } from './agent-memory'
@@ -25,6 +28,68 @@ function profileAbout(profileId: string): string {
   const m = /^sys-pr-([a-z]{2})-(\d+)$/.exec(profileId); const b = m && BOARD_USERS.find((u) => u.prefix === m[1]); if (!b) return ''
   for (const f of loadBoard(b.prefix).fields) { const p = f.people.find((x) => x.domain === Number(m![2])); if (p) return p.role }
   return ''
+}
+
+/** Shared world-level source IDs (`world-*`, `wl-*`, `research:public`, `world:research`) readable when `canReadWorld` is true. */
+export function sharedWorldSources(db: DatabaseSync): string[] {
+  try {
+    const rows = db.prepare(
+      "SELECT id FROM sources WHERE id LIKE 'world-%' OR id LIKE 'wl-%' OR id IN ('research:public', 'world:research')"
+    ).all() as Array<{ id: string }>
+    return [...new Set([...rows.map((r) => r.id), 'research:public'])]
+  } catch {
+    return ['research:public']
+  }
+}
+
+/** Tags and persists a research observation into `KnowledgeStore` (`card:<id>` or `world:research`). */
+export function saveResearchObservation(
+  store: { ingest: (sourceId: string, items: Array<{ title: string; url: string; publishedAt: string | null; snippet: string; sourceId: string; siteId: string; hash: string; fetchedAt: string; tag?: string }>) => unknown },
+  o: { id: string | number; kind: string; text: string; url?: string; sourceDate?: number | null; fetchedAt: number },
+  q: string,
+  ctx?: { scope?: string; id?: string }
+): void {
+  const isCard = ctx?.scope === 'card' && Boolean(ctx.id)
+  const tag = isCard ? `card:${ctx.id}` : 'world:research'
+  const sourceId = isCard ? `card:${ctx.id}` : 'research:public'
+  const safeUrl = o.url && /^https?:\/\//i.test(o.url)
+    ? o.url
+    : `https://research.cosmic.local/${encodeURIComponent(o.kind)}/${encodeURIComponent(String(o.id))}`
+  store.ingest(sourceId, [{
+    title: (o.url ? o.text.split('\n')[0] : `${o.kind}: ${q}`).slice(0, 200),
+    url: safeUrl,
+    publishedAt: o.sourceDate ? new Date(o.sourceDate).toISOString() : null,
+    snippet: o.text.slice(0, 600),
+    sourceId,
+    siteId: sourceId,
+    hash: `${o.kind}:${o.url ?? q}:${o.id}`.slice(0, 200),
+    fetchedAt: new Date(o.fetchedAt).toISOString(),
+    tag
+  }])
+}
+
+export async function resolveNodeScope(
+  node: KnowledgeNode,
+  opts: {
+    db: DatabaseSync
+    websites?: (id: string) => string[]
+    listCards: () => Promise<Array<{ id: string; profileId?: string; companyId?: string; cardType?: string }>>
+  }
+): Promise<string[] | null> {
+  if (node.scope === 'void' || node.scope === 'planet') return null
+  const id = node.id.replace(/^[lL]\d+:/, '') // the cards' Xomni use ids like "l9:<workspace>"
+  const world = sharedWorldSources(opts.db)
+  if (node.scope === 'card') {
+    const all = await opts.listCards()
+    const card = all.find((c) => c.id === id)
+    const policy = resolveRolePolicy({ id, level: 'L12', cardType: card?.cardType })
+    const own = [...(opts.websites?.(id) ?? []), `card:${id}`]
+    return [...new Set(policy.canReadWorld ? [...own, ...world] : own)]
+  }
+  const all = await opts.listCards()
+  const mine = all.filter((c) => (node.scope === 'profile' ? c.profileId === id : c.companyId === id))
+  const own = mine.flatMap((c) => [...(opts.websites?.(c.id) ?? []), `card:${c.id}`])
+  return [...new Set([...own, ...world])]
 }
 
 /** The agents of cards, profiles and workspaces: one question to a profile or workspace goes down to the agents below it and the replies come back as one answer. */
@@ -51,8 +116,10 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
   const modes = k && deps.aiProvider ? wireResearch({
     db: k.store.db, evidence: evidenceOf, askAgent: async (_agent, q) => { const r = await askAcp(`Answer this question in plain text only. Do not run commands, edit files or use tools.\n${q}`, { timeoutMs: 90_000 }); return r.text || 'Hermes gave no answer.' }, privateWords: () => [...ownerWords],
     chat: async (m, maxTokens) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens, temperature: 0.2 })).content : null },
-    // research results stay out of every card's sites: they are kept under their own source and read at The Void level only
-    save: (o, q) => { try { k.store.ingest('research', [{ title: (o.url ? o.text.split('\n')[0] : `${o.kind}: ${q}`).slice(0, 200), url: o.url ?? `research://${o.kind}/${o.id}`, publishedAt: o.sourceDate ? new Date(o.sourceDate).toISOString() : null, snippet: o.text.slice(0, 600), sourceId: 'research', siteId: 'research', hash: `${o.kind}:${o.url ?? q}:${o.id}`.slice(0, 200), fetchedAt: new Date(o.fetchedAt).toISOString(), tag: 'research' }]) } catch { /* not saved */ } }
+    // Tag research with `card:<id>` for card-scoped runs or `world:research` for world/planet runs.
+    save: (o, q, ctx) => {
+      try { saveResearchObservation(k.store, o, q, ctx) } catch { /* not saved */ }
+    }
   }) : undefined
   const hub = createAgentHub({ memory, modes, aiMode: () => appAiPool()?.mode() ?? 'cloud',
     cards: async () => (await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; name: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)).map((p) => ({ id: p.id, name: p.name, profileId: p.profileId, companyId: p.companyId })),
@@ -66,14 +133,13 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     if (!r.ok) throw new Error(r.error)
     return { answer: r.value.answer, ai: r.value.ai, traceId: r.value.traceId, asked: (r.value.steps ?? []).map((s) => ({ scope: s.scope, name: s.name, ok: s.ok })) }
   })
-  if (deps.userData) createKnowledge(deps.userData).setScope(async (node) => {
-    if (node.scope === 'void' || node.scope === 'planet') return null
-    const id = node.id.replace(/^[lL]\d+:/, '') // the cards' Xomni use ids like "l9:<workspace>"
-    if (node.scope === 'card') return extra.websites?.(id) ?? []
-    const all = await ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; profileId?: string; companyId?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)
-    const mine = all.filter((c) => (node.scope === 'profile' ? c.profileId === id : c.companyId === id))
-    return [...new Set(mine.flatMap((c) => extra.websites?.(c.id) ?? []))]
-  })
+  if (deps.userData) createKnowledge(deps.userData).setScope(async (node) =>
+    resolveNodeScope(node, {
+      db: createKnowledge(deps.userData!).store.db,
+      websites: extra.websites,
+      listCards: () => ((deps.monitorStore as { listAllProjects?: () => Promise<Array<{ id: string; profileId?: string; companyId?: string; cardType?: string }>> }).listAllProjects ?? deps.monitorStore.listProjects).call(deps.monitorStore)
+    })
+  )
   handleInvoke(IpcChannels.CollectionsAgentAsk, (req: unknown) => hub.ask(req as AgentAskRequest))
   handleInvoke(IpcChannels.CollectionsAgentInfo, (req: unknown) => hub.info(req as { scope: AgentScope; id: string }))
   handleInvoke(IpcChannels.CollectionsAgentTraces, (req: unknown) => hub.traces(req as { scope: AgentScope; id: string }))
