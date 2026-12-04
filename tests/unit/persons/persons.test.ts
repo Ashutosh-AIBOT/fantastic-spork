@@ -8,7 +8,7 @@ import { ASHUTOSH_ID, SEED_PEOPLE, defaultsOf, seedEntriesOf } from '../../../sr
 
 describe('person pages', () => {
   it('the sidebar has the Dashboard first, then life, every way to earn, money and the journey', () => {
-    expect(PAGES.map((p) => p.id)).toEqual(['dashboard', 'about', 'home', 'school', 'college', 'company', 'content', 'social', 'trader', 'freelancer', 'business', 'more', 'money', 'targets', 'tries', 'checkin'])
+    expect(PAGES.map((p) => p.id)).toEqual(['dashboard', 'about', 'my-goals', 'home', 'school', 'college', 'company', 'content', 'social', 'trader', 'freelancer', 'business', 'more', 'money', 'targets', 'tries', 'checkin'])
     expect(WAYS.map((w) => w.id)).toEqual(['company', 'content', 'social', 'trader', 'freelancer', 'business'])
     expect(pageOf('content')!.slots).toMatchObject({ count: MAX_PROFILES })
     expect(MORE_WAYS.length).toBeGreaterThanOrEqual(10); expect(STAGES).toBe(5)

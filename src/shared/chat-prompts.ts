@@ -10,10 +10,7 @@ export const goalCardFacts = (): string =>
 /** One-click starters shown under the mode switch: the question is sent in that mode (the manual forms of the morning digest and the plan review). */
 export const QUICK: Record<ChatMode, ReadonlyArray<{ id: string; label: string; text: string }>> = {
   normal: [],
-  goals: [
-    { id: 'plan-day', label: 'Plan my day', text: 'Plan my day around my goals and current stage. Use the morning report and what is already scheduled today. Keep the gaps between tasks small. Check yesterday\'s schedule too: if a task from yesterday was not done, do not add it silently; ask me whether it still matters.' },
-    { id: 'review-plan', label: 'Review my plan', text: 'Review today\'s plan so far: what is done, what is late, and what should change? Something is important only if it is a security finding, it clearly serves my stage goals (earning, learning, family safety), or it has a deadline. If nothing important changed, keep the plan and say so. If something did, say what to move or cancel and ask me before cancelling anything.' }
-  ],
+  goals: [],
   system: [
     { id: 'digest', label: 'Morning digest', text: 'Read today\'s most important scraped items with the knowledge tools, group them by sector and tell me what matters for my goals, with the source of each item.' },
     { id: 'waiting', label: 'Approvals & health', text: 'What is waiting for my approval, what did the morning routine find, and what should I do first?' }

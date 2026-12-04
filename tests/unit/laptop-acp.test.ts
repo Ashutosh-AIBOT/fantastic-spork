@@ -39,4 +39,25 @@ describe('ACP client (Hermes bridge)', () => {
     const silent: AcpChild = { stdin: { write: () => undefined }, stdout: { on: () => undefined }, kill: () => undefined, on: () => undefined }
     await expect(askAcp('x', { spawn: () => silent, timeoutMs: 30 })).rejects.toThrow(/in time/)
   })
+  it('enables fs/terminal and workspace-scoped permissions for Freelancer coding sessions while blocking sudo/outside paths', async () => {
+    const f = fake({ permission: true })
+    const r = await askAcp('build app', { spawn: () => f.child, workspacePath: '/tmp/freelancer-ws', codingSession: true })
+    const initParams = f.sent[0]!.params as { clientCapabilities: { fs: { readTextFile: boolean; writeTextFile: boolean }; terminal: boolean } }
+    expect(initParams.clientCapabilities).toEqual({ fs: { readTextFile: true, writeTextFile: true }, terminal: true })
+    expect((f.sent[1]!.params as { cwd: string }).cwd).toBe('/tmp/freelancer-ws')
+    expect(r.refused).toEqual([])
+
+    const { isScopedCodingPermissionAllowed } = await import('../../src/main/laptop/acp')
+    expect(isScopedCodingPermissionAllowed('edit src/app.ts', { toolCall: { rawInput: { path: 'src/app.ts' } } }, '/tmp/freelancer-ws')).toBe(true)
+    expect(isScopedCodingPermissionAllowed('sudo rm -rf /', undefined, '/tmp/freelancer-ws')).toBe(false)
+    expect(isScopedCodingPermissionAllowed('edit /etc/passwd', { toolCall: { rawInput: { path: '/etc/passwd' } } }, '/tmp/freelancer-ws')).toBe(false)
+  })
+  it('treats empty or whitespace workspacePath/cwd as read-only /tmp even when codingSession is true', async () => {
+    const f = fake({ permission: true })
+    const r = await askAcp('hi', { spawn: () => f.child, workspacePath: '   ', codingSession: true })
+    const initParams = f.sent[0]!.params as { clientCapabilities: { fs: { readTextFile: boolean; writeTextFile: boolean }; terminal: boolean } }
+    expect(initParams.clientCapabilities).toEqual({ fs: { readTextFile: false, writeTextFile: false }, terminal: false })
+    expect((f.sent[1]!.params as { cwd: string }).cwd).toBe('/tmp')
+    expect(r.refused).toEqual(['run rm -rf'])
+  })
 })

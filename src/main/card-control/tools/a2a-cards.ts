@@ -4,6 +4,7 @@ import * as cardCollections from '../../../cards-collection'
 import { WORLD_SCRAPPER_FEEDS } from '../../card-runtime'
 import type { ProjectCardType } from '../../../shared/dashboard-contract'
 import type { CardControlDeps } from '../deps'
+import { askAgentEngine, registerAgentMcp } from '../../laptop/agent-bridge'
 import type { CardTool } from '../types'
 import { ownProject } from './projects'
 
@@ -170,6 +171,67 @@ export function a2aCardTools(d: CardControlDeps): CardTool[] {
           return { cardId: p.id, killed: await d.processes.killAllForCard(p.id, ctx.caller) }
         }
         throw new Error('Provide processId or projectId to stop.')
+      }
+    },
+    {
+      name: 'assign_card_task_to_agent',
+      title: 'Assign a task from Xomni to a card’s isolated Hermes or OpenClaw profile',
+      tier: 'act',
+      cardPack: true,
+      description: 'Creates/syncs the card’s isolated Hermes or OpenClaw profile with scoped --card MCP and sends the task directly into that profile.',
+      input: {
+        type: 'object',
+        properties: {
+          projectId: { type: 'string', maxLength: 200 },
+          agent: { type: 'string', enum: ['hermes', 'openclaw'] },
+          task: { type: 'string', maxLength: 4000 }
+        },
+        required: ['agent', 'task']
+      },
+      run: async (a, ctx) => {
+        const pid = String(a.projectId ?? ctx.card?.id ?? '').trim()
+        const p = pid ? await ownProject(d, ctx.personId, pid).catch(() => null) : null
+        const cardId = p?.id ?? ctx.card?.id ?? pid
+        if (!cardId) throw new Error('projectId or card session is required')
+        const agent = (String(a.agent) === 'openclaw' ? 'openclaw' : 'hermes') as 'hermes' | 'openclaw'
+        const task = String(a.task ?? '').trim()
+        if (!task) throw new Error('task is required')
+        await registerAgentMcp(agent, ctx.personId, cardId)
+        const reply = await askAgentEngine(agent, task, ctx.personId, {
+          cardId,
+          level: ctx.card?.level ?? 'L12',
+          label: p?.name ?? cardId,
+          cardType: p?.cardType
+        })
+        d.report?.record({ cardId, kind: 'note', title: `Xomni assigned task to ${agent}`, detail: task.slice(0, 180), status: 'open' }, 'xomni-assign')
+        return { ok: true, cardId, agent, reply }
+      }
+    },
+    {
+      name: 'card_agent_report_to_xomni',
+      title: 'Report progress or ask Xomni from inside a card’s Hermes/OpenClaw profile',
+      tier: 'act',
+      cardPack: true,
+      description: 'Two-way callback for Hermes or OpenClaw inside a card profile to send progress, blockers, or questions directly back to Xomni.',
+      input: {
+        type: 'object',
+        properties: {
+          projectId: { type: 'string', maxLength: 200 },
+          message: { type: 'string', maxLength: 2000 },
+          askXomni: { type: 'boolean', description: 'Set true to also get an immediate Xomni reply' }
+        },
+        required: ['message']
+      },
+      run: async (a, ctx) => {
+        const pid = String(a.projectId ?? ctx.card?.id ?? '').trim()
+        const p = pid ? await ownProject(d, ctx.personId, pid).catch(() => null) : null
+        const cardId = p?.id ?? ctx.card?.id ?? pid
+        if (!cardId) throw new Error('projectId or card session is required')
+        const msg = String(a.message ?? '').trim()
+        if (!msg) throw new Error('message is required')
+        d.report?.record({ cardId, kind: 'note', title: `Report to Xomni from ${ctx.caller || 'agent'}`, detail: msg.slice(0, 200), status: 'open' }, ctx.caller || 'card-agent')
+        const xomniReply = a.askXomni === true && d.cardAgents?.ask ? await d.cardAgents.ask(cardId, msg, ctx.personId).catch(() => null) : null
+        return { ok: true, cardId, recorded: true, xomniReply }
       }
     }
   ]

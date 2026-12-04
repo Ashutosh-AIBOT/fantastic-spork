@@ -9,7 +9,7 @@ import { atomicWriteFileSync } from '../storage/atomic-write'
  * well structured and know who the owner is, what matters today and what the goals are.
  */
 
-/** How every answer should look. */
+/** How every answer should look (read-only default). */
 export const HOUSE_STYLE = [
   'How to answer:',
   '- Start with the answer itself in 1–2 plain lines.',
@@ -17,6 +17,16 @@ export const HOUSE_STYLE = [
   '- Add "Next steps" only when there are real ones.',
   '- Say plainly what you could not read or were not allowed to do; never narrate tool calls.',
   '- You are read-only here: you may look things up, never change files or the laptop.'
+].join('\n')
+
+/** How Freelancer coding agents should answer (exempt from the read-only restriction). */
+export const CODING_HOUSE_STYLE = [
+  'How to answer:',
+  '- Start with the answer itself in 1–2 plain lines.',
+  '- Then short sections with a bold heading and bullets (no walls of text); use a small table only to compare things.',
+  '- Add "Next steps" only when there are real ones.',
+  '- Say plainly what you could not read or were not allowed to do; never narrate tool calls.',
+  '- You are an authorized Freelancer coding agent for this project workspace: you may read, edit, run tests, and execute workspace commands within the project folder.'
 ].join('\n')
 
 export interface ContextLayers { basic: string; important: string; morning: string; goals: string; /** Items from the Knowledge Desk that touch this question (built per question, never written to a file). */ desk: string }
@@ -60,10 +70,11 @@ export function buildLayers(opts: { brief?: string; date: string; morningDir?: s
 }
 
 /** What an agent reads before the question. `layers` picks which parts it needs. */
-export function contextPreamble(l: ContextLayers, layers: ReadonlyArray<keyof ContextLayers> = ['basic', 'important', 'morning', 'desk', 'goals']): string {
+export function contextPreamble(l: ContextLayers, layers: ReadonlyArray<keyof ContextLayers> = ['basic', 'important', 'morning', 'desk', 'goals'], opts?: { coding?: boolean; workspacePath?: string }): string {
   const titles: Record<keyof ContextLayers, string> = { basic: 'About you', important: 'What matters most', morning: 'Today', goals: 'Owner profile and goals', desk: 'Kept for you (Knowledge Desk)' }
   const parts = layers.map((k) => (l[k] ? `## ${titles[k]}\n${l[k]}` : '')).filter(Boolean)
-  return [HOUSE_STYLE, ...parts].join('\n\n')
+  if (opts?.coding && opts.workspacePath) parts.unshift(`## Workspace\n${opts.workspacePath}`)
+  return [opts?.coding ? CODING_HOUSE_STYLE : HOUSE_STYLE, ...parts].join('\n\n')
 }
 
 /** Writes the layers as files (~/.cosmic/context/*.md) so agents that read files (Hermes, OpenClaw) see the same text. */

@@ -6,6 +6,7 @@ export interface CardContext {
   level: ActivityEvent['level']
   label: string
   path?: ActivityPathSegment[]
+  cardType?: string
 }
 
 export interface CaptureOptions {

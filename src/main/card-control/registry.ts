@@ -100,10 +100,11 @@ export function createCardControl(tools: readonly CardTool[], audit: (e: AuditEn
     approvals: () => queue.list(),
     propose: (tool, title, args, ctx) => queue.propose(tool, title, args, ctx),
     async decide(approvalId, approved) {
-      const item = queue.take(approvalId)
-      if (!item) throw new Error('this approval is unknown or has expired')
+      const taken = typeof queue.takeWithContext === 'function' ? queue.takeWithContext(approvalId) : (() => { const item = queue.take(approvalId); return item ? { item, card: undefined } : null })()
+      if (!taken) throw new Error('this approval is unknown or has expired')
+      const { item, card } = taken
       const tool = byName.get(item.tool)
-      const ctx = { personId: item.personId, caller: item.caller }
+      const ctx: ToolContext = { personId: item.personId, caller: item.caller, ...(card ? { card } : {}) }
       if (!tool) return queue.record(item, 'rejected', { ok: false, error: 'the tool no longer exists' })
       if (!approved) { note(tool, ctx, item.args, 'rejected'); return queue.record(item, 'rejected') }
       try {

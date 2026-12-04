@@ -17,6 +17,12 @@ export interface RolePolicy {
   deniedTools: readonly string[]
   canReadWorld: boolean
   canReadSiblingCards: boolean
+  /** Browser Use is allowed on Profile cards (L10/L11) and Controllers, NEVER on L12 project cards. */
+  canUseBrowser: boolean
+  /** Computer Use is allowed on L0-L11 cards (up to Profile Home) and the Freelancer Coding Project L12 card. */
+  canUseComputerUse: boolean
+  /** Freelancer tools are allowed only on President cards (L1/L11/hierarchies) and Freelancer Coding L12 cards. */
+  canUseFreelancer?: boolean
 }
 
 export interface CardRoleSubject {
@@ -95,55 +101,37 @@ export function inferWorkDomain(card?: CardRoleSubject): WorkDomain {
   return 'general'
 }
 
+const CODING_PROJECT_TYPES = new Set(['freelance', 'freelancer', 'coding_project'])
+const isCodingProject = (card?: CardRoleSubject): boolean =>
+  Boolean(card && card.level === 'L12' && CODING_PROJECT_TYPES.has((card.cardType ?? '').toLowerCase().trim()))
+
 export function resolveRolePolicy(card?: CardRoleSubject): RolePolicy {
   const workDomain = inferWorkDomain(card)
+  const canUseComputerUse = !card || card.level !== 'L12' || isCodingProject(card)
+  const canUseBrowser = !card || card.level === 'L1' || card.level === 'L10' || card.level === 'L11' || (card.level === 'L7' && card.hierarchy === 'observer') || (card.level === 'L8' && card.hierarchy === 'identity')
+  const isPresident = !card || card.level === 'L1' || card.level === 'L11' || (card.level === 'L7' && card.hierarchy === 'observer') || (card.level === 'L8' && card.hierarchy === 'identity')
+  const canUseFreelancer = isPresident || isCodingProject(card)
+
   if (!card || card.level === 'L1' || card.level === 'L11') {
-    return {
-      workDomain: 'president',
-      allowedTools: '*',
-      deniedTools: [],
-      canReadWorld: true,
-      canReadSiblingCards: true
-    }
+    return { workDomain: 'president', allowedTools: '*', deniedTools: [], canReadWorld: true, canReadSiblingCards: true, canUseBrowser, canUseComputerUse, canUseFreelancer }
   }
   if ((card.level === 'L7' && card.hierarchy === 'observer') || (card.level === 'L8' && card.hierarchy === 'identity')) {
-    return {
-      workDomain: 'president',
-      allowedTools: '*',
-      deniedTools: [],
-      canReadWorld: true,
-      canReadSiblingCards: true
-    }
+    return { workDomain: 'president', allowedTools: '*', deniedTools: [], canReadWorld: true, canReadSiblingCards: true, canUseBrowser, canUseComputerUse, canUseFreelancer }
   }
   if (workDomain === 'pm') {
-    return {
-      workDomain,
-      allowedTools: '*',
-      deniedTools: PM_DENIED_TOOLS,
-      canReadWorld: true,
-      canReadSiblingCards: false
-    }
+    return { workDomain, allowedTools: '*', deniedTools: PM_DENIED_TOOLS, canReadWorld: true, canReadSiblingCards: false, canUseBrowser, canUseComputerUse, canUseFreelancer }
   }
   if (workDomain === 'dm' || workDomain === 'content') {
-    return {
-      workDomain,
-      allowedTools: '*',
-      deniedTools: DM_DENIED_TOOLS,
-      canReadWorld: true,
-      canReadSiblingCards: false
-    }
+    return { workDomain, allowedTools: '*', deniedTools: DM_DENIED_TOOLS, canReadWorld: true, canReadSiblingCards: false, canUseBrowser, canUseComputerUse, canUseFreelancer }
   }
-  return {
-    workDomain,
-    allowedTools: '*',
-    deniedTools: LEAF_DENIED_TOOLS,
-    canReadWorld: true,
-    canReadSiblingCards: false
-  }
+  return { workDomain, allowedTools: '*', deniedTools: LEAF_DENIED_TOOLS, canReadWorld: true, canReadSiblingCards: false, canUseBrowser, canUseComputerUse, canUseFreelancer }
 }
 
 export function isToolAllowedByRole(toolName: string | undefined, policy: RolePolicy): boolean {
   if (!toolName) return true
+  if (toolName.startsWith('browser_use_') && !policy.canUseBrowser) return false
+  if (toolName.startsWith('computer_use_') && !policy.canUseComputerUse) return false
+  if (toolName.startsWith('freelancer_') && policy.canUseFreelancer === false) return false
   if (policy.deniedTools.includes(toolName)) return false
   if (policy.allowedTools !== '*' && !policy.allowedTools.includes(toolName)) return false
   return true

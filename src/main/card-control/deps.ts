@@ -6,7 +6,7 @@ import type { Cadence, SystemJob, UserSchedule } from '../../shared/schedules'
 import type { CardLevelId } from '../../shared/card-levels'
 import type { DashboardProject } from '../../shared/dashboard-contract'
 import type { EntryKind, LogEntry, LogFilter, PersonData, PersonEntry } from '../../shared/ipc-contract'
-import type { ActivityEvent, ActivityQuery, CardActivitySummary, CombinedActivityQuery } from '../../shared/card-activity'
+import type { ActivityEvent, ActivityPathSegment, ActivityQuery, CardActivitySummary, CombinedActivityQuery } from '../../shared/card-activity'
 import type { BackupCleanupRequest, DockerSandboxRunRequest, MalwareScanMode, WorkshopSyncMode } from '../../shared/laptop'
 
 /**
@@ -28,7 +28,8 @@ export interface CardControlDeps {
     remove: (projectId: string) => Promise<void>
   }
   logs: { recent: (filter: LogFilter) => LogEntry[] }
-  activity: { read: (q: ActivityQuery) => ActivityEvent[]; cards: () => CardActivitySummary[]; readCombined?: (q: CombinedActivityQuery) => ActivityEvent[]; dir?: string }
+  activity: { read: (q: ActivityQuery) => ActivityEvent[]; cards: () => CardActivitySummary[]; readCombined?: (q: CombinedActivityQuery) => ActivityEvent[]; savePath?: (cardId: string, path: ActivityPathSegment[]) => void; dir?: string }
+  listPeople?: () => Promise<Array<{ id: string; name: string; slug?: string; world?: string }>>
   /** P16: the keys granted to cards. `useFor` checks scope, agent and approval, records the use, and returns the value to main only. */
   keys?: {
     listFor: (path: Array<{ level: CardLevelId; id: string; name?: string }>) => KeyView[]

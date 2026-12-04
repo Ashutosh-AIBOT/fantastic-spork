@@ -1,6 +1,7 @@
 import { isTrashExpired } from '../../shared/card-trash'
 import type { DashboardProject } from '../../shared/dashboard-contract'
 import { log } from '../logging'
+import { archiveCardSkillsBeforeDelete } from '../skills-evolution/archive-on-delete'
 
 export interface CardTrashSweeperDeps {
   monitorStore: {
@@ -36,6 +37,7 @@ export async function sweepExpiredTrashedCards(
   const purgedIds: string[] = []
   for (const project of expired) {
     try {
+      try { archiveCardSkillsBeforeDelete(project) } catch { /* best-effort skill preservation */ }
       await purgeCardCompletely(deps, project.id)
       purgedIds.push(project.id)
     } catch (err) {

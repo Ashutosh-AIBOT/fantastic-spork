@@ -1,20 +1,20 @@
 import type { ActivityKind } from '../../../shared/card-activity'
 import type { CardLevelId } from '../../../shared/card-levels'
-import { profileHomeCardId } from '../../../shared/profile-home'
-import { personCards, resolvePersonSlug } from '../../../shared/person-cards'
+import { personCards, resolveOwnerSlug, resolvePersonSlug, resolveProfileHomeCardId } from '../../../shared/person-cards'
 import { readCombined } from '../../card-activity'
 import type { CardControlDeps } from '../deps'
 import type { CardTool } from '../types'
 
 const KINDS: readonly ActivityKind[] = ['click', 'dblclick', 'contextmenu', 'key', 'edit', 'dwell', 'open', 'close', 'agent', 'log']
 const LEVELS: readonly (CardLevelId | 'app')[] = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'app']
-const LAPTOP_OWNER = 'ashutosh'
 
 /** The card ids a person may read activity of: their Profile Home, their project cards, and (laptop owner) the shared L1–L10 cards. */
 async function readableCards(d: CardControlDeps, personId: string): Promise<(id: string) => boolean> {
-  const slug = resolvePersonSlug(personId)
-  const own = new Set([profileHomeCardId(slug), ...personCards(await d.projects.list(), personId).map((p) => p.id)])
-  return (id) => own.has(id) || id.startsWith(`vp-${slug}-`) || (slug === LAPTOP_OWNER && (/^L([1-9]|10):/.test(id) || id === 'app'))
+  const [allProjects, people] = await Promise.all([d.projects.list(), d.listPeople?.().catch(() => []) ?? []])
+  const slug = resolvePersonSlug(personId, people)
+  const ownerSlug = resolveOwnerSlug(people)
+  const own = new Set([resolveProfileHomeCardId(personId, allProjects, people), ...personCards(allProjects, personId, undefined, people).map((p) => p.id)])
+  return (id) => own.has(id) || id.startsWith(`vp-${slug}-`) || (slug === ownerSlug && (/^L([1-9]|10):/.test(id) || id === 'app'))
 }
 
 /** What the person did on each card, and what agents did there. */

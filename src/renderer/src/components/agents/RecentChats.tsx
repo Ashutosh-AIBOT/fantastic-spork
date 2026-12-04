@@ -36,7 +36,9 @@ export function RecentChats({ scope, id, version, onOpen, onOpenTurn, activeConv
   useEffect(() => {
     if (!onOpenTurn || scope !== 'card' || !cardId || cardId === 'app') { setTurns([]); return }
     let live = true
-    void window.api?.collections?.activityRead?.({ cardId, kinds: ['agent'], limit: 400 }).then((r) => { if (live && r?.ok) setTurns(allEngineTurns(r.value).slice(0, 60)) }).catch(() => undefined)
+    void window.api?.collections?.activityRead?.({ cardId, kinds: ['agent'], limit: 400 }).then((r) => {
+      if (live && r?.ok) setTurns(allEngineTurns(r.value.filter((ev) => !ev.cardId || ev.cardId === cardId)).slice(0, 60))
+    }).catch(() => undefined)
     return () => { live = false }
   }, [onOpenTurn, scope, cardId, version])
   void bump

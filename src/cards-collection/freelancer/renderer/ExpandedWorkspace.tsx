@@ -1,55 +1,19 @@
 import type React from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type {
-  DashboardProject,
-  DashboardProjectSnapshot,
-  DashboardTeamWorkspace
-} from '../../../shared/dashboard-contract'
-import type { CardSummary, CardView } from './card-view'
-import CardHead, { type CardHeadFlag } from './CardHead'
+import type { DashboardTeamWorkspace } from '../../../shared/dashboard-contract'
+import type { CardHeadFlag } from './CardHead'
+import CardHead from './CardHead'
 import { useWorkspaceNav } from '../../../renderer/src/hooks/useWorkspaceNav'
 import { useSlackChannels } from '../../../All-Scrapping/suites-collection/full-control/slack/renderer'
 import { useDashboardStore } from '../../../renderer/src/hooks/useDashboard'
 import WorkspaceSidebar from './WorkspaceSidebar'
 import WorkspaceContent from './WorkspaceContent'
+import RightSidebar from './RightSidebar'
+import { FreelancerPanelBody, FreelancerWorkspaceBar, type L12PanelTab } from './FreelancerWorkspaceBar'
 import { CardAddModal } from './CardAddModal'
 import ScrapedHistoryAuditDrawer from './ScrapedHistoryAuditDrawer'
-import { buildConnectorChannelLists, type NavEntry, type WorkspaceEntryTab } from './workspace-nav'
-import type { DetailKey } from './guide-model'
-import type { BaseAppLayoutKey } from '../../../shared/base-app-presets'
-
-interface ExpandedWorkspaceProps {
-  view: CardView
-  summary: CardSummary
-  project: DashboardProject
-  snapshot: DashboardProjectSnapshot
-  profileName?: string | null
-  syncing: boolean
-  onSync: () => void
-  onScrape?: () => void
-  scraping?: boolean
-  onLogs?: () => void
-  onSettings: () => void
-  onEdit: () => void
-  onRemove: () => void
-  onToggle: () => void
-  pinned?: boolean
-  onTogglePin?: () => void
-  /** Force a starting view (card-header gear opens Settings). */
-  initialTab?: WorkspaceEntryTab
-  /** Force a starting guide section (compact chip deep-link). */
-  initialGuideSection?: number
-  /** Force a starting detail (compact chip deep-link). */
-  initialDetailKey?: DetailKey
-  baseAppLayout?: BaseAppLayoutKey
-}
-
-const STATUS_FLAGS: Record<string, CardHeadFlag> = {
-  'on-track': { label: 'On track', tone: 'success' },
-  'at-risk': { label: 'At risk', tone: 'warn' },
-  blocked: { label: 'Blocked', tone: 'danger' },
-  'waiting-on-client': { label: 'Waiting on client', tone: 'warn' }
-}
+import { buildConnectorChannelLists, type NavEntry } from './workspace-nav'
+import { STATUS_FLAGS, type ExpandedWorkspaceProps } from './ExpandedWorkspace.types'
 
 export default function ExpandedWorkspace({
   view,
@@ -94,6 +58,8 @@ export default function ExpandedWorkspace({
   const [teamLoading, setTeamLoading] = useState(true)
   const [cardAddOpen, setCardAddOpen] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [l12Tab, setL12Tab] = useState<L12PanelTab>('main')
+  const [rightOpen, setRightOpen] = useState(false)
 
   // "New since your last visit" is measured from the moment the reader stops
   // looking at the Dashboard (leaving the dash panel or closing the card), not
@@ -204,6 +170,14 @@ export default function ExpandedWorkspace({
         onTogglePin={onTogglePin}
       />
 
+      <FreelancerWorkspaceBar
+        project={project}
+        activeTab={l12Tab}
+        onTab={setL12Tab}
+        rightOpen={rightOpen}
+        onToggleRight={() => setRightOpen((v) => !v)}
+      />
+
       <div
         className={`ws-body${nav.collapsed ? ' is-collapsed' : ''}`}
         style={{ '--ws-nav-w': `${nav.width}px` } as React.CSSProperties}
@@ -216,7 +190,7 @@ export default function ExpandedWorkspace({
           baseAppLayout={baseAppLayout}
           channels={channelLists}
           onOpenGroup={openGroup}
-          onSelect={select}
+          onSelect={(selId) => { setL12Tab('main'); select(selId) }}
           onToggleSection={toggleSection}
           onToggleInfoGroup={toggleInfoGroup}
           onToggleConnector={toggleConnector}
@@ -224,18 +198,30 @@ export default function ExpandedWorkspace({
           onResize={resize}
           onOpenAdd={() => setCardAddOpen(true)}
         />
-        <WorkspaceContent
-          view={view}
-          summary={summary}
-          project={project}
-          snapshot={snapshot}
-          nav={nav}
-          channels={channelLists}
-          syncing={syncing}
-          onSync={onSync}
-          onOpenSettings={onSettings}
-          onSelect={select}
-        />
+        {l12Tab === 'main' ? (
+          <WorkspaceContent
+            view={view}
+            summary={summary}
+            project={project}
+            snapshot={snapshot}
+            nav={nav}
+            channels={channelLists}
+            syncing={syncing}
+            onSync={onSync}
+            onOpenSettings={onSettings}
+            onSelect={select}
+          />
+        ) : (
+          <FreelancerPanelBody project={project} activeTab={l12Tab} />
+        )}
+        {rightOpen ? (
+          <RightSidebar
+            data={view.rightSidebar}
+            projectId={project.id}
+            projectName={project.name}
+            cardType={project.cardType}
+          />
+        ) : null}
         <CardAddModal
           open={cardAddOpen}
           project={project}

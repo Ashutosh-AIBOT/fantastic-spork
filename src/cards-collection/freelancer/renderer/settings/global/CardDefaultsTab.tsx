@@ -8,7 +8,7 @@ interface Section { id: string; icon: string; title: string; note: string; setti
 
 /** One section per card type that can be created: its starting layout options (Option 0-4) and what each one opens. */
 const SECTIONS: Section[] = [
-  { id: 'freelance', icon: '💼', title: 'Freelancing Project', note: 'Tabs a new Freelancing card starts with, next to its Dashboard and Agent.', setting: 'baseAppLayout', options: LAYOUT_OPTIONS, tabs: (k) => BASE_APP_PRESETS[k].map((i) => `${i.icon ?? ''} ${i.name}`) },
+  { id: 'freelance', icon: '💻', title: 'Freelancer Coding Project', note: 'Tabs a new Freelancer Coding Project card starts with, next to its Dashboard and Agent.', setting: 'baseAppLayout', options: LAYOUT_OPTIONS, tabs: (k) => BASE_APP_PRESETS[k].map((i) => `${i.icon ?? ''} ${i.name}`) },
   { id: 'job', icon: '📨', title: 'Auto Job Apply', note: 'Job portals a new Auto Job Apply card starts with, next to its Dashboard and Agent. Limits and schedules of each portal are in its own Control page.', setting: 'jobCardLayout', options: JOB_LAYOUT_OPTIONS, tabs: (k) => JOB_LAYOUTS[k].map((i) => `${i.icon ?? ''} ${i.name}`) }
 ]
 

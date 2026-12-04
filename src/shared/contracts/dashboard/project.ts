@@ -116,6 +116,8 @@ export interface DashboardProject {
   system?: boolean
   /** Root multi-organization company ID this project card belongs to */
   companyId?: string
+  /** Owning person ID for dynamically created people.json users */
+  personId?: string
   /** Specialized card discriminator: freelance (default), content_creation, or knowledge_scraper */
   cardType?: ProjectCardType
   /** 'v2' cards use company-scoped session names from the factory; missing means the old names (kept so logins survive). */

@@ -2,70 +2,37 @@ import type React from 'react'
 import { useMemo } from 'react'
 import AccordionSidebar, { SidebarSection } from './AccordionSection'
 import type { CardRightSidebar } from './card-view'
+import { FreelancerRightControls } from './FreelancerRightControls'
 
 interface RightSidebarProps {
   data: CardRightSidebar
   projectId: string
+  projectName?: string
+  cardType?: string
   onSectionChange?: (section: number | null) => void
   onWidthChange?: (width: number) => void
   onCollapseChange?: (collapsed: boolean) => void
 }
 
-function formatDate(iso?: string): string {
-  if (!iso) return '—'
-  try {
-    return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-  } catch {
-    return iso
-  }
-}
-
-function formatDateTime(iso?: string): string {
-  if (!iso) return '—'
-  try {
-    return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-  } catch {
-    return iso
-  }
-}
-
-function formatTimeAgo(iso?: string): string {
+const formatDate = (iso?: string): string => (!iso ? '—' : (() => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) } catch { return iso } })())
+const formatDateTime = (iso?: string): string => (!iso ? '—' : (() => { try { return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) } catch { return iso } })())
+const formatTimeAgo = (iso?: string): string => {
   if (!iso) return 'never'
   const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60_000))
   if (mins < 1) return 'just now'
   if (mins < 60) return `${mins}m ago`
   const hours = Math.round(mins / 60)
-  if (hours < 24) return `${hours}h ago`
-  return `${Math.round(hours / 24)}d ago`
+  return hours < 24 ? `${hours}h ago` : `${Math.round(hours / 24)}d ago`
 }
-
-function getMoodClass(mood: string): string {
-  switch (mood) {
-    case 'good': return 'is-good'
-    case 'tense': return 'is-danger'
-    default: return 'is-neutral'
-  }
-}
-
-function getMoodLabel(mood: string): string {
-  switch (mood) {
-    case 'good': return 'Good'
-    case 'tense': return 'Tense'
-    default: return 'Neutral'
-  }
-}
-
-function getUrgencyClass(urgency: string): string {
-  switch (urgency) {
-    case 'high': return 'is-danger'
-    case 'low': return 'is-neutral'
-    default: return 'dash-sb-chip-accent'
-  }
-}
+const getMoodClass = (mood: string): string => (mood === 'good' ? 'is-good' : mood === 'tense' ? 'is-danger' : 'is-neutral')
+const getMoodLabel = (mood: string): string => (mood === 'good' ? 'Good' : mood === 'tense' ? 'Tense' : 'Neutral')
+const getUrgencyClass = (urgency: string): string => (urgency === 'high' ? 'is-danger' : urgency === 'low' ? 'is-neutral' : 'dash-sb-chip-accent')
 
 export default function RightSidebar({
   data,
   projectId,
+  projectName,
+  cardType,
   onSectionChange,
   onWidthChange,
   onCollapseChange
@@ -313,13 +280,16 @@ export default function RightSidebar({
   ], [data])
 
   return (
-    <AccordionSidebar
-      sections={sections}
-      sidebarId="right"
-      projectId={projectId}
-      onSectionChange={onSectionChange}
-      onWidthChange={onWidthChange}
-      onCollapseChange={onCollapseChange}
-    />
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <FreelancerRightControls projectId={projectId} projectName={projectName} cardType={cardType} />
+      <AccordionSidebar
+        sections={sections}
+        sidebarId="right"
+        projectId={projectId}
+        onSectionChange={onSectionChange}
+        onWidthChange={onWidthChange}
+        onCollapseChange={onCollapseChange}
+      />
+    </div>
   )
 }

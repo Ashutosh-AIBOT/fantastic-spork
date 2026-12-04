@@ -228,7 +228,18 @@ export const IpcChannels = {
   WindowMinimize: 'window:minimize',
   WindowMaximize: 'window:maximize',
   WindowClose: 'window:close',
-  WindowIsMaximized: 'window:is-maximized'
+  WindowIsMaximized: 'window:is-maximized',
+  SkillsVaultList: 'skills:vault-list',
+  SkillsEvaluateCandidate: 'skills:evaluate-candidate',
+  SkillsProposeToParent: 'skills:propose-to-parent',
+  SkillsRetireInherited: 'skills:retire-inherited',
+  SkillsFocusSummary: 'skills:focus-summary',
+  XomniFilesList: 'xomni:files-list',
+  XomniFileRead: 'xomni:file-read',
+  XomniFileWrite: 'xomni:file-write',
+  EveningIssuesList: 'evening:issues-list',
+  EveningMcpSuggestionsList: 'evening:mcp-suggestions-list',
+  EveningMcpSuggestionsReview: 'evening:mcp-suggestions-review'
 } as const
 export type IpcChannel = (typeof IpcChannels)[keyof typeof IpcChannels]
 /** Key: `${profileId}:${appId}` → unread count */

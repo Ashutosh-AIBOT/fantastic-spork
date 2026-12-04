@@ -5,10 +5,6 @@
  */
 export interface RhythmItem { key: string; time: string; title: string; note: string }
 export const RHYTHM: readonly RhythmItem[] = [
-  { key: 'plan', time: '08:00', title: 'Rhythm · Plan my day', note: 'Open Xomni → Goals → Plan my day' },
-  { key: 'review-1', time: '12:00', title: 'Rhythm · Review my plan', note: 'Open Xomni → Goals → Review my plan' },
-  { key: 'review-2', time: '15:00', title: 'Rhythm · Review my plan', note: 'Open Xomni → Goals → Review my plan' },
-  { key: 'review-3', time: '18:00', title: 'Rhythm · Review my plan', note: 'Open Xomni → Goals → Review my plan' },
   { key: 'analysis', time: '21:00', title: 'Rhythm · Day analysis', note: 'Open Smart AI → Xomni stats and read tomorrow\'s improvements' }
 ]
 const marker = (i: RhythmItem): string => `${i.title}@${i.time}`

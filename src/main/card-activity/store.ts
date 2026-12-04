@@ -141,6 +141,12 @@ export class CardActivityStore {
     return this.readSavedPath(cardFolder(cardId))
   }
 
+  /** Persists a card's hierarchy path (`path.json`) immediately so scope checks work before any UI event is logged. */
+  savePath(cardId: string, path: ActivityPathSegment[]): void {
+    const cleaned = cleanPath(path)
+    if (cleaned) this.saveCardPath(cardFolder(cardId), cleaned)
+  }
+
   private saveCardPath(folder: string, path: ActivityPathSegment[]): void {
     const dir = join(this.root, folder)
     mkdirSync(dir, { recursive: true, mode: 0o700 })

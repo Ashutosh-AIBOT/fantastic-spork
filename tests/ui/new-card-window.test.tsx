@@ -37,9 +37,9 @@ describe('The create-card window', () => {
     expect(select.value).toBe('freelance')
     const options = [...select.options]
     expect(options).toHaveLength(CARD_TYPES.filter((t) => !t.system).length)
-    expect(options.filter((o) => !o.disabled).map((o) => o.value)).toEqual(['freelance', 'auto_job_apply'])
-    expect(options.filter((o) => o.disabled).every((o) => /Coming soon/.test(o.textContent ?? ''))).toBe(true)
-    expect(screen.getByTestId('card-type-description').textContent).toMatch(/Client communication/)
+    expect(options.filter((o) => !o.disabled).length).toBe(CARD_TYPES.filter((t) => !t.system).length)
+    expect(options.filter((o) => o.disabled)).toHaveLength(0)
+    expect(screen.getByTestId('card-type-description').textContent).toMatch(/client communication/i)
     expect(screen.getByLabelText('Card name')).toBeTruthy()
     expect(screen.getByTestId('new-card-domain')).toBeTruthy()
     expect(screen.queryByText(/client name/i)).toBeNull()

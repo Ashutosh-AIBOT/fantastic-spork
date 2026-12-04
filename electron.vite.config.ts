@@ -33,6 +33,10 @@ export default defineConfig({
     }
   },
   renderer: {
+    server: {
+      host: '127.0.0.1',
+      port: 47323
+    },
     define: {
       __ORBIT_DEMO__: JSON.stringify(process.env.ORBIT_DEMO_DATA ?? '')
     },

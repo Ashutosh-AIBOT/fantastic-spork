@@ -7,7 +7,6 @@ import { useProfileStore } from '../../hooks/useProfiles'
 import { useAgentPages } from '../../lib/agent-pages'
 import { AgentStyles } from './AgentStyles'
 import { CardKeyField } from './CardKeyField'
-import { AnswerSources } from './AnswerSources'
 import { CxShell } from './CxShell'
 import { RecentChats } from './RecentChats'
 import { engineSeed } from './engine-chat'
@@ -35,7 +34,7 @@ function CardList({ cards, selected, onSelect, first, search }: { cards: AgentCa
 export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | null {
   const page = useAgentPages((s) => s.page); const open = useAgentPages((s) => s.open)
   const [info, setInfo] = useState<AgentInfo | null>(null); const [error, setError] = useState(''); const [card, setCard] = useState<string | null>(null)
-  const [session, setSession] = useState<string>(() => newConvId()); const [, bumpMode] = useState(0); const [seed, setSeed] = useState<AgentAnswer | null>(null); const [answerNow, setAnswerNow] = useState<AgentAnswer | null>(null); const [version, setVersion] = useState(0); const [rightOpen, setRightOpen] = useState(false)
+  const [session, setSession] = useState<string>(() => newConvId()); const [, bumpMode] = useState(0); const [seed, setSeed] = useState<AgentAnswer | null>(null); const [, setAnswerNow] = useState<AgentAnswer | null>(null); const [version, setVersion] = useState(0); const [rightOpen, setRightOpen] = useState(false)
   const load = useCallback(() => { if (!page) return; void window.api.collections.agentInfo({ scope: 'profile', id: page.profileId }).then((r) => { if (r.ok) { setInfo(r.value); setError('') } else setError(r.error) }).catch((e) => setError(String(e))) }, [page?.profileId]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setInfo(null); setSeed(null); setAnswerNow(null); setSession(newConvId()); load() }, [load])
   useEffect(() => { setCard(page?.cardId ?? null) }, [page?.profileId, page?.cardId])
@@ -72,7 +71,7 @@ export function ProfileAgentPage({ top }: { top: number }): React.JSX.Element | 
         </>}
         title={<span data-testid="profile-agent-title">{info?.workspace ? `${info.workspace} › ` : ''}{info?.name ?? '…'}{chosen ? <small>{chosen.section}</small> : <small>all {cards.length} cards</small>}</span>}
         actions={<>{switcher}<button type="button" className="pa-x cx-only-narrow" onClick={() => setRightOpen((v) => !v)}>{rightOpen ? 'Hide sources' : 'Sources'}</button><button type="button" className="pa-x" onClick={() => useAgentPages.getState().close()}>Close</button></>}
-        right={<AnswerSources answer={answerNow} />}>
+        right={null}>
         {error ? <p role="alert" className="u-dyn-fg s-f91da3b8">{error}</p> : null}
         <section aria-label={chosen ? 'Card agent' : 'Profile agent'} className="s-ddf581b9">
           <ScopeAgentChat key={`${scope}|${id}|${session}`} session={session} mode={mode} onMode={setMode} seed={seed} scope={scope} id={id} title={chosen ? `Agent of ${chosen.name}` : `Agent of ${info?.name ?? 'this profile'}`}

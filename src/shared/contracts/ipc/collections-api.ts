@@ -151,8 +151,15 @@ export interface CollectionsApi {
   activityCombined: (q: CombinedActivityQuery) => Promise<CollectionsResult<ActivityEvent[]>>
   activityExport: (q: CombinedActivityQuery, format: 'jsonl' | 'csv') => Promise<CollectionsResult<string>>
   schedulesSystem: () => Promise<CollectionsResult<SystemJob[]>>
-  mcpCardStatus: (q: { cardId: string; level: CardLevelId | 'app' }) => Promise<CollectionsResult<McpCardStatus>>
+  mcpCardStatus: (q: { cardId: string; level: CardLevelId | 'app'; cardType?: string }) => Promise<CollectionsResult<McpCardStatus>>
   mcpCardRotate: (q: { cardId: string }) => Promise<CollectionsResult<boolean>>
+  cuaHubState: () => Promise<CollectionsResult<unknown>>
+  cuaHubToggle: (q: { cardId: string; cardName?: string; level?: string; cardType?: string; agent?: string; enabled: boolean; task?: string; resource?: string; urgency?: string; estimatedTimeSec?: number }) => Promise<CollectionsResult<unknown>>
+  cuaHubUpdateSettings: (q: { ramLimitPercent?: number; autoKillEnabled?: boolean }) => Promise<CollectionsResult<unknown>>
+  cuaHubKillSession: (q: { cardId: string }) => Promise<CollectionsResult<unknown>>
+  cuaHubForceStart: (q: { cardId: string }) => Promise<CollectionsResult<unknown>>
+  freelancerGoalsGet: (q: { cardId: string }) => Promise<CollectionsResult<unknown>>
+  freelancerGoalsHandover: (q: { cardId: string; controller: 'Xomni' | 'Hermes' | 'OpenClaw' | 'Antigravity' | 'Claude' }) => Promise<CollectionsResult<unknown>>
   keysList: (q: { path: KeyGrant['cardPath'] }) => Promise<CollectionsResult<KeyView[]>>
   keysAdd: (q: { label: string; service: string; value: string; grant: KeyGrant }) => Promise<CollectionsResult<KeyView>>
   keysGrant: (q: { id: string; grant: KeyGrant }) => Promise<CollectionsResult<KeyView>>
@@ -223,7 +230,7 @@ export interface CollectionsApi {
   agentBridgeStatus: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSet: (agent: 'hermes' | 'openclaw', connected: boolean, personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   agentBridgeSync: (personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
-  agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw', personId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
+  agentBridgeMcpRegister: (agent: 'hermes' | 'openclaw' | 'opencode', personId?: string, cardId?: string) => Promise<CollectionsResult<AgentBridgeStatus>>
   dayBrainState: () => Promise<CollectionsResult<DayBrainView>>
   dayBrainAct: (req: DayBrainActReq) => Promise<CollectionsResult<DayBrainView>>
   reportWorkDay: (day?: string) => Promise<CollectionsResult<import('../../report-centre').WorkDayView>>
@@ -255,7 +262,7 @@ export interface CollectionsApi {
   contextSaveDigest: (req: { text: string }) => Promise<CollectionsResult<boolean>>
   agentLaneState: () => Promise<CollectionsResult<LaneState>>
   agentLaneAct: (req: LaneAct) => Promise<CollectionsResult<LaneState>>
-  agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string } }) => Promise<CollectionsResult<string>>
+  agentBridgeAskEngine: (req: { engine: 'openclaw' | 'hermes' | 'claude' | 'agy'; message: string; personId?: string; history?: string; card?: { cardId: string; level: CardLevelId | 'app'; label: string; cardType?: string; workspacePath?: string } }) => Promise<CollectionsResult<string>>
   traceRead: (req: TraceReadRequest) => Promise<CollectionsResult<TraceEvent[]>>
   tabKeysList: (projectId: string) => Promise<CollectionsResult<TabKeyRow[]>>
   tabKeySet: (req: TabKeySetRequest) => Promise<CollectionsResult<TabKeyRow[]>>
@@ -264,4 +271,29 @@ export interface CollectionsApi {
   xomniVoiceGet: () => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceConfigView>>
   xomniVoiceSave: (patch: import('../../xomni-voice').XomniVoiceConfigSave) => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceConfigView>>
   xomniVoiceTurn: (req: import('../../xomni-voice').XomniVoiceTurnReq) => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceTurnRes>>
+  xomniVoiceTurnStream: (req: import('../../xomni-voice').XomniVoiceTurnReq) => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceTurnRes>>
+  xomniVoiceAbort: (turnId: string) => Promise<CollectionsResult<boolean>>
+  xomniVoiceTurnCheck: (audioBase64: string) => Promise<CollectionsResult<{ complete: boolean; probability: number; latencyMs: number }>>
+  xomniVoiceGreet: (req: import('../../xomni-voice').XomniVoiceGreetReq) => Promise<CollectionsResult<import('../../xomni-voice').XomniVoiceGreetRes>>
+  xomniVoiceAudioOutputs: () => Promise<CollectionsResult<Array<{ id: string; label: string; kind: 'buds' | 'speaker' | 'other'; isDefault: boolean }>>>
+  xomniVoiceSetAudioOutput: (target: string) => Promise<CollectionsResult<{ switched: boolean; device?: { id: string; label: string; kind: 'buds' | 'speaker' | 'other'; isDefault: boolean } }>>
+  xomniVoiceModelsStatus: () => Promise<CollectionsResult<{ ready: boolean; installed: string[]; missing: string[]; dir: string }>>
+  xomniVoiceModelsDownload: () => Promise<CollectionsResult<{ ready: boolean; installed: string[]; missing: string[]; dir: string }>>
+  onXomniVoiceDownloadProgress: (callback: (p: { step: string; pct: number; done?: boolean; error?: string }) => void) => () => void
+  onXomniVoiceStream: (callback: (ev: import('../../xomni-voice').XomniVoiceStreamEvent) => void) => () => void
+  webCompanionStatus: () => Promise<CollectionsResult<import('../../web-companion').WebCompanionStatus>>
+  webCompanionToggleCard: (card: Omit<import('../../web-companion').AllowedWebCard, 'addedAt'>) => Promise<CollectionsResult<{ allowed: boolean; cards: import('../../web-companion').AllowedWebCard[] }>>
+  webCompanionSetPort: (port: number) => Promise<CollectionsResult<import('../../web-companion').WebCompanionStatus>>
+  onWebCompanionSync: (callback: (ev: { key: string; convs: unknown[] }) => void) => () => void
+  skillsVaultList: (filter?: { parentScope?: string; cardType?: string; domain?: string; includeRetired?: boolean }) => Promise<CollectionsResult<unknown[]>>
+  skillsEvaluateCandidate: (req: { candidate: Record<string, unknown>; targetLayer?: string }) => Promise<CollectionsResult<unknown>>
+  skillsProposeToParent: (req: { candidate: Record<string, unknown>; targetLayer?: string }) => Promise<CollectionsResult<unknown>>
+  skillsRetireInherited: (req: { skillId: string }) => Promise<CollectionsResult<unknown>>
+  skillsFocusSummary: (req: { cardId: string; days?: number }) => Promise<CollectionsResult<unknown>>
+  xomniFilesList: (cardId: string) => Promise<CollectionsResult<unknown[]>>
+  xomniFileRead: (req: { cardId: string; filename: string }) => Promise<CollectionsResult<{ cardId: string; filename: string; content: string; readOnlyForMcp: boolean; appendOnlyForMcp: boolean }>>
+  xomniFileWrite: (req: { cardId: string; filename: string; content: string }) => Promise<CollectionsResult<{ cardId: string; filename: string; bytes: number; updatedAt: string }>>
+  eveningIssuesList: (cardId: string) => Promise<CollectionsResult<unknown[]>>
+  eveningMcpSuggestionsList: (cardId: string) => Promise<CollectionsResult<unknown[]>>
+  eveningMcpSuggestionsReview: (req: { cardId: string; suggestionId: string; adopt: boolean; note?: string }) => Promise<CollectionsResult<unknown>>
 }

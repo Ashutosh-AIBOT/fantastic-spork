@@ -1,0 +1,153 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { XomniVoiceStore } from '../../src/main/xomni-voice/store'
+import { buildLiveGreeting, resolveGreetingName } from '../../src/main/xomni-voice/greet'
+import { extractReadySentences, runStreamingVoiceTurn } from '../../src/main/xomni-voice/stream-turn'
+import { classifySink } from '../../src/main/xomni-voice/audio-devices'
+import * as audioDevices from '../../src/main/xomni-voice/audio-devices'
+import * as localVoice from '../../src/main/xomni-voice/local-voice'
+import type { XomniVoiceStreamEvent } from '../../src/shared/xomni-voice'
+
+vi.mock('../../src/main/xomni-voice/local-voice', () => ({
+  localWhisperTranscribe: vi.fn(async () => ({ text: 'Hello Xomni', language: 'en' })),
+  synthesizeSpeech: vi.fn(async (text: string) => ({
+    provider: 'edge-tts' as const,
+    audioBase64: Buffer.from(text).toString('base64'),
+    audioMime: 'audio/mpeg'
+  }))
+}))
+
+const temps: string[] = []
+afterEach(() => {
+  while (temps.length) rmSync(temps.pop()!, { recursive: true, force: true })
+  vi.restoreAllMocks()
+})
+
+describe('extractReadySentences', () => {
+  it('splits complete English and Hindi sentences while holding incomplete tails', () => {
+    const res = extractReadySentences('First sentence is ready. Second sentence too! Incomplete tail')
+    expect(res.sentences).toEqual(['First sentence is ready.', 'Second sentence too!'])
+    expect(res.rest).toBe('Incomplete tail')
+  })
+})
+
+describe('runStreamingVoiceTurn', () => {
+  it('falls back to NVIDIA NIM and emits ordered edge-tts audio chunks', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-stream-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    const events: XomniVoiceStreamEvent[] = []
+
+    const res = await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't1' },
+      (ev) => events.push(ev),
+      async () => ({
+        chat: async () => ({ content: 'Systems are healthy right now. All cards are running smoothly.' })
+      })
+    )
+
+    expect(res.llmProvider).toBe('nvidia-nim')
+    expect(res.ttsProvider).toBe('edge-tts')
+    const audioEvents = events.filter((e): e is Extract<XomniVoiceStreamEvent, { type: 'audio' }> => e.type === 'audio')
+    expect(audioEvents.map((e) => e.seq)).toEqual([0, 1])
+    expect(events.some((e) => e.type === 'done')).toBe(true)
+  })
+
+  it('uses local Whisper STT and local TTS even when groqApiKey is configured (Groq text-gen only)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-groq-llm-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    store.save({ groqApiKey: 'gsk_test_key_123' })
+
+    const sseBody = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"Groq text reply works."}}]}\n\ndata: [DONE]\n\n'))
+        controller.close()
+      }
+    })
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(sseBody, { status: 200, headers: { 'Content-Type': 'text/event-stream' } })
+    )
+
+    const res = await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-groq' },
+      () => undefined
+    )
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(String(fetchSpy.mock.calls[0]?.[0])).toBe('https://api.groq.com/openai/v1/chat/completions')
+    expect(res.sttProvider).toBe('local-whisper')
+    expect(res.llmProvider).toBe('groq')
+    expect(res.ttsProvider).toBe('edge-tts')
+    expect(res.reply).toBe('Groq text reply works.')
+  })
+})
+
+describe('resolveGreetingName & buildLiveGreeting', () => {
+  it('greets Creator in Void and Ashutosh in Profile Home', async () => {
+    expect(resolveGreetingName({ level: 'L1', cardId: 'app', cardLabel: 'The Void' })).toBe('Creator')
+    expect(resolveGreetingName({ level: 'L11', cardId: 'profile-home:ashutosh', cardLabel: 'Profile Home' })).toBe('Ashutosh')
+
+    const voidGreet = await buildLiveGreeting({ level: 'L1', cardId: 'app' }, false)
+    const homeGreet = await buildLiveGreeting({ level: 'L11', cardId: 'profile-home:ashutosh' }, false)
+    expect(voidGreet.text).toBe('Hey Creator, how are you?')
+    expect(homeGreet.text).toBe('Hey Ashutosh, how are you?')
+  })
+})
+
+describe('classifySink & voice audio-output switching', () => {
+  it('classifies Bluetooth buds vs analog speakers accurately', () => {
+    expect(classifySink('bluez_output.BF_E0_22_5C_14_77.1', 'OnePlus Buds')).toBe('buds')
+    expect(classifySink('alsa_output.pci-0000_00_1f.3.analog-stereo', 'Built-in Audio Analog Stereo')).toBe('speaker')
+  })
+
+  it('switches audio output via voice command without calling LLM', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-switch-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    vi.spyOn(localVoice, 'localWhisperTranscribe').mockResolvedValueOnce({ text: 'Please talk from my buds', language: 'en' })
+    const switchSpy = vi.spyOn(audioDevices, 'setAudioOutput').mockResolvedValueOnce({
+      switched: true,
+      device: { id: 'bluez_output.1', label: '🎧 OnePlus Buds', kind: 'buds', isDefault: true }
+    })
+    const events: XomniVoiceStreamEvent[] = []
+    const res = await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-sw' },
+      (ev) => events.push(ev),
+      async () => { throw new Error('LLM should not be called for device switch') }
+    )
+    expect(switchSpy).toHaveBeenCalledWith('buds')
+    expect(res.reply).toContain('OnePlus Buds')
+    expect(events.some((e) => e.type === 'done')).toBe(true)
+  })
+
+  it('rejects Whisper [BLANK] and [MUSIC PLAYING] hallucinations without calling LLM', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-blank-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    vi.spyOn(localVoice, 'localWhisperTranscribe').mockResolvedValueOnce({ text: '[MUSIC PLAYING] [BLANK_AUDIO]', language: 'en' })
+    await expect(
+      runStreamingVoiceTurn(
+        store,
+        { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-blank' },
+        () => undefined,
+        async () => { throw new Error('LLM should not run on silence') }
+      )
+    ).rejects.toThrow('Could not hear speech')
+
+    vi.spyOn(localVoice, 'localWhisperTranscribe').mockResolvedValueOnce({ text: '(upbeat music', language: 'en' })
+    await expect(
+      runStreamingVoiceTurn(store, { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-upbeat' }, () => undefined)
+    ).rejects.toThrow('Could not hear speech')
+
+    vi.spyOn(localVoice, 'localWhisperTranscribe').mockResolvedValueOnce({ text: '以後都', language: 'zh' })
+    await expect(
+      runStreamingVoiceTurn(store, { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-zh' }, () => undefined)
+    ).rejects.toThrow('Could not hear speech')
+  })
+})

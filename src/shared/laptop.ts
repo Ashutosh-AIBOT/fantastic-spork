@@ -46,7 +46,7 @@ export interface AgentBridgeStatus {
   hermes: { online: boolean; connected: boolean; port: number; lastSyncedAt: string | null }
   openclaw: { online: boolean; connected: boolean; port: number; lastSyncedAt: string | null }
   syncedItems: { goal: boolean; stages: number; bio: boolean; checkins: number; ways: number }
-  mcp: { openclawRegistered: boolean; hermesRegistered: boolean; scriptPath: string }
+  mcp: { openclawRegistered: boolean; hermesRegistered: boolean; opencodeRegistered?: boolean; scriptPath: string }
 }
 
 export interface StorageEntry { label: string; path: string; bytes: number; category: 'system' | 'agent' | 'downloads' | 'cache' | 'workspace' }

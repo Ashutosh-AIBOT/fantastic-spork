@@ -12,6 +12,7 @@ export const listCapabilities: ActionRunner = async (action, ctx) =>
       `- **📖 Read Channels**: Fetch recent messages from any channel (e.g. \`what are the last 3 messages in #newtestinggroup\`).`,
       `- **🕷️ Trigger Scrape**: Ingest fresh messages on demand (e.g. \`scrape now\` or \`trigger scraping\`).`,
       `- **⏱️ Manage Schedules**: Configure automated polling frequency (e.g. \`schedule every 20s\` or \`schedule every 15m\`).`,
+      `- **🤖 Delegate & Code (Freelancer)**: Assign tasks to Hermes/OpenClaw/Antigravity/Claude (\`assign this task to hermes\`) or launch VS Code & goals (\`start completing your goal\`).`,
       '', `**Current Channel Access:**`, formatChannelPermissionsContext(ctx.project)
     ].join('\n')
   })

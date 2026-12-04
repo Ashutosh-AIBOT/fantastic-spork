@@ -36,7 +36,7 @@ import { createHealthServer } from '../../src/main/laptop/health-server'
 describe('the Smart AI card', () => {
   it('is a creatable card type whose tabs are Hermes, Paperclip, OpenClaw and System health', () => {
     expect(CARD_TYPES.find((c) => c.id === 'smart_ai')).toMatchObject({ folder: 'smart-ai', ready: true, system: true, label: '🏠 Profile Home' })
-    expect(layoutItemsFor('standard', 'smart_ai').map((i) => i.name)).toEqual(['Hermes', 'Paperclip', 'OpenClaw', 'System health'])
+    expect(layoutItemsFor('standard', 'smart_ai').map((i) => i.name)).toEqual(['Hermes', 'OpenClaw', 'OpenFang', 'Paperclip', 'VS Code', 'System health'])
     expect(layoutItemsFor('none', 'smart_ai')).toEqual([])
   })
   it('serves the System health page to this laptop only', async () => {

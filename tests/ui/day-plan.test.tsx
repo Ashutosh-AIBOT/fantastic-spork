@@ -1,8 +1,12 @@
 // @vitest-environment jsdom
+import { useState } from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlanActions } from '../../src/renderer/src/components/agents/PlanActions'
-import { ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import { ModeSwitch, ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import type { ChatMode } from '../../src/renderer/src/lib/chats/chat-mode'
+import { useCardChatControls } from '../../src/renderer/src/components/agents/use-card-chat-controls'
+import { RightSidebarControls } from '../../src/renderer/src/components/smart-ai/RightSidebarControls'
 import { extractPlan, planDay, type PlanTask } from '../../src/renderer/src/lib/planner/day-plan'
 import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-activity'
 
@@ -63,7 +67,11 @@ describe('Goals plan → schedules, only when the person clicks', () => {
   it('a Goals job whose reply ends with a json block shows the plan actions and hides the block', async () => {
     askEngine.mockResolvedValue({ ok: true, value: '**Goal** earn\n```json\n[{"title":"Find one buyer","minutes":45,"priority":1}]\n```' })
     localStorage.setItem('cosmic:engine:l6:plan', 'agy')
-    render(<ScopeAgentChat scope="planet" id="l6:plan" title="Plan" session="p1" />)
+    function Harness(): React.JSX.Element {
+      const [mode, setMode] = useState<ChatMode>('normal')
+      return (<><ModeSwitch mode={mode} onChange={(m) => { setMode(m); useCardChatControls.getState().setEntry('l6:plan', { mode: m }) }} /><RightSidebarControls scope="planet" id="l6:plan" title="Plan" /><ScopeAgentChat scope="planet" id="l6:plan" title="Plan" session="p1" mode={mode} /></>)
+    }
+    render(<Harness />)
     fireEvent.click(screen.getByTestId('mode-goals'))
     const box = screen.getByLabelText('Ask AGY'); fireEvent.change(box, { target: { value: 'earn my first sale' } }); fireEvent.submit(box.closest('form')!)
     await waitFor(() => expect(screen.getByTestId('plan-actions')).toBeTruthy())

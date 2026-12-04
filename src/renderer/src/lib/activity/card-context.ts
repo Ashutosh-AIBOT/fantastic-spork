@@ -17,6 +17,7 @@ export interface ViewState {
   /** The selected card in the card view (a Profile Home or a project card). */
   selectedCardId?: string | null
   isProfileHome?: boolean
+  cardType?: string
   mode?: 'earth' | 'void-plans'
 }
 
@@ -85,5 +86,5 @@ export function cardContextOf(v: ViewState): CardContext {
   const me = path?.[path.length - 1]
   if (!me) return { cardId: 'app', level: 'app', label: 'App' }
   // One source of truth: the card is the last segment of its own path.
-  return { cardId: me.id, level: me.level, label: me.name || me.id, path }
+  return { cardId: me.id, level: me.level, label: me.name || me.id, path, ...(v.cardType ? { cardType: v.cardType } : {}) }
 }

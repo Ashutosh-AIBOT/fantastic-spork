@@ -321,7 +321,8 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
   )
 
   handleInvoke(IpcChannels.DashboardUpsertProject, async (payload: ProjectUpsertPayload) => {
-    const proj = await deps.monitorStore.upsertProject(payload)
+    const { upsertAndSeedProject } = await import('../skills-evolution/evening-sync')
+    const proj = await upsertAndSeedProject(deps.monitorStore, payload)
     if (deps.workspaceMapping) {
       const workspaceIds = new Set<string>()
       for (const s of proj.sources ?? []) {
@@ -332,19 +333,18 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
       }
       await deps.workspaceMapping.syncProjectWorkspaces(proj.id, workspaceIds)
     }
-
     // Immediately seed the profile's authenticated Google session into this card (all apps & AgentWork)
     if (proj.profileId && proj.id) {
       void syncGoogleSessionToAllProfilePartitions(proj.profileId, [proj.id]).catch(() => undefined)
       seedChromeCardProfile(proj.profileId, `card-${proj.id}`)
     }
-
     await broadcastConfigChanged()
     return broadcastSnapshot()
   })
 
   handleInvoke(IpcChannels.DashboardDeleteProject, async (payload: ProjectDeletePayload) => {
-    await deps.monitorStore.deleteProject(payload.projectId)
+    const { archiveAndDeleteProject } = await import('../skills-evolution/evening-sync')
+    await archiveAndDeleteProject(deps.monitorStore, payload.projectId)
     await deps.aiSettings?.clearProject(payload.projectId)
     try {
       await session.fromPartition(partitionForCard(payload.projectId, 'slack')).clearStorageData()

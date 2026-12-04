@@ -10,7 +10,7 @@ import { profileHomeCardId } from '../../shared/profile-home'
 import { resolvePersonSlug } from '../../shared/person-cards'
 import { laptopControlDeps } from '../laptop'
 import { log } from '../logging'
-import { getMyGoalsStore, getPersonBrief, getPersonDataStore } from '../people'
+import { getMyGoalsStore, getPeopleStore, getPersonBrief, getPersonDataStore } from '../people'
 import { cardActivity, readCombined } from '../card-activity'
 import { getAppVaultService } from '../data-vault'
 import { buildCardControl } from './build'
@@ -84,8 +84,10 @@ export function createAppCardControl(projects: CardControlDeps['projects'], extr
       read: (q) => cardActivity()?.read(q) ?? [],
       cards: () => cardActivity()?.cards() ?? [],
       readCombined: (q) => (cardActivity() ? readCombined(cardActivity()!.dir, q) : []),
+      savePath: (cardId, path) => cardActivity()?.savePath(cardId, path),
       dir: cardActivity()?.dir
     },
+    listPeople: async () => (await getPeopleStore()?.listAll()) ?? [],
     vault: {
       status: () => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.status() },
       listSnapshots: () => { const v = getAppVaultService(); if (!v) throw new Error('Data vault not initialized.'); return v.listSnapshots() },
@@ -142,15 +144,45 @@ export function resolveAppCard(cardId: string, cardType?: string): NonNullable<T
   return { id: cardId, level: me.level, path: path.map((p) => ({ level: p.level, id: p.id, name: p.name })), ...(cardType ? { cardType } : {}) }
 }
 
-/** Enriches `resolveAppCard` with `cardType` from the project store so L12 cards get their domain RolePolicy. */
+const KNOWN_SYSTEM_CARDS: Record<string, { level: NonNullable<ToolContext['card']>['level']; name: string }> = {
+  'void-01': { level: 'L2', name: 'Void 01' },
+  'milky-way': { level: 'L3', name: 'Milky Way' },
+  'orion-spur': { level: 'L4', name: 'Orion Spur' },
+  'solar-system': { level: 'L5', name: 'Solar System' },
+  earth: { level: 'L6', name: 'Earth' },
+  'world-jobs': { level: 'L7', name: 'WorldEScrapers · Jobs' },
+  'world-news': { level: 'L7', name: 'WorldEScrapers · News/Domains' },
+  'earthly-identity': { level: 'L8', name: 'Earthly Identity' },
+  workspace: { level: 'L9', name: 'Workspace' },
+  'profile-home': { level: 'L11', name: 'Profile Home' }
+}
+
+/** Enriches `resolveAppCard` with `cardType` from the project store (and resolves unseen L2–L12 cards directly). */
 export async function resolveAppCardWithProjects(
   cardId: string,
-  listProjects: () => Promise<Array<{ id: string; cardType?: string }>>
+  listProjects: () => Promise<Array<{ id: string; name?: string; level?: string; cardType?: string }>>
 ): Promise<NonNullable<ToolContext['card']> | null> {
   const base = resolveAppCard(cardId)
-  if (!base || base.level !== 'L12') return base
+  if (base && base.level !== 'L12') return base
   try {
     const found = (await listProjects()).find((p) => p.id === cardId)
+    if (!base) {
+      if (found) {
+        const lvl = (found.level ?? 'L12') as NonNullable<ToolContext['card']>['level']
+        return { id: cardId, level: lvl, path: [{ level: lvl, id: cardId, name: found.name }], ...(found.cardType ? { cardType: found.cardType } : {}) }
+      }
+      const known = KNOWN_SYSTEM_CARDS[cardId]
+      if (known) return { id: cardId, level: known.level, path: [{ level: known.level, id: cardId, name: known.name }] }
+      const prefix = /^(L(?:[2-9]|1[0-2])):/i.exec(cardId)
+      if (prefix) {
+        const lvl = prefix[1].toUpperCase() as NonNullable<ToolContext['card']>['level']
+        return { id: cardId, level: lvl, path: [{ level: lvl, id: cardId, name: cardId }] }
+      }
+      if (cardId.startsWith('profile:')) {
+        return { id: cardId, level: 'L10', path: [{ level: 'L10', id: cardId, name: 'Profile Account' }] }
+      }
+      return null
+    }
     return found?.cardType ? { ...base, cardType: found.cardType } : base
   } catch {
     return base

@@ -10,12 +10,13 @@ import type { DeskStore } from '../knowledge-desk/store'
 import type { MemPalaceBridge } from '../mempalace-bridge/client'
 import { deriveWing } from '../mempalace-bridge/wings'
 import { atomicWriteFileSync } from '../storage/atomic-write'
+import { syncEveningResearchToCard } from '../skills-evolution/evening-sync'
 import { parseAgentReply, type MirrorService } from './service'
 
 export interface EveningCardTarget {
   cardId: string
   personId: string
-  level: Extract<CardLevelId, 'L11' | 'L12'>
+  level: Exclude<CardLevelId, 'L1'>
   isOwnerCard: boolean
   name?: string
 }
@@ -141,8 +142,8 @@ export class CardEveningResearch {
 
   /** Runs evening log research for one L11/L12 card, enforcing owner-only laptop log isolation. */
   async runCard(card: EveningCardTarget, day: string): Promise<CardEveningResult> {
-    if (card.level !== 'L11' && card.level !== 'L12') {
-      throw new Error(`Card evening research only runs for L11/L12 cards (got ${card.level}).`)
+    if ((card.level as CardLevelId) === 'L1') {
+      throw new Error(`Card evening research only runs for L2–L12 cards (got ${card.level}).`)
     }
     const ts = this.now()
     const slot = this.getOrCreateSlot(card, day)
@@ -199,13 +200,15 @@ export class CardEveningResearch {
     const added = this.deps.mirror.appendCardImprovements(card.personId, advice, day, `mirror-card:${card.cardId}`)
 
     let approvalsProposed = 0
-    if (this.deps.approvals && added.length) {
+    const tooManyFailures = failedScrapes + failedTraces >= 5
+    const riskyAdvice = added.filter((imp) => imp.who === 'code' || tooManyFailures)
+    if (this.deps.approvals && riskyAdvice.length) {
       const ctx: ToolContext = {
         personId: card.personId,
         caller: `mirror-evening:${card.cardId}`,
         card: { id: card.cardId, level: card.level, path: [{ level: card.level, id: card.cardId, name: card.name ?? card.cardId }] }
       }
-      for (const imp of added.slice(0, 3)) {
+      for (const imp of riskyAdvice.slice(0, 2)) {
         try {
           this.deps.approvals.propose(
             'mirror_evening_improvement',
@@ -254,6 +257,8 @@ export class CardEveningResearch {
       }
     }
 
+    try { await syncEveningResearchToCard({ cardId: card.cardId, day, summary, failedScrapes, failedTraces, proposalsCount: added.length }) } catch { /* non-fatal */ }
+
     this.markCompleted(card.cardId, day, ts)
     return {
       cardId: card.cardId,
@@ -281,7 +286,6 @@ export class CardEveningResearch {
       const results: CardEveningResult[] = []
 
       for (const card of this.deps.cards()) {
-        if (card.level !== 'L11' && card.level !== 'L12') continue
         const todaySlot = this.getOrCreateSlot(card, today)
         const yesterdaySlot = this.loadSlots()[this.slotKey(card.cardId, yesterday)]
 

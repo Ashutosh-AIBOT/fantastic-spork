@@ -1,0 +1,191 @@
+import type { VoiceLlmModel, XomniVoiceStreamEvent, XomniVoiceTurnReq, XomniVoiceTurnRes } from '../../shared/xomni-voice'
+import { setAudioOutput, syncStreamsToDefaultSink } from './audio-devices'
+import type { NimProviderFn } from './groq-voice'
+import { localWhisperTranscribe, synthesizeSpeech } from './local-voice'
+import type { XomniVoiceStore } from './store'
+import { buildVoiceCardContext } from './voice-context'
+
+const GROQ_BASE = 'https://api.groq.com/openai/v1'
+
+/** Streams Groq chat completions token-by-token (`llama-3.1-8b-instant` default). */
+async function* groqStreamTokens(
+  apiKey: string,
+  model: VoiceLlmModel,
+  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
+  signal?: AbortSignal
+): AsyncGenerator<string> {
+  const r = await fetch(`${GROQ_BASE}/chat/completions`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, messages, max_tokens: 240, temperature: 0.35, stream: true }),
+    signal
+  })
+  if (!r.ok || !r.body) throw new Error(`Groq LLM ${r.status}`)
+  const reader = r.body.getReader()
+  const dec = new TextDecoder()
+  let buf = ''
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += dec.decode(value, { stream: true })
+    let nl: number
+    while ((nl = buf.indexOf('\n')) !== -1) {
+      const line = buf.slice(0, nl).trim()
+      buf = buf.slice(nl + 1)
+      if (!line.startsWith('data:')) continue
+      const payload = line.slice(5).trim()
+      if (payload === '[DONE]') return
+      try {
+        const parsed = JSON.parse(payload) as { choices?: Array<{ delta?: { content?: string } }> }
+        const tok = parsed.choices?.[0]?.delta?.content
+        if (tok) yield tok
+      } catch { /* ignore partial JSON */ }
+    }
+  }
+}
+
+/** Splits streaming text into complete sentences (`>= 14` chars) for pipelined TTS. */
+export function extractReadySentences(buffer: string): { sentences: string[]; rest: string } {
+  const sentences: string[] = []
+  let rest = buffer
+  const re = /[.!?।\n]+(?:\s+|$)/
+  while (true) {
+    const m = re.exec(rest)
+    if (!m) break
+    const end = m.index + m[0].length
+    const cand = rest.slice(0, end).trim()
+    if (cand.length < 14) {
+      const next = re.exec(rest.slice(end))
+      if (!next) break
+      const end2 = end + next.index + next[0].length
+      sentences.push(rest.slice(0, end2).trim())
+      rest = rest.slice(end2)
+      continue
+    }
+    sentences.push(cand)
+    rest = rest.slice(end)
+  }
+  return { sentences, rest }
+}
+
+/**
+ * Real-time streaming voice turn:
+ * 1. Fast local STT (warm local Whisper daemon / sherpa-onnx-whisper-small).
+ * 2. Streaming text-gen LLM (Groq `llama-3.1-8b-instant` SSE primary -> NVIDIA NIM fast fallback).
+ * 3. Pipelined sentence-by-sentence Edge/Kokoro/Piper TTS synthesis emitted in strict sequence order.
+ */
+export async function runStreamingVoiceTurn(
+  store: XomniVoiceStore,
+  req: XomniVoiceTurnReq,
+  emit: (ev: XomniVoiceStreamEvent) => void,
+  nimProvider?: NimProviderFn,
+  signal?: AbortSignal,
+  userData?: string
+): Promise<XomniVoiceTurnRes> {
+  const turnId = req.turnId || `vt_${Date.now()}`
+  void syncStreamsToDefaultSink()
+  const cfg = store.readRaw()
+  const ext = req.mimeType.includes('wav') ? 'wav' : req.mimeType.includes('mp4') ? 'mp4' : 'webm'
+  const buf = Buffer.from(req.audioBase64, 'base64')
+  if (!buf.length) throw new Error('Empty audio recording.')
+
+  const sttProvider = 'local-whisper' as const
+  const stt = await localWhisperTranscribe(buf, ext, cfg.language)
+  if (signal?.aborted) throw new Error('Turn aborted')
+  const cleanedStt = stt.text
+    .replace(/[\[(](?:blank(?:_audio)?|music(?:\s+playing)?|upbeat|silence|noise|static|inaudible|applause|speaking in foreign)[^\])\n]*[\])]?/gi, '')
+    .trim()
+  const unsupportedScript = /[\u4E00-\u9FFF\u0600-\u06FF\uAC00-\uD7AF\u0400-\u04FF]/.test(cleanedStt)
+  if (!cleanedStt || unsupportedScript) throw new Error('Could not hear speech in the recording.')
+  stt.text = cleanedStt
+  emit({ turnId, type: 'stt', transcript: stt.text, language: stt.language, sttProvider })
+
+  const wantsBuds = /\b(buds?|earbuds?|headphone|headset|bluetooth)\b/i.test(stt.text) && /\b(talk|speak|use|switch|route|output|voice|bolo|sunao)\b/i.test(stt.text)
+  const wantsSpeaker = /\b(speaker|laptop speaker)\b/i.test(stt.text) && /\b(talk|speak|use|switch|route|output|voice|bolo|sunao)\b/i.test(stt.text)
+  if (wantsBuds || wantsSpeaker) {
+    const target = wantsBuds ? 'buds' : 'speaker'
+    const sw = await setAudioOutput(target)
+    const reply = sw.switched
+      ? `Switched audio output to ${sw.device?.label ?? target}.`
+      : `Could not find a connected ${target === 'buds' ? 'Bluetooth earbuds' : 'laptop speaker'} output device.`
+    emit({ turnId, type: 'delta', text: reply })
+    const tts = cfg.autoSpeak ? await synthesizeSpeech(reply, stt.language, signal, req.voice) : { provider: 'none' as const }
+    if (tts.audioBase64 && tts.audioMime && !signal?.aborted) {
+      emit({ turnId, type: 'audio', seq: 0, text: reply, audioBase64: tts.audioBase64, audioMime: tts.audioMime, ttsProvider: tts.provider })
+    }
+    const result: XomniVoiceTurnRes = { transcript: stt.text, language: stt.language, reply, llmProvider: 'groq', sttProvider, ttsProvider: tts.provider }
+    emit({ turnId, type: 'done', result })
+    return result
+  }
+
+  const liveContext = userData ? await buildVoiceCardContext(userData, req.cardId, stt.text).catch(() => '') : ''
+  const persona = req.aiName?.trim() || 'Chérie'
+  const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'full', timeStyle: 'short' })
+  const sys = `You are ${persona}, talking live with Ashutosh inside ${req.cardLabel || 'Profile Home'}. Current local date and time: ${nowStr}. Sound like a warm, natural, friendly human companion—never robotic or formal, and avoid cliché assistant lines like "How can I assist you today?" or "I'm ready to help with whatever you need." Reply ONLY in English, Hindi (Devanagari), or Hinglish (never Chinese, Urdu, Portuguese, or other languages). Use natural contractions and keep casual replies to 1-2 crisp spoken sentences (no markdown, bullets, or code blocks). When asked about reports, news, or work, share the key facts smoothly using the live context below.${liveContext ? `\n\n${liveContext}` : ''}`
+  const msgs: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
+    { role: 'system', content: sys },
+    ...(req.history ?? []).slice(-6),
+    { role: 'user', content: stt.text }
+  ]
+
+  let llmProvider: 'groq' | 'nvidia-nim' = 'groq'
+  let fullReply = ''
+  let sentenceBuf = ''
+  let seq = 0
+  let ttsProvider: 'edge-tts' | 'kokoro' | 'piper' | 'none' = 'none'
+  const ttsTasks: Array<Promise<void>> = []
+  let emitChain = Promise.resolve()
+
+  const queueSentenceTts = (sentence: string): void => {
+    if (!cfg.autoSpeak || !sentence.trim() || signal?.aborted) return
+    const mySeq = seq++
+    const p = synthesizeSpeech(sentence, stt.language, signal, req.voice)
+    const chained = emitChain.then(async () => {
+      if (signal?.aborted) return
+      const res = await p
+      if (res.provider !== 'none') ttsProvider = res.provider
+      if (res.audioBase64 && res.audioMime && !signal?.aborted) {
+        emit({ turnId, type: 'audio', seq: mySeq, text: sentence, audioBase64: res.audioBase64, audioMime: res.audioMime, ttsProvider: res.provider })
+      }
+    })
+    emitChain = chained
+    ttsTasks.push(chained)
+  }
+
+  let streamedGroq = false
+  if (cfg.groqApiKey) {
+    try {
+      for await (const tok of groqStreamTokens(cfg.groqApiKey, cfg.groqModel, msgs, signal)) {
+        if (signal?.aborted) break
+        streamedGroq = true
+        fullReply += tok
+        sentenceBuf += tok
+        emit({ turnId, type: 'delta', text: tok })
+        const { sentences, rest } = extractReadySentences(sentenceBuf)
+        sentenceBuf = rest
+        for (const s of sentences) queueSentenceTts(s)
+      }
+    } catch {
+      if (!streamedGroq) fullReply = ''
+    }
+  }
+
+  if (!fullReply.trim() && !signal?.aborted) {
+    const nim = await nimProvider?.(req.cardId)
+    if (!nim) throw new Error('Set a Groq API key or global NVIDIA NIM API key in Settings.')
+    llmProvider = 'nvidia-nim'
+    fullReply = (await nim.chat(msgs, { maxTokens: 700, temperature: 0.35 })).content.trim()
+    if (!fullReply) fullReply = 'Sorry, I did not get a response from the model. Please say that again.'
+    emit({ turnId, type: 'delta', text: fullReply })
+    const { sentences, rest } = extractReadySentences(fullReply)
+    for (const s of sentences) queueSentenceTts(s)
+    sentenceBuf = rest
+  }
+
+  if (sentenceBuf.trim() && !signal?.aborted) queueSentenceTts(sentenceBuf.trim())
+  await Promise.allSettled(ttsTasks)
+
+  const result: XomniVoiceTurnRes = { transcript: stt.text, language: stt.language, reply: fullReply.trim(), llmProvider, sttProvider, ttsProvider }
+  emit({ turnId, type: 'done', result })
+  return result
+}

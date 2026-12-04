@@ -3,25 +3,24 @@ import type { AgentAnswer, AgentScope, AgentStep } from '../../../../shared/cont
 import { AgentStyles } from './AgentStyles'
 import { getEngineTheme, type EngineType } from './engine-themes'
 import { executeLocalSlashCommand, matchSlashCommands, type SlashCommand } from './slash-commands'
-import { EngineSwitcher } from './EngineSwitcher'
-import { AiModeBar } from '../ai-settings'
 import { ScopeChatComposer } from './ScopeChatComposer'
 import { ChatMessageThread, type ChatMsg } from './ChatMessageThread'
 import { CHAT_SAVED, engineUnavailable, readEngine, saveEngine } from './engine-chat'
 import { convKey, getConv, saveConv } from '../../lib/chats/conversations'
-import { ModeBar } from './ModeBar'
-import { ModeExtras, ModeSwitch } from './ModeSwitch'
+import { useWebCompanionSync } from '../xomni-voice/useWebCompanionSync'
 import { measure } from '../../lib/metrics/xomni-metrics'
 import { useModeJobs } from './use-mode-jobs'
 import { chatHistory } from './chat-history'
 import { markInterrupted } from '../../lib/chats/jobs'
-import { FormatChips } from './FormatChips'
 import { formatHint, readFormat } from '../../lib/chats/chat-format'
-import { readMode, saveMode, type ChatMode } from '../../lib/chats/chat-mode'
+import { readMode, type ChatMode } from '../../lib/chats/chat-mode'
 import { useAiMode, useAnswerMode } from './use-answer-mode'
+import { useCardChatControls } from './use-card-chat-controls'
 import { parseSlash } from '../../../../shared/answer-modes'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 import { XomniVoiceControls } from '../xomni-voice/XomniVoiceControls'
+import { applyVoiceStreamUpdate } from '../xomni-voice/voice-chat-sync'
+import { useCardAiName } from '../xomni-voice/useCardAiName'
 
 const NONE: ChatMsg[] = []
 
@@ -37,7 +36,7 @@ export function ScopeAgentChat({
   onActive,
   initialEngine = 'xomni',
   mode: modeProp,
-  onMode
+  onMode: _onMode
 }: {
   scope: AgentScope
   id: string
@@ -52,9 +51,12 @@ export function ScopeAgentChat({
   mode?: ChatMode // set when the page owns the mode (its chat list follows it); otherwise the chat keeps its own
   onMode?: (m: ChatMode) => void
 }): React.JSX.Element {
-  const [engine, setEngineState] = useState<EngineType>(() => readEngine(id, initialEngine))
+  const ctrlEngine = useCardChatControls((s) => s.byId[id]?.engine)
+  const setCtrlEntry = useCardChatControls((s) => s.setEntry)
+  const [ownEngine, setEngineState] = useState<EngineType>(() => readEngine(id, initialEngine))
   useEffect(() => { setEngineState(readEngine(id, initialEngine)) }, [id, initialEngine])
-  const setEngine = (e: EngineType): void => { setEngineState(e); saveEngine(id, e) }
+  const engine = ctrlEngine ?? ownEngine
+  const setEngine = (e: EngineType): void => { setEngineState(e); saveEngine(id, e); setCtrlEntry(id, { engine: e }) }
   const card = useCurrentCard((st) => st.ctx)
   // One conversation holds many messages, from any agent (each message shows which one answered); it is saved as it grows.
   const ck = convKey(scope, id)
@@ -66,14 +68,17 @@ export function ScopeAgentChat({
   const [chosen, setChosen] = useAnswerMode(scope, id)
   const aiMode = useAiMode(messages.length)
   const [busy, setBusy] = useState(false)
-  const [ownMode, setOwnMode] = useState<ChatMode>(() => readMode(id))
+  const [ownMode] = useState<ChatMode>(() => readMode(id))
   const mode = modeProp ?? ownMode
-  const setMode = (m: ChatMode): void => { if (onMode) onMode(m); else { setOwnMode(m); saveMode(id, m) } }
-  const runJob = useModeJobs({ scope, id, session, engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label }, setMessages, history: () => chatHistory(messages), format: () => formatHint(readFormat(id)) })
+  useEffect(() => { setCtrlEntry(id, { engine, mode, msgCount: messages.length, onQuick: (q) => void send(q) }) }, [id, engine, mode, messages.length]) // eslint-disable-line react-hooks/exhaustive-deps
+  const runJob = useModeJobs({ scope, id, session, engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label, ...(card.cardType ? { cardType: card.cardType } : {}) }, setMessages, history: () => chatHistory(messages), format: () => formatHint(readFormat(id)) })
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
-  const theme = getEngineTheme(engine)
-  const voiceSlot = <XomniVoiceControls cardId={card.cardId === 'app' ? undefined : card.cardId} cardLabel={card.label} history={() => messages.slice(-6).map((m) => ({ role: m.mine ? 'user' as const : 'assistant' as const, content: m.text }))} onTurn={(r) => setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: true, text: `🎙️ ${r.transcript}` }, { id: (l.at(-1)?.id ?? 0) + 2, mine: false, text: r.reply, ai: engine }])} />
+  const baseTheme = getEngineTheme(engine)
+  const aiName = useCardAiName(card.cardId === 'app' ? id : card.cardId, card.level)
+  const theme = engine === 'xomni' ? { ...baseTheme, name: aiName, title: aiName } : baseTheme
+  const liveTurnMap = useRef(new Map<string, number>())
+  const voiceSlot = <XomniVoiceControls cardId={card.cardId === 'app' ? undefined : card.cardId} cardLabel={card.label} cardLevel={card.level} aiName={aiName} history={() => messages.slice(-6).map((m) => ({ role: m.mine ? 'user' as const : 'assistant' as const, content: m.text }))} onGreet={(text) => setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: false, text, ai: engine }])} onStreamUpdate={(tid, kind, t) => applyVoiceStreamUpdate(liveTurnMap, setMessages, engine, tid, kind, t)} onTurn={(r) => { if (!liveTurnMap.current.size) setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: true, text: `🎙️ ${r.transcript}` }, { id: (l.at(-1)?.id ?? 0) + 2, mine: false, text: r.reply, ai: engine }]) }} />
   const end = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLTextAreaElement>(null)
 
@@ -85,6 +90,8 @@ export function ScopeAgentChat({
 
   // Every change of the conversation is saved, so it is still there after a restart and in the chat list.
   useEffect(() => { if (messages.length && messages.length !== (stored()?.length ?? -1)) { saveConv(ck, session, messages, undefined, mode); window.dispatchEvent(new Event(CHAT_SAVED)) } }, [messages]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useWebCompanionSync(ck, session, setMessages)
 
   useEffect(() => {
     end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' })
@@ -138,7 +145,7 @@ export function ScopeAgentChat({
       if (unavailable) {
         push({ mine: false, text: unavailable, ai: engine })
       } else if (engine === 'openclaw' || engine === 'hermes' || engine === 'claude' || engine === 'agy') {
-        const r = await measure({ cardId: card.cardId, mode: 'normal', engine }, () => window.api.collections.agentBridgeAskEngine({ engine, message: `${formatHint(readFormat(id))}\n${message}`.trim(), history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label } }), (x) => (x.ok ? x.value : ''))
+        const r = await measure({ cardId: card.cardId, mode: 'normal', engine }, () => window.api.collections.agentBridgeAskEngine({ engine, message: `${formatHint(readFormat(id))}\n${message}`.trim(), history: chatHistory(messages), card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label, ...(card.cardType ? { cardType: card.cardType } : {}) } }), (x) => (x.ok ? x.value : ''))
         push({ mine: false, text: r.ok ? r.value : `[${theme.name}] Error: ${r.error}`, ai: engine, ms: r.ms })
         window.dispatchEvent(new Event(CHAT_SAVED))
       } else {
@@ -234,10 +241,6 @@ export function ScopeAgentChat({
           <p className="u-muted s-6c759f91">
             {scope === 'card' ? theme.hint : initialHint || theme.hint}
           </p>
-          {onMode ? null : <ModeSwitch mode={mode} onChange={setMode} />}<ModeExtras mode={mode} onQuick={(q) => void send(q)} /><FormatChips id={id} />
-          <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
-          {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
-          {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
           <ScopeChatComposer
             boxRef={box}
             text={text}
@@ -268,10 +271,6 @@ export function ScopeAgentChat({
             onResearchDeeper={aiMode === 'local' ? undefined : () => setChosen({ mode: 'deep', budgetSec: null })}
           />
           <div className="pa-dock">
-            {onMode ? null : <ModeSwitch mode={mode} onChange={setMode} />}<ModeExtras mode={mode} onQuick={(q) => void send(q)} /><FormatChips id={id} />
-          <EngineSwitcher currentEngine={engine} onSelectEngine={(e) => setEngine(e)} />
-            {engine === 'xomni' && <AiModeBar refreshKey={messages.length} />}
-            {engine === 'xomni' && <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />}
             <ScopeChatComposer
               boxRef={box}
               text={text}

@@ -29,10 +29,19 @@ export interface SelfGrowingBootHandle {
   stop: () => void
 }
 
-const levelOfCardId = (id: string): 'L11' | 'L12' | null => {
-  const m = /^(L(?:[1-9]|1[0-2])):/.exec(id)
-  if (m) return m[1] === 'L11' || m[1] === 'L12' ? m[1] : null
-  if (/card-profilehome$|^profile-home-/.test(id)) return 'L11'
+const levelOfCardId = (id: string): EveningCardTarget['level'] | null => {
+  const m = /^(L(?:[2-9]|1[0-2])):/.exec(id)
+  if (m) return m[1] as EveningCardTarget['level']
+  if (/card-profilehome$|^profile-home/.test(id)) return 'L11'
+  if (id === 'void-01') return 'L2'
+  if (id === 'milky-way') return 'L3'
+  if (id === 'orion-spur') return 'L4'
+  if (id === 'solar-system') return 'L5'
+  if (id === 'earth') return 'L6'
+  if (id === 'world-jobs' || id === 'world-news') return 'L7'
+  if (id === 'earthly-identity') return 'L8'
+  if (id === 'workspace') return 'L9'
+  if (id.startsWith('profile:')) return 'L10'
   return 'L12'
 }
 
@@ -54,7 +63,7 @@ const eveningCards = (): EveningCardTarget[] => {
     if (!c.cardId || c.cardId === 'app' || c.cardId === '-' || seen.has(c.cardId)) continue
     const lastDay = c.days[c.days.length - 1]
     const recordedLevel = lastDay ? store.read({ cardId: c.cardId, day: lastDay, limit: 1 })[0]?.level : undefined
-    const level = recordedLevel ? (recordedLevel === 'L11' || recordedLevel === 'L12' ? recordedLevel : null) : levelOfCardId(c.cardId)
+    const level = (recordedLevel && recordedLevel !== 'L1' ? recordedLevel : levelOfCardId(c.cardId)) as EveningCardTarget['level'] | null
     if (!level) continue
     seen.add(c.cardId)
     const personId = personOfCardId(c.cardId)

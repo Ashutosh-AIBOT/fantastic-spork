@@ -1,9 +1,15 @@
 import type { DashboardProject, ProjectInsight } from '../../shared/dashboard-contract'
 import { detectAgentAction, executeAgentAction, type AgentActionContext } from '../dashboard/agent-action-engine'
 import { readCardWorldFeed } from '../card-runtime'
+import { DEFAULT_FALLBACK_ID } from '../platforms/registry'
 import { log } from '../logging'
 import { logAgentChatActivity } from '../card-activity'
+import { readCardFile } from '../skills-evolution/card-files-store'
+import { getFocusSummary } from '../skills-evolution/focus-tracker'
+import { listEveningIssues } from '../skills-evolution/evening-issues'
 import type { CardControlDeps } from './deps'
+import { cuaCoordinator } from './cua-coordinator'
+import { type CodingController, handoverGoalsController, initFreelancerGoals, readFreelancerGoals } from './freelancer-goals'
 import type { CardProcessRegistry } from './process-registry'
 
 export interface CardAgentRunnerDeps {
@@ -25,7 +31,7 @@ export interface CardAgentRunnerDeps {
 
 async function gatherCardContext(p: DashboardProject, question: string, deps: CardAgentRunnerDeps) {
   const sources = (p.sources ?? []).filter((s) => s.enabled !== false)
-  const channels = sources.flatMap((s) => (s.channels ?? []).map((c) => ({ sourceId: s.id, platform: (s as { platform?: string }).platform || p.appId || 'slack', id: c.id, name: c.name, agentWrite: Boolean(c.agentWrite), autoReply: Boolean(c.autoReply), persona: c.autoReplyPersona || 'professional' })))
+  const channels = sources.flatMap((s) => (s.channels ?? []).map((c) => ({ sourceId: s.id, platform: (s as { platform?: string }).platform || p.appId || DEFAULT_FALLBACK_ID, id: c.id, name: c.name, agentWrite: Boolean(c.agentWrite), autoReply: Boolean(c.autoReply), persona: c.autoReplyPersona || 'professional' })))
   const threadSnippets: string[] = []
   let messageCount = 0
   if (deps.chatService?.loadMessages) {
@@ -46,15 +52,31 @@ async function gatherCardContext(p: DashboardProject, question: string, deps: Ca
   const worldFeed = await readCardWorldFeed(p, {
     searchKnowledge: deps.knowledgeEvidence ? async (q, limit) => [{ title: await deps.knowledgeEvidence!(p.id, q).then((t) => t.slice(0, 240)) }].slice(0, limit) : undefined
   }).catch(() => null)
-  return { sources, channels, threadSnippets, messageCount, insight, recentLogs, workspaceItems, evidence, worldFeed }
+  const guardrails = readCardFile(p.id, 'guardrails.md').content.slice(0, 1500)
+  const customRules = readCardFile(p.id, 'custom-rules.md').content.slice(0, 1200)
+  const inheritedSkills = readCardFile(p.id, 'inherited-skills.md').content.slice(0, 1200)
+  const focus = getFocusSummary(p.id)
+  const openIssues = listEveningIssues(p.id).filter((i) => i.status === 'open' || i.status === 'proposed').slice(-5)
+  return { sources, channels, threadSnippets, messageCount, insight, recentLogs, workspaceItems, evidence, worldFeed, guardrails, customRules, inheritedSkills, focus, openIssues }
 }
 
-/** Runs A2A queries & delegated tasks inside a single L12 project card's standalone context. */
+/** Runs A2A queries & delegated tasks inside a card's standalone context (L2-L12). */
 export function createCardAgentRunner(deps: CardAgentRunnerDeps): NonNullable<CardControlDeps['cardAgents']> {
   const findCard = async (projectId: string): Promise<DashboardProject> => {
     const p = (await deps.listProjects()).find((x) => x.id === projectId)
-    if (!p) throw new Error(`Card "${projectId}" not found.`)
-    return p
+    if (p) return p
+    const levelMatch = /^(L(?:[2-9]|1[0-2])):/i.exec(projectId)
+    if (levelMatch || /^(void-01|milky-way|orion-spur|solar-system|earth|world-jobs|world-news|earthly-identity|workspace|profile:|profile-home)/.test(projectId)) {
+      const prefixLevel: Array<[RegExp, string]> = [
+        [/^void-01/, 'L2'], [/^milky-way/, 'L3'], [/^orion-spur/, 'L4'], [/^solar-system/, 'L5'],
+        [/^earth(?::|$)/, 'L6'], [/^world-/, 'L7'], [/^earthly-identity/, 'L8'], [/^workspace/, 'L9'],
+        [/^profile:/, 'L10'], [/^profile-home/, 'L11']
+      ]
+      const matched = prefixLevel.find(([re]) => re.test(projectId))?.[1]
+      const level = (levelMatch ? levelMatch[1].toUpperCase() : matched ?? 'L10') as DashboardProject['level']
+      return { id: projectId, name: projectId, level, clientName: projectId, profileId: 'default', teamId: 'system', teamName: 'System', appId: DEFAULT_FALLBACK_ID, tokenSource: 'oauth', sourcePreference: 'browser_only', sources: [], monitors: [], powers: {}, cardType: 'freelance', createdAt: new Date().toISOString() }
+    }
+    throw new Error(`Card "${projectId}" not found.`)
   }
 
   const ask: NonNullable<CardControlDeps['cardAgents']>['ask'] = async (projectId, question, personId) => {
@@ -62,14 +84,19 @@ export function createCardAgentRunner(deps: CardAgentRunnerDeps): NonNullable<Ca
     const ctx = await gatherCardContext(p, question, deps)
     const parentBrief = deps.getParentBrief ? await deps.getParentBrief(personId).catch(() => null) : null
     const contextParts = [
-      `Card: ${p.name} (id=${p.id}, type=${p.cardType ?? 'freelance'}, client=${p.clientName || p.name}, status=${p.workflowStatus ?? 'active'})${p.description ? `\nDescription: ${p.description}` : ''}`,
+      `Card: ${p.name} (id=${p.id}, level=${p.level ?? 'L12'}, type=${p.cardType ?? 'freelance'}, client=${p.clientName || p.name}, status=${p.workflowStatus ?? 'active'})${p.description ? `\nDescription: ${p.description}` : ''}`,
+      `[1. LOCAL CARD RULES — HIGHEST PRECEDENCE]\n${ctx.guardrails}\n${ctx.customRules}`,
+      `[2. INHERITED PARENT SKILLS — LOWEST PRECEDENCE, OVERRIDABLE BY LOCAL RULES]\n${ctx.inheritedSkills}`,
+      ctx.focus.priorities.length || ctx.focus.latestScore !== null ? `[3. FOCUS PRIORITIES (7d avg=${ctx.focus.rolling7dAvg}, trend=${ctx.focus.trend})]\n${ctx.focus.priorities.map((x) => `- ${x}`).join('\n') || 'None set'}` : '',
+      ctx.openIssues.length ? `[4. OPEN EVENING ISSUES]\n${ctx.openIssues.map((i) => `- [${i.severity}] ${i.issue} (${i.status})`).join('\n')}` : '',
       parentBrief ? `Parent Profile Home alignment (read-only):\n${parentBrief.slice(0, 600)}` : '',
-      `Connected platforms: ${ctx.sources.map((s) => (s as { platform?: string }).platform || p.appId || 'slack').join(', ') || 'none yet'}`,
+      `Connected platforms: ${ctx.sources.map((s) => (s as { platform?: string }).platform || p.appId || DEFAULT_FALLBACK_ID).join(', ') || 'none yet'}`,
       `Monitored channels (${ctx.channels.length}): ${ctx.channels.map((c) => `#${c.name} [${c.platform}]`).join(', ') || 'none'}`,
       ctx.insight ? `Latest insight (${ctx.insight.status}, ${ctx.insight.progress}%): ${ctx.insight.situationLine}${ctx.insight.recentLine ? `\nRecent: ${ctx.insight.recentLine}` : ''}${ctx.insight.blockers?.length ? `\nBlockers: ${ctx.insight.blockers.map((b) => b.what).join('; ')}` : ''}` : '',
       ctx.threadSnippets.length ? `Recent channel messages:\n${ctx.threadSnippets.join('\n\n')}` : 'Recent channel messages: none stored yet.',
       ctx.workspaceItems.length ? `Pinned workspace deliverables:\n${ctx.workspaceItems.map((w) => `- [${w.kind}] ${w.title} (id=${w.id})`).join('\n')}` : '',
       ctx.recentLogs.length ? `Recent card logs:\n${ctx.recentLogs.map((l) => `- [${l.level}/${l.category}] ${l.message}`).join('\n')}` : '',
+      (() => { const g = readFreelancerGoals(p.id); return g ? `Freelancer Goals (${g.completionPercent}% complete, Active Controller: ${g.activeController}, Workspace: ${g.workspacePath}):\n${g.steps.map((s) => `- [${s.status}] ${s.title}${s.notes ? ` (${s.notes})` : ''}`).join('\n')}${g.lastVerify ? `\nLast Verify: testsOk=${g.lastVerify.testsOk}, browserOk=${g.lastVerify.browserOk}, screenshot=${g.lastVerify.screenshotPath ?? 'none'}` : ''}` : '' })(),
       ctx.evidence ? `Knowledge evidence:\n${ctx.evidence}` : ''
     ].filter(Boolean).join('\n\n')
 
@@ -86,7 +113,7 @@ export function createCardAgentRunner(deps: CardAgentRunnerDeps): NonNullable<Ca
     }
     if (!answer) answer = contextParts
     log.project(p.id, 'info', 'a2a', `A2A ask from Profile Home: ${question.slice(0, 120)}`, { cardType: p.cardType ?? 'freelance', messages: ctx.messageCount }, p.name)
-    logAgentChatActivity({ cardId: p.id, level: 'L12', question: `[A2A] ${question}`, answer: answer.slice(0, 500) })
+    logAgentChatActivity({ cardId: p.id, level: (p.level as 'L12') ?? 'L12', question: `[A2A] ${question}`, answer: answer.slice(0, 500) })
     return {
       projectId: p.id,
       cardName: p.name,
@@ -107,6 +134,25 @@ export function createCardAgentRunner(deps: CardAgentRunnerDeps): NonNullable<Ca
         const res = await deps.contentStudio.create({ projectId: p.id, topic: task, personId, createClip: !/\bno clip\b/i.test(task) })
         proc?.finish('completed')
         return { projectId: p.id, cardName: p.name, ok: true, reply: res.summary, actionType: 'content_studio' }
+      }
+      if (String(p.cardType ?? '') === 'freelance' || String(p.cardType ?? '') === 'freelancer') {
+        const handoverMatch = /\bhandover(?:\s+to)?\s+(xomni|hermes|openclaw)\b/i.exec(task)
+        if (handoverMatch) {
+          const target = (handoverMatch[1]!.toLowerCase() === 'hermes' ? 'Hermes' : handoverMatch[1]!.toLowerCase() === 'openclaw' ? 'OpenClaw' : 'Xomni') as CodingController
+          const goals = readFreelancerGoals(p.id) ? handoverGoalsController(p.id, target) : null
+          cuaCoordinator.handoverSession(p.id, target, p.name, p.level ?? 'L12')
+          proc?.finish('completed')
+          return { projectId: p.id, cardName: p.name, ok: true, reply: goals ? `Controller handed over to ${target} (${goals.completionPercent}% complete, VS Code preserved).` : `Computer Use session handed over to ${target}.`, actionType: 'freelancer_handover' }
+        }
+        const wsMatch = /\bworkspace\s*[:=]\s*([^\s,;]+)(?:\s+steps\s*[:=]\s*(.+))?/i.exec(task)
+        if (wsMatch && /\b(init|start|create|set)\b.*\bgoals?\b/i.test(task)) {
+          const ws = wsMatch[1]!.trim()
+          const steps = (wsMatch[2] ?? 'Scaffold project,Implement core logic & tests,Verify in browser').split(/[|;]/).map((s) => s.trim()).filter(Boolean)
+          const goals = initFreelancerGoals({ cardId: p.id, cardName: p.name, workspacePath: ws, requirementsText: task, steps, controller: 'Xomni' })
+          cuaCoordinator.requestStart({ cardId: p.id, cardName: p.name, level: p.level ?? 'L12', agent: 'Xomni', source: 'sidebar', task: steps[0] ?? task.slice(0, 80), resource: 'vscode', urgency: 'normal', estimatedTimeSec: 180 })
+          proc?.finish('completed')
+          return { projectId: p.id, cardName: p.name, ok: true, reply: `Initialized Freelancer goals (${goals.steps.length} steps) at \`${goals.workspacePath}\` with controller **${goals.activeController}**.`, actionType: 'freelancer_init_goals' }
+        }
       }
       const prompt = opts?.channel && !task.includes('#') ? `/ai-ans #${opts.channel}${opts.persona ? ` [${opts.persona}]` : ''} : ${task}` : task
       const action = detectAgentAction(prompt, p)

@@ -69,9 +69,10 @@ describe('Phase 1: Role isolation (PM vs DM vs President)', () => {
     expect(isToolAllowedByRole('get_card', pmPolicy)).toBe(true)
   })
 
-  it('resolveAppCardWithProjects returns null for unseen cards and preserves L1:the-void', async () => {
+  it('resolveAppCardWithProjects returns null for missing cards, resolves L12 projects, and preserves L1:the-void', async () => {
     expect(await resolveAppCardWithProjects('L1:the-void', async () => [])).toMatchObject({ id: 'L1:the-void', level: 'L1' })
-    expect(await resolveAppCardWithProjects('unseen-card', async () => [{ id: 'unseen-card', cardType: 'saas_startup' }])).toBeNull()
+    expect(await resolveAppCardWithProjects('missing-card', async () => [])).toBeNull()
+    expect(await resolveAppCardWithProjects('unseen-card', async () => [{ id: 'unseen-card', cardType: 'saas_startup' }])).toMatchObject({ id: 'unseen-card', level: 'L12', cardType: 'saas_startup' })
   })
 })
 

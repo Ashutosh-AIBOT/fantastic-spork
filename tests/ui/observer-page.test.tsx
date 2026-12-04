@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { CosmosInfoHost } from '../../src/renderer/src/components/cosmos-info'
 import { useDashboardStore } from '../../src/renderer/src/hooks/useDashboard'
@@ -37,7 +37,8 @@ describe('Observer = Xomni, always inside a card (never a page of its own)', () 
     render(<ObserverStrip />)
     await waitFor(() => expect(screen.getByTestId('observer-workspace').textContent).toBe('WorkingSpace01'))
     const stats = screen.getByTestId('observer-stats').textContent!
-    expect(stats).toMatch(/2Profiles watched/); expect(stats).toMatch(/2Cards watched/); expect(stats).toMatch(/3New messages/); expect(stats).toMatch(/1Reading now/)
+    expect(stats).toMatch(/2\s*Profiles/); expect(stats).toMatch(/2\s*Cards/); expect(stats).toMatch(/3\s*New/); expect(stats).toMatch(/1\s*Reading/)
+    fireEvent.click(screen.getByText('Details ▾'))
     expect(screen.getByTestId('observer-profiles').textContent).toContain('Ashutosh · 2 cards')
     const text = screen.getByTestId('observer-strip').textContent!
     expect(text).not.toContain('Acme redesign'); expect(text).not.toContain('Other space')

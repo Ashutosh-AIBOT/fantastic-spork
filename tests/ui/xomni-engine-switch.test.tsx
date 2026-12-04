@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
+import { useState } from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { RecentChats, ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import { ModeSwitch, RecentChats, ScopeAgentChat } from '../../src/renderer/src/components/agents'
+import type { ChatMode } from '../../src/renderer/src/lib/chats/chat-mode'
+import { useCardChatControls } from '../../src/renderer/src/components/agents/use-card-chat-controls'
+import { RightSidebarControls } from '../../src/renderer/src/components/smart-ai/RightSidebarControls'
 import { convKey, getConv, listConvs, renameConv } from '../../src/renderer/src/lib/chats/conversations'
 import { allEngineTurns, engineSeed, engineTurns, engineUnavailable, readEngine } from '../../src/renderer/src/components/agents/engine-chat'
 import { useCurrentCard } from '../../src/renderer/src/lib/activity/use-card-activity'
@@ -21,14 +25,26 @@ beforeEach(() => {
 })
 afterEach(cleanup)
 
-const ask = (text: string, agent = 'Xomni'): void => {
-  const box = screen.getByLabelText(`Ask ${agent}`)
+function ChatHarness(props: Parameters<typeof ScopeAgentChat>[0]): React.JSX.Element {
+  const [mode, setMode] = useState<ChatMode>('normal')
+  return (
+    <>
+      <ModeSwitch mode={mode} onChange={(m) => { setMode(m); useCardChatControls.getState().setEntry(props.id, { mode: m }) }} />
+      <RightSidebarControls scope={props.scope} id={props.id} title={props.title} />
+      <ScopeAgentChat {...props} mode={mode} />
+    </>
+  )
+}
+const renderChat = (props: Parameters<typeof ScopeAgentChat>[0]): ReturnType<typeof render> => render(<ChatHarness {...props} />)
+
+const ask = (text: string, agent?: string): void => {
+  const box = agent ? screen.getByLabelText(`Ask ${agent}`) : (document.querySelector('textarea') as HTMLTextAreaElement)
   fireEvent.change(box, { target: { value: text } }); fireEvent.submit(box.closest('form')!)
 }
 
 describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via MCP)', () => {
   it('OpenClaw answers for THIS card: the request carries the card, and the choice is remembered per card', async () => {
-    render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
+    renderChat({ scope: "planet", id: "l6:earth", title: "Earth" })
     fireEvent.click(screen.getAllByTestId('engine-openclaw')[0]!)
     expect(readEngine('l6:earth', 'xomni')).toBe('openclaw')
     expect(readEngine('l6:mars', 'xomni')).toBe('xomni')
@@ -39,7 +55,7 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
 
   it('a NEW chat starts empty: the card\'s earlier OpenClaw turns are not pulled back into it', async () => {
     localStorage.setItem('cosmic:engine:l6:earth-new', 'openclaw')
-    render(<ScopeAgentChat scope="planet" id="l6:earth-new" title="Earth" session="3" />)
+    renderChat({ scope: "planet", id: "l6:earth-new", title: "Earth", session: "3" })
     await new Promise((r) => setTimeout(r, 30))
     expect(document.body.textContent).not.toContain('earlier answer')
     expect(activityRead).not.toHaveBeenCalled()
@@ -59,7 +75,7 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
 
   it('one chat holds many messages: two questions are ONE conversation, saved, sent to the agent with the chat so far', async () => {
     localStorage.setItem('cosmic:engine:l6:earth-conv', 'agy')
-    render(<ScopeAgentChat scope="planet" id="l6:earth-conv" title="Earth" session="chat-a" />)
+    renderChat({ scope: "planet", id: "l6:earth-conv", title: "Earth", session: "chat-a" })
     ask('first question', 'AGY')
     await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(document.body.textContent).toContain('OpenClaw says hi'))
@@ -100,11 +116,11 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
   it('Goals mode: the goal becomes a background job on Hermes (Xomni itself is not used), the reply replaces "working", the chat stays free', async () => {
     let finish: (v: unknown) => void = () => undefined
     askEngine.mockImplementationOnce(() => new Promise((r) => { finish = r }))
-    render(<ScopeAgentChat scope="planet" id="l6:earth-goals" title="Earth" session="g1" />)
+    renderChat({ scope: "planet", id: "l6:earth-goals", title: "Earth", session: "g1" })
     fireEvent.click(screen.getByTestId('mode-goals'))
     ask('earn my first 5000 a month')
     await waitFor(() => expect(screen.getByTestId('job-status').textContent).toContain('working'))
-    expect((screen.getByLabelText('Ask Xomni') as HTMLTextAreaElement).disabled).toBe(false) // not blocked
+    expect((document.querySelector('textarea') as HTMLTextAreaElement).disabled).toBe(false) // not blocked
     const call = askEngine.mock.calls.at(-1)![0]
     expect(call.engine).toBe('hermes'); expect(call.message).toMatch(/GOALS MODE[\s\S]*Goal: earn my first 5000 a month/)
     finish({ ok: true, value: '**Goal** earn 5000' })
@@ -121,7 +137,7 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     Object.assign((window as unknown as { api: { collections: Record<string, unknown> } }).api.collections, { schedulesSystem })
     askEngine.mockResolvedValueOnce({ ok: false, error: 'hermes is not running' })
     localStorage.setItem('cosmic:engine:l6:earth-sys', 'agy')
-    render(<ScopeAgentChat scope="planet" id="l6:earth-sys" title="Earth" session="s1" />)
+    renderChat({ scope: "planet", id: "l6:earth-sys", title: "Earth", session: "s1" })
     fireEvent.click(screen.getByTestId('mode-system'))
     ask('what did the system do today?', 'AGY')
     await waitFor(() => expect(askEngine).toHaveBeenCalled())
@@ -133,7 +149,7 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
 
   it('format chips: the chosen answer format goes to the agent with the question (chat and Goals jobs), Auto adds nothing', async () => {
     localStorage.setItem('cosmic:engine:l6:earth-fmt', 'agy')
-    render(<ScopeAgentChat scope="planet" id="l6:earth-fmt" title="Earth" session="f1" />)
+    renderChat({ scope: "planet", id: "l6:earth-fmt", title: "Earth", session: "f1" })
     ask('plain one', 'AGY')
     await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(1))
     expect(askEngine.mock.calls[0]![0].message).toBe('plain one')
@@ -149,21 +165,18 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
   })
 
   it('one-click starters: each mode has its own; clicking one sends it in that mode as a job; Chat mode has none', async () => {
-    render(<ScopeAgentChat scope="planet" id="l6:earth-quick" title="Earth" session="q1" />)
+    renderChat({ scope: "planet", id: "l6:earth-quick", title: "Earth", session: "q1" })
     expect(screen.queryByTestId('mode-quick')).toBeNull()
     fireEvent.click(screen.getByTestId('mode-system'))
     fireEvent.click(screen.getByTestId('quick-digest'))
     await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(1))
     expect(askEngine.mock.calls[0]![0].message).toMatch(/SYSTEM MODE[\s\S]*Read today's most important scraped items/)
-    fireEvent.click(screen.getByTestId('mode-goals')); expect(screen.getByTestId('quick-plan-day')).toBeTruthy(); expect(screen.queryByTestId('quick-digest')).toBeNull()
-    fireEvent.click(screen.getByTestId('quick-plan-day'))
-    await waitFor(() => expect(askEngine).toHaveBeenCalledTimes(2))
-    expect(askEngine.mock.calls[1]![0].message).toMatch(/GOALS MODE[\s\S]*Plan my day around my goals/)
+    fireEvent.click(screen.getByTestId('mode-goals')); expect(screen.queryByTestId('quick-digest')).toBeNull(); expect(screen.queryByTestId('mode-quick')).toBeNull()
   })
 
   it('every answer shows which agent gave it and how long it took', async () => {
     localStorage.setItem('cosmic:engine:l6:earth-meta', 'hermes')
-    render(<ScopeAgentChat scope="planet" id="l6:earth-meta" title="Earth" session="m1" />)
+    renderChat({ scope: "planet", id: "l6:earth-meta", title: "Earth", session: "m1" })
     ask('hello there', 'Hermes')
     await waitFor(() => expect(screen.getByTestId('answer-meta').textContent).toMatch(/^hermes · \d+\.\d s$/))
   })
@@ -172,7 +185,7 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
     const save = vi.fn().mockResolvedValue({ ok: true, value: true })
     Object.assign((window as unknown as { api: { collections: Record<string, unknown> } }).api.collections, { contextSaveDigest: save })
     askEngine.mockResolvedValue({ ok: true, value: '**AI**: a famous repo today' })
-    render(<ScopeAgentChat scope="planet" id="l6:earth-digest" title="Earth" session="d1" />)
+    renderChat({ scope: "planet", id: "l6:earth-digest", title: "Earth", session: "d1" })
     fireEvent.click(screen.getByTestId('mode-system')); fireEvent.click(screen.getByTestId('quick-waiting'))
     await waitFor(() => expect(screen.getByTestId('job-status').textContent).toContain('done')); expect(save).not.toHaveBeenCalled()
     fireEvent.click(screen.getByTestId('quick-digest'))
@@ -180,7 +193,7 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
   })
 
   it('Claude Code answers like Hermes and OpenClaw: its own engine, for this card, never another engine', async () => {
-    render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
+    renderChat({ scope: "planet", id: "l6:earth", title: "Earth" })
     const claude = screen.getAllByTestId('engine-claude')[0] as HTMLButtonElement
     expect(claude.disabled).toBe(false)
     fireEvent.click(claude)
@@ -192,7 +205,7 @@ describe('P14: Xomni can switch between Xomni, OpenClaw, Hermes (and Claude via 
   })
 
   it('AGY is a fifth engine: switchable, answered by its own engine for this card', async () => {
-    render(<ScopeAgentChat scope="planet" id="l6:earth" title="Earth" />)
+    renderChat({ scope: "planet", id: "l6:earth", title: "Earth" })
     const agy = screen.getAllByTestId('engine-agy')[0] as HTMLButtonElement
     expect(agy.disabled).toBe(false)
     fireEvent.click(agy)
