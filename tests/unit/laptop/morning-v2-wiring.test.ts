@@ -55,7 +55,7 @@ describe('Morning Report v2 is part of the real morning run (ticket 28)', () => 
 
   it('counts today\'s events per card from the real per-card files', () => {
     const store = new CardActivityStore(temp('act-'))
-    const t = Date.parse('2026-11-26T10:00:00')
+    const t = Date.now()
     store.append([{ t, cardId: 'card-a', level: 'L12', kind: 'click' }, { t, cardId: 'card-a', level: 'L12', kind: 'click' }, { t, cardId: 'card-b', level: 'L6', kind: 'open' }])
     const day = todayDateString(new Date(t))
     expect(cardActivityToday(store, day)).toEqual({ totalEventsToday: 3, activeCardsCount: 2 })
