@@ -37,6 +37,7 @@ export interface SystemQueueTask {
   id: string
   title: string
   level: CardLevelId
+  cadence?: LevelScheduleTemplate['cadence']
   role: SystemTaskRole
   cardId: string
   enabled: boolean
@@ -123,4 +124,19 @@ export function isScheduleDue(nextRunAt: string | null | undefined, now = new Da
   if (!nextRunAt) return true
   const ms = Date.parse(nextRunAt)
   return !Number.isFinite(ms) || now.getTime() >= ms
+}
+
+/**
+ * The next time a completed task becomes due again, honoring its own cadence: only `2h-jitter` tasks reschedule
+ * within the day. `daily`/`startup` tasks are fixed-time — they must run once per day, not get swept into the
+ * same 2h-2h30m jitter window (which would otherwise make them re-run every ~2 hours all day).
+ */
+export function nextRunForCadence(cadence: LevelScheduleTemplate['cadence'] | undefined, now = new Date(), rng: () => number = Math.random): string {
+  if (cadence === 'daily' || cadence === 'startup') {
+    const next = new Date(now)
+    next.setDate(next.getDate() + 1)
+    next.setHours(0, 0, 0, 0)
+    return next.toISOString()
+  }
+  return nextJitteredRunIso(now, 120, 150, rng)
 }
