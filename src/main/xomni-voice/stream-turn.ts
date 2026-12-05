@@ -1,9 +1,33 @@
 import type { VoiceLlmModel, XomniVoiceStreamEvent, XomniVoiceTurnReq, XomniVoiceTurnRes } from '../../shared/xomni-voice'
+import { goalCardFacts } from '../../shared/chat-prompts'
 import { setAudioOutput, syncStreamsToDefaultSink } from './audio-devices'
 import type { NimProviderFn } from './groq-voice'
 import { localWhisperTranscribe, synthesizeSpeech } from './local-voice'
+import { getSystemModeService } from '../system-mode'
 import type { XomniVoiceStore } from './store'
 import { buildVoiceCardContext } from './voice-context'
+
+/** Short spoken-friendly facts for System mode, read directly from the already-running SystemModeService. */
+function systemStatusFacts(cardId?: string): string {
+  const svc = getSystemModeService()
+  if (!svc) return 'No status available right now.'
+  const state = svc.getState(cardId || 'vp-person-ashutosh')
+  const lines: string[] = []
+  if (state.earthScan?.summary) lines.push(`Latest scan: ${state.earthScan.summary}`)
+  for (const t of state.queue.filter((q) => q.enabled).slice(0, 8)) lines.push(`- ${t.title}: ${t.status}`)
+  return lines.join('\n') || 'Nothing scheduled yet.'
+}
+
+/** Mode-specific addition to the spoken system prompt: Goals gets card routing + a silent fenced plan; System gets a short status brief. */
+function modeAddition(mode: XomniVoiceTurnReq['mode'], cardId?: string): string {
+  if (mode === 'goals') {
+    return `\n\nGOALS MODE: the owner is stating something he wants to reach for a card. Card routing (which card owns which kind of work):\n${goalCardFacts()}\nSpeak 1-2 short natural spoken sentences about the plan, then on a new line end with exactly one fenced \`\`\`json block: [{"title":"...","minutes":30,"priority":1,"card":"<card id>"}] (priority 1 = most important, minutes 5 to 480, at most 8 tasks). Nothing after the block. The json block is read silently, never spoken.`
+  }
+  if (mode === 'system') {
+    return `\n\nSYSTEM MODE: the owner is asking about the laptop's own routines and today's checks. Current status:\n${systemStatusFacts(cardId)}\nAnswer in 1-2 short spoken sentences using only these facts; say what's missing if they don't answer the question.`
+  }
+  return ''
+}
 
 const GROQ_BASE = 'https://api.groq.com/openai/v1'
 export const GROQ_IDLE_TIMEOUT_MS = 5000
@@ -126,7 +150,7 @@ export async function runStreamingVoiceTurn(
   const liveContext = userData ? await buildVoiceCardContext(userData, req.cardId, stt.text).catch(() => '') : ''
   const persona = req.aiName?.trim() || 'Chérie'
   const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'full', timeStyle: 'short' })
-  const sys = `You are ${persona}, talking live with Ashutosh inside ${req.cardLabel || 'Profile Home'}. Current local date and time: ${nowStr}. Sound like a warm, natural, friendly human companion—never robotic or formal, and avoid cliché assistant lines like "How can I assist you today?" or "I'm ready to help with whatever you need." Reply ONLY in English, Hindi (Devanagari), or Hinglish (never Chinese, Urdu, Portuguese, or other languages). Use natural contractions and keep casual replies to 1-2 crisp spoken sentences (no markdown, bullets, or code blocks). When asked about reports, news, or work, share the key facts smoothly using the live context below.${liveContext ? `\n\n${liveContext}` : ''}`
+  const sys = `You are ${persona}, talking live with Ashutosh inside ${req.cardLabel || 'Profile Home'}. Current local date and time: ${nowStr}. Sound like a warm, natural, friendly human companion—never robotic or formal, and avoid cliché assistant lines like "How can I assist you today?" or "I'm ready to help with whatever you need." Reply ONLY in English, Hindi (Devanagari), or Hinglish (never Chinese, Urdu, Portuguese, or other languages). Use natural contractions and keep casual replies to 1-2 crisp spoken sentences (no markdown, bullets, or code blocks). When asked about reports, news, or work, share the key facts smoothly using the live context below.${liveContext ? `\n\n${liveContext}` : ''}${modeAddition(req.mode, req.cardId)}`
   const msgs: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
     { role: 'system', content: sys },
     ...(req.history ?? []).slice(-6),
@@ -140,9 +164,10 @@ export async function runStreamingVoiceTurn(
   let ttsProvider: 'edge-tts' | 'kokoro' | 'piper' | 'none' = 'none'
   const ttsTasks: Array<Promise<void>> = []
   let emitChain = Promise.resolve()
+  let ttsStopped = false
 
   const queueSentenceTts = (sentence: string): void => {
-    if (!cfg.autoSpeak || !sentence.trim() || signal?.aborted) return
+    if (ttsStopped || !cfg.autoSpeak || !sentence.trim() || signal?.aborted) return
     const mySeq = seq++
     const p = synthesizeSpeech(sentence, stt.language, signal, req.voice)
     const chained = emitChain.then(async () => {
@@ -164,8 +189,17 @@ export async function runStreamingVoiceTurn(
         if (signal?.aborted) break
         streamedGroq = true
         fullReply += tok
-        sentenceBuf += tok
         emit({ turnId, type: 'delta', text: tok })
+        if (ttsStopped) continue
+        sentenceBuf += tok
+        const fenceIdx = sentenceBuf.indexOf('```')
+        if (fenceIdx !== -1) {
+          const before = sentenceBuf.slice(0, fenceIdx).trim()
+          if (before) queueSentenceTts(before)
+          sentenceBuf = ''
+          ttsStopped = true
+          continue
+        }
         const { sentences, rest } = extractReadySentences(sentenceBuf)
         sentenceBuf = rest
         for (const s of sentences) queueSentenceTts(s)
@@ -184,9 +218,12 @@ export async function runStreamingVoiceTurn(
       llmProvider = 'nvidia-nim'
       fullReply = nimReply || 'Sorry, I did not get a response from the model. Please say that again.'
       emit({ turnId, type: 'delta', text: fullReply })
-      const { sentences, rest } = extractReadySentences(fullReply)
+      const fenceIdx = fullReply.indexOf('```')
+      const speakable = fenceIdx !== -1 ? fullReply.slice(0, fenceIdx) : fullReply
+      const { sentences, rest } = extractReadySentences(speakable)
       for (const s of sentences) queueSentenceTts(s)
-      sentenceBuf = rest
+      sentenceBuf = fenceIdx !== -1 ? '' : rest
+      if (fenceIdx !== -1) { const before = rest.trim(); if (before) queueSentenceTts(before); ttsStopped = true }
     }
   }
 

@@ -26,6 +26,7 @@ export interface XomniVoiceTurnReq {
   aiName?: string
   voice?: string
   history?: Array<{ role: 'user' | 'assistant'; content: string }>
+  mode?: 'normal' | 'goals' | 'system'
 }
 
 export interface XomniVoiceTurnRes {

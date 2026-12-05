@@ -20,7 +20,7 @@ import { useCardChatControls } from './use-card-chat-controls'
 import { parseSlash } from '../../../../shared/answer-modes'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 import { XomniVoiceControls } from '../xomni-voice/XomniVoiceControls'
-import { applyVoiceStreamUpdate } from '../xomni-voice/voice-chat-sync'
+import { applyVoiceStreamUpdate, voiceReplyPatch } from '../xomni-voice/voice-chat-sync'
 import { useCardAiName } from '../xomni-voice/useCardAiName'
 
 const NONE: ChatMsg[] = []
@@ -80,7 +80,7 @@ export function ScopeAgentChat({
   const aiName = useCardAiName(card.cardId === 'app' ? id : card.cardId, card.level)
   const theme = engine === 'xomni' ? { ...baseTheme, name: aiName, title: aiName } : baseTheme
   const liveTurnMap = useRef(new Map<string, number>())
-  const voiceSlot = <XomniVoiceControls cardId={card.cardId === 'app' ? undefined : card.cardId} cardLabel={card.label} cardLevel={card.level} aiName={aiName} history={() => messages.slice(-6).map((m) => ({ role: m.mine ? 'user' as const : 'assistant' as const, content: m.text }))} onGreet={(text) => setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: false, text, ai: engine }])} onStreamUpdate={(tid, kind, t) => applyVoiceStreamUpdate(liveTurnMap, setMessages, engine, tid, kind, t)} onTurn={(r) => { if (!liveTurnMap.current.size) setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: true, text: `🎙️ ${r.transcript}` }, { id: (l.at(-1)?.id ?? 0) + 2, mine: false, text: r.reply, ai: engine }]) }} />
+  const voiceSlot = <XomniVoiceControls cardId={card.cardId === 'app' ? undefined : card.cardId} cardLabel={card.label} cardLevel={card.level} aiName={aiName} mode={mode} history={() => messages.slice(-6).map((m) => ({ role: m.mine ? 'user' as const : 'assistant' as const, content: m.text }))} onGreet={(text) => setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: false, text, ai: engine }])} onStreamUpdate={(tid, kind, t) => applyVoiceStreamUpdate(liveTurnMap, setMessages, engine, tid, kind, t, mode)} onTurn={(r) => { if (!liveTurnMap.current.size) { const patch = voiceReplyPatch(mode, r.reply); setMessages((l) => [...l, { id: (l.at(-1)?.id ?? 0) + 1, mine: true, text: `🎙️ ${r.transcript}` }, { id: (l.at(-1)?.id ?? 0) + 2, mine: false, text: patch.text, ai: engine, ...(patch.job ? { job: patch.job } : {}) }]) } }} />
   const end = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLTextAreaElement>(null)
 
