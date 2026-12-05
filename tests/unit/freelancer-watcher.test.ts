@@ -33,7 +33,7 @@ describe('freelancer-watcher Watch-and-Review loop', () => {
     })
     recordGoalStepReport('watch-card-1', { stepId: 'step_1', status: 'ready_for_review', summary: 'Implemented' }, base)
 
-    const dispatch = vi.fn(async (_params: { prompt: string }) => ({ ok: true, vscodeAgent: 'opencode' as const, mode: 'async_spawn' as const, mcpRegistered: { opencode: true, hermes: true } }))
+    const dispatch = vi.fn(async (_params: { prompt: string }) => ({ ok: true, vscodeAgent: 'opencode' as const, mode: 'disabled' as const, mcpRegistered: { opencode: true, hermes: true } }))
     const callCua = vi.fn(async () => ({ ok: true, tool: 'get_desktop_state' }))
 
     const res = await reviewFreelancerStep('watch-card-1', {
@@ -68,7 +68,7 @@ describe('freelancer-watcher Watch-and-Review loop', () => {
     })
     recordGoalStepReport('watch-card-2', { stepId: 'step_1', status: 'ready_for_review' }, base)
 
-    const dispatch = vi.fn(async (_params: { prompt: string }) => ({ ok: true, vscodeAgent: 'opencode' as const, mode: 'async_spawn' as const, mcpRegistered: { opencode: true, hermes: true } }))
+    const dispatch = vi.fn(async (_params: { prompt: string }) => ({ ok: true, vscodeAgent: 'opencode' as const, mode: 'disabled' as const, mcpRegistered: { opencode: true, hermes: true } }))
     const res = await reviewFreelancerStep('watch-card-2', {
       baseDir: base, force: true, verifyCommand: 'npm test', verifyUrl: 'http://127.0.0.1:5999',
       deps: {
