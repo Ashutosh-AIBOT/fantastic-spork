@@ -20,6 +20,8 @@ export interface DeltaInput {
   trigger: HourlyDeltaEntry['trigger']
   now?: Date
   rng?: () => number
+  /** Each non-owner card's own `card-goals.json` document, when available, for real per-card growth tracking. */
+  cardGoals?: Record<string, MyGoalsDocument>
 }
 
 const workKey = (e: WorkEvent): string => e.taskId || e.title
@@ -101,8 +103,30 @@ export function computeTwoHourlyDelta(input: DeltaInput): StoredPersonSystemMode
     const responses = summarizeTaskResponses(input.state.queue, c.cardId)
     const lastRun = input.state.queue.find((t) => t.cardId === c.cardId && t.lastRunAt)?.lastRunAt ?? input.state.cardLastAnalyzed[c.cardId] ?? toIso
     nextCardAnalyzed[c.cardId] = lastRun
-    nextSnapshots[c.cardId] = nextSnapshots[c.cardId] ?? { cardId: c.cardId, cardLabel: c.cardLabel, completedPoints: [], journalDoneIds: [] }
-    cardDeltas.push({ cardId: c.cardId, cardLabel: c.cardLabel, lastAnalyzedAt: lastRun, completedDelta: [], improvements: responses.length ? responses : ['Active — waiting for next jittered 2h–2h30m slot.'] })
+
+    const cardDoc = input.cardGoals?.[c.cardId]
+    const cardToday = cardDoc?.resultsByDate[today]
+    const donePoints = cardToday?.actualDonePoints ?? []
+    const prevCardSnap = input.state.snapshotsByCard[c.cardId]
+    const prevDone = new Set(prevCardSnap?.completedPoints ?? [])
+    const newDone = donePoints.filter((p) => !prevDone.has(p))
+    const genNote = cardToday?.notes.find((n) => n.id === `auto-gen-${today}`)
+    const prevNoteIds = new Set(prevCardSnap?.journalDoneIds ?? [])
+    const newPlanAnnounced = genNote && !prevNoteIds.has(genNote.id) ? [`Today's plan: ${genNote.text}`] : []
+
+    nextSnapshots[c.cardId] = {
+      cardId: c.cardId,
+      cardLabel: c.cardLabel,
+      completedPoints: donePoints,
+      journalDoneIds: genNote ? [genNote.id] : (prevCardSnap?.journalDoneIds ?? [])
+    }
+
+    const improvements = [
+      ...newPlanAnnounced,
+      ...(newDone.length ? [`Completed ${newDone.length} goal task(s): ${newDone.slice(0, 3).join('; ')}`] : []),
+      ...responses
+    ]
+    cardDeltas.push({ cardId: c.cardId, cardLabel: c.cardLabel, lastAnalyzedAt: lastRun, completedDelta: newDone, improvements: improvements.length ? improvements : ['Active — waiting for next jittered 2h–2h30m slot.'] })
   }
 
   const summaryPoints = [

@@ -50,12 +50,14 @@ const wrapIpc = async <T>(fn: () => Promise<T> | T): Promise<PeopleResult<T>> =>
 /** Orchestrates auto-started System Mode, Identity-first wakeups, jittered 2h-2h30m schedules, and delta logs. */
 export class SystemModeService {
   private readonly store: SystemModeStore
+  private readonly cardGoalsStore: MyGoalsStore
   private timer: NodeJS.Timeout | null = null
   private busyRun = false
   private dailyCardPlansDate: string | null = null
 
   constructor(private readonly deps: SystemModeDeps) {
     this.store = new SystemModeStore(join(deps.userData, 'system-mode.json'), deps.log)
+    this.cardGoalsStore = new MyGoalsStore(join(deps.userData, 'card-goals.json'))
   }
 
   private now = (): Date => this.deps.now?.() ?? new Date()
@@ -138,7 +140,9 @@ export class SystemModeService {
     const today = localDateIso(now)
     const [goalsDoc, workEvents] = await Promise.all([this.deps.getGoals(personId), Promise.resolve(this.deps.getWorkEvents(today))])
     const cards = this.deps.getCards(personId).map((c) => ({ cardId: c.cardId, cardLabel: c.label }))
-    const updated = computeTwoHourlyDelta({ personId, state: cur, goalsDoc, workEvents, cards, trigger, now, rng: this.deps.rng })
+    const cardGoalsEntries = await Promise.all(cards.map(async (c) => [c.cardId, await this.cardGoalsStore.get(c.cardId)] as const))
+    const cardGoals = Object.fromEntries(cardGoalsEntries)
+    const updated = computeTwoHourlyDelta({ personId, state: cur, goalsDoc, workEvents, cards, trigger, now, rng: this.deps.rng, cardGoals })
     const saved = this.store.save(personId, { ...updated, lastSeenAt: now.toISOString() })
     const latest = saved.deltasByDate[today]?.[0]
     if (latest) this.deps.recordJournal?.({ kind: 'plan', title: `System Mode 2h delta (${latest.summaryPoints[0] ?? 'checked'})`, source: 'system-mode' })
