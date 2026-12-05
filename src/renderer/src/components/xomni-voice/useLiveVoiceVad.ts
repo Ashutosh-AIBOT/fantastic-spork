@@ -154,13 +154,13 @@ export function useLiveVoiceVad(opts: {
 
   const toggleLive = useCallback(async (): Promise<boolean> => {
     if (live) { stopLive(); return false }
+    let initPromise: Promise<{ start: () => void; destroy: () => void }> | null = null
     try {
       try {
         const { MicVAD, utils } = await import('@ricky0123/vad-web')
         let lastAiTime = 0
         let bargedInThisUtterance = false
-        const vad = await Promise.race([
-          MicVAD.new({
+        initPromise = MicVAD.new({
             baseAssetPath: './vad/',
             onnxWASMBasePath: './vad/',
             processorType: 'ScriptProcessor',
@@ -187,7 +187,9 @@ export function useLiveVoiceVad(opts: {
               }
             },
             onVADMisfire: () => { setSpeaking(false); bargedInThisUtterance = false }
-          }),
+          })
+        const vad = await Promise.race([
+          initPromise,
           new Promise<never>((_resolve, reject) => setTimeout(() => reject(new Error('VAD timeout')), 1500))
         ])
         vad.start()
@@ -195,6 +197,9 @@ export function useLiveVoiceVad(opts: {
         setLive(true)
         return true
       } catch {
+        // The race may have been lost to the timeout while MicVAD.new() keeps loading: if it resolves later,
+        // destroy it immediately — it was never assigned to vadRef, so stopLive() could never reach it otherwise.
+        void initPromise?.then((v) => { try { v.destroy() } catch { /* ignore */ } }).catch(() => undefined)
         await startFallbackVad()
         setLive(true)
         return true
