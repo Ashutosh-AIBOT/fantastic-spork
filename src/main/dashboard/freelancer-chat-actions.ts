@@ -12,7 +12,6 @@ import {
 } from '../card-control/freelancer-goals'
 import { getWatcherStatus, startFreelancerWatcher } from '../card-control/freelancer-watcher'
 import { xomniReviewCodingStep } from '../card-control/tools/freelancer-goals-tools'
-import { dispatchToVsCodeAgent } from '../card-control/tools/vscode-agent-dispatch'
 import { askAgentEngine, registerAgentMcp } from '../laptop/agent-bridge'
 
 const isFreelancerProject = (p?: DashboardProject): boolean => {
@@ -81,19 +80,16 @@ export async function executeHandoverAndDispatch(
     const taskMsg = `Task assigned by Xomni for "${p.name}" (${p.id}). Workspace: ${goals.workspacePath}. Requirements: ${taskText}.${nextStep ? ` Active step ${nextStep.id}: ${nextStep.title}. Use your cosmic-card MCP tools and report progress via card_agent_report_to_xomni.` : ''}`
     agentReply = await askAgentEngine(agentKey, taskMsg, personId, { cardId: p.id, level: 'L12', label: p.name, cardType: p.cardType, workspacePath: goals.workspacePath })
   }
-  let vsInfo = ''
   if (launchVsCode) {
     const step = updated.steps.find((s) => s.status !== 'done') ?? updated.steps[0]
     if (step && xomniReviewCodingStep(goals.workspacePath, goals.verifyCommand ?? '', '').approved) {
       const vscodeAgent = /\bagy\b|\bantigravity\b/i.test(taskText) ? 'antigravity' : (goals.vscodeAgent ?? 'opencode')
-      const d = await dispatchToVsCodeAgent({ cardId: p.id, workspacePath: goals.workspacePath, prompt: taskText, vscodeAgent, controller, stepId: step.id, personId })
       startFreelancerWatcher(p.id, { verifyCommand: goals.verifyCommand, verifyUrl: goals.verifyUrl, vscodeAgent, stepId: step.id, personId })
-      vsInfo = `\n- **VS Code (${vscodeAgent})**: ${d.ok ? `Opened \`${goals.workspacePath}\` (${d.mode}, session \`${d.sessionId ?? 'active'}\`)` : `Failed: ${d.error}`}`
     }
   }
   return [
     `✅ **Assigned & Handed Over to ${controller}** (shared instance with scoped \`--card ${p.id}\` MCP connected).`,
-    `- **Workspace**: \`${goals.workspacePath}\` · **Goals**: ${updated.completionPercent}% complete${vsInfo}`,
+    `- **Workspace**: \`${goals.workspacePath}\` · **Goals**: ${updated.completionPercent}% complete`,
     agentReply ? `\n**${controller} Live Response:**\n${agentReply}` : ''
   ].filter(Boolean).join('\n')
 }
@@ -152,9 +148,8 @@ export async function maybeRunFreelancerChatAction(
     const review = xomniReviewCodingStep(goals.workspacePath, goals.verifyCommand ?? '', '')
     if (!review.approved) return `⚠️ **Xomni Security Guard**: ${review.reason}`
     const personId = p.personId || ASHUTOSH_ID
-    const dispatch = await dispatchToVsCodeAgent({ cardId: p.id, workspacePath: goals.workspacePath, prompt: `Project: ${p.name}\nRequirements: ${p.description || step.title}\nStep: ${step.title}`, vscodeAgent: goals.vscodeAgent ?? 'opencode', controller: goals.activeController, stepId: step.id, personId })
     startFreelancerWatcher(p.id, { verifyCommand: goals.verifyCommand, verifyUrl: goals.verifyUrl, vscodeAgent: goals.vscodeAgent ?? 'opencode', stepId: step.id, personId })
-    return `🚀 **Started Goal Step \`${step.id}\`**: ${step.title}\n- **Controller**: ${goals.activeController} · **Workspace**: \`${goals.workspacePath}\`\n- **VS Code Dispatch**: ${dispatch.ok ? `Opened (${dispatch.mode}, session \`${dispatch.sessionId ?? 'active'}\`)` : `Failed: ${dispatch.error}`}`
+    return `🚀 **Started Goal Step \`${step.id}\`**: ${step.title}\n- **Controller**: ${goals.activeController} · **Workspace**: \`${goals.workspacePath}\``
   }
 
   return null
