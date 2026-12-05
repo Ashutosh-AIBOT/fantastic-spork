@@ -56,6 +56,20 @@ if (typeof window !== 'undefined') {
   })
 }
 
+/**
+ * Records which output device the person (or a voice command) picked, for `resolveBrowserSinkId()` to match
+ * against `enumerateDevices()`. Both the sidebar's manual picker and a voice-triggered OS-level switch
+ * (`setAudioOutput()` in the main process) must call this — otherwise Chromium's AudioContext sink stays on
+ * whatever it was already pinned to, even after the OS default sink changes underneath it.
+ */
+export function saveVoiceOutputHint(dev?: { id: string; kind: string; label: string }): void {
+  if (!dev) return
+  try {
+    localStorage.setItem('cosmic:voice-output-hint', JSON.stringify({ id: dev.id, kind: dev.kind, label: dev.label }))
+    window.dispatchEvent(new CustomEvent('cosmic:audio-output-changed', { detail: dev }))
+  } catch { /* ignore */ }
+}
+
 function getCtx(): AudioContext {
   if (!sharedCtx || sharedCtx.state === 'closed') {
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext

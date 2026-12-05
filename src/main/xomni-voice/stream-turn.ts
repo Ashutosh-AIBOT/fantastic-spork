@@ -138,6 +138,7 @@ export async function runStreamingVoiceTurn(
       ? `Switched audio output to ${sw.device?.label ?? target}.`
       : `Could not find a connected ${target === 'buds' ? 'Bluetooth earbuds' : 'laptop speaker'} output device.`
     emit({ turnId, type: 'delta', text: reply })
+    if (sw.switched && sw.device) emit({ turnId, type: 'device', device: sw.device })
     const tts = cfg.autoSpeak ? await synthesizeSpeech(reply, stt.language, signal, req.voice) : { provider: 'none' as const }
     if (tts.audioBase64 && tts.audioMime && !signal?.aborted) {
       emit({ turnId, type: 'audio', seq: 0, text: reply, audioBase64: tts.audioBase64, audioMime: tts.audioMime, ttsProvider: tts.provider })

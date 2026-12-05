@@ -46,6 +46,7 @@ export type XomniVoiceStreamEvent =
   | { turnId: string; type: 'audio'; seq: number; text: string; audioBase64: string; audioMime: string; ttsProvider: 'edge-tts' | 'kokoro' | 'piper' | 'none' }
   | { turnId: string; type: 'done'; result: XomniVoiceTurnRes }
   | { turnId: string; type: 'error'; error: string }
+  | { turnId: string; type: 'device'; device: { id: string; kind: string; label: string } }
 
 export interface XomniVoiceGreetReq {
   cardId?: string
