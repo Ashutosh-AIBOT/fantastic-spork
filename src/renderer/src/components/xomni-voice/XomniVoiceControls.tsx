@@ -19,6 +19,7 @@ export function XomniVoiceControls({
   cardLabel,
   cardLevel,
   aiName,
+  mode,
   history,
   onTurn,
   onGreet,
@@ -28,6 +29,8 @@ export function XomniVoiceControls({
   cardLabel?: string
   cardLevel?: string
   aiName?: string
+  /** The chat mode the owner is currently in — Goals/System voice turns reason against that mode's facts. */
+  mode?: 'normal' | 'goals' | 'system'
   history: () => Array<{ role: 'user' | 'assistant'; content: string }>
   onTurn: (res: XomniVoiceTurnRes) => void
   onGreet?: (text: string) => void
@@ -117,10 +120,10 @@ export function XomniVoiceControls({
       const audioBase64 = await toBase64(blob)
       const streamFn = window.api?.collections?.xomniVoiceTurnStream
       if (typeof streamFn === 'function') {
-        const r = await streamFn({ turnId, audioBase64, mimeType: blob.type, cardId, cardLabel, aiName, voice: readVoicePreference(), history: history() })
+        const r = await streamFn({ turnId, audioBase64, mimeType: blob.type, cardId, cardLabel, aiName, mode, voice: readVoicePreference(), history: history() })
         if (!r?.ok && activeTurnRef.current === turnId && !r?.error?.includes('Could not hear speech')) setErr(r?.error || 'Voice failed')
       } else {
-        const r = await window.api.collections.xomniVoiceTurn({ audioBase64, mimeType: blob.type, cardId, cardLabel, aiName, voice: readVoicePreference(), history: history() })
+        const r = await window.api.collections.xomniVoiceTurn({ audioBase64, mimeType: blob.type, cardId, cardLabel, aiName, mode, voice: readVoicePreference(), history: history() })
         if (!r?.ok) { setErr(r?.error || 'Voice failed'); return }
         onTurn(r.value)
         if (autoSpeak && r.value.audioBase64 && r.value.audioMime) {
@@ -137,7 +140,7 @@ export function XomniVoiceControls({
         setBusy(false)
       }
     }
-  }, [autoSpeak, cardId, cardLabel, history, onTurn, playNext])
+  }, [autoSpeak, cardId, cardLabel, mode, history, onTurn, playNext])
 
   const { live, speaking, toggleLive, stopLive } = useLiveVoiceVad({
     isAiActive: () => playingRef.current || busyRef.current,

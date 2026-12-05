@@ -1,6 +1,18 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
 import type { EngineType } from '../agents/engine-themes'
 import type { ChatMsg } from '../agents/ChatMessageThread'
+import { extractPlan } from '../../lib/planner/day-plan'
+import type { ChatMode } from '../../lib/chats/chat-mode'
+
+/** Builds the text/job patch for a voice reply, mode-aware: Goals extracts the silent fenced plan, System/Normal pass the text through. */
+export function voiceReplyPatch(mode: ChatMode | undefined, text: string): { text: string; job?: ChatMsg['job'] } {
+  if (mode === 'goals') {
+    const { text: spoken, tasks } = extractPlan(text)
+    return { text: spoken || text, job: { mode: 'goals', status: 'done', ...(tasks.length ? { plan: tasks } : {}) } }
+  }
+  if (mode === 'system') return { text, job: { mode: 'system', status: 'done' } }
+  return { text }
+}
 
 /** Streams live STT transcript and LLM reply deltas directly into ScopeAgentChat's message list. */
 export function applyVoiceStreamUpdate(
@@ -9,7 +21,8 @@ export function applyVoiceStreamUpdate(
   engine: EngineType,
   turnId: string,
   kind: 'capturing' | 'stt' | 'delta' | 'done' | 'error',
-  text: string
+  text: string,
+  mode?: ChatMode
 ): void {
   const userKey = `u:${turnId}`
   const botKey = `b:${turnId}`
@@ -40,7 +53,8 @@ export function applyVoiceStreamUpdate(
   } else if (kind === 'done' || kind === 'error') {
     const bid = turnMap.current.get(botKey) ?? turnMap.current.get(turnId)
     if (bid !== undefined) {
-      setMessages((l) => l.map((m) => (m.id === bid ? { ...m, text: text || (kind === 'error' ? 'Voice turn failed.' : 'No response.') } : m)))
+      const patch = kind === 'done' && text ? voiceReplyPatch(mode, text) : { text: text || (kind === 'error' ? 'Voice turn failed.' : 'No response.') }
+      setMessages((l) => l.map((m) => (m.id === bid ? { ...m, ...patch } : m)))
     }
   }
 }
