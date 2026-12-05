@@ -29,7 +29,9 @@ describe('System Mode: Identity-first, L1-L12 jittered schedules, Card MCP & 2h-
   })
 
   it('staggers per-card nextRunAt by 120-150m jitter and skips busy/deferred tasks without blocking', async () => {
-    const queue = buildDailySystemQueue('2026-12-02', [], []).slice(0, 3)
+    const full = buildDailySystemQueue('2026-12-02', [], [])
+    const jitterTasks = full.filter((t) => t.cadence === '2h-jitter').slice(0, 2)
+    const queue = [full[0]!, ...jitterTasks]
     let firstCalls = 0
     let seq = 0
     const rng = () => { seq += 0.35; return seq % 1 }
@@ -48,6 +50,22 @@ describe('System Mode: Identity-first, L1-L12 jittered schedules, Card MCP & 2h-
 
     const afterPass2 = await processQueueStep(afterPass1, async () => ({ status: 'done', response: 'Retried OK' }), new Date('2026-12-02T10:03:00Z'), rng)
     expect(afterPass2[0]!.status).toBe('done')
+  })
+
+  it('reschedules a daily/startup-cadence task for the next day, not the 2h-2h30m jitter window used by cosmic-level tasks', async () => {
+    const queue = buildDailySystemQueue('2026-12-02', [], [])
+    const identityTask = queue.find((t) => t.level === 'L8')!
+    expect(identityTask.cadence).toBe('startup')
+    const cosmicTask = queue.find((t) => t.level === 'L2')!
+    expect(cosmicTask.cadence).toBe('daily')
+
+    const now = new Date('2026-12-02T10:00:00Z')
+    const after = await processQueueStep([identityTask, cosmicTask], async () => ({ status: 'done', response: 'OK' }), now)
+
+    for (const t of after) {
+      const nextRun = Date.parse(t.nextRunAt!)
+      expect(nextRun - now.getTime()).toBeGreaterThan(3 * 60 * 60_000) // well past the 2h-2h30m jitter ceiling
+    }
   })
 
   it('runs Identity scan first on startup/wake, routes via Workspace, toggles tasks, and logs delta-only improvements', async () => {

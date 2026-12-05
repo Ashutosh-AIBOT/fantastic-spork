@@ -1,5 +1,5 @@
 import type { CardLevelId } from '../../shared/card-levels'
-import { isScheduleDue, LEVEL_SYSTEM_SCHEDULES, nextJitteredRunIso, type SystemQueueTask } from '../../shared/system-mode'
+import { isScheduleDue, LEVEL_SYSTEM_SCHEDULES, nextRunForCadence, type SystemQueueTask } from '../../shared/system-mode'
 
 export interface QueueCardRef {
   cardId: string
@@ -36,8 +36,8 @@ function toQueueTasks(todayDate: string, card: QueueCardRef, existingById: Map<s
   return (LEVEL_SYSTEM_SCHEDULES[card.level] ?? []).map((tpl) => {
     const id = `${todayDate}:${card.cardId}:${tpl.id}`
     const prev = existingById.get(id)
-    if (prev) return { ...prev, enabled: prev.enabled ?? true }
-    return { id, title: `${tpl.title} (${card.label})`, level: card.level, role: tpl.role, cardId: card.cardId, enabled: true, status: 'pending', retries: 0 }
+    if (prev) return { ...prev, enabled: prev.enabled ?? true, cadence: prev.cadence ?? tpl.cadence }
+    return { id, title: `${tpl.title} (${card.label})`, level: card.level, cadence: tpl.cadence, role: tpl.role, cardId: card.cardId, enabled: true, status: 'pending', retries: 0 }
   })
 }
 
@@ -80,7 +80,7 @@ export async function processQueueStep(
       if (res.status === 'deferred') {
         next.push({ ...task, status: 'deferred', retries: task.retries + 1, lastRunAt: nowIso, nextRetryAt: new Date(now.getTime() + 2 * 60_000).toISOString(), reason: res.reason ?? 'Busy — will retry' })
       } else {
-        next.push({ ...task, status: res.status, lastRunAt: nowIso, nextRunAt: nextJitteredRunIso(now, 120, 150, rng), nextRetryAt: undefined, reason: res.reason, response: res.response ?? res.reason })
+        next.push({ ...task, status: res.status, lastRunAt: nowIso, nextRunAt: nextRunForCadence(task.cadence, now, rng), nextRetryAt: undefined, reason: res.reason, response: res.response ?? res.reason })
       }
     } catch (e) {
       next.push({ ...task, status: 'deferred', retries: task.retries + 1, lastRunAt: nowIso, reason: e instanceof Error ? e.message : String(e) })
