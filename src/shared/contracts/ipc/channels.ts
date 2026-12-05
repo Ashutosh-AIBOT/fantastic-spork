@@ -211,6 +211,7 @@ export const IpcChannels = {
   PeopleContext: 'people:context',
   PeopleMyGoalsGet: 'people:my-goals-get', PeopleMyGoalsSavePlan: 'people:my-goals-save-plan', PeopleMyGoalsLogResult: 'people:my-goals-log-result',
   SystemModeGet: 'system-mode:get', SystemModeRunDelta: 'system-mode:run-delta', SystemModeRunQueue: 'system-mode:run-queue', SystemModeToggleTask: 'system-mode:toggle-task',
+  SystemModeCardPlanGet: 'system-mode:card-plan:get', SystemModeCardPlansReady: 'system-mode:card-plans:ready',
   HubsList: 'hubs:list',
   HubsCandidates: 'hubs:candidates',
   HubsView: 'hubs:view',

@@ -10,6 +10,7 @@ import { convKey, getConv, saveConv } from '../../lib/chats/conversations'
 import { useWebCompanionSync } from '../xomni-voice/useWebCompanionSync'
 import { measure } from '../../lib/metrics/xomni-metrics'
 import { useModeJobs } from './use-mode-jobs'
+import { useAutoSystemDayChat } from './use-auto-system-day-chat'
 import { chatHistory } from './chat-history'
 import { markInterrupted } from '../../lib/chats/jobs'
 import { formatHint, readFormat } from '../../lib/chats/chat-format'
@@ -72,6 +73,7 @@ export function ScopeAgentChat({
   const mode = modeProp ?? ownMode
   useEffect(() => { setCtrlEntry(id, { engine, mode, msgCount: messages.length, onQuick: (q) => void send(q) }) }, [id, engine, mode, messages.length]) // eslint-disable-line react-hooks/exhaustive-deps
   const runJob = useModeJobs({ scope, id, session, engine, card: card.cardId === 'app' ? undefined : { cardId: card.cardId, level: card.level, label: card.label, ...(card.cardType ? { cardType: card.cardType } : {}) }, setMessages, history: () => chatHistory(messages), format: () => formatHint(readFormat(id)) })
+  useAutoSystemDayChat(ck, card.cardId)
   const [slashQuery, setSlashQuery] = useState<string | null>(null)
   const [slashIndex, setSlashIndex] = useState(0)
   const baseTheme = getEngineTheme(engine)

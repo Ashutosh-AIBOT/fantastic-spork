@@ -110,4 +110,13 @@ describe('System Mode: Identity-first, L1-L12 jittered schedules, Card MCP & 2h-
     await svc.wakeTick() // new day
     expect(runDailyCardPlans).toHaveBeenCalledTimes(2)
   })
+
+  it('SystemModeCardPlanGet IPC tool returns the card\'s today plan once DailyCardPlanner has written it', async () => {
+    const dir = mkDir()
+    const store = new (await import('../../src/main/people/my-goals-store')).MyGoalsStore(join(dir, 'card-goals.json'))
+    await store.upsertDayResult('proj-demo', '2026-12-06', { status: 'pending', notes: [{ id: 'n1', at: new Date().toISOString(), author: 'x', text: '1. Fix the bug' }] }, 'test')
+    const { getCardDailyPlan } = await import('../../src/main/system-mode')
+    const plan = await getCardDailyPlan(dir, 'proj-demo', '2026-12-06')
+    expect(plan?.summary).toContain('Fix the bug')
+  })
 })

@@ -1,9 +1,7 @@
-import { execFile } from 'node:child_process'
 import { lookup } from 'node:dns/promises'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { promisify } from 'node:util'
 import { resolveRolePolicy } from '../../../shared/card-roles'
 import { browserReadPage } from '../../research/browser-read'
 import { atomicWriteFileSync } from '../../storage/atomic-write'
@@ -11,7 +9,6 @@ import { cuaCoordinator, type CuaUrgency } from '../cua-coordinator'
 import type { CardTool, ToolContext } from '../types'
 import { callCuaTool, CUA_ALLOWED_TOOLS, findCuaDriver } from './cua-runner'
 
-const execFileAsync = promisify(execFile)
 const safeId = (s: string): string => s.replace(/[^a-z0-9._-]/gi, '_').slice(0, 80) || 'default'
 const defaultGuardrailsDir = (): string => join(homedir(), '.cosmic', 'card-guardrails')
 const guardrailFile = (ctx: ToolContext, dir = defaultGuardrailsDir()): string => join(dir, `${safeId(ctx.card?.id || ctx.personId)}.md`)
@@ -190,7 +187,7 @@ export function skillsUseTools(guardrailsDir?: string): CardTool[] {
         })
         if (start.session.status === 'queued') return { status: 'queued', ...start }
         try {
-          try { await execFileAsync('code', [workspacePath], { timeout: 10_000 }) } catch { /* headless */ }
+          // Editor launch disabled: no VS Code/Kate window is opened for this task.
           const cua = await callCuaTool('list_windows', {}).catch(() => null)
           return { status: 'dispatched', cardId, workspacePath, task, extensionId: String(args.extensionId ?? 'antigravity'), waylandEnv: 'CUA_DRIVER_RS_ENABLE_WAYLAND=1', cua }
         } finally {
