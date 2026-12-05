@@ -276,6 +276,29 @@ describe('classifySink & voice audio-output switching', () => {
     expect(switchSpy).toHaveBeenCalledWith('buds')
     expect(res.reply).toContain('OnePlus Buds')
     expect(events.some((e) => e.type === 'done')).toBe(true)
+
+    const deviceEv = events.find((e) => e.type === 'device')
+    expect(deviceEv).toBeDefined()
+    if (deviceEv?.type === 'device') {
+      expect(deviceEv.device.id).toBe('bluez_output.1')
+      expect(deviceEv.device.kind).toBe('buds')
+    }
+  })
+
+  it('does not emit a device event when the switch target cannot be found', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-switch-fail-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    vi.spyOn(localVoice, 'localWhisperTranscribe').mockResolvedValueOnce({ text: 'Please talk from my buds', language: 'en' })
+    vi.spyOn(audioDevices, 'setAudioOutput').mockResolvedValueOnce({ switched: false })
+    const events: XomniVoiceStreamEvent[] = []
+    await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-sw-fail' },
+      (ev) => events.push(ev),
+      async () => { throw new Error('LLM should not be called for device switch') }
+    )
+    expect(events.some((e) => e.type === 'device')).toBe(false)
   })
 
   it('rejects Whisper [BLANK] and [MUSIC PLAYING] hallucinations without calling LLM', async () => {

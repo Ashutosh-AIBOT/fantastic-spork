@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import { saveVoiceOutputHint } from '../xomni-voice/audio-player'
 
 export const VOICE_MIC_PERM_KEY = 'cosmic:voice-mic-perm'
 export const VOICE_OUT_HINT_KEY = 'cosmic:voice-output-hint'
@@ -23,13 +24,7 @@ export function readVoicePreference(): string {
 
 interface OutDev { id: string; label: string; kind: 'buds' | 'speaker' | 'other'; isDefault: boolean }
 
-function saveOutputHint(dev?: { id: string; kind: string; label: string }): void {
-  if (!dev) return
-  try {
-    localStorage.setItem(VOICE_OUT_HINT_KEY, JSON.stringify({ id: dev.id, kind: dev.kind, label: dev.label }))
-    window.dispatchEvent(new CustomEvent('cosmic:audio-output-changed', { detail: dev }))
-  } catch { /* ignore */ }
-}
+const saveOutputHint = saveVoiceOutputHint
 
 /** Audio Output (Bluetooth Buds / Laptop Speaker) & Mic Permission selector in the Right Sidebar. */
 export function RightSidebarAudio(): React.JSX.Element {

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import type { XomniVoiceTurnRes } from '../../../../shared/xomni-voice'
-import { playVoiceAudioChunk, stopVoiceAudio, unlockVoiceAudio } from './audio-player'
+import { playVoiceAudioChunk, saveVoiceOutputHint, stopVoiceAudio, unlockVoiceAudio } from './audio-player'
 import { readMicPermMode, readVoicePreference } from '../smart-ai/RightSidebarAudio'
 import { useLiveVoiceVad } from './useLiveVoiceVad'
 import { VoiceSetupCard } from './VoiceSetupCard'
@@ -91,6 +91,8 @@ export function XomniVoiceControls({
       } else if (ev.type === 'audio' && autoSpeak && ev.audioBase64 && ev.audioMime) {
         queueRef.current.push({ audioBase64: ev.audioBase64, audioMime: ev.audioMime })
         playNext()
+      } else if (ev.type === 'device') {
+        saveVoiceOutputHint(ev.device)
       } else if (ev.type === 'done') {
         onStreamUpdate?.(ev.turnId, 'done', ev.result.reply)
         onTurn(ev.result)
