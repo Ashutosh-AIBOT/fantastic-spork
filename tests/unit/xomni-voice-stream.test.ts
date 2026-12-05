@@ -85,6 +85,26 @@ describe('runStreamingVoiceTurn', () => {
     expect(res.ttsProvider).toBe('edge-tts')
     expect(res.reply).toBe('Groq text reply works.')
   })
+
+  it('does not finalize a NIM reply if aborted while nim.chat was in flight', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-abort-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    const events: XomniVoiceStreamEvent[] = []
+    const ac = new AbortController()
+    const synth = vi.mocked(localVoice.synthesizeSpeech)
+    synth.mockClear()
+
+    const res = await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-abort' },
+      (ev) => events.push(ev),
+      async () => ({ chat: async () => { ac.abort(); return { content: 'One. Two. Three. Four.' } } }),
+      ac.signal
+    )
+    expect(res.reply).toBe('')
+    expect(events.some((e) => e.type === 'audio')).toBe(false)
+  })
 })
 
 describe('resolveGreetingName & buildLiveGreeting', () => {

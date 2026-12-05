@@ -91,12 +91,16 @@ export function useLiveVoiceVad(opts: {
     let lastVoice = 0
     let lastAiActive = 0
     let checkingTurn = false
+    let wasAiActive = false
 
     processor.onaudioprocess = (ev) => {
       const now = Date.now()
       if (optsRef.current.isAiActive()) {
+        if (!wasAiActive) optsRef.current.onBargeIn()
+        wasAiActive = true
         lastAiActive = now; speechStart = 0; captured = []; setSpeaking(false); return
       }
+      wasAiActive = false
       if (now - lastAiActive < ECHO_COOLDOWN_MS) return
 
       const input = ev.inputBuffer.getChannelData(0)
@@ -154,6 +158,7 @@ export function useLiveVoiceVad(opts: {
       try {
         const { MicVAD, utils } = await import('@ricky0123/vad-web')
         let lastAiTime = 0
+        let bargedInThisUtterance = false
         const vad = await Promise.race([
           MicVAD.new({
             baseAssetPath: './vad/',
@@ -163,16 +168,20 @@ export function useLiveVoiceVad(opts: {
             minSpeechMs: 220,
             onFrameProcessed: () => { if (optsRef.current.isAiActive()) lastAiTime = Date.now() },
             onSpeechStart: () => {
-              if (optsRef.current.isAiActive() || Date.now() - lastAiTime < ECHO_COOLDOWN_MS) return
+              if (Date.now() - lastAiTime < ECHO_COOLDOWN_MS) return
+              if (optsRef.current.isAiActive()) {
+                if (!bargedInThisUtterance) { bargedInThisUtterance = true; optsRef.current.onBargeIn() }
+              }
               setSpeaking(true)
             },
             onSpeechEnd: (audio) => {
               setSpeaking(false)
+              bargedInThisUtterance = false
               if (optsRef.current.isAiActive() || Date.now() - lastAiTime < ECHO_COOLDOWN_MS) return
               const wav = utils.encodeWAV(audio)
               optsRef.current.onUtterance(new Blob([wav], { type: 'audio/wav' }))
             },
-            onVADMisfire: () => setSpeaking(false)
+            onVADMisfire: () => { setSpeaking(false); bargedInThisUtterance = false }
           }),
           new Promise<never>((_resolve, reject) => setTimeout(() => reject(new Error('VAD timeout')), 1500))
         ])

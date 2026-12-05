@@ -173,13 +173,15 @@ export async function runStreamingVoiceTurn(
   if (!fullReply.trim() && !signal?.aborted) {
     const nim = await nimProvider?.(req.cardId)
     if (!nim) throw new Error('Set a Groq API key or global NVIDIA NIM API key in Settings.')
-    llmProvider = 'nvidia-nim'
-    fullReply = (await nim.chat(msgs, { maxTokens: 700, temperature: 0.35 })).content.trim()
-    if (!fullReply) fullReply = 'Sorry, I did not get a response from the model. Please say that again.'
-    emit({ turnId, type: 'delta', text: fullReply })
-    const { sentences, rest } = extractReadySentences(fullReply)
-    for (const s of sentences) queueSentenceTts(s)
-    sentenceBuf = rest
+    const nimReply = (await nim.chat(msgs, { maxTokens: 700, temperature: 0.35 })).content.trim()
+    if (!signal?.aborted) {
+      llmProvider = 'nvidia-nim'
+      fullReply = nimReply || 'Sorry, I did not get a response from the model. Please say that again.'
+      emit({ turnId, type: 'delta', text: fullReply })
+      const { sentences, rest } = extractReadySentences(fullReply)
+      for (const s of sentences) queueSentenceTts(s)
+      sentenceBuf = rest
+    }
   }
 
   if (sentenceBuf.trim() && !signal?.aborted) queueSentenceTts(sentenceBuf.trim())

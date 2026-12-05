@@ -105,6 +105,9 @@ export function XomniVoiceControls({
 
   const sendBlob = useCallback(async (blob: Blob): Promise<void> => {
     const turnId = `vt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+    if (activeTurnRef.current && activeTurnRef.current !== turnId) {
+      void window.api?.collections?.xomniVoiceAbort?.(activeTurnRef.current).catch(() => undefined)
+    }
     activeTurnRef.current = turnId
     busyRef.current = true
     setBusy(true)
