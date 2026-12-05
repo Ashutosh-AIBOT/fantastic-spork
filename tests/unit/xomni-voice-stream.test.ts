@@ -105,6 +105,32 @@ describe('runStreamingVoiceTurn', () => {
     expect(res.reply).toBe('')
     expect(events.some((e) => e.type === 'audio')).toBe(false)
   })
+
+  it('falls through to NVIDIA NIM when the Groq stream stalls past the idle timeout', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-stall-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    store.save({ groqApiKey: 'test-key' })
+    const events: XomniVoiceStreamEvent[] = []
+
+    const stalledBody = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"Hi"}}]}\n\n'))
+        // never close, never send [DONE] — simulates a stalled connection
+      }
+    })
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(stalledBody, { status: 200 })))
+
+    const res = await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-stall' },
+      (ev) => events.push(ev),
+      async () => ({ chat: async () => ({ content: 'Recovered via NIM fallback.' }) })
+    )
+
+    expect(res.llmProvider).toBe('nvidia-nim')
+    vi.unstubAllGlobals()
+  }, 10_000)
 })
 
 describe('resolveGreetingName & buildLiveGreeting', () => {

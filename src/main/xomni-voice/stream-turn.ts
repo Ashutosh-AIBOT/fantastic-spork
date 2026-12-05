@@ -6,6 +6,7 @@ import type { XomniVoiceStore } from './store'
 import { buildVoiceCardContext } from './voice-context'
 
 const GROQ_BASE = 'https://api.groq.com/openai/v1'
+export const GROQ_IDLE_TIMEOUT_MS = 5000
 
 /** Streams Groq chat completions token-by-token (`llama-3.1-8b-instant` default). */
 async function* groqStreamTokens(
@@ -25,7 +26,11 @@ async function* groqStreamTokens(
   const dec = new TextDecoder()
   let buf = ''
   while (true) {
-    const { done, value } = await reader.read()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const { done, value } = await Promise.race([
+      reader.read(),
+      new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('Groq stream idle timeout')), GROQ_IDLE_TIMEOUT_MS) })
+    ]).catch(async (e) => { await reader.cancel().catch(() => undefined); throw e }).finally(() => clearTimeout(timer))
     if (done) break
     buf += dec.decode(value, { stream: true })
     let nl: number
@@ -165,8 +170,9 @@ export async function runStreamingVoiceTurn(
         sentenceBuf = rest
         for (const s of sentences) queueSentenceTts(s)
       }
-    } catch {
-      if (!streamedGroq) fullReply = ''
+    } catch (e) {
+      const stalled = e instanceof Error && e.message === 'Groq stream idle timeout'
+      if (!streamedGroq || stalled) fullReply = ''
     }
   }
 
