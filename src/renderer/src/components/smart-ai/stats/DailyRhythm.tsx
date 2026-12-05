@@ -22,7 +22,7 @@ export function DailyRhythm(): React.JSX.Element {
   return (
     <section aria-label="Daily rhythm" className="xs-sec" data-testid="xs-rhythm">
       <h3>Daily rhythm</h3>
-      <p className="u-muted">Reminders at {RHYTHM.map((i) => i.time).join(' · ')}: plan the day, review it three times, then read the day analysis. They only remind you; the plan changes when you click.</p>
+      <p className="u-muted">Reminder at {RHYTHM.map((i) => i.time).join(' · ')}: read the day analysis. It only reminds you; the plan changes when you click.</p>
       {missing === 0 ? <p data-testid="xs-rhythm-on">The daily rhythm is on.</p> : <button type="button" className="pa-info-btn" data-testid="xs-rhythm-add" disabled={busy || missing === null} onClick={() => void on()}>Turn on the daily rhythm</button>}
       {note ? <p role="status" data-testid="xs-rhythm-note">{note}</p> : null}
     </section>

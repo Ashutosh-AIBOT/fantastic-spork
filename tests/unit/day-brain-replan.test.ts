@@ -7,7 +7,7 @@ import type { WorkEvent } from '../../src/shared/report-centre'
 
 const PLAN = 'New plan\n```json\n[{"title":"Handle the deadline","minutes":45,"priority":1}]\n```'
 let clock = new Date(2026, 10, 29, 8, 5); let critical = 0; let work: WorkEvent[] = []; const asks: string[] = []; const lines: Array<Record<string, unknown>> = []; let guard = { ok: true, why: '' }
-const task = (taskId: string, status: WorkEvent['status']): WorkEvent => ({ id: taskId + status, t: Date.now(), cardId: 'app', kind: 'task', title: `Task ${taskId}`, taskId, status, source: 'day-brain' })
+const task = (taskId: string, status: WorkEvent['status']): WorkEvent => ({ id: taskId + status, t: clock.getTime(), cardId: 'app', kind: 'task', title: `Task ${taskId}`, taskId, status, source: 'day-brain' })
 function make(): DayBrain {
   const deps: Omit<DayBrainDeps, 'dir'> & { dir: string } = { dir: mkdtempSync(join(tmpdir(), 'replan-')), now: () => clock, guard: () => guard, saveDigest: () => undefined, ask: async (_e, m) => { asks.push(m); return m.startsWith('SYSTEM MODE') ? 'digest' : PLAN },
     work: () => work, criticalSince: () => critical, record: (e) => { lines.push(e) } }
