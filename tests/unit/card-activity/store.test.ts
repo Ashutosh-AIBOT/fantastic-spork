@@ -43,6 +43,16 @@ describe('card activity store', () => {
     expect(readdirSync(dir)).toEqual(['.._.._outside'])
   })
 
+  it('never returns another card\'s events, even when two different card ids sanitize to the same on-disk folder', () => {
+    // cardFolder('L3:Milky Way') === cardFolder('L3_Milky_Way') === 'L3_Milky_Way': both sanitize ':' and '_' the same way.
+    expect(cardFolder('L3:Milky Way')).toBe(cardFolder('L3_Milky_Way'))
+    const s = store()
+    s.append([ev({ cardId: 'L3:Milky Way', level: 'L3', kind: 'click' })])
+    s.append([ev({ cardId: 'L3_Milky_Way', level: 'L3', kind: 'dwell' })])
+    expect(s.read({ cardId: 'L3:Milky Way' }).map((e) => e.kind)).toEqual(['click'])
+    expect(s.read({ cardId: 'L3_Milky_Way' }).map((e) => e.kind)).toEqual(['dwell'])
+  })
+
   it('caps a card day and writes one marker instead of the rest', () => {
     const s = store({ maxDayBytes: 600 })
     for (let i = 0; i < 10; i++) s.append([ev({ detail: 'x'.repeat(100) })])
