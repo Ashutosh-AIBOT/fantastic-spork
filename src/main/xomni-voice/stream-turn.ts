@@ -164,9 +164,10 @@ export async function runStreamingVoiceTurn(
   let ttsProvider: 'edge-tts' | 'kokoro' | 'piper' | 'none' = 'none'
   const ttsTasks: Array<Promise<void>> = []
   let emitChain = Promise.resolve()
+  let ttsStopped = false
 
   const queueSentenceTts = (sentence: string): void => {
-    if (!cfg.autoSpeak || !sentence.trim() || signal?.aborted) return
+    if (ttsStopped || !cfg.autoSpeak || !sentence.trim() || signal?.aborted) return
     const mySeq = seq++
     const p = synthesizeSpeech(sentence, stt.language, signal, req.voice)
     const chained = emitChain.then(async () => {
@@ -188,8 +189,17 @@ export async function runStreamingVoiceTurn(
         if (signal?.aborted) break
         streamedGroq = true
         fullReply += tok
-        sentenceBuf += tok
         emit({ turnId, type: 'delta', text: tok })
+        if (ttsStopped) continue
+        sentenceBuf += tok
+        const fenceIdx = sentenceBuf.indexOf('```')
+        if (fenceIdx !== -1) {
+          const before = sentenceBuf.slice(0, fenceIdx).trim()
+          if (before) queueSentenceTts(before)
+          sentenceBuf = ''
+          ttsStopped = true
+          continue
+        }
         const { sentences, rest } = extractReadySentences(sentenceBuf)
         sentenceBuf = rest
         for (const s of sentences) queueSentenceTts(s)
@@ -208,9 +218,12 @@ export async function runStreamingVoiceTurn(
       llmProvider = 'nvidia-nim'
       fullReply = nimReply || 'Sorry, I did not get a response from the model. Please say that again.'
       emit({ turnId, type: 'delta', text: fullReply })
-      const { sentences, rest } = extractReadySentences(fullReply)
+      const fenceIdx = fullReply.indexOf('```')
+      const speakable = fenceIdx !== -1 ? fullReply.slice(0, fenceIdx) : fullReply
+      const { sentences, rest } = extractReadySentences(speakable)
       for (const s of sentences) queueSentenceTts(s)
-      sentenceBuf = rest
+      sentenceBuf = fenceIdx !== -1 ? '' : rest
+      if (fenceIdx !== -1) { const before = rest.trim(); if (before) queueSentenceTts(before); ttsStopped = true }
     }
   }
 

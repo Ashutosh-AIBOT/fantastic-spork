@@ -111,6 +111,40 @@ describe('runStreamingVoiceTurn', () => {
     expect(sys).toContain('```json')
   })
 
+  it('never speaks a trailing fenced JSON plan block, only the spoken sentence before it', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-fence-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    store.save({ groqApiKey: 'gsk_test_key_123' })
+    const synth = vi.mocked(localVoice.synthesizeSpeech)
+    synth.mockClear()
+    const sseBody = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(
+          'data: {"choices":[{"delta":{"content":"Here\'s your plan.\\n\\n"}}]}\n\n' +
+          'data: {"choices":[{"delta":{"content":"```json\\n[{\\"title\\":\\"Fix the bug\\",\\"minutes\\":10,\\"priority\\":1}]\\n```"}}]}\n\n' +
+          'data: [DONE]\n\n'
+        ))
+        controller.close()
+      }
+    })
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(sseBody, { status: 200, headers: { 'Content-Type': 'text/event-stream' } })
+    )
+    const events: XomniVoiceStreamEvent[] = []
+    const res = await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-fence', mode: 'goals' },
+      (ev) => events.push(ev)
+    )
+    expect(res.reply).toContain('```json')
+    expect(synth.mock.calls).toHaveLength(1)
+    expect(synth.mock.calls[0]?.[0]).toBe("Here's your plan.")
+    for (const call of synth.mock.calls) expect(String(call[0])).not.toContain('```')
+    const audioEvents = events.filter((e): e is Extract<XomniVoiceStreamEvent, { type: 'audio' }> => e.type === 'audio')
+    expect(audioEvents).toHaveLength(1)
+  })
+
   it('injects system-status facts into the system prompt in system mode', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'xv-system-mode-'))
     temps.push(dir)
