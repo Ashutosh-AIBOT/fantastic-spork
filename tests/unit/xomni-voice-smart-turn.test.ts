@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { DeskStore } from '../../src/main/knowledge-desk/store'
-import { predictTurnComplete } from '../../src/main/xomni-voice/smart-turn'
+import { extractWhisperMel80x800, predictTurnComplete } from '../../src/main/xomni-voice/smart-turn'
 import { buildVoiceCardContext } from '../../src/main/xomni-voice/voice-context'
 import { ASHUTOSH_ID } from '../../src/voidsplan'
 
@@ -37,5 +37,17 @@ describe('smart-turn & voice-context', () => {
     desk.add(ASHUTOSH_ID, { kind: 'news', title: '2.5h Ireland News Digest', summary: 'Tech sector updates collected automatically.', url: 'https://example.com', source: 'world-news', reason: '2.5h research', score: 80 }, 'agent')
     const ctx = await buildVoiceCardContext(dir, 'profile-home:ashutosh', 'Tell me today news and report')
     expect(ctx).toContain('2.5h Ireland News Digest')
+  })
+
+  it('yields the event loop while extracting mel features so other timers can run during inference', async () => {
+    const order: string[] = []
+    const timer = setTimeout(() => order.push('timer'), 0)
+    const pcm = new Float32Array(16000 * 8) // 8s of silence -> the full 800-frame MAX_FRAMES budget
+    const resultPromise = extractWhisperMel80x800(pcm).then(() => order.push('extract'))
+    await resultPromise
+    clearTimeout(timer)
+    // With a fully synchronous implementation, 'extract' always finishes before a 0ms timer gets a turn.
+    // After adding setImmediate yields inside the frame loop, the timer gets scheduled in between.
+    expect(order).toContain('timer')
   })
 })

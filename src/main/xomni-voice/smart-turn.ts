@@ -32,7 +32,7 @@ const melBins = (() => {
   return pts
 })()
 
-function extractWhisperMel80x800(pcm: Float32Array): Float32Array {
+export async function extractWhisperMel80x800(pcm: Float32Array): Promise<Float32Array> {
   const tail = pcm.length > MAX_SAMPLES ? pcm.subarray(pcm.length - MAX_SAMPLES) : pcm
   const out = new Float32Array(N_MELS * MAX_FRAMES)
   const nFrames = Math.min(MAX_FRAMES, Math.max(1, Math.floor((tail.length - N_FFT) / HOP) + 1))
@@ -41,6 +41,7 @@ function extractWhisperMel80x800(pcm: Float32Array): Float32Array {
   const power = new Float32Array(halfFft)
 
   for (let f = 0; f < nFrames; f++) {
+    if (f % 50 === 49) await new Promise((r) => setImmediate(r))
     const start = f * HOP
     for (let k = 0; k < halfFft; k++) {
       let re = 0; let im = 0
@@ -87,7 +88,7 @@ export async function predictTurnComplete(audioBuf: Buffer): Promise<{ complete:
   }
   try {
     const ort = await ortModPromise
-    const features = extractWhisperMel80x800(pcm)
+    const features = await extractWhisperMel80x800(pcm)
     const tensor = new ort.Tensor('float32', features, [1, N_MELS, MAX_FRAMES])
     const res = await sess.run({ input_features: tensor })
     const logit = res.logits?.data?.[0] ?? 1

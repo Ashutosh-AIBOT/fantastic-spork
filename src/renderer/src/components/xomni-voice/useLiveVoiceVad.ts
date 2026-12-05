@@ -125,7 +125,7 @@ export function useLiveVoiceVad(opts: {
           const checkFn = window.api?.collections?.xomniVoiceTurnCheck
           if (typeof checkFn === 'function' && silenceDur < MAX_WAIT_MS) {
             void blobToBase64(wav).then((b64) => checkFn(b64)).then((r) => {
-              if (r?.ok && !r.value.complete && Date.now() - lastVoice < MAX_WAIT_MS) return
+              if (r?.ok && !r.value.complete && Date.now() - lastVoice < MAX_WAIT_MS) { checkingTurn = false; return }
               if (speechStart) {
                 const finalWav = encodeWav16k(captured, audioCtx.sampleRate)
                 captured = []; speechStart = 0; setSpeaking(false)
@@ -178,8 +178,13 @@ export function useLiveVoiceVad(opts: {
               setSpeaking(false)
               bargedInThisUtterance = false
               if (optsRef.current.isAiActive() || Date.now() - lastAiTime < ECHO_COOLDOWN_MS) return
-              const wav = utils.encodeWAV(audio)
-              optsRef.current.onUtterance(new Blob([wav], { type: 'audio/wav' }))
+              const wavBlob = new Blob([utils.encodeWAV(audio)], { type: 'audio/wav' })
+              const checkFn = window.api?.collections?.xomniVoiceTurnCheck
+              if (typeof checkFn === 'function') {
+                void blobToBase64(wavBlob).then((b64) => checkFn(b64)).then(() => optsRef.current.onUtterance(wavBlob)).catch(() => optsRef.current.onUtterance(wavBlob))
+              } else {
+                optsRef.current.onUtterance(wavBlob)
+              }
             },
             onVADMisfire: () => { setSpeaking(false); bargedInThisUtterance = false }
           }),
