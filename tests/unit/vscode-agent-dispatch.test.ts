@@ -148,11 +148,54 @@ describe('dispatchToVsCodeAgent', () => {
 
     expect(res.ok).toBe(true)
     expect(res.mode).toBe('cua_antigravity')
-    expect(spawnCalls[0]?.args).toEqual(['-r', '--ozone-platform=x11', ws])
+    expect(spawnCalls[0]?.args).toEqual([ws])
     expect(cuaCalls.map((c) => c[0])).toEqual([
       'list_windows', 'list_windows', 'bring_to_front', 'hotkey', 'type_text', 'press_key', 'clipboard_write', 'hotkey', 'press_key'
     ])
     expect(cuaCalls.find((c) => c[0] === 'type_text')?.[1]).toMatchObject({ text: 'antigravity.startNewConversation' })
     expect(String(cuaCalls.find((c) => c[0] === 'clipboard_write')?.[1]?.text)).toContain('freelancer_step_report')
+  })
+
+  it('kate (default codeBin): opens the Terminal tool view (F7) and types the agent command, instead of relying on a VS Code task runner', async () => {
+    vi.stubEnv('DISPLAY', ':0')
+    const ws = mkdtempSync(join(tmpdir(), 'kate-ws-'))
+    temps.push(ws)
+    const cuaCalls: Array<[string, Record<string, unknown>]> = []
+    const spawnCalls: Array<{ cmd: string; args: string[] }> = []
+
+    const res = await dispatchToVsCodeAgent({
+      cardId: 'proj-free-kate',
+      workspacePath: ws,
+      prompt: 'Build TicTacToe UI',
+      vscodeAgent: 'opencode',
+      controller: 'Hermes',
+      stepId: 'step_3'
+    }, {
+      ensureHermesProfile: () => '/tmp/hermes-cosmic',
+      registerMcp: vi.fn(async () => ({} as never)),
+      spawnFn: ((cmd: string, args: string[]) => {
+        spawnCalls.push({ cmd, args })
+        return makeFakeChild(555, null) as never
+      }) as never,
+      callCua: vi.fn(async (tool, args) => {
+        cuaCalls.push([tool, args ?? {}])
+        if (tool === 'list_windows') return { ok: true, tool, result: [{ pid: 888, title: `kate - ${ws}` }] }
+        return { ok: true, tool }
+      }) as never,
+      opencodeBin: '/usr/bin/opencode',
+      sleep: async () => undefined,
+      spawnCheckMs: 5
+    })
+    vi.unstubAllEnvs()
+
+    expect(res.ok).toBe(true)
+    expect(res.mode).toBe('vscode_opencode_visible')
+    expect(spawnCalls[0]?.cmd).toBe('kate')
+    expect(spawnCalls[0]?.args).toEqual([ws])
+    expect(cuaCalls.map((c) => c[0])).toEqual(['list_windows', 'bring_to_front', 'press_key', 'type_text', 'press_key'])
+    expect(cuaCalls.find((c) => c[0] === 'press_key')?.[1]).toMatchObject({ key: 'F7' })
+    const typed = String(cuaCalls.find((c) => c[0] === 'type_text')?.[1]?.text)
+    expect(typed).toContain('/usr/bin/opencode')
+    expect(typed).toContain('--session cosmic-proj-free-kate')
   })
 })

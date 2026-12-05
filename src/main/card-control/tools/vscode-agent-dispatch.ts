@@ -59,6 +59,13 @@ function buildCallbackPrompt(prompt: string, stepId?: string): string {
   return `${prompt.trim()}\n\n[Cosmic MCP Callback]\nCall MCP tool freelancer_step_report with ${stepHint} and status="ready_for_review" or "blocked" when done.`
 }
 
+/** The shell command that runs opencode/agy with the saved `.cosmic-prompt.md`, inside the workspace folder. */
+function buildAgentShellCommand(vscodeAgent: VsCodeAgentKind, bin: string, sessionId: string): string {
+  return vscodeAgent === 'antigravity'
+    ? `${bin} --mode auto -i "$(cat .cosmic-prompt.md)"`
+    : `${bin} --auto --session ${sessionId} --prompt "$(cat .cosmic-prompt.md)"`
+}
+
 function findVsCodeWindow(windowsRes: unknown, workspacePath: string): { pid?: number; window_id?: number } | null {
   const list = Array.isArray(windowsRes) ? windowsRes : (windowsRes as { windows?: unknown[] } | null)?.windows
   if (!Array.isArray(list)) return null
@@ -110,9 +117,7 @@ export function prepareVsCodeWorkspaceAgent(opts: {
     try { existing = JSON.parse(readFileSync(tasksFile, 'utf8')) as typeof existing } catch { /* ignore */ }
   }
   const label = opts.vscodeAgent === 'antigravity' ? 'Cosmic Antigravity Agent' : 'Cosmic OpenCode Agent'
-  const cmd = opts.vscodeAgent === 'antigravity'
-    ? `${opts.bin} --mode auto -i "$(cat .cosmic-prompt.md)"`
-    : `${opts.bin} --auto --session ${sessionId} --prompt "$(cat .cosmic-prompt.md)"`
+  const cmd = buildAgentShellCommand(opts.vscodeAgent, opts.bin, sessionId)
   const otherTasks = (existing.tasks ?? []).filter((t) => t.label !== 'Cosmic OpenCode Agent' && t.label !== 'Cosmic Antigravity Agent')
   const cosmicTask = {
     label,
@@ -137,7 +142,7 @@ export async function dispatchToVsCodeAgent(params: DispatchToVsCodeParams, deps
   const regMcp = deps.registerMcp ?? registerAgentMcp
   const ensureHermes = deps.ensureHermesProfile ?? ensureCosmicHermesProfile
   const spawnFn = deps.spawnFn ?? spawn
-  const codeBin = deps.codeBin ?? 'code'
+  const codeBin = deps.codeBin ?? 'kate'
   const fullPrompt = buildCallbackPrompt(params.prompt, params.stepId)
 
   const mcpRegistered = { opencode: false, hermes: false }
@@ -153,7 +158,8 @@ export async function dispatchToVsCodeAgent(params: DispatchToVsCodeParams, deps
     const { sessionId } = prepareVsCodeWorkspaceAgent({ workspacePath: params.workspacePath, cardId: params.cardId, prompt: fullPrompt, vscodeAgent: params.vscodeAgent, bin: cliBin })
     let guiPid: number | undefined
     try {
-      const gui = spawnFn(codeBin, ['-r', params.workspacePath], { detached: true, stdio: 'ignore' })
+      const guiArgs = codeBin === 'kate' ? [params.workspacePath] : ['-r', params.workspacePath]
+      const gui = spawnFn(codeBin, guiArgs, { detached: true, stdio: 'ignore' })
       gui.on('error', () => undefined)
       guiPid = gui.pid
       gui.unref()
@@ -161,15 +167,25 @@ export async function dispatchToVsCodeAgent(params: DispatchToVsCodeParams, deps
     if (guiPid) {
       await (deps.sleep ?? defaultSleep)(deps.spawnCheckMs ?? 600)
       const callCua = deps.callCua ?? callCuaTool
+      const sleep = deps.sleep ?? defaultSleep
       const winRes = await callCua('list_windows', {}).catch(() => null)
       const win = findVsCodeWindow(winRes?.result, params.workspacePath)
       if (win) await callCua('bring_to_front', win).catch(() => null)
+      if (codeBin === 'kate') {
+        // Kate has no task runner or command palette: open its built-in Terminal tool view (F7) and run the agent there.
+        const pidArg = win?.pid ? { pid: win.pid } : {}
+        await callCua('press_key', { ...pidArg, key: 'F7' }).catch(() => null)
+        await sleep(300)
+        const cmd = buildAgentShellCommand(params.vscodeAgent, cliBin, sessionId)
+        await callCua('type_text', { ...pidArg, text: cmd }).catch(() => null)
+        await callCua('press_key', { ...pidArg, key: 'Return' }).catch(() => null)
+      }
       const mode = params.vscodeAgent === 'antigravity' ? 'vscode_agy_visible' : 'vscode_opencode_visible'
       cuaCoordinator.sendA2aMessage({
         fromCardId: params.cardId, fromLabel: `${params.controller} (${params.cardId})`, toCardId: params.cardId,
         toLabel: `${params.vscodeAgent === 'antigravity' ? 'Antigravity (agy)' : 'OpenCode'} (VS Code)`,
         resource: 'vscode', urgency: 'normal', estimatedTimeSec: 180,
-        message: `Opened visible ${params.vscodeAgent} (${sessionId}) inside VS Code (-r) for ${params.stepId ?? 'step'}.`, outcome: 'info'
+        message: `Opened visible ${params.vscodeAgent} (${sessionId}) inside ${codeBin === 'kate' ? 'Kate (terminal)' : 'VS Code (-r)'} for ${params.stepId ?? 'step'}.`, outcome: 'info'
       })
       return { ok: true, vscodeAgent: params.vscodeAgent, mode, mcpRegistered, sessionId, pid: guiPid }
     }
@@ -210,7 +226,8 @@ export async function dispatchToVsCodeAgent(params: DispatchToVsCodeParams, deps
   let win = findVsCodeWindow(winRes.result, params.workspacePath)
   if (!win) {
     try {
-      const gui = spawnFn(codeBin, ['-r', '--ozone-platform=x11', params.workspacePath], { detached: true, stdio: 'ignore' })
+      const guiArgs = codeBin === 'kate' ? [params.workspacePath] : ['-r', '--ozone-platform=x11', params.workspacePath]
+      const gui = spawnFn(codeBin, guiArgs, { detached: true, stdio: 'ignore' })
       gui.on('error', () => undefined); gui.unref(); await sleep(900)
       winRes = await callCua('list_windows', {}).catch(() => ({ ok: false as const, result: null }))
       win = findVsCodeWindow(winRes.result, params.workspacePath)
