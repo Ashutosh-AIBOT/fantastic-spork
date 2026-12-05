@@ -46,6 +46,10 @@ export async function ensureMidnightDailyPlan(opts: {
   ) => Promise<MyGoalsDocument>
   recordJournal?: (e: { kind: 'plan' | 'task'; title: string; detail?: string; source: string }) => void
   onRolloverSummary?: (summary: MidnightRolloverSummary) => void | Promise<void>
+  /** Extra context (e.g. this card's own scope) noted alongside the plan. */
+  scopeContext?: string
+  /** When provided and it resolves non-null, its tasks replace the hardcoded fallback plan below. */
+  generatePlan?: (ctx: { scopeContext: string; yesterdayStatus: MidnightRolloverSummary['yesterdayStatus']; humanDoneCount: number; aiDoneCount: number }) => Promise<{ summary: string; tasks: string[] } | null>
 }): Promise<boolean> {
   if (!opts.saveDayResult) return false
   try {
@@ -78,17 +82,22 @@ export async function ensureMidnightDailyPlan(opts: {
           : 'Focus human time on high-value decisions, client replies, and final reviews.'
 
     const node = findTodayGoalNode(doc, opts.today)
+    const generated = node?.points?.length ? null : await opts.generatePlan?.({ scopeContext: opts.scopeContext ?? '', yesterdayStatus, humanDoneCount, aiDoneCount }) ?? null
     const plannedTasks = node?.points?.length
       ? node.points.map((p) => (p.timeBlock ? `[${p.timeBlock}] ${p.text}` : p.text))
-      : [
-          'Review morning Earthly Identity scan & security alerts',
-          'Execute highest-leverage Stage 1 income & project tasks',
-          'Review 2h-2h30m scraped news, jobs & evening card improvements'
-        ]
+      : generated
+        ? generated.tasks
+        : [
+            'Review morning Earthly Identity scan & security alerts',
+            'Execute highest-leverage Stage 1 income & project tasks',
+            'Review 2h-2h30m scraped news, jobs & evening card improvements'
+          ]
 
     const nowIso = new Date().toISOString()
     const notes: GoalComment[] = [
+      ...(opts.scopeContext ? [{ id: `auto-scope-${opts.today}`, at: nowIso, author: 'system-mode:midnight', text: opts.scopeContext }] : []),
       { id: `auto-hdr-${opts.today}`, at: nowIso, author: 'system-mode:midnight', text: `12:00 AM Auto-Plan (${opts.today}) | Yesterday (${yesterday}): ${yesterdayStatus} | Human: ${humanDoneCount}, AI: ${aiDoneCount}` },
+      ...(generated ? [{ id: `auto-gen-${opts.today}`, at: nowIso, author: 'system-mode:midnight', text: generated.summary }] : []),
       { id: `auto-imp-${opts.today}`, at: nowIso, author: 'system-mode:midnight', text: `Improvement Focus: ${improvementFocus}` },
       ...plannedTasks.map((t, idx) => ({ id: `auto-${opts.today}-${idx + 1}`, at: nowIso, author: 'system-mode:midnight', text: `${idx + 1}. ${t}` }))
     ]
