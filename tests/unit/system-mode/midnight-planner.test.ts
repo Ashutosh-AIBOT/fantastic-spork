@@ -48,4 +48,37 @@ describe('ensureMidnightDailyPlan', () => {
     expect(second).toBe(false)
     expect(saveDayResult).toHaveBeenCalledTimes(2)
   })
+
+  it('uses generatePlan tasks and appends scopeContext as a note when both are provided', async () => {
+    const doc = createInitialMyGoalsDocument(2026, '', new Date().toISOString())
+    const saved: Array<{ personId: string; date: string; patch: unknown }> = []
+    const ok = await ensureMidnightDailyPlan({
+      personId: 'proj-demo',
+      today: '2026-12-06',
+      getGoals: async () => doc,
+      saveDayResult: async (personId, date, patch) => { saved.push({ personId, date, patch }); return doc },
+      scopeContext: 'Scope: freelance coding project for client X.',
+      generatePlan: async () => ({ summary: 'Yesterday: shipped the login form.', tasks: ['Fix the signup bug', 'Reply to client email'] })
+    })
+    expect(ok).toBe(true)
+    const notes = (saved[0]!.patch as { notes: Array<{ text: string }> }).notes
+    expect(notes.some((n) => n.text.includes('Scope: freelance coding project for client X.'))).toBe(true)
+    expect(notes.some((n) => n.text.includes('Yesterday: shipped the login form.'))).toBe(true)
+    expect(notes.some((n) => n.text.includes('Fix the signup bug'))).toBe(true)
+    expect(notes.some((n) => n.text.includes('Review morning Earthly Identity scan'))).toBe(false)
+  })
+
+  it('falls back to the existing templated plan when generatePlan resolves null', async () => {
+    const doc = createInitialMyGoalsDocument(2026, '', new Date().toISOString())
+    const saved: Array<{ patch: unknown }> = []
+    await ensureMidnightDailyPlan({
+      personId: 'proj-demo2',
+      today: '2026-12-06',
+      getGoals: async () => doc,
+      saveDayResult: async (_p, _d, patch) => { saved.push({ patch }); return doc },
+      generatePlan: async () => null
+    })
+    const notes = (saved[0]!.patch as { notes: Array<{ text: string }> }).notes
+    expect(notes.some((n) => n.text.includes('Review morning Earthly Identity scan'))).toBe(true)
+  })
 })

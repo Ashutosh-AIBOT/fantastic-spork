@@ -54,7 +54,7 @@ const listPersonIds = async (): Promise<string[]> => {
   return [...ids]
 }
 
-const eveningCards = (): EveningCardTarget[] => {
+export const eveningCards = (): EveningCardTarget[] => {
   const store = cardActivity()
   if (!store) return []
   const out: EveningCardTarget[] = []
