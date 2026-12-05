@@ -86,6 +86,78 @@ describe('runStreamingVoiceTurn', () => {
     expect(res.reply).toBe('Groq text reply works.')
   })
 
+  it('injects goal-card routing facts and a fenced-plan instruction into the system prompt in goals mode', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-goals-mode-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    store.save({ groqApiKey: 'gsk_test_key_123' })
+    const sseBody = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n'))
+        controller.close()
+      }
+    })
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(sseBody, { status: 200, headers: { 'Content-Type': 'text/event-stream' } })
+    )
+    await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-goals', mode: 'goals' },
+      () => undefined
+    )
+    const body = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body)) as { messages: Array<{ role: string; content: string }> }
+    const sys = body.messages[0]!.content
+    expect(sys).toContain('GOALS MODE')
+    expect(sys).toContain('```json')
+  })
+
+  it('injects system-status facts into the system prompt in system mode', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-system-mode-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    store.save({ groqApiKey: 'gsk_test_key_123' })
+    const sseBody = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n'))
+        controller.close()
+      }
+    })
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(sseBody, { status: 200, headers: { 'Content-Type': 'text/event-stream' } })
+    )
+    await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-system', mode: 'system' },
+      () => undefined
+    )
+    const body = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body)) as { messages: Array<{ role: string; content: string }> }
+    expect(body.messages[0]!.content).toContain('SYSTEM MODE')
+  })
+
+  it('does not add mode-specific text when mode is normal or absent', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-normal-mode-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    store.save({ groqApiKey: 'gsk_test_key_123' })
+    const sseBody = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n'))
+        controller.close()
+      }
+    })
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(sseBody, { status: 200, headers: { 'Content-Type': 'text/event-stream' } })
+    )
+    await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-normal' },
+      () => undefined
+    )
+    const body = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body)) as { messages: Array<{ role: string; content: string }> }
+    expect(body.messages[0]!.content).not.toContain('GOALS MODE')
+    expect(body.messages[0]!.content).not.toContain('SYSTEM MODE')
+  })
+
   it('does not finalize a NIM reply if aborted while nim.chat was in flight', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'xv-abort-'))
     temps.push(dir)
