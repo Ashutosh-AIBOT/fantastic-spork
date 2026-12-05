@@ -44,7 +44,7 @@
   "src/main/dashboard/insights.ts": 575,
   "src/main/dashboard/metrics.ts": 450,
   "src/main/dashboard/monitor-store.ts": 538,
-  "src/main/dashboard/project-chat-service.ts": 542,
+  "src/main/dashboard/project-chat-service.ts": 541,
   "src/main/dashboard/scheduler.ts": 537,
   "src/main/dashboard/sync-engine.ts": 1962,
   "src/main/index.ts": 1027,
@@ -87,7 +87,7 @@
   "tests/unit/dual-engine-end-to-end.test.ts": 606,
   "tests/unit/e2e-automation-full.test.ts": 1025,
   "tests/unit/google-session-sync.test.ts": 444,
-  "tests/unit/project-chat-service.test.ts": 499,
+  "tests/unit/project-chat-service.test.ts": 523,
   "tests/unit/slack-reader.test.ts": 483,
   "tests/unit/workspace-nav.test.ts": 527
 }

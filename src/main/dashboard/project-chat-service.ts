@@ -330,9 +330,8 @@ export class ProjectChatService {
       }
 
       const project = (await this.monitorStore.listProjects()).find((p) => p.id === projectId)
-      const directAction = project ? detectAgentAction(question, project, channelId) : null
-      if (!directAction && project) { const freeReply = await maybeRunFreelancerChatAction(question, project, history); if (freeReply) { await this.appendMessage(projectId, { role: 'assistant', content: freeReply, atIso: new Date().toISOString() }, channelId, sourceId); sink.chunk({ projectId, runId, chunk: freeReply }); sink.done({ projectId, runId, content: freeReply, sources: [], stopped: false, actionOk: true }); return } }
-      const guidance = parentPostingGuard(directAction, channelId, sourceId)
+      const freeReply = project ? await maybeRunFreelancerChatAction(question, project, history) : null; if (freeReply) { await this.appendMessage(projectId, { role: 'assistant', content: freeReply, atIso: new Date().toISOString() }, channelId, sourceId); sink.chunk({ projectId, runId, chunk: freeReply }); sink.done({ projectId, runId, content: freeReply, sources: [], stopped: false, actionOk: true }); return }
+      const directAction = project ? detectAgentAction(question, project, channelId) : null; const guidance = parentPostingGuard(directAction, channelId, sourceId)
       if (guidance) {
         // Parent scope never posts: answer with guidance, persist it, and stop (nothing is sent).
         await this.appendMessage(projectId, { role: 'assistant', content: guidance, atIso: new Date().toISOString() }, channelId, sourceId)

@@ -22,6 +22,11 @@ import type {
   DashboardProjectChatErrorEvent
 } from '../../src/shared/dashboard-contract'
 
+vi.mock('../../src/main/dashboard/freelancer-chat-actions', () => ({
+  maybeRunFreelancerChatAction: vi.fn(async (q: string) => (/\bhermes\b/i.test(q) ? '✅ **Assigned & Handed Over to Hermes**' : null)),
+  freelancerChatContext: () => ''
+}))
+
 const dirs: string[] = []
 
 function project(): DashboardProject {
@@ -220,6 +225,25 @@ describe('ProjectChatService', () => {
     expect(history.map((message) => message.role)).toEqual(['user', 'assistant'])
     expect(history[0]).toMatchObject({ role: 'user', content: QUESTION })
     expect(history[1].sources).toEqual(done.sources)
+  })
+
+  it('a freelancer-card assignment message is handled by the real freelancer action, not the generic Slack/schedule detector', async () => {
+    const { log, sink } = makeSink()
+    const service = new ProjectChatService({
+      rootDir,
+      monitorStore: { listProjects: async () => [{ ...project(), cardType: 'freelance' }] },
+      configService: { resolveSettings: async () => settings() },
+      insightEngine: { existingInsight: async () => null },
+      retriever: { retrieve: async () => ({ recent: [], matches: [] }) },
+      providerFactory: () => providerFromChunks(['should not be reached'])
+    })
+
+    const started = await service.start({ projectId: 'p1', message: 'send this task to hermes: build a tic-tac-toe game', channelId: 'C1' }, sink)
+    expect(started.ok).toBe(true)
+    await log.finished
+
+    expect(log.errors).toEqual([])
+    expect(log.done[0]?.content).toContain('Hermes')
   })
 
   it('returns no sources for the exact no-answer fallback', async () => {
