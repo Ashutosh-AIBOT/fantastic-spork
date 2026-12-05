@@ -201,7 +201,13 @@ export class CardActivityStore {
     const out: ActivityEvent[] = []
     for (const f of days) for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) {
       if (!line) continue
-      try { const e = JSON.parse(line) as ActivityEvent; if (!q.kinds || q.kinds.includes(e.kind)) out.push(e) } catch { /* a torn last line after a crash */ }
+      try {
+        const e = JSON.parse(line) as ActivityEvent
+        // Different card ids can sanitize to the same on-disk folder (cardFolder replaces ':'/' '/etc. with '_'
+        // alike) — re-check the event's own cardId so a folder collision never leaks another card's events.
+        if (e.cardId !== q.cardId) continue
+        if (!q.kinds || q.kinds.includes(e.kind)) out.push(e)
+      } catch { /* a torn last line after a crash */ }
     }
     return out.slice(-(q.limit ?? 500))
   }
