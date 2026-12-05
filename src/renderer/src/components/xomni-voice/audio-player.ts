@@ -1,6 +1,13 @@
 let sharedCtx: AudioContext | null = null
 let activeSource: AudioBufferSourceNode | null = null
 let activeHtmlAudio: HTMLAudioElement | null = null
+let lastScheduledEndTime = 0
+let cachedSinkId: string | null | undefined
+
+/** The `when` to pass to `AudioBufferSourceNode.start(when)` so back-to-back chunks play with no gap. */
+export function scheduleGapless(ctx: AudioContext, lastEndTime: number): number {
+  return lastEndTime > ctx.currentTime ? lastEndTime : ctx.currentTime
+}
 
 type SinkCapable = { setSinkId?: (id: string) => Promise<void>; sinkId?: string }
 
@@ -37,13 +44,14 @@ async function resolveBrowserSinkId(): Promise<string | null> {
 async function applyPreferredSink(target: SinkCapable | null): Promise<void> {
   if (!target || typeof target.setSinkId !== 'function') return
   try {
-    const sinkId = await resolveBrowserSinkId()
-    if (sinkId && target.sinkId !== sinkId) await target.setSinkId(sinkId)
+    if (cachedSinkId === undefined) cachedSinkId = await resolveBrowserSinkId()
+    if (cachedSinkId && target.sinkId !== cachedSinkId) await target.setSinkId(cachedSinkId)
   } catch { /* ignore sinkId errors */ }
 }
 
 if (typeof window !== 'undefined') {
   window.addEventListener('cosmic:audio-output-changed', () => {
+    cachedSinkId = undefined
     if (sharedCtx) void applyPreferredSink(sharedCtx as unknown as SinkCapable)
   })
 }
@@ -71,36 +79,47 @@ export function stopVoiceAudio(): void {
   activeSource = null
   try { activeHtmlAudio?.pause() } catch { /* ignore */ }
   activeHtmlAudio = null
+  lastScheduledEndTime = 0
 }
 
-/** Plays a base64 MP3/WAV chunk via Web Audio API (with HTMLAudio fallback) and resolves when playback ends. */
-export async function playVoiceAudioChunk(audioBase64: string, audioMime: string): Promise<void> {
-  stopVoiceAudio()
+/** Decodes a base64 audio chunk into a Web Audio `AudioBuffer`, or `null` if decoding isn't available/fails. */
+export async function decodeVoiceAudioChunk(audioBase64: string, _audioMime: string): Promise<AudioBuffer | null> {
   try {
     const ctx = getCtx()
-    await applyPreferredSink(ctx as unknown as SinkCapable)
-    if (ctx.state === 'suspended') await ctx.resume()
     const bin = atob(audioBase64)
     const bytes = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
-    const decoded = await ctx.decodeAudioData(bytes.buffer.slice(0))
+    return await ctx.decodeAudioData(bytes.buffer.slice(0))
+  } catch {
+    return null
+  }
+}
+
+/** Plays a base64 MP3/WAV chunk via Web Audio API (with HTMLAudio fallback), scheduled gaplessly after any prior chunk. */
+export async function playVoiceAudioChunk(audioBase64: string, audioMime: string): Promise<void> {
+  const ctx = getCtx()
+  await applyPreferredSink(ctx as unknown as SinkCapable)
+  if (ctx.state === 'suspended') await ctx.resume()
+  const decoded = await decodeVoiceAudioChunk(audioBase64, audioMime)
+  if (decoded) {
     await new Promise<void>((resolve) => {
       const src = ctx.createBufferSource()
       src.buffer = decoded
       src.connect(ctx.destination)
       activeSource = src
+      const when = scheduleGapless(ctx, lastScheduledEndTime)
+      lastScheduledEndTime = when + decoded.duration
       src.onended = () => { if (activeSource === src) activeSource = null; resolve() }
-      src.start(0)
+      src.start(when)
     })
     return
-  } catch {
-    await new Promise<void>((resolve) => {
-      const audio = new Audio(`data:${audioMime};base64,${audioBase64}`)
-      activeHtmlAudio = audio
-      const done = (): void => { if (activeHtmlAudio === audio) activeHtmlAudio = null; resolve() }
-      audio.onended = done
-      audio.onerror = done
-      void applyPreferredSink(audio as unknown as SinkCapable).finally(() => { void audio.play().catch(done) })
-    })
   }
+  await new Promise<void>((resolve) => {
+    const audio = new Audio(`data:${audioMime};base64,${audioBase64}`)
+    activeHtmlAudio = audio
+    const done = (): void => { if (activeHtmlAudio === audio) activeHtmlAudio = null; resolve() }
+    audio.onended = done
+    audio.onerror = done
+    void applyPreferredSink(audio as unknown as SinkCapable).finally(() => { void audio.play().catch(done) })
+  })
 }
