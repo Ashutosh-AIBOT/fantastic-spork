@@ -1,13 +1,24 @@
 import { join } from 'node:path'
 import type { MyGoalsDocument } from '../../shared/my-goals'
 import type { WorkEvent } from '../../shared/report-centre'
+import type { PlanTask } from '../../shared/day-plan'
 import { isScheduleDue, localDateIso, nextJitteredRunIso, type HourlyDeltaEntry, type SystemModeState, type SystemQueueTask } from '../../shared/system-mode'
 import { IpcChannels, type PeopleResult } from '../../shared/ipc-contract'
 import { handleInvoke } from '../ipc/handle'
+import { MyGoalsStore } from '../people/my-goals-store'
 import { computeTwoHourlyDelta } from './delta-analyzer'
 import { ensureMidnightDailyPlan } from './midnight-planner'
 import { buildDailySystemQueue, processQueueStep, type QueueCardRef, type TaskRunResult } from './queue'
 import { SystemModeStore, type StoredPersonSystemMode } from './store'
+
+/** The card-scoped day plan `DailyCardPlanner` already wrote, if any, for `cardId` on `today`. */
+export async function getCardDailyPlan(userData: string, cardId: string, today: string): Promise<{ date: string; summary: string; tasks: PlanTask[] } | null> {
+  const store = new MyGoalsStore(join(userData, 'card-goals.json'))
+  const doc = await store.get(cardId)
+  const result = doc.resultsByDate?.[today]
+  if (!result || !result.notes.length) return null
+  return { date: today, summary: result.notes.map((n) => n.text).join('\n'), tasks: [] }
+}
 
 export interface SystemModeDeps {
   userData: string
@@ -138,7 +149,16 @@ export class SystemModeService {
     const today = localDateIso(this.now())
     if (!this.deps.runDailyCardPlans || this.dailyCardPlansDate === today) return
     this.dailyCardPlansDate = today
-    await this.deps.runDailyCardPlans().catch((e) => this.deps.log?.(`daily card plans failed: ${e instanceof Error ? e.message : String(e)}`))
+    const cardIds = await this.deps.runDailyCardPlans().catch((e) => {
+      this.deps.log?.(`daily card plans failed: ${e instanceof Error ? e.message : String(e)}`)
+      return []
+    })
+    if (cardIds.length) {
+      const { BrowserWindow } = await import('electron')
+      for (const w of BrowserWindow.getAllWindows()) {
+        if (!w.isDestroyed()) w.webContents.send(IpcChannels.SystemModeCardPlansReady, { cardIds, date: today })
+      }
+    }
   }
 
   private async runCycle(trigger: 'startup' | 'wake' | 'scheduled-2h'): Promise<void> {
@@ -191,6 +211,7 @@ export function startSystemMode(deps: SystemModeDeps): SystemModeService {
   handleInvoke(IpcChannels.SystemModeRunDelta, (id: string) => wrapIpc(() => svc.runDelta(String(id || deps.ownerId), 'manual')))
   handleInvoke(IpcChannels.SystemModeRunQueue, (id: string) => wrapIpc(() => svc.runQueue(String(id || deps.ownerId))))
   handleInvoke(IpcChannels.SystemModeToggleTask, (p: { personId: string; taskId: string; enabled: boolean }) => wrapIpc(() => svc.setTaskEnabled(String(p?.personId || deps.ownerId), String(p?.taskId ?? ''), Boolean(p?.enabled))))
+  handleInvoke(IpcChannels.SystemModeCardPlanGet, (cardId: string) => wrapIpc(() => getCardDailyPlan(deps.userData, String(cardId ?? ''), localDateIso(deps.now?.() ?? new Date()))))
   svc.start()
   return svc
 }

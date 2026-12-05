@@ -151,6 +151,7 @@ export interface CollectionsApi {
   activityCombined: (q: CombinedActivityQuery) => Promise<CollectionsResult<ActivityEvent[]>>
   activityExport: (q: CombinedActivityQuery, format: 'jsonl' | 'csv') => Promise<CollectionsResult<string>>
   schedulesSystem: () => Promise<CollectionsResult<SystemJob[]>>
+  systemModeCardPlanGet: (cardId: string) => Promise<CollectionsResult<{ date: string; summary: string; tasks: import('../../day-plan').PlanTask[] } | null>>; onSystemModeCardPlansReady: (callback: (ev: { cardIds: string[]; date: string }) => void) => () => void
   mcpCardStatus: (q: { cardId: string; level: CardLevelId | 'app'; cardType?: string }) => Promise<CollectionsResult<McpCardStatus>>
   mcpCardRotate: (q: { cardId: string }) => Promise<CollectionsResult<boolean>>
   cuaHubState: () => Promise<CollectionsResult<unknown>>

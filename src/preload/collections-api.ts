@@ -72,6 +72,12 @@ export const collectionsApi: CollectionsApi = {
   activityCombined: (q) => ipcRenderer.invoke(IpcChannels.ActivityCombined, q),
   activityExport: (q, format) => ipcRenderer.invoke(IpcChannels.ActivityExport, { query: q, format }),
   schedulesSystem: () => ipcRenderer.invoke(IpcChannels.SchedulesSystem),
+  systemModeCardPlanGet: (cardId) => ipcRenderer.invoke(IpcChannels.SystemModeCardPlanGet, cardId),
+  onSystemModeCardPlansReady: (callback) => {
+    const l = (_e: Electron.IpcRendererEvent, ev: Parameters<typeof callback>[0]): void => callback(ev)
+    ipcRenderer.on(IpcChannels.SystemModeCardPlansReady, l)
+    return () => ipcRenderer.removeListener(IpcChannels.SystemModeCardPlansReady, l)
+  },
   mcpCardStatus: (q) => ipcRenderer.invoke(IpcChannels.McpCardStatus, q),
   cuaHubState: () => ipcRenderer.invoke(IpcChannels.CuaHubState),
   cuaHubToggle: (q) => ipcRenderer.invoke(IpcChannels.CuaHubToggle, q),
