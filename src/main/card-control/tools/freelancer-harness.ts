@@ -130,7 +130,7 @@ export function freelancerHarnessTools(d: CardControlDeps): CardTool[] {
         const start = cuaCoordinator.requestStart({ cardId, cardName: p?.name ?? cardId, level: ctx.card?.level ?? 'L12', agent: ctx.caller || 'Xomni', source: 'mcp', task: plan.slice(0, 120), resource: 'vscode', urgency: 'normal', estimatedTimeSec: 120 })
         if (start.session.status === 'queued') return { status: 'queued', ...start }
         try {
-          try { await execFileAsync('code', [workspacePath], { timeout: 10_000 }) } catch { /* headless fallback */ }
+          // Editor launch disabled: no VS Code/Kate window is opened for this task.
           const cua = await callCuaTool('list_windows', {}).catch(() => null)
 
           let verifyResult: { ok: boolean; output: string } | undefined
