@@ -58,12 +58,12 @@ export function freelancerChatContext(p?: DashboardProject): string {
 }
 
 const QUESTION_ONLY_RE = /^(?:can|could|would|do|does|is|are|tell me|what|how|why)\b/i
-const ASSIGN_RE = /\b(?:assign|hand\s*over|handover|give|delegate|send|switch|assig?n?e?)\b[\s\S]*\b(hermes|openclaw|antigravity|agy|claude|xomni)\b/i
+export const ASSIGN_RE = /\b(?:assign|hand\s*over|handover|give|delegate|send|switch|assig?n?e?)\b[\s\S]*\b(hermes|openclaw|antigravity|agy|claude|xomni)\b/i
 const START_GOAL_RE = /\b(?:start\s+complet(?:e|ing)|execute|begin|run|work\s+on|build)\b[\s\S]*\b(?:goal|goals|task|project|step|coding|vscode|game|tic\s*tac\s*toe)\b/i
 const STATUS_CHECK_RE = /\b(?:check|status|progress|start(?:ed)?\s+working|is\s+hermes|how\s+much)\b[\s\S]*\b(?:hermes|openclaw|antigravity|claude|goal|goals|working|task)\b/i
 const CONFIRM_RE = /^(?:yes|yep|yeah|ok|okay|sure|haan|ha|confirm|do it|go ahead|kar do)[.!?\s]*$/i
 
-async function executeHandoverAndDispatch(
+export async function executeHandoverAndDispatch(
   p: DashboardProject,
   controller: CodingController,
   taskText: string,
