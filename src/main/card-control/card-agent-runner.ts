@@ -9,7 +9,8 @@ import { getFocusSummary } from '../skills-evolution/focus-tracker'
 import { listEveningIssues } from '../skills-evolution/evening-issues'
 import type { CardControlDeps } from './deps'
 import { cuaCoordinator } from './cua-coordinator'
-import { type CodingController, handoverGoalsController, initFreelancerGoals, readFreelancerGoals } from './freelancer-goals'
+import { ASSIGN_RE, executeHandoverAndDispatch } from '../dashboard/freelancer-chat-actions'
+import { type CodingController, initFreelancerGoals, readFreelancerGoals } from './freelancer-goals'
 import type { CardProcessRegistry } from './process-registry'
 
 export interface CardAgentRunnerDeps {
@@ -136,13 +137,14 @@ export function createCardAgentRunner(deps: CardAgentRunnerDeps): NonNullable<Ca
         return { projectId: p.id, cardName: p.name, ok: true, reply: res.summary, actionType: 'content_studio' }
       }
       if (String(p.cardType ?? '') === 'freelance' || String(p.cardType ?? '') === 'freelancer') {
-        const handoverMatch = /\bhandover(?:\s+to)?\s+(xomni|hermes|openclaw)\b/i.exec(task)
+        const handoverMatch = ASSIGN_RE.exec(task)
         if (handoverMatch) {
-          const target = (handoverMatch[1]!.toLowerCase() === 'hermes' ? 'Hermes' : handoverMatch[1]!.toLowerCase() === 'openclaw' ? 'OpenClaw' : 'Xomni') as CodingController
-          const goals = readFreelancerGoals(p.id) ? handoverGoalsController(p.id, target) : null
-          cuaCoordinator.handoverSession(p.id, target, p.name, p.level ?? 'L12')
+          const raw = handoverMatch[1]!.toLowerCase()
+          const controller: CodingController =
+            raw === 'hermes' ? 'Hermes' : raw === 'openclaw' ? 'OpenClaw' : raw === 'claude' ? 'Claude' : raw === 'xomni' ? 'Xomni' : 'Antigravity'
+          const reply = await executeHandoverAndDispatch(p, controller, task, /\b(?:vscode|opencode|agy|folder|desktop|tic\s*tac\s*toe|build|create)\b/i.test(task))
           proc?.finish('completed')
-          return { projectId: p.id, cardName: p.name, ok: true, reply: goals ? `Controller handed over to ${target} (${goals.completionPercent}% complete, VS Code preserved).` : `Computer Use session handed over to ${target}.`, actionType: 'freelancer_handover' }
+          return { projectId: p.id, cardName: p.name, ok: true, reply, actionType: 'freelancer_handover' }
         }
         const wsMatch = /\bworkspace\s*[:=]\s*([^\s,;]+)(?:\s+steps\s*[:=]\s*(.+))?/i.exec(task)
         if (wsMatch && /\b(init|start|create|set)\b.*\bgoals?\b/i.test(task)) {
