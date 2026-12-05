@@ -77,3 +77,17 @@ describe('createCardAgentRunner.act — freelancer handover', () => {
     expect(res.ok).toBeDefined() // did not throw
   })
 })
+
+describe('createCardAgentRunner.act — synthetic fallback card powers', () => {
+  it('a referenced-but-not-yet-real card (synthetic fallback) is not refused with "no powers yet" for a plain capability-listing request', async () => {
+    const runner = createCardAgentRunner({ listProjects: async () => [], monitorStore: undefined as never })
+    const res = await runner.act!('world-news', 'what can you do here', 'vp-person-ashutosh')
+    expect(res.reply.toLowerCase()).not.toContain('no powers yet')
+  })
+
+  it('a referenced-but-not-yet-real card (synthetic fallback) is not refused with "no powers yet" for a gated action request (chat-only query)', async () => {
+    const runner = createCardAgentRunner({ listProjects: async () => [], monitorStore: undefined as never })
+    const res = await runner.act!('world-news', '/ask what is happening here', 'vp-person-ashutosh')
+    expect(res.reply.toLowerCase()).not.toContain('no powers yet')
+  })
+})

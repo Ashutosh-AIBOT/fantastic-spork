@@ -75,7 +75,7 @@ export function createCardAgentRunner(deps: CardAgentRunnerDeps): NonNullable<Ca
       ]
       const matched = prefixLevel.find(([re]) => re.test(projectId))?.[1]
       const level = (levelMatch ? levelMatch[1].toUpperCase() : matched ?? 'L10') as DashboardProject['level']
-      return { id: projectId, name: projectId, level, clientName: projectId, profileId: 'default', teamId: 'system', teamName: 'System', appId: DEFAULT_FALLBACK_ID, tokenSource: 'oauth', sourcePreference: 'browser_only', sources: [], monitors: [], powers: {}, cardType: 'freelance', createdAt: new Date().toISOString() }
+      return { id: projectId, name: projectId, level, clientName: projectId, profileId: 'default', teamId: 'system', teamName: 'System', appId: DEFAULT_FALLBACK_ID, tokenSource: 'oauth', sourcePreference: 'browser_only', sources: [], monitors: [], powers: undefined, cardType: 'freelance', createdAt: new Date().toISOString() }
     }
     throw new Error(`Card "${projectId}" not found.`)
   }
