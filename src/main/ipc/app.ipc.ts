@@ -9,6 +9,13 @@ import { log } from '../logging'
 import type { ProfileStore } from '../profiles/profile-store'
 import { windowStateGuard } from './window-state-guard'
 
+/** What the single Maximize/Restore button should do next, given the window's current state. */
+export function nextMaximizeAction(state: { minimized: boolean; maximized: boolean; fillsWorkArea: boolean }): 'restore' | 'unmaximize' | 'remaximize' | 'maximize-from-normal' {
+  if (state.minimized) return 'restore'
+  if (state.maximized) return state.fillsWorkArea ? 'unmaximize' : 'remaximize'
+  return 'maximize-from-normal'
+}
+
 export function registerAppIpc(deps: {
   settingsStore: AppSettingsStore
   lock: AppLockController
@@ -147,12 +154,11 @@ export function registerAppIpc(deps: {
     const bounds = win.getBounds()
     const { workArea } = screen.getDisplayMatching(bounds)
     const fillsWorkArea = bounds.width >= workArea.width - 20 && bounds.height >= workArea.height - 20
-    if (win.isMaximized() && fillsWorkArea) {
-      win.unmaximize()
-    } else {
-      if (win.isMaximized()) win.unmaximize()
-      win.maximize()
-    }
+    const action = nextMaximizeAction({ minimized: win.isMinimized(), maximized: win.isMaximized(), fillsWorkArea })
+    if (action === 'restore') win.restore()
+    else if (action === 'unmaximize') win.unmaximize()
+    else if (action === 'remaximize') { win.unmaximize(); win.maximize() }
+    else win.maximize()
   })
 
   handleInvoke(IpcChannels.WindowClose, async () => {
