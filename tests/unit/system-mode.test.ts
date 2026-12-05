@@ -88,4 +88,26 @@ describe('System Mode: Identity-first, L1-L12 jittered schedules, Card MCP & 2h-
     expect(latestPts).toContain('Task B')
     expect(latestPts).not.toContain('Task A')
   })
+
+  it('calls runDailyCardPlans once per day from startupTick, and again from wakeTick only on a new day', async () => {
+    const dir = mkDir()
+    let day = '2026-12-06T08:00:00'
+    const runDailyCardPlans = vi.fn(async () => ['proj-demo'])
+    const svc = new SystemModeService({
+      userData: dir, ownerId: 'owner-1',
+      getGoals: async () => createInitialMyGoalsDocument(2026, '', new Date().toISOString()),
+      getWorkEvents: () => [], getCards: () => [],
+      runEarthScan: async () => ({ ok: true, summary: 'ok' }),
+      isBusy: () => ({ busy: false }),
+      now: () => new Date(day),
+      runDailyCardPlans
+    })
+    await svc.startupTick()
+    expect(runDailyCardPlans).toHaveBeenCalledTimes(1)
+    await svc.wakeTick() // same day
+    expect(runDailyCardPlans).toHaveBeenCalledTimes(1)
+    day = '2026-12-07T08:00:00'
+    await svc.wakeTick() // new day
+    expect(runDailyCardPlans).toHaveBeenCalledTimes(2)
+  })
 })

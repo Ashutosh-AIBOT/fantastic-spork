@@ -39,6 +39,8 @@ import { stopCardActivity } from '../card-activity'
 import { registerAgentLaneIpc } from '../agent-lane'
 import { registerDayBrain } from '../day-brain'
 import { startSystemMode } from '../system-mode'
+import { DailyObserver } from '../system-mode/daily-observer'
+import { DailyCardPlanner } from '../system-mode/daily-card-planner'
 import { getMyGoalsStore } from '../people'
 import { registerWorkspace } from '../workspace'
 import { registerChatMirror } from '../chat-mirror'
@@ -58,7 +60,7 @@ import { setMorningSink } from './morning-sink'
 import { judge, readHardware } from '../hardware-guard'
 import { homedir } from 'node:os'
 import { saveDigest } from './context-layers'
-import { startSelfGrowingBoot } from './self-growing-boot'
+import { eveningCards, startSelfGrowingBoot } from './self-growing-boot'
 import { cardActivity } from '../card-activity'
 import { registerSkillsEvolutionIpc } from '../skills-evolution/ipc'
 
@@ -207,9 +209,23 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
   registerDesk({ userData: app.getPath('userData'), ask: (prompt) => askAgentEngine(mirror()?.settings().engine ?? 'hermes', prompt), controls: () => ({ [OWNER_ID]: scraperControl().get(OWNER_ID), ...scraperControl().everyone() }), siteIds: siteIdList, kindOf: kindOfSite, brief: (p) => getPersonBrief(p), guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, record: (e) => { workJournal().record(e) } }) }).catch(() => undefined) // jobs and leads for the Report Centre
   registerDayBrain({ record: (e) => { workJournal().record(e, e.source) }, work: (day) => workJournal().readDay(day), criticalSince: (t) => desk().list(OWNER_ID, { kind: 'critical', limit: 100 }).filter((i) => i.addedAt > t).length, ask: (engine, message) => askAgentEngine(engine, message), saveDigest, guard: () => { const j = judge(readHardware(homedir())); return { ok: j.backgroundOk, why: j.reasons.join(', ') } }, log: (d) => log.info(d) }) // opt-in: drafts today's plan at the chosen time; writes drafts only
   void import('electron').then(({ app, powerMonitor }) => {
+    const runScan = async (): Promise<{ ok: boolean; summary: string }> => {
+      const rep = await runMorningRoutine({ trigger: 'startup-catchup' })
+      return { ok: true, summary: rep.verdict?.headline || `Earthly scan done (${rep.finishedAt})` }
+    }
+    const dailyObserver = new DailyObserver({ userData: app.getPath('userData'), runEarthScan: runScan })
     const sm = startSystemMode({
       userData: app.getPath('userData'),
       ownerId: OWNER_ID,
+      runDailyCardPlans: async () => {
+        const { summary } = await dailyObserver.runOnceToday()
+        return new DailyCardPlanner({
+          userData: app.getPath('userData'),
+          listCards: eveningCards,
+          observerSummary: summary,
+          askAgent: (cardId, level, prompt) => askAgentEngine('hermes', prompt, OWNER_ID, { cardId, level: level as EngineCardScope['level'], label: cardId })
+        }).runForAllCards()
+      },
       getGoals: async (id) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store not ready'); return s.get(id) },
       saveDayResult: async (id, date, patch, actor) => { const s = getMyGoalsStore(); if (!s) throw new Error('MyGoals store not ready'); return s.upsertDayResult(id, date, patch, actor) },
       getWorkEvents: (day) => workJournal().readDay(day),
@@ -237,10 +253,7 @@ export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { contr
         }
         return base
       },
-      runEarthScan: async () => {
-        const rep = await runMorningRoutine({ trigger: 'startup-catchup' })
-        return { ok: true, summary: rep.verdict?.headline || `Earthly scan done (${rep.finishedAt})` }
-      },
+      runEarthScan: runScan,
       runXomniTask: async (task) => {
         try {
           const out = await askAgentEngine('hermes', `Briefly summarize status in 1 crisp line for ${task.level} schedule: ${task.title}`, OWNER_ID, { cardId: task.cardId, level: task.level, label: task.title })

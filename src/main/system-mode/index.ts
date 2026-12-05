@@ -23,6 +23,8 @@ export interface SystemModeDeps {
   getCards: (personId: string) => QueueCardRef[]
   runEarthScan: () => Promise<{ ok: boolean; summary: string }>
   runXomniTask?: (task: SystemQueueTask) => Promise<string>
+  /** One shared scan + every non-owner card's own scope-aware day plan — runs once per calendar day. */
+  runDailyCardPlans?: () => Promise<string[]>
   isBusy: () => { busy: boolean; reason?: string }
   recordJournal?: (e: { kind: 'plan' | 'task'; title: string; detail?: string; source: string }) => void
   now?: () => Date
@@ -39,6 +41,7 @@ export class SystemModeService {
   private readonly store: SystemModeStore
   private timer: NodeJS.Timeout | null = null
   private busyRun = false
+  private dailyCardPlansDate: string | null = null
 
   constructor(private readonly deps: SystemModeDeps) {
     this.store = new SystemModeStore(join(deps.userData, 'system-mode.json'), deps.log)
@@ -131,10 +134,18 @@ export class SystemModeService {
     return this.store.toPublicState(saved)
   }
 
+  private async runDailyCardPlansOnce(): Promise<void> {
+    const today = localDateIso(this.now())
+    if (!this.deps.runDailyCardPlans || this.dailyCardPlansDate === today) return
+    this.dailyCardPlansDate = today
+    await this.deps.runDailyCardPlans().catch((e) => this.deps.log?.(`daily card plans failed: ${e instanceof Error ? e.message : String(e)}`))
+  }
+
   private async runCycle(trigger: 'startup' | 'wake' | 'scheduled-2h'): Promise<void> {
     if (this.busyRun) return
     this.busyRun = true
     try {
+      await this.runDailyCardPlansOnce()
       const cur = this.ensureToday(this.deps.ownerId)
       await this.runQueue(this.deps.ownerId)
       if (isScheduleDue(cur.nextAnalysisAt, this.now()) || !cur.lastAnalysisAt) {
