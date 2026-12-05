@@ -73,6 +73,18 @@ async function* groqStreamTokens(
   }
 }
 
+/** Chinese, Arabic/Urdu, Korean, Cyrillic — scripts the persona is told never to reply in. */
+export const UNSUPPORTED_SCRIPT_RE = /[一-鿿؀-ۿ가-힯Ѐ-ӿ]/
+
+/**
+ * Removes any run of unsupported-script characters from text about to be spoken. The LLM can still drift into
+ * one mid-reply (long or language-switching Hindi sentences); displayed text keeps the drift so the chat log
+ * matches what the model actually said, but TTS must never be handed text it would mispronounce as noise.
+ */
+export function stripUnsupportedScript(text: string): string {
+  return text.replace(new RegExp(UNSUPPORTED_SCRIPT_RE, 'g'), '').replace(/\s{2,}/g, ' ').trim()
+}
+
 /** Splits streaming text into complete sentences (`>= 14` chars) for pipelined TTS. */
 export function extractReadySentences(buffer: string): { sentences: string[]; rest: string } {
   const sentences: string[] = []
@@ -124,7 +136,7 @@ export async function runStreamingVoiceTurn(
   const cleanedStt = stt.text
     .replace(/[\[(](?:blank(?:_audio)?|music(?:\s+playing)?|upbeat|silence|noise|static|inaudible|applause|speaking in foreign)[^\])\n]*[\])]?/gi, '')
     .trim()
-  const unsupportedScript = /[\u4E00-\u9FFF\u0600-\u06FF\uAC00-\uD7AF\u0400-\u04FF]/.test(cleanedStt)
+  const unsupportedScript = UNSUPPORTED_SCRIPT_RE.test(cleanedStt)
   if (!cleanedStt || unsupportedScript) throw new Error('Could not hear speech in the recording.')
   stt.text = cleanedStt
   emit({ turnId, type: 'stt', transcript: stt.text, language: stt.language, sttProvider })
@@ -168,15 +180,16 @@ export async function runStreamingVoiceTurn(
   let ttsStopped = false
 
   const queueSentenceTts = (sentence: string): void => {
-    if (ttsStopped || !cfg.autoSpeak || !sentence.trim() || signal?.aborted) return
+    const speakable = stripUnsupportedScript(sentence)
+    if (ttsStopped || !cfg.autoSpeak || !speakable || signal?.aborted) return
     const mySeq = seq++
-    const p = synthesizeSpeech(sentence, stt.language, signal, req.voice)
+    const p = synthesizeSpeech(speakable, stt.language, signal, req.voice)
     const chained = emitChain.then(async () => {
       if (signal?.aborted) return
       const res = await p
       if (res.provider !== 'none') ttsProvider = res.provider
       if (res.audioBase64 && res.audioMime && !signal?.aborted) {
-        emit({ turnId, type: 'audio', seq: mySeq, text: sentence, audioBase64: res.audioBase64, audioMime: res.audioMime, ttsProvider: res.provider })
+        emit({ turnId, type: 'audio', seq: mySeq, text: speakable, audioBase64: res.audioBase64, audioMime: res.audioMime, ttsProvider: res.provider })
       }
     })
     emitChain = chained

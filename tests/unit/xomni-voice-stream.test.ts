@@ -145,6 +145,35 @@ describe('runStreamingVoiceTurn', () => {
     expect(audioEvents).toHaveLength(1)
   })
 
+  it('never hands TTS a sentence the LLM drifted into an unsupported script, even though the displayed text keeps it', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'xv-script-drift-'))
+    temps.push(dir)
+    const store = new XomniVoiceStore(dir)
+    store.save({ groqApiKey: 'gsk_test_key_123' })
+    const synth = vi.mocked(localVoice.synthesizeSpeech)
+    synth.mockClear()
+    const sseBody = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(
+          'data: {"choices":[{"delta":{"content":"Sab theek hai 你好世界 aur sahi chal raha hai."}}]}\n\n' +
+          'data: [DONE]\n\n'
+        ))
+        controller.close()
+      }
+    })
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(sseBody, { status: 200, headers: { 'Content-Type': 'text/event-stream' } })
+    )
+    const res = await runStreamingVoiceTurn(
+      store,
+      { audioBase64: Buffer.from('fake-webm').toString('base64'), mimeType: 'audio/webm', turnId: 't-script-drift' },
+      () => undefined
+    )
+    expect(res.reply).toContain('你好世界')
+    expect(synth.mock.calls.length).toBeGreaterThan(0)
+    for (const call of synth.mock.calls) expect(/[一-鿿؀-ۿ가-힯Ѐ-ӿ]/.test(String(call[0]))).toBe(false)
+  })
+
   it('injects system-status facts into the system prompt in system mode', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'xv-system-mode-'))
     temps.push(dir)
