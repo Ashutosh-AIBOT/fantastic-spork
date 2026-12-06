@@ -1,7 +1,6 @@
 import { IpcChannels } from '../../shared/ipc-contract'
 import { resolveRolePolicy } from '../../shared/card-roles'
-import { cuaCoordinator, type CuaUrgency } from '../card-control/cua-coordinator'
-import { type CodingController, handoverGoalsController, listAllFreelancerGoals, readFreelancerGoals } from '../card-control/freelancer-goals'
+import { cuaCoordinator, type CuaUrgency, type CodingController, handoverGoalsController, listAllFreelancerGoals, readFreelancerGoals, type CardControl } from '../card-control'
 import { handleInvoke } from '../ipc/handle'
 import { detectAgents, setAgent } from './agents'
 import { log } from '../logging'
@@ -27,13 +26,13 @@ import {
 } from './morning-routine'
 import type { BackupCleanupRequest, DockerSandboxRunRequest, MalwareScanMode, MalwareScanReport, WorkshopSyncMode } from '../../shared/laptop'
 import { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine, type EngineCardScope } from './agent-bridge'
-import type { CardControl } from '../card-control'
 import type { McpRoute } from './health-server'
 import { registerProtectionIpc } from './protection-ipc'
 import { readToolkit } from '../../../security-scanner/tools/detect'
 import { startScanSchedule } from './scan-schedule'
 import { hasCardToken, rotateCardToken } from './mcp-card-tokens'
 import { mcpConnectSnippets, mcpHierarchySnippets } from './mcp-connect'
+import { agencyEngineConnectSnippets } from './agency-engine-connect'
 import type { McpCardStatus } from '../../shared/card-control'
 import { stopCardActivity } from '../card-activity'
 import { registerAgentLaneIpc } from '../agent-lane'
@@ -76,6 +75,8 @@ export { startScanSchedule } from './scan-schedule'
 export { mcpScriptPath, mcpConnectSnippets } from './mcp-connect'
 export { askAcp } from './acp'
 export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
+export { ensureCosmicHermesProfile } from './hermes-profile'
+export { ensureAgencyEngineServer, registerAgencyEngineEverywhere, registerAgencyEngineMcp } from './agency-engine-bridge'
 
 /**
  * The laptop side of a Smart AI card: serves its System health page and A2A Agent Bridge, and, when the person has a Smart AI card, starts Hermes and Paperclip if they are not running
@@ -98,6 +99,7 @@ export function mcpCardStatus(control: CardControl, cardId: string, level: strin
     tokenPresent: hasCardToken(cardId),
     tools: control.tiersFor({ card: hierarchyController ? { ...card!, hierarchy: hierarchyController.role } : card }),
     connect: mcpConnectSnippets(cardId),
+    agencyEngine: { connect: agencyEngineConnectSnippets() },
     ...(hierarchyController ? { hierarchyController } : {})
   }
 }

@@ -11,7 +11,7 @@ describe('card sections', () => {
   it('groups by card type in the type order; a card without a type is a freelancer card; empty sections are left out', () => {
     const s = groupCardsByType(cards)
     expect(s.map((x) => [x.typeId, x.items.map((i) => i.id)])).toEqual([['freelance', ['2', '3']], ['content_creation', ['1']], ['social_media', ['4']]])
-    expect(s[0].label).toMatch(/Freelancing/)
+    expect(s[0].label).toMatch(/Freelancer/)
     expect(groupCardsByType([])).toEqual([])
   })
 })

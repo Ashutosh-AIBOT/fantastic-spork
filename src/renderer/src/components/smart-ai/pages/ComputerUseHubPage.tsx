@@ -85,56 +85,56 @@ export function ComputerUseHubPage({ ctx }: { ctx: CardContext }): React.JSX.Ele
           <h1 className="s-febf4dca">Computer Use Hub · {ctx.label}</h1>
           <p className="u-muted s-dbbc2377">All active Xomni, Hermes &amp; OpenClaw Computer Use agents across cards, live RAM Guard, and A2A resource negotiation. Tasks auto-turn OFF on finish.</p>
         </div>
-        <button type="button" onClick={() => void toggleThisCard(!mySession)} style={{ padding: '6px 12px', borderRadius: 8, border: '1px solid var(--border-strong)', background: mySession ? 'rgba(239,68,68,0.18)' : 'rgba(34,197,94,0.18)', color: 'var(--text)', cursor: 'pointer', fontWeight: 600, fontSize: 12 }}>
+        <button type="button" onClick={() => void toggleThisCard(!mySession)} className={`cua-toggle-btn ${mySession ? 'cua-toggle-btn--on' : 'cua-toggle-btn--off'}`} style={{ padding: '6px 12px', borderRadius: 8, fontWeight: 600, fontSize: 12 }}>
           {mySession ? 'Turn OFF This Card' : 'Turn ON This Card'}
         </button>
       </header>
 
-      <section style={{ padding: 12, borderRadius: 12, border: '1px solid var(--border-subtle)', background: 'rgba(255,255,255,0.02)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <section className="cua-section" style={{ padding: 12, borderRadius: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <div>
             <strong>System RAM: {ram.usedGb} GB / {ram.totalGb} GB ({ram.usedPercent}%)</strong>
-            {overLimit ? <span style={{ marginLeft: 8, color: '#f87171', fontSize: 12 }}>⚠ Above {settings.ramLimitPercent}% limit</span> : null}
+            {overLimit ? <span className="cua-warn-text" style={{ marginLeft: 8, fontSize: 12 }}>⚠ Above {settings.ramLimitPercent}% limit</span> : null}
           </div>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, cursor: 'pointer' }}>
             <input type="checkbox" checked={settings.autoKillEnabled} onChange={(e) => void saveSettings({ autoKillEnabled: e.target.checked })} />
             <span>Auto-kill lowest priority task when over limit</span>
           </label>
         </div>
-        <div style={{ height: 8, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-          <div style={{ width: `${Math.min(100, ram.usedPercent)}%`, height: '100%', background: overLimit ? '#ef4444' : '#38bdf8' }} />
+        <div className="cua-meter-track" style={{ height: 8, borderRadius: 999, overflow: 'hidden' }}>
+          <div className={overLimit ? 'cua-meter-fill--over' : 'cua-meter-fill'} style={{ width: `${Math.min(100, ram.usedPercent)}%`, height: '100%' }} />
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12 }}>
           <span className="u-muted">RAM Limit:</span>
           <input type="range" min={40} max={95} value={limitDraft} onChange={(e) => setLimitDraft(Number(e.target.value))} onMouseUp={() => void saveSettings({ ramLimitPercent: limitDraft })} onTouchEnd={() => void saveSettings({ ramLimitPercent: limitDraft })} />
           <span>{limitDraft}%</span>
-          <button type="button" onClick={() => void saveSettings({ ramLimitPercent: limitDraft })} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border-subtle)', background: 'transparent', color: 'var(--text)', cursor: 'pointer' }}>Apply</button>
+          <button type="button" onClick={() => void saveSettings({ ramLimitPercent: limitDraft })} className="cua-apply-btn" style={{ fontSize: 11, padding: '2px 8px', borderRadius: 6 }}>Apply</button>
           <span className="u-muted" style={{ marginLeft: 'auto' }}>{settings.autoKillEnabled ? 'Guard Active' : 'OS Default (No Auto-Kill)'}</span>
         </div>
       </section>
 
-      <section style={{ padding: 12, borderRadius: 12, border: '1px solid var(--border-subtle)', background: 'rgba(255,255,255,0.02)' }}>
+      <section className="cua-section" style={{ padding: 12, borderRadius: 12 }}>
         <h2 style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Active &amp; Queued Card Agents ({sessions.length})</h2>
         {sessions.length === 0 ? (
           <p className="u-muted" style={{ fontSize: 12 }}>No cards are currently using Computer Use. Turn ON a card from the Right Sidebar or via MCP.</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {sessions.map((s) => (
-              <div key={s.sessionId} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border-subtle)', background: 'rgba(0,0,0,0.2)' }}>
+              <div key={s.sessionId} className="cua-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '8px 10px', borderRadius: 8 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <div style={{ fontSize: 12.5, fontWeight: 600 }}>
-                    {s.cardName} <span className="u-muted">({s.level})</span> · <span style={{ padding: '1px 6px', borderRadius: 6, background: 'rgba(56,189,248,0.18)', color: '#7dd3fc', fontSize: 11 }}>{s.agent}</span> <span className="u-muted">[{s.source.toUpperCase()}]</span>
+                    {s.cardName} <span className="u-muted">({s.level})</span> · <span className="cua-agent-chip" style={{ padding: '1px 6px', borderRadius: 6, fontSize: 11 }}>{s.agent}</span> <span className="u-muted">[{s.source.toUpperCase()}]</span>
                   </div>
                   <div className="u-muted" style={{ fontSize: 11.5 }}>
                     Task: {s.task} {s.resource ? `· Lock: ${s.resource}` : ''} · Urgency: {s.urgency} · Est: {s.estimatedTimeSec}s · ~{s.ramMb} MB
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontSize: 10.5, padding: '2px 7px', borderRadius: 999, background: s.status === 'queued' ? 'rgba(245,158,11,0.2)' : 'rgba(34,197,94,0.2)', color: s.status === 'queued' ? '#fbbf24' : '#4ade80' }}>{s.status.toUpperCase()}</span>
+                  <span className={s.status === 'queued' ? 'cua-status-chip--queued' : 'cua-status-chip--on'} style={{ fontSize: 10.5, padding: '2px 7px', borderRadius: 999 }}>{s.status.toUpperCase()}</span>
                   {s.status === 'queued' ? (
-                    <button type="button" onClick={() => void api?.cuaHubForceStart?.({ cardId: s.cardId }).then(load)} style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'rgba(56,189,248,0.18)', color: 'var(--text)', cursor: 'pointer' }}>Force Start</button>
+                    <button type="button" onClick={() => void api?.cuaHubForceStart?.({ cardId: s.cardId }).then(load)} className="cua-force-btn" style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6 }}>Force Start</button>
                   ) : null}
-                  <button type="button" onClick={() => void api?.cuaHubKillSession?.({ cardId: s.cardId }).then(load)} style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6, border: '1px solid rgba(239,68,68,0.4)', background: 'rgba(239,68,68,0.15)', color: '#fca5a5', cursor: 'pointer' }}>Stop</button>
+                  <button type="button" onClick={() => void api?.cuaHubKillSession?.({ cardId: s.cardId }).then(load)} className="cua-stop-btn" style={{ fontSize: 11, padding: '3px 8px', borderRadius: 6 }}>Stop</button>
                 </div>
               </div>
             ))}
@@ -142,14 +142,14 @@ export function ComputerUseHubPage({ ctx }: { ctx: CardContext }): React.JSX.Ele
         )}
       </section>
 
-      <section style={{ padding: 12, borderRadius: 12, border: '1px solid var(--border-subtle)', background: 'rgba(255,255,255,0.02)' }}>
+      <section className="cua-section" style={{ padding: 12, borderRadius: 12 }}>
         <h2 style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>A2A Resource Negotiation &amp; Guard Log ({feed.length})</h2>
         {feed.length === 0 ? (
           <p className="u-muted" style={{ fontSize: 12 }}>No A2A handoffs or RAM guard events yet.</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 220, overflowY: 'auto' }}>
             {feed.map((m) => (
-              <div key={m.id} style={{ fontSize: 11.5, padding: '6px 8px', borderRadius: 6, background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border-subtle)' }}>
+              <div key={m.id} className="cua-feed-item" style={{ fontSize: 11.5, padding: '6px 8px', borderRadius: 6 }}>
                 <strong>{m.fromLabel} → {m.toLabel}</strong> <span className="u-muted">[{m.outcome}]</span>: {m.message}
               </div>
             ))}

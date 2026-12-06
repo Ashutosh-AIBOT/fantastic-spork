@@ -28,7 +28,7 @@ const DETECT_GOOGLE_BLOCK_SCRIPT = `(() => {
 const HIDE_WEBDRIVER_SCRIPT = `(() => {
   try {
     Object.defineProperty(navigator, 'webdriver', { get: () => undefined, configurable: true });
-  } catch (_) {}
+  } catch (_) { /* page script: webdriver spoof is best-effort */ }
 })()`
 
 async function pageLooksBlocked(contents: WebContents): Promise<boolean> {

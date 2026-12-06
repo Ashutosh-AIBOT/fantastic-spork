@@ -12,6 +12,13 @@ export const DATA_PLACES: readonly DataPlace[] = [
   { dir: 'day-brain', label: 'Day brain', keeps: 'Its switch, the morning plan draft and any proposed re-plan.', retention: 'Per day' },
   { dir: 'context', label: 'Agent context files', keeps: 'The short files every agent reads first (who you are, goals, the day\'s digest).', retention: 'Rewritten daily' },
   { dir: 'morning-reports', label: 'Morning reports', keeps: 'The laptop\'s morning check results.', retention: 'Kept' },
-  { dir: 'agent-lane', label: 'Agent code lane', keeps: 'The lane\'s settings and its own working copy of the code.', retention: 'Until removed' }
+  { dir: 'agent-lane', label: 'Agent code lane', keeps: 'The lane\'s settings and its own working copy of the code.', retention: 'Until removed' },
+  { dir: 'freelancer-workspaces', label: 'Freelancer workspaces', keeps: 'Per-card freelancer workspace files, goals and deliverables.', retention: 'Until you delete the card' },
+  { dir: 'card-guardrails', label: 'Card guardrails', keeps: 'Per-card guardrail rules the card\'s agent must follow.', retention: 'Until you change it' },
+  { dir: 'freelancer-harness', label: 'Freelancer harness', keeps: 'The freelancer automation harness\'s settings and run state.', retention: 'Until removed' },
+  { dir: 'card-xomni', label: 'Card Xomni files', keeps: 'Per-card Xomni files, including focus priorities.', retention: 'Until the card is deleted' },
+  { dir: 'focus-scores', label: 'Focus scores', keeps: 'Per-card focus-tracking scores over time.', retention: 'Kept' },
+  { dir: 'skills-vault', label: 'Skills vault', keeps: 'Promoted skills that survive even if the card that learned them is deleted.', retention: 'For ever (by design)' },
+  { dir: 'voice-models', label: 'Voice models', keeps: 'Downloaded offline speech models for voice mode.', retention: 'Until you remove them' }
 ]
 export interface DataPlaceView extends DataPlace { path: string; exists: boolean; bytes: number; files: number }

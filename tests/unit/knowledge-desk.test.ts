@@ -103,7 +103,8 @@ describe('learning times', () => {
 })
 
 describe('desk MCP tools', () => {
-  const s = new DeskStore(tmp(), () => T); const d = { desk: { list: (p: string, o: never) => s.list(p, o), history: (p: string) => s.history(p), add: (p: string, r: unknown, by: string) => s.add(p, r, by), learnNow: async () => ({ personId: 'p', at: 1, read: 3, kept: 1, byKind: { news: 1, important: 0, critical: 0 } }) } } as never
+  // desk_today looks up localDay(Date.now()), so the store here must share the real clock, not the fixed T used elsewhere.
+  const s = new DeskStore(tmp(), Date.now); const d = { desk: { list: (p: string, o: never) => s.list(p, o), history: (p: string) => s.history(p), add: (p: string, r: unknown, by: string) => s.add(p, r, by), learnNow: async () => ({ personId: 'p', at: 1, read: 3, kept: 1, byKind: { news: 1, important: 0, critical: 0 } }) } } as never
   const t = Object.fromEntries(deskTools(d).map((x) => [x.name, x])); const ctx = { personId: 'p', caller: 'mcp:hermes' }
   it('add, read, today, history; a repeat and a bad link are refused with a reason; no delete tool exists', async () => {
     expect(await t.desk_add!.run({ kind: 'important', title: 'Tax rule for freelancers', url: 'https://a.com/t', reason: 'income' }, ctx)).toMatchObject({ added: true, item: { addedBy: 'hermes' } })

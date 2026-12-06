@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import { formatGapMinutes, type HourlyDeltaEntry, type SystemModeState, type SystemQueueTask, type SystemTaskStatus } from '../../../../../shared/system-mode'
 
-const STATUS_COLOR: Record<SystemTaskStatus, string> = {
-  done: '#33e6a1',
-  deferred: '#fbbf24',
-  pending: '#9ca3af',
-  failed: '#f87171'
+const STATUS_DOT_CLASS: Record<SystemTaskStatus, string> = {
+  done: 'sm-status-dot--done',
+  deferred: 'sm-status-dot--deferred',
+  pending: 'sm-status-dot--pending',
+  failed: 'sm-status-dot--failed'
 }
 
 const fmtHm = (iso?: string): string => (iso ? new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—')
@@ -15,7 +15,7 @@ function ScheduleTaskRow({ task, onToggle }: { task: SystemQueueTask; onToggle?:
     <div className="mg-point" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 4, opacity: task.enabled ? 1 : 0.6 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}>
-          <span style={{ width: 7, height: 7, borderRadius: '50%', background: STATUS_COLOR[task.status] ?? '#9ca3af' }} />
+          <span className={STATUS_DOT_CLASS[task.status] ?? 'sm-status-dot--pending'} style={{ width: 7, height: 7, borderRadius: '50%' }} />
           <strong>{task.level}</strong> · {task.title}
         </span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11.5 }} className="u-muted">
@@ -30,7 +30,7 @@ function ScheduleTaskRow({ task, onToggle }: { task: SystemQueueTask; onToggle?:
         </span>
       </div>
       {task.response || task.reason ? (
-        <div style={{ fontSize: 12, color: 'var(--text-muted)', paddingLeft: 13 }}>{task.response || task.reason}</div>
+        <div className="u-muted" style={{ fontSize: 12, paddingLeft: 13 }}>{task.response || task.reason}</div>
       ) : null}
     </div>
   )
@@ -40,7 +40,7 @@ function DeltaEntryCard({ entry }: { entry: HourlyDeltaEntry }): React.JSX.Eleme
   return (
     <div className="mg-point" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', fontSize: 12 }}>
-        <strong style={{ color: '#38bdf8' }}>{fmtHm(entry.fromIso)} → {fmtHm(entry.toIso)} · {entry.trigger}</strong>
+        <strong className="sm-delta-head">{fmtHm(entry.fromIso)} → {fmtHm(entry.toIso)} · {entry.trigger}</strong>
         <span className="u-muted">+{formatGapMinutes(entry.gapMinutes)} gap</span>
       </div>
       <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5 }}>
@@ -49,7 +49,7 @@ function DeltaEntryCard({ entry }: { entry: HourlyDeltaEntry }): React.JSX.Eleme
       {entry.cardDeltas.length > 0 ? (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, width: '100%' }}>
           {entry.cardDeltas.map((cd) => (
-            <span key={cd.cardId} className="mg-badge" style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--text-muted)' }}>
+            <span key={cd.cardId} className="mg-badge mg-badge--muted">
               {cd.cardLabel}: {cd.improvements[0]}
             </span>
           ))}
@@ -86,11 +86,11 @@ export function MyGoalsSystemSection({
       <div className="mg-card-head">
         <div className="mg-card-head-main">
           <h4 style={{ margin: 0, whiteSpace: 'nowrap' }}>⚡ Today System Logs · 2h–2h30m ({date})</h4>
-          <span className="mg-badge" style={{ background: 'rgba(51,230,161,0.14)', color: '#33e6a1', flexShrink: 0 }}>
+          <span className="mg-badge mg-badge--success" style={{ flexShrink: 0 }}>
             {state?.active ? 'Auto-Active' : 'Initializing'}
           </span>
           {gap > 0 ? (
-            <span className="mg-badge" style={{ background: 'rgba(56,189,248,0.14)', color: '#38bdf8', flexShrink: 0 }}>
+            <span className="mg-badge mg-badge--info" style={{ flexShrink: 0 }}>
               Resumed +{formatGapMinutes(gap)}
             </span>
           ) : null}
@@ -108,7 +108,7 @@ export function MyGoalsSystemSection({
       {state ? (
         <>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: 12 }} className="u-muted">
-            <span>🌍 Earthly Scan: <strong style={{ color: state.earthScan.status === 'done' ? '#33e6a1' : '#fbbf24' }}>{state.earthScan.status}</strong> ({state.earthScan.routedToWorkspace ? 'routed via Workspace' : 'pending relay'})</span>
+            <span>🌍 Earthly Scan: <strong className={state.earthScan.status === 'done' ? 'sm-scan-ok' : 'sm-scan-pending'}>{state.earthScan.status}</strong> ({state.earthScan.routedToWorkspace ? 'routed via Workspace' : 'pending relay'})</span>
             {state.nextAnalysisAt ? <span>⏱ Next 2h–2h30m check: <strong className="u-text">{fmtHm(state.nextAnalysisAt)}</strong></span> : null}
           </div>
 

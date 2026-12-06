@@ -35,7 +35,8 @@ vi.mock('../../src/main/website-scrapers', () => ({
   })
 }))
 
-vi.mock('../../src/main/knowledge', () => ({
+vi.mock('../../src/main/knowledge', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
   appKnowledge: () => null
 }))
 

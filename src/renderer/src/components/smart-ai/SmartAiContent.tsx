@@ -26,13 +26,13 @@ export function SmartAiContent({ project, openGroup }: { project: DashboardProje
     (activePerson ? { id: activePerson.id } : null) ??
     (isVoidPlans ? personBySlug('ashutosh') : null)
   const go = (page: string): void => useDashboardStore.getState().setBasicNavigation(project.id, page === 'dashboard' ? 'dashboard' : `${PAGE_KEY}${page}`)
-  if (openGroup === 'xomni') return <SmartAiXomni project={project} />
   const C_PAGE_KEY = 'c:page:'
   const page = active?.startsWith(PAGE_KEY)
     ? active.slice(PAGE_KEY.length)
     : active?.startsWith(C_PAGE_KEY)
       ? active.slice(C_PAGE_KEY.length)
       : 'dashboard'
+  if (openGroup === 'xomni') return <SmartAiXomni project={project} />
   if (isCommonTab(page)) return <section className="ws-content is-bare s-9f5515c8" aria-label={project.name}><CardCommonPage tab={page} /></section>
   return (
     <section className="ws-content is-bare s-2372ee4c" aria-label={project.name} data-testid="smart-ai-page">

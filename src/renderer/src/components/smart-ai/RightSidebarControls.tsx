@@ -5,13 +5,7 @@ import { resolveRolePolicy } from '../../../../shared/card-roles'
 import type { AgentScope } from '../../../../shared/contracts/collections'
 import { useCurrentCard } from '../../lib/activity/use-card-activity'
 import { AiModeBar } from '../ai-settings'
-import { EngineSwitcher } from '../agents/EngineSwitcher'
-import { FormatChips } from '../agents/FormatChips'
-import { ModeBar } from '../agents/ModeBar'
-import { ModeExtras } from '../agents/ModeSwitch'
-import { useAiMode, useAnswerMode } from '../agents/use-answer-mode'
-import { useCardChatControls } from '../agents/use-card-chat-controls'
-import { readEngine, saveEngine } from '../agents/engine-chat'
+import { EngineSwitcher, FormatChips, ModeBar, ModeExtras, useAiMode, useAnswerMode, useCardChatControls, readEngine, saveEngine } from '../agents'
 import { useCardAiName } from '../xomni-voice/useCardAiName'
 import { RightSidebarAudio } from './RightSidebarAudio'
 import { RightSidebarComputerUse } from './RightSidebarComputerUse'
@@ -54,12 +48,13 @@ export function RightSidebarControls({
   const mode = entry?.mode ?? 'normal'
 
   return (
-    <div data-testid="right-sidebar-controls" style={{ border: '1px solid var(--border-subtle)', borderRadius: 12, padding: 10, marginBottom: 10, background: 'rgba(255,255,255,0.025)' }}>
+    <div data-testid="right-sidebar-controls" className="rp-panel">
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'transparent', border: 'none', color: 'var(--text)', cursor: 'pointer', padding: '2px 0', fontSize: 12, fontWeight: 600 }}
+          className="rp-header-btn"
+          style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '2px 0', fontSize: 12, fontWeight: 600 }}
         >
           <span>🎛️ {aiName} · Controls</span>
           <span className="u-muted">{open ? '▾' : '▸'}</span>
@@ -68,7 +63,8 @@ export function RightSidebarControls({
           type="button"
           title={`Rename ${aiName}`}
           onClick={() => { setDraftName(aiName); setRenaming((v) => !v) }}
-          style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)', borderRadius: 6, color: 'var(--text-muted)', cursor: 'pointer', fontSize: 10.5, padding: '1px 6px' }}
+          className="rp-icon-btn"
+          style={{ borderRadius: 6, fontSize: 10.5, padding: '1px 6px' }}
         >
           ✎
         </button>
@@ -78,13 +74,14 @@ export function RightSidebarControls({
           onSubmit={(e) => { e.preventDefault(); saveCustomAiName(effectiveId, draftName); setRenaming(false) }}
           style={{ display: 'flex', gap: 4, marginTop: 6 }}
         >
-          <input value={draftName} onChange={(e) => setDraftName(e.target.value)} placeholder="AI name…" style={{ flex: 1, fontSize: 11, padding: '3px 7px', borderRadius: 6, border: '1px solid var(--border-subtle)', background: 'rgba(0,0,0,0.25)', color: 'var(--text)' }} />
-          <button type="submit" style={{ fontSize: 10.5, padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border-strong)', background: 'rgba(217,119,87,0.2)', color: 'var(--text)', cursor: 'pointer' }}>Save</button>
+          <input value={draftName} onChange={(e) => setDraftName(e.target.value)} placeholder="AI name…" className="rp-input-dark" style={{ flex: 1, fontSize: 11, padding: '3px 7px', borderRadius: 6 }} />
+          <button type="submit" className="rp-save-btn" style={{ fontSize: 10.5, padding: '2px 8px', borderRadius: 6 }}>Save</button>
         </form>
       ) : null}
       {open ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 10 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 7, background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-subtle)', borderRadius: 10, padding: 9 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 12 }}>
+          <div className="rp-subpanel" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 11 }}>
+            <div className="rp-section-caption">🧠 Engine</div>
             <EngineSwitcher
               currentEngine={engine}
               primaryName={aiName}
@@ -99,11 +96,15 @@ export function RightSidebarControls({
                 }
               }}
             />
-            {engine === 'xomni' ? <AiModeBar refreshKey={entry?.msgCount ?? 0} /> : null}
             {engine === 'xomni' ? (
-              <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />
+              <>
+                <div className="rp-divider" />
+                <div className="rp-section-caption">💬 Answer style</div>
+                <AiModeBar refreshKey={entry?.msgCount ?? 0} />
+                <ModeBar mode={chosen.mode} budgetSec={chosen.budgetSec} aiMode={aiMode} onChange={(m) => setChosen({ mode: m, budgetSec: null })} />
+              </>
             ) : null}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
               <FormatChips id={id} />
             </div>
             <ModeExtras mode={mode} onQuick={entry?.onQuick} />

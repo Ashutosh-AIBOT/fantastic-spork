@@ -46,7 +46,7 @@ export function GoalAndStagesSection({
       <div className="mg-card-head">
         <div className="mg-card-head-main">
           <span className="u-label u-warn s-70322fa9" style={{ flexShrink: 0 }}>The goal</span>
-          <span className="mg-badge" style={{ background: 'rgba(235,118,66,0.16)', color: 'var(--accent)', flexShrink: 0 }}>
+          <span className="mg-badge rp-badge-accent" style={{ flexShrink: 0 }}>
             Stage {currentStage} · {currentStageObj?.s || 'On track'}
           </span>
           {!expanded ? <span className="mg-collapsed-preview">{goal.headline}</span> : null}

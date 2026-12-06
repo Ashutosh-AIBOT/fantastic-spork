@@ -50,7 +50,7 @@ export function PlanActions({ tasks }: { tasks: PlanTask[] }): React.JSX.Element
   return (
     <div data-testid="plan-actions" className="cx-plan">
       <div className="pa-note">Today's plan{existing.length ? ' (after what is already scheduled)' : ''}</div>
-      <ol>{mine.map((p) => <li key={p.title} data-testid="plan-task"><b>{p.start}–{p.end}</b> {p.card ? <span className="mg-badge" style={{ marginRight: 6, background: 'rgba(99,102,241,0.16)', color: '#a5b4fc' }}>{p.card}</span> : null}{p.title}{p.reason ? <span className="u-muted"> · {p.reason}</span> : null}</li>)}</ol>
+      <ol>{mine.map((p) => <li key={p.title} data-testid="plan-task"><b>{p.start}–{p.end}</b> {p.card ? <span className="mg-badge rp-badge-card" style={{ marginRight: 6 }}>{p.card}</span> : null}{p.title}{p.reason ? <span className="u-muted"> · {p.reason}</span> : null}</li>)}</ol>
       {plan.dropped.length ? <div className="pa-note">Did not fit today: {plan.dropped.map((d) => d.title).join(', ')}</div> : null}
       <div className="pa-actions">
         <button type="button" className="pa-info-btn" data-testid="plan-add-today" disabled={busy !== null || !mine.length} onClick={() => void add('today')}>Add to today's schedule</button>

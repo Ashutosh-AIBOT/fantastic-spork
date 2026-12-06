@@ -11,6 +11,8 @@ import { viewportBounds } from '../layout/AppGeometry'
 import { AppViewRouter } from '../layout/AppViewRouter'
 import { useActiveCompanyId } from '../lib/active-company'
 import { useSpecialCardUi } from '../lib/special-card-ui'
+import { useCurrentCard } from '../lib/activity/use-card-activity'
+import { CardMascot } from '../components/smart-ai'
 
 import type { AppCtx } from './use-app'
 
@@ -21,6 +23,7 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
   const suiteId = activePlatformControl?.platform === 'website-control' ? undefined : activePlatformControl?.platform // the website control is not a power: it is always there on a website tab
   const suitePower = suiteId && powerProject ? { suiteId, suiteName: suiteRegistry.get(suiteId)?.name ?? suiteId, allowed: isPowerOn(powerProject.powers, suiteId), projectId: powerProject.id } : null
   const home = useHomeView()
+  const cardCtx = useCurrentCard((s) => s.ctx)
   const specialKind = useSpecialCardUi((s) => s.activeKind)
   const companyId = c.activeCompany?.id ?? null
   useEffect(() => { useActiveCompanyId.setState({ id: companyId }) }, [companyId])
@@ -206,6 +209,9 @@ export function AppBody({ c }: { c: AppCtx }): React.JSX.Element | null {
           }}
         />
         )}
+        {cardCtx.cardId !== 'app' ? (
+          <CardMascot scope="card" id={cardCtx.cardId} title={cardCtx.label} level={cardCtx.level} />
+        ) : null}
       </div>
     </>
   )

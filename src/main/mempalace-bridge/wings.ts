@@ -1,4 +1,4 @@
-import type { ToolContext } from '../card-control/types'
+import type { ToolContext } from '../card-control'
 
 const sanitizePart = (raw: string | undefined, fallback: string): string => {
   const cleaned = String(raw ?? '')

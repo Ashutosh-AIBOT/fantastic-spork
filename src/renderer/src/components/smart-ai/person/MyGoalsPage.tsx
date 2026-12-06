@@ -115,7 +115,7 @@ export function MyGoalsPage({
         <div className="mg-card-head">
           <div className="mg-card-head-main">
             <strong style={{ fontSize: 15, whiteSpace: 'nowrap', flexShrink: 0 }}>🧭 {plan.year} Master Roadmap</strong>
-            <span className="mg-badge" style={{ background: readOnlyPlan ? 'rgba(251,191,36,0.16)' : 'rgba(51,230,161,0.16)', color: readOnlyPlan ? '#fbbf24' : '#33e6a1', flexShrink: 0 }}>
+            <span className={`mg-badge ${readOnlyPlan ? 'mg-badge--warning' : 'mg-badge--success'}`} style={{ flexShrink: 0 }}>
               {readOnlyPlan ? `v${activeEntry.version} · Historical` : `v${activeEntry.version} · Active`}
             </span>
             {!yearExpanded ? (
@@ -142,15 +142,15 @@ export function MyGoalsPage({
           <>
             <div className="mg-kpi-grid">
               {[
-                { label: 'Months Planned', val: `${stats.monthsPlanned}/12`, color: '#38bdf8' },
-                { label: 'Days Planned', val: String(stats.daysPlanned), color: '#f0f3f6' },
-                { label: 'Days Completed', val: String(stats.daysCompleted), color: '#33e6a1' },
-                { label: 'Avg Day Score', val: stats.avgScore !== null ? `${stats.avgScore}/100` : '—', color: '#fbbf24' },
-                { label: 'Hours Logged', val: `${stats.totalHours}h`, color: '#a78bfa' }
+                { label: 'Months Planned', val: `${stats.monthsPlanned}/12`, cls: 'mg-kpi-info' },
+                { label: 'Days Planned', val: String(stats.daysPlanned), cls: 'mg-kpi-text' },
+                { label: 'Days Completed', val: String(stats.daysCompleted), cls: 'mg-kpi-success' },
+                { label: 'Avg Day Score', val: stats.avgScore !== null ? `${stats.avgScore}/100` : '—', cls: 'mg-kpi-warning' },
+                { label: 'Hours Logged', val: `${stats.totalHours}h`, cls: 'mg-kpi-accent2' }
               ].map((k) => (
                 <div key={k.label} className="mg-kpi">
                   <span className="u-label">{k.label}</span>
-                  <span className="mg-kpi-val" style={{ color: k.color }}>{k.val}</span>
+                  <span className={`mg-kpi-val ${k.cls}`}>{k.val}</span>
                 </div>
               ))}
             </div>
@@ -199,7 +199,7 @@ export function MyGoalsPage({
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', fontSize: 12.5, fontWeight: 600 }}>
                         <span>M{m.month} · {m.name.slice(0, 3)}</span>
-                        <span style={{ color: comp.done > 0 ? '#33e6a1' : hasPlan ? '#38bdf8' : '#6b7280', fontSize: 11 }}>
+                        <span className={comp.done > 0 ? 'mg-month-comp--done' : hasPlan ? 'mg-month-comp--has' : 'mg-month-comp--none'} style={{ fontSize: 11 }}>
                           {comp.total > 0 ? `${comp.done}/${comp.total}d` : hasPlan ? `${m.weeks.length}w` : '·'}
                         </span>
                       </div>

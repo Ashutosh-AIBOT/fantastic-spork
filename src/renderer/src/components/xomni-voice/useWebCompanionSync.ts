@@ -1,8 +1,7 @@
 import { useEffect, type Dispatch, type SetStateAction } from 'react'
 import { markInterrupted } from '../../lib/chats/jobs'
 import { mirrorChats } from '../../lib/chats/mirror'
-import type { ChatMsg } from '../agents/ChatMessageThread'
-import { CHAT_SAVED } from '../agents/engine-chat'
+import { CHAT_SAVED, type ChatMsg } from '../agents'
 
 /** Keeps localStorage chats mirrored to ~/.cosmic/chats and applies live updates from the Web Companion. */
 export function useWebCompanionSync(

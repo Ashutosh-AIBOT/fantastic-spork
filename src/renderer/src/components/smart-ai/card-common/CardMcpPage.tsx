@@ -66,6 +66,21 @@ export function CardMcpPage({ ctx }: { ctx: CardContext }): React.JSX.Element {
           </div>
         )) : null}
       </section>
+      {s ? (
+        <section className="u-card" data-testid="mcp-agency-engine">
+          <strong>🗂️ Agency Engine — project / phase / ticket / gate tracker</strong>
+          <span className="u-muted s-11fcdc57">One tracker for every project (not just this card): the same connect snippet everywhere, and Xomni already has native access to it.</span>
+          {(['claude', 'agy', 'hermes', 'openclaw'] as const).map((k) => (
+            <div key={`ae-${k}`} className="s-5095f43b">
+              <span className="s-d69bb3ff">
+                <span>{k === 'claude' ? 'Claude Code (terminal)' : k === 'agy' ? 'AGY / Antigravity (terminal)' : k === 'hermes' ? 'Hermes (config.yaml)' : 'OpenClaw (mcp config)'}</span>
+                <button type="button" className="u-ghost" data-testid={`mcp-ae-copy-${k}`} onClick={() => copy(`ae-${k}`, s.agencyEngine.connect[k])}>{copied === `ae-${k}` ? 'Copied' : 'Copy'}</button>
+              </span>
+              <pre data-testid={`mcp-ae-connect-${k}`} className="u-s2 u-bd s-cc47aa08">{s.agencyEngine.connect[k]}</pre>
+            </div>
+          ))}
+        </section>
+      ) : null}
       {s?.hierarchyController ? (
         <section className="u-card" data-testid="mcp-hierarchy-controller">
           <strong>👑 {s.hierarchyController.label}</strong>

@@ -95,7 +95,7 @@ export function Dashboard({
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
                   <b className="u-text" style={{ fontSize: 13.5 }}>{todayGoal.day.title}</b>
-                  <span className="mg-badge" style={{ color: RESULT_STATUS_META[todayGoal.result?.status ?? 'pending'].color, background: RESULT_STATUS_META[todayGoal.result?.status ?? 'pending'].bg }}>
+                  <span className={`mg-badge ${RESULT_STATUS_META[todayGoal.result?.status ?? 'pending'].className}`}>
                     {RESULT_STATUS_META[todayGoal.result?.status ?? 'pending'].label}
                     {typeof todayGoal.result?.score === 'number' ? ` · ${todayGoal.result.score}/100` : ''}
                   </span>

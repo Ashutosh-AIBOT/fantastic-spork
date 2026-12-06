@@ -67,6 +67,10 @@ export interface AppSettings {
   showDashboardAttention?: boolean
   /** When true, display Decision Vault card on dashboard. Default: true. */
   showDashboardDecisionVault?: boolean
+  /** When true, the floating assistant mascot is shown over every page inside a card. Default: true. */
+  mascotEnabled?: boolean
+  /** Which of the 6 colour packages the mascot avatar uses. Default: 'purple'. */
+  mascotPack?: 'purple' | 'blue' | 'teal' | 'pink' | 'orange' | 'green'
 }
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
@@ -103,6 +107,8 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   showProfileScopeSelector: false,
   showObserverViewHeader: false,
   showProjectCardsInProfileMenu: true,
+  mascotEnabled: true,
+  mascotPack: 'purple',
   sidebarButtons: {
     newProject: false,
     newProfile: false,

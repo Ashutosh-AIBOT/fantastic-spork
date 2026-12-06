@@ -1,5 +1,5 @@
 import { statusOrNone } from '../dashboard/project-chat-status'
-import { BrowserWindow, session, type WebContentsView } from 'electron'
+import { log } from '../logging'; import { BrowserWindow, session, type WebContentsView } from 'electron'
 import { partitionForCard } from '../profiles/session-partition'
 import { syncGoogleSessionToAllProfilePartitions } from '../profiles/google-session-sync'
 import { seedChromeCardProfile } from '../profiles/chrome-browser-auth'
@@ -348,7 +348,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
     await deps.aiSettings?.clearProject(payload.projectId)
     try {
       await session.fromPartition(partitionForCard(payload.projectId, 'slack')).clearStorageData()
-    } catch {}
+    } catch { /* partition may never have been created; deletion still succeeds */ }
     return broadcastSnapshot()
   })
 
@@ -659,7 +659,7 @@ export function registerDashboardIpc(deps: DashboardIpcDeps): DashboardIpcRegist
             : undefined
         const stored = await deps.monitorStore.saveManualToken(payload.key, payload.token, meta)
         if (!stored.plaintext)
-          console.info(`[dashboard] manual token ${payload.key} stored encrypted in vault`)
+          log.info(`manual token ${payload.key} stored encrypted in vault`, undefined, 'system')
         valid = true
         if (check.teamName) vaultTeamName = check.teamName
         if (check.teamId) vaultTeamId = check.teamId

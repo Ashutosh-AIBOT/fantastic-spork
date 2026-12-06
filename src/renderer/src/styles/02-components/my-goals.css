@@ -4,7 +4,7 @@
   padding: 18px 20px;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0.008) 100%), var(--surface-1);
+  background: linear-gradient(180deg, var(--overlay-2) 0%, var(--overlay-1) 100%), var(--surface-1);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -20,7 +20,7 @@
 .mg-kpi {
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  background: var(--surface-2, rgba(255, 255, 255, 0.03));
+  background: var(--surface-2, var(--overlay-3));
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -36,14 +36,14 @@
   padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--overlay-1);
   color: var(--text);
   cursor: pointer;
   text-align: left;
   transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
 }
-.mg-month-btn:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); transform: translateY(-1px); }
-.mg-month-btn.is-active { border-color: var(--accent); background: rgba(235, 118, 66, 0.14); box-shadow: 0 0 0 1px var(--accent) inset; }
+.mg-month-btn:hover { border-color: var(--border-strong); background: var(--overlay-5); transform: translateY(-1px); }
+.mg-month-btn.is-active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
 .mg-month-preview { font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
 .mg-trail {
   display: grid;
@@ -52,7 +52,7 @@
   padding: 12px 14px;
   border-radius: var(--radius-lg, var(--radius-md));
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--overlay-2);
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -68,14 +68,14 @@
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--overlay-3);
   color: var(--text);
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: all 130ms ease;
 }
-.mg-pill:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.07); }
+.mg-pill:hover { border-color: var(--border-strong); background: var(--overlay-7); }
 .mg-pill.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-label); font-weight: 600; }
 .mg-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .mg-point {
@@ -84,7 +84,7 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--overlay-2);
   border: 1px solid var(--border);
   font-size: 13px;
 }
@@ -94,12 +94,12 @@
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--overlay-4);
   color: var(--text-muted);
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
-.mg-toggle-btn:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255, 255, 255, 0.08); }
-.mg-today-chip { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgba(51, 230, 161, 0.18); color: #33e6a1; font-weight: 700; }
+.mg-toggle-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--overlay-8); }
+.mg-today-chip { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--success-soft); color: var(--success); font-weight: 700; }

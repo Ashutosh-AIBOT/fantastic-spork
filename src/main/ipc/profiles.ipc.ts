@@ -465,7 +465,7 @@ export function registerProfileIpc(rawDeps: ProfileIpcDeps): void {
         await deps.aiSettings?.clearProject(pId)
         try {
           await session.fromPartition(partitionForCard(pId, DEFAULT_APP_ID)).clearStorageData()
-        } catch {}
+        } catch { /* partition may never have been created; deletion still succeeds */ }
       }
     } else if (deps.monitorStore) {
       await deps.monitorStore.unassignProjectsForProfile(payload.profileId)

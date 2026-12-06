@@ -9,6 +9,7 @@ import { GeneralTab } from './GeneralTab'
 import { DashboardPrefsTab } from './DashboardPrefsTab'
 import { AdvanceTab } from './AdvanceTab'
 import { SidebarTab } from './SidebarTab'
+import { MascotTab } from './MascotTab'
 import { AiTab } from './AiTab'
 import { AccountsTab } from './AccountsTab'
 import { MaintenanceTab } from './MaintenanceTab'
@@ -25,6 +26,7 @@ export function UnifiedSettingsBody({ activeTab, c }: { activeTab: SettingsTabKe
       {activeTab === 'base-cards' && <BaseCardsSettingsPanel />}
       {activeTab === 'domain-scrapers' && <DomainScrapersTab />}
       {activeTab === 'sidebar' && <SidebarTab c={c} />}
+      {activeTab === 'mascot' && <MascotTab c={c} />}
       {activeTab === 'ai' && <AiTab c={c} />}
       {activeTab === 'accounts' && <AccountsTab c={c} />}
       {activeTab === 'maintenance' && <MaintenanceTab c={c} />}

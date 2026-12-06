@@ -60,8 +60,8 @@ export function WorkspaceFilesPage(): React.JSX.Element {
           {files.map((f) => (
             <li
               key={f.name}
-              className={`rc-ws${selected === f.name ? ' is-active' : ''}`}
-              style={{ cursor: 'pointer', border: selected === f.name ? '1px solid currentColor' : undefined }}
+              className={`rc-ws${selected === f.name ? ' is-active rc-ws--selected' : ''}`}
+              style={{ cursor: 'pointer' }}
               onClick={() => void loadFile(f.name)}
             >
               <span aria-hidden>{f.appendOnlyForMcp ? '📝' : '🔒'}</span>

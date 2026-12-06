@@ -1,0 +1,156 @@
+/* Right Sidebar / Agent Bridge panels: cards, pills, status chips. Colour lives here, never inline. */
+
+.rp-panel { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 11px; margin-bottom: 11px; background: var(--overlay-2); }
+.rp-subpanel { background: var(--overlay-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.rp-section-caption { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.01em; }
+.rp-divider { height: 1px; background: var(--border-subtle); margin: 2px 0; }
+
+/* Left chat-list chrome (card-local, not the shared agents/* components) */
+.cx-mode-toggle { border: 1px solid var(--border-subtle) !important; border-radius: 999px !important; background: var(--overlay-3) !important; width: auto !important; }
+.cx-mode-toggle:hover { background: var(--overlay-6) !important; border-color: var(--border-strong) !important; }
+.cx-chats-heading { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-muted); margin: 4px 0 2px; }
+.rp-card { background: var(--overlay-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+
+.rp-header-btn { background: transparent; border: none; color: var(--text); cursor: pointer; }
+.rp-icon-btn { background: var(--overlay-6); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-muted); cursor: pointer; }
+.rp-input-dark { border: 1px solid var(--border-subtle); background: var(--field-dark); color: var(--text); }
+.rp-code-chip { background: var(--field-dark); border: 1px solid var(--border-subtle); color: var(--text-muted); }
+.rp-save-btn { border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--text); cursor: pointer; }
+
+.rp-pill { border: 1px solid var(--border-strong); background: var(--overlay-6); color: var(--text); cursor: pointer; }
+.rp-chip { background: var(--overlay-5); border-radius: var(--radius-pill); }
+
+.rp-scoped-badge { background: var(--info-soft); border: 1px solid var(--info-border); color: var(--info); }
+.rp-info-text { color: var(--info); }
+.rp-info-chip { background: var(--info-soft); color: var(--info); }
+
+.rp-success-text { color: var(--success); }
+
+.rp-status { border-radius: var(--radius-pill); font-weight: 600; }
+.rp-status--on { background: var(--success-soft); color: var(--success); }
+.rp-status--avail { background: var(--warning-soft); color: var(--warning); }
+.rp-status--off { background: var(--overlay-6); color: var(--text-muted); }
+
+.rp-status2 { border-radius: var(--radius-pill); }
+.rp-status2--queued { background: var(--warning-soft); color: var(--warning); }
+.rp-status2--on { background: var(--success-soft); color: var(--success); }
+.rp-status2--off { background: var(--overlay-8); color: var(--text-muted); }
+
+.rp-badge-card { background: var(--accent2-soft); color: var(--accent2-text); }
+
+.rp-cua-wrap { border: 1px solid var(--border-subtle); background: var(--overlay-1); }
+.rp-cua-wrap--on { background: var(--info-soft); }
+
+.rp-setup-btn { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-text); cursor: pointer; }
+
+.rp-toggle { border: 1px solid var(--border-strong); cursor: pointer; font-weight: 600; }
+.rp-toggle--on { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+.rp-toggle--off { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-text); }
+
+.mg-status--pending { color: var(--text-muted); background: var(--overlay-6); }
+.mg-status--partial { color: var(--warning); background: var(--warning-soft); }
+.mg-status--completed { color: var(--success); background: var(--success-soft); }
+.mg-status--exceeded { color: var(--info); background: var(--info-soft); }
+.mg-status--missed { color: var(--danger); background: var(--danger-soft); }
+
+.rp-badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+/* Computer Use Hub */
+.cua-section { border: 1px solid var(--border-subtle); background: var(--overlay-1); }
+.cua-row { border: 1px solid var(--border-subtle); background: color-mix(in srgb, black 20%, transparent); }
+.cua-feed-item { background: color-mix(in srgb, black 20%, transparent); border: 1px solid var(--border-subtle); }
+.cua-toggle-btn { border: 1px solid var(--border-strong); color: var(--text); cursor: pointer; }
+.cua-toggle-btn--off { background: var(--success-soft); }
+.cua-toggle-btn--on { background: var(--danger-soft); }
+.cua-warn-text { color: var(--danger); }
+.cua-meter-track { background: var(--overlay-8); }
+.cua-meter-fill { background: var(--info); }
+.cua-meter-fill--over { background: var(--danger); }
+.cua-apply-btn { border: 1px solid var(--border-subtle); background: transparent; color: var(--text); cursor: pointer; }
+.cua-agent-chip { background: var(--info-soft); color: var(--info); }
+.cua-status-chip--queued { background: var(--warning-soft); color: var(--warning); }
+.cua-status-chip--on { background: var(--success-soft); color: var(--success); }
+.cua-force-btn { border: 1px solid var(--border-strong); background: var(--info-soft); color: var(--text); cursor: pointer; }
+.cua-stop-btn { border: 1px solid var(--danger-border); background: var(--danger-soft); color: var(--danger); cursor: pointer; }
+
+/* MyGoals: priorities, comments, tags, status dots */
+.mg-badge--info { color: var(--info); background: var(--info-soft); }
+.mg-priority--high { color: var(--danger); }
+.mg-priority--medium { color: var(--warning); }
+.mg-priority--low { color: var(--text-muted); }
+.mg-x-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; }
+.mg-comment-box { background: var(--overlay-3); border: 1px solid var(--border-subtle); }
+.mg-comment-author { color: var(--text); }
+.mg-comment-author--agent { color: var(--info); }
+.mg-tag-chip { background: var(--accent2-soft); border: 1px solid color-mix(in srgb, var(--accent2-text) 40%, transparent); color: var(--text); }
+.mg-dot--pending { background: var(--text-muted); }
+.mg-dot--partial { background: var(--warning); }
+.mg-dot--completed { background: var(--success); }
+.mg-dot--exceeded { background: var(--info); }
+.mg-dot--missed { background: var(--danger); }
+.mg-pill-row-divider { border-top: 1px solid var(--border); }
+.rc-ws--selected { border: 1px solid currentColor; }
+
+.sm-status-dot--done { background: var(--success); }
+.sm-status-dot--deferred { background: var(--warning); }
+.sm-status-dot--pending { background: var(--text-muted); }
+.sm-status-dot--failed { background: var(--danger); }
+.sm-delta-head { color: var(--info); }
+.mg-badge--muted { background: var(--overlay-5); color: var(--text-muted); }
+.mg-badge--success { color: var(--success); background: var(--success-soft); }
+.sm-scan-ok { color: var(--success); }
+.sm-scan-pending { color: var(--warning); }
+.mg-badge--warning { color: var(--warning); background: var(--warning-soft); }
+.mg-kpi-info { color: var(--info); }
+.mg-kpi-text { color: var(--text); }
+.mg-kpi-success { color: var(--success); }
+.mg-kpi-warning { color: var(--warning); }
+.mg-kpi-accent2 { color: var(--accent2-text); }
+.mg-month-comp--done { color: var(--success); }
+.mg-month-comp--has { color: var(--info); }
+.mg-month-comp--none { color: var(--text-muted); }
+.rp-top-divider { border-top: 1px solid var(--border); }
+.rp-pill-muted { color: var(--text-muted); cursor: pointer; }
+.rp-pill-wash { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.rp-progress-track { background: var(--overlay-8); }
+.rp-progress-fill { background: var(--success); }
+.rp-handover-btn { border: 1px solid var(--border-subtle); color: var(--text); }
+.rp-handover-btn--active { background: var(--success-soft); }
+.rp-handover-btn--inactive { background: transparent; }
+.rp-pct-text { color: var(--info); }
+.os-pill { background: var(--overlay-5); border: 1px solid var(--border-subtle); }
+.os-strip { border-bottom: 1px solid var(--border-subtle); background: var(--overlay-1); }
+
+/* Voice setup card */
+.vs-float { background: var(--surface-1); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
+.vs-box { background: var(--overlay-3); border: 1px solid var(--border-subtle); }
+.vs-close-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; }
+.vs-input { border: 1px solid var(--border-subtle); background: var(--field-dark); color: var(--text); }
+.vs-btn { border: none; color: var(--accent-label); cursor: pointer; }
+.vs-btn--green { background: var(--success); }
+.vs-btn--accent { background: var(--accent); }
+.vs-progress-text { color: var(--success); }
+.vs-progress-track { background: var(--overlay-8); }
+.vs-progress-fill { background: var(--success); }
+.vs-err-text { color: var(--danger); }
+
+/* Xomni voice controls */
+.xv-pending-chip { background: var(--warning-soft); border: 1px solid var(--warning-border); color: var(--warning); }
+.xv-allow-btn { border: none; background: var(--success); color: var(--accent-label); cursor: pointer; }
+.xv-cancel-btn { border: none; background: var(--overlay-8); color: var(--text); cursor: pointer; }
+.xv-err-text { color: var(--danger); }
+.xv-status-chip--speaking { color: var(--danger); background: var(--danger-soft); }
+.xv-status-chip--live { color: var(--success); background: var(--success-soft); }
+.xv-status-chip--idle { color: var(--text-muted); background: var(--overlay-6); }
+.xv-stop-btn { border: 1px solid var(--border-strong); background: var(--overlay-6); color: var(--text); cursor: pointer; }
+.xv-live-btn--on { border: none; background: var(--success); color: var(--accent-label); cursor: pointer; }
+.xv-live-btn--off { border: 1px solid var(--border-strong); background: var(--overlay-6); color: var(--text); cursor: pointer; }
+
+/* Freelancer workspace bar */
+.l12-bar { border-bottom: 1px solid var(--border-subtle); background: var(--overlay-1); }
+.l12-tab { color: var(--text); cursor: pointer; }
+.l12-tab--active { border: 1px solid var(--accent); background: var(--accent-soft); }
+.l12-tab--inactive { border: 1px solid var(--border-subtle); background: transparent; }
+.l12-toggle-right { border: 1px solid var(--border-subtle); color: var(--text); cursor: pointer; }
+.l12-toggle-right--open { background: var(--info-soft); }
+.l12-toggle-right--closed { background: transparent; }

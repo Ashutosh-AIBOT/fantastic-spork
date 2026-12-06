@@ -85,18 +85,20 @@ export function RightSidebarComputerUse({
   return (
     <div
       data-testid="right-sidebar-computer-use"
-      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, padding: '7px 9px', borderRadius: 10, border: '1px solid var(--border-subtle)', background: isOn ? 'rgba(56,189,248,0.08)' : 'rgba(255,255,255,0.02)' }}
+      className={`rp-cua-wrap${isOn ? ' rp-cua-wrap--on' : ''}`}
+      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, padding: '7px 9px', borderRadius: 10 }}
     >
       <button
         type="button"
         disabled={busy}
         onClick={() => void toggle()}
         data-testid="right-sidebar-cua-toggle"
-        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, background: 'transparent', border: 'none', color: 'var(--text)', cursor: 'pointer', padding: 0, fontSize: 11.5, fontWeight: 600 }}
+        className="rp-header-btn"
+        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, padding: 0, fontSize: 11.5, fontWeight: 600 }}
         title="Toggle Computer Use for this card (auto-turns OFF when task finishes)"
       >
         <span>🖥️ Computer Use</span>
-        <span style={{ fontSize: 10, padding: '2px 7px', borderRadius: 999, background: isQueued ? 'rgba(245,158,11,0.2)' : isOn ? 'rgba(34,197,94,0.2)' : 'rgba(255,255,255,0.08)', color: isQueued ? '#fbbf24' : isOn ? '#4ade80' : 'var(--text-muted)' }}>
+        <span className={`rp-status2 ${isQueued ? 'rp-status2--queued' : isOn ? 'rp-status2--on' : 'rp-status2--off'}`} style={{ fontSize: 10, padding: '2px 7px' }}>
           {isQueued ? 'QUEUED' : isOn ? `ON${session?.agent ? ` · ${session.agent}` : ''}` : 'OFF'}
         </span>
       </button>

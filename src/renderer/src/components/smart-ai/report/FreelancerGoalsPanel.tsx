@@ -41,13 +41,13 @@ export function FreelancerGoalsPanel({ cardId }: { cardId: string }): React.JSX.
   return (
     <section className="xs-sec" data-testid="freelancer-goals-panel" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {items.map((g) => (
-        <div key={g.cardId} style={{ padding: 10, borderRadius: 10, border: '1px solid var(--border-subtle)', background: 'rgba(255,255,255,0.025)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div key={g.cardId} className="rp-card" style={{ padding: 10, borderRadius: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <div>
-              <strong>💻 {g.cardName}</strong> · <span style={{ color: '#38bdf8', fontWeight: 600 }}>{g.completionPercent}% complete</span>
+              <strong>💻 {g.cardName}</strong> · <span className="rp-pct-text" style={{ fontWeight: 600 }}>{g.completionPercent}% complete</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span className="rc-badge" style={{ background: 'rgba(56,189,248,0.18)', color: '#7dd3fc' }}>Controller: {g.activeController}</span>
+              <span className="rc-badge mg-badge--info">Controller: {g.activeController}</span>
               {CONTROLLERS.map((c) => (
                 <button
                   key={c}
@@ -57,15 +57,16 @@ export function FreelancerGoalsPanel({ cardId }: { cardId: string }): React.JSX.
                     window.dispatchEvent(new CustomEvent('cosmic:freelancer-controller-sync', { detail: { cardId: g.cardId, controller: c } }))
                     return load()
                   })}
-                  style={{ fontSize: 10.5, padding: '2px 7px', borderRadius: 6, border: '1px solid var(--border-subtle)', background: g.activeController === c ? 'rgba(34,197,94,0.2)' : 'transparent', color: 'var(--text)', cursor: g.activeController === c ? 'default' : 'pointer' }}
+                  className={`rp-handover-btn ${g.activeController === c ? 'rp-handover-btn--active' : 'rp-handover-btn--inactive'}`}
+                  style={{ fontSize: 10.5, padding: '2px 7px', borderRadius: 6, cursor: g.activeController === c ? 'default' : 'pointer' }}
                 >
                   {c}
                 </button>
               ))}
             </div>
           </div>
-          <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-            <div style={{ width: `${g.completionPercent}%`, height: '100%', background: '#22c55e' }} />
+          <div className="rp-progress-track" style={{ height: 6, borderRadius: 999, overflow: 'hidden' }}>
+            <div className="rp-progress-fill" style={{ width: `${g.completionPercent}%`, height: '100%' }} />
           </div>
           <div className="u-muted" style={{ fontSize: 11 }}>
             Workspace: <code>{g.workspacePath}</code> · System tasks locked to <strong>Xomni</strong> (VS Code stays open during handover)

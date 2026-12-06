@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
 import type { DayExecutionResult, DayResultStatus, GoalComment, MonthGoalNode, YearGoalPlan } from '../../../../../shared/my-goals'
 
-export const RESULT_STATUS_META: Record<DayResultStatus, { label: string; color: string; bg: string }> = {
-  pending: { label: 'Pending', color: '#9ca3af', bg: 'rgba(156,163,175,0.12)' },
-  partial: { label: 'Partial', color: '#fbbf24', bg: 'rgba(251,191,36,0.14)' },
-  completed: { label: 'Completed', color: '#33e6a1', bg: 'rgba(51,230,161,0.14)' },
-  exceeded: { label: 'Exceeded', color: '#38bdf8', bg: 'rgba(56,189,248,0.14)' },
-  missed: { label: 'Missed', color: '#f87171', bg: 'rgba(248,113,113,0.14)' }
+/** className refers to a .mg-status--<status> rule in my-goals.css; never set its color/background inline. */
+export const RESULT_STATUS_META: Record<DayResultStatus, { label: string; className: string }> = {
+  pending: { label: 'Pending', className: 'mg-status--pending' },
+  partial: { label: 'Partial', className: 'mg-status--partial' },
+  completed: { label: 'Completed', className: 'mg-status--completed' },
+  exceeded: { label: 'Exceeded', className: 'mg-status--exceeded' },
+  missed: { label: 'Missed', className: 'mg-status--missed' }
 }
 
 /** Local YYYY-MM-DD string (avoids UTC timezone off-by-one errors). */
@@ -63,10 +64,11 @@ export function GoalCommentList({ comments, emptyText = 'No comments yet.' }: { 
       {comments.map((c) => {
         const ts = c.at || (c as unknown as { createdAt?: string }).createdAt || ''
         const dateStr = ts ? new Date(ts).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''
+        const isAgent = c.author.includes('agent') || c.author.includes('mcp')
         return (
-          <div key={c.id} style={{ padding: '6px 9px', borderRadius: 6, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', fontSize: 12 }}>
+          <div key={c.id} className="mg-comment-box" style={{ padding: '6px 9px', borderRadius: 6, fontSize: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
-              <strong style={{ color: c.author.includes('agent') || c.author.includes('mcp') ? '#38bdf8' : '#f0f3f6' }}>{c.author}</strong>
+              <strong className={isAgent ? 'mg-comment-author--agent' : 'mg-comment-author'}>{c.author}</strong>
               <span className="u-muted">{dateStr}</span>
             </div>
             <div className="u-text">{c.text}</div>
@@ -103,10 +105,10 @@ export function EditableTagList({
       <strong style={{ fontSize: 12 }} className="u-muted">{title}</strong>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         {items.length ? items.map((item, idx) => (
-          <span key={`${item}-${idx}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '3px 8px', borderRadius: 999, fontSize: 12, background: 'rgba(99,102,241,0.14)', border: '1px solid rgba(99,102,241,0.3)', color: '#e5e7eb' }}>
+          <span key={`${item}-${idx}`} className="mg-tag-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '3px 8px', borderRadius: 999, fontSize: 12 }}>
             {item}
             {!readOnly ? (
-              <button type="button" onClick={() => onChange(items.filter((_, i) => i !== idx))} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', padding: 0, lineHeight: 1 }} aria-label={`Remove ${item}`}>×</button>
+              <button type="button" onClick={() => onChange(items.filter((_, i) => i !== idx))} className="mg-x-btn" style={{ padding: 0, lineHeight: 1 }} aria-label={`Remove ${item}`}>×</button>
             ) : null}
           </span>
         )) : <span className="u-muted" style={{ fontSize: 12 }}>None added yet</span>}

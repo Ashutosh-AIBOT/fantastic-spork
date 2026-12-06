@@ -1,0 +1,51 @@
+/* Floating card mascot: a small persistent assistant bubble over every page inside a card. */
+.card-mascot { position: absolute; right: 18px; bottom: 18px; z-index: var(--z-sticky); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+
+.card-mascot-orb {
+  border-radius: 50%; border: none; background: transparent; flex-shrink: 0;
+  cursor: grab; display: flex; align-items: center; justify-content: center; padding: 0; touch-action: none;
+  filter: drop-shadow(var(--shadow-lg)); animation: card-mascot-breathe 3.2s ease-in-out infinite;
+  transition: width 160ms var(--ease), height 160ms var(--ease);
+}
+.card-mascot-orb:hover { animation-play-state: paused; transform: scale(1.05); }
+.card-mascot-orb.is-dragging { cursor: grabbing; animation: none; transform: scale(1.08); }
+.card-mascot-orb.is-carrying { cursor: grabbing; animation: none; opacity: 0.85; }
+@keyframes card-mascot-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft), var(--shadow-lg); }
+  50% { box-shadow: 0 0 0 8px transparent, var(--shadow-lg); }
+}
+@media (prefers-reduced-motion: reduce) { .card-mascot-orb { animation: none; } }
+@keyframes mascot-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.mascot-spin { animation: mascot-spin 2.4s linear infinite; transform-origin: 0 2px; }
+@media (prefers-reduced-motion: reduce) { .mascot-spin { animation: none; } }
+
+.card-mascot-popover {
+  width: 300px; max-width: calc(100vw - 48px); border-radius: var(--radius-lg); border: 1px solid var(--border-strong);
+  background: var(--surface-1); box-shadow: var(--shadow-lg); padding: 12px; display: flex; flex-direction: column; gap: 9px;
+}
+.card-mascot-head { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.card-mascot-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+.card-mascot-sub { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-mascot-close { margin-left: auto; background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; line-height: 1; }
+.card-mascot-voice { display: flex; justify-content: center; }
+.card-mascot-busy { font-size: 11.5px; }
+.card-mascot-answer { font-size: 12.5px; line-height: 1.4; max-height: 160px; overflow: auto; padding: 8px 9px; border-radius: var(--radius-md); background: var(--overlay-3); border: 1px solid var(--border-subtle); }
+.card-mascot-form { display: flex; gap: 6px; }
+.card-mascot-form input { flex: 1; font-size: 12.5px; padding: 6px 9px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--field-dark); color: var(--text); }
+.card-mascot-form button { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-label); cursor: pointer; flex-shrink: 0; }
+.card-mascot-form button:disabled { opacity: 0.5; cursor: default; }
+
+.card-mascot-edit {
+  width: 220px; border-radius: var(--radius-lg); border: 1px solid var(--border-strong);
+  background: var(--surface-1); box-shadow: var(--shadow-lg); padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.card-mascot-edit input[type="range"] { width: 100%; }
+.card-mascot-edit .cosmic-btn-secondary.is-active { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+
+.mascot-pack-swatch {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 11px; cursor: pointer;
+}
+.mascot-pack-swatch.is-selected { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+.mascot-preview-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.mascot-preview-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text-muted); }

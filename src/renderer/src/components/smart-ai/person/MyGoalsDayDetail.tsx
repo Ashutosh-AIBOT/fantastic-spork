@@ -4,7 +4,7 @@ import type { SystemModeState } from '../../../../../shared/system-mode'
 import { MyGoalsSystemSection } from './MyGoalsSystemSection'
 import { EditableTagList, GoalCommentList, RESULT_STATUS_META } from './MyGoalsWidgets'
 
-const PRIORITY_COLOR = { high: '#f87171', medium: '#fbbf24', low: '#9ca3af' } as const
+const PRIORITY_CLASS = { high: 'mg-priority--high', medium: 'mg-priority--medium', low: 'mg-priority--low' } as const
 const cleanPointText = (pt: DayPlanPoint): string =>
   pt.timeBlock && pt.text.startsWith(pt.timeBlock) ? pt.text.slice(pt.timeBlock.length).replace(/^[\s:–-]+/, '') : pt.text
 
@@ -94,7 +94,7 @@ export function MyGoalsDayDetail({
       <section className="mg-card">
         <div className="mg-card-head">
           <h4 style={{ margin: 0 }}>📅 Day Plan · {day.date}</h4>
-          <span className="mg-badge" style={{ background: 'rgba(56,189,248,0.14)', color: '#38bdf8' }}>
+          <span className="mg-badge mg-badge--info">
             {points.filter((p) => p.done).length}/{points.length} done
           </span>
         </div>
@@ -112,11 +112,11 @@ export function MyGoalsDayDetail({
             {points.map((pt, idx) => (
               <div key={pt.id} className="mg-point">
                 <input type="checkbox" disabled={readOnlyPlan} checked={Boolean(pt.done)} onChange={(e) => setPoints(points.map((x, i) => (i === idx ? { ...x, done: e.target.checked } : x)))} />
-                {pt.timeBlock ? <span className="mg-badge" style={{ background: 'rgba(56,189,248,0.14)', color: '#38bdf8' }}>{pt.timeBlock}</span> : null}
-                {pt.priority ? <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', color: PRIORITY_COLOR[pt.priority] }}>{pt.priority}</span> : null}
+                {pt.timeBlock ? <span className="mg-badge mg-badge--info">{pt.timeBlock}</span> : null}
+                {pt.priority ? <span className={PRIORITY_CLASS[pt.priority]} style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase' }}>{pt.priority}</span> : null}
                 <span className="u-text" style={{ flex: 1, textDecoration: pt.done ? 'line-through' : undefined, opacity: pt.done ? 0.65 : 1 }}>{cleanPointText(pt)}</span>
                 {!readOnlyPlan ? (
-                  <button type="button" onClick={() => setPoints(points.filter((_, i) => i !== idx))} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', padding: '0 4px' }} aria-label="Remove point">×</button>
+                  <button type="button" onClick={() => setPoints(points.filter((_, i) => i !== idx))} className="mg-x-btn" style={{ padding: '0 4px' }} aria-label="Remove point">×</button>
                 ) : null}
               </div>
             ))}
@@ -153,7 +153,7 @@ export function MyGoalsDayDetail({
         <div className="mg-card-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <h4 style={{ margin: 0 }}>✅ Day Result · {day.date}</h4>
-            <span className="mg-badge" style={{ color: statusMeta.color, background: statusMeta.bg }}>{statusMeta.label}</span>
+            <span className={`mg-badge ${statusMeta.className}`}>{statusMeta.label}</span>
           </div>
           <small className="u-muted">Immutable · {result ? `v${result.planVersionAtTime} · ${result.updatedBy}` : 'Not logged yet'}</small>
         </div>

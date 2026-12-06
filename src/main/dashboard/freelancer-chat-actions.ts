@@ -3,16 +3,17 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { DashboardProject } from '../../shared/dashboard-contract'
 import { ASHUTOSH_ID } from '../../voidsplan'
-import { cuaCoordinator } from '../card-control/cua-coordinator'
 import {
+  cuaCoordinator,
   type CodingController,
   handoverGoalsController,
   initFreelancerGoals,
-  readFreelancerGoals
-} from '../card-control/freelancer-goals'
-import { getWatcherStatus, startFreelancerWatcher } from '../card-control/freelancer-watcher'
-import { xomniReviewCodingStep } from '../card-control/tools/freelancer-goals-tools'
-import { askAgentEngine, registerAgentMcp } from '../laptop/agent-bridge'
+  readFreelancerGoals,
+  getWatcherStatus,
+  startFreelancerWatcher,
+  xomniReviewCodingStep
+} from '../card-control'
+import { askAgentEngine, registerAgentMcp } from '../laptop'
 
 const isFreelancerProject = (p?: DashboardProject): boolean => {
   const ct = String(p?.cardType ?? '')

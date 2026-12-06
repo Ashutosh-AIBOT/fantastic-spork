@@ -66,22 +66,26 @@ describe('jobs survive closing the chat and the app, and run at most three at on
   })
 })
 
-describe('the mode switch lives in the chat list, just above "+ New chat", not in the chat itself', () => {
-  it('Xomni of a Smart AI card: Chat / Goals / System come right before New chat inside the left list; the chat area has none', async () => {
+describe('the mode switch lives in the chat list, behind a toggle button, just above "+ New chat", not in the chat itself', () => {
+  it('Xomni of a Smart AI card: a "Mode" button reveals Chat / Goals / System inside the left list; the chat area has none', async () => {
     const { render, screen, waitFor, fireEvent } = await import('@testing-library/react')
     const { vi } = await import('vitest')
     const { SmartAiXomni } = await import('../../src/renderer/src/components/smart-ai/SmartAiXomni')
     Object.assign(window, { api: { collections: { agentTraces: vi.fn().mockResolvedValue({ ok: true, value: [] }), activityRead: vi.fn().mockResolvedValue({ ok: true, value: [] }), dayBrainState: vi.fn().mockResolvedValue({ ok: true, value: { draft: null } }) } } })
     render(<SmartAiXomni project={{ id: 'vp-ashutosh-card-profilehome', name: 'Profile Home' } as never} />)
     const left = screen.getByTestId('smart-ai-left')
+    expect(screen.queryByTestId('mode-switch')).toBeNull() // hidden until the toggle is clicked
+    fireEvent.click(screen.getByTestId('mode-toggle'))
     const sw = screen.getAllByTestId('mode-switch'); expect(sw).toHaveLength(1); expect(left.contains(sw[0]!)).toBe(true)
-    const kids = [...left.querySelectorAll('[data-testid="mode-switch"], [data-testid="new-chat"]')].map((e) => e.getAttribute('data-testid'))
-    expect(kids).toEqual(['mode-switch', 'new-chat'])
+    const kids = [...left.querySelectorAll('[data-testid="mode-toggle"], [data-testid="mode-switch"], [data-testid="new-chat"]')].map((e) => e.getAttribute('data-testid'))
+    expect(kids).toEqual(['mode-toggle', 'mode-switch', 'new-chat'])
     expect(screen.getByTestId('smart-ai-xomni').contains(left)).toBe(true)
-    // choosing System/Goals from the sidebar switches the chat (starters appear in the right controls, not left)
+    // choosing System/Goals from the sidebar switches the chat (starters appear in the right controls, not left), and closes the picker again
     fireEvent.click(screen.getByTestId('mode-system'))
+    expect(screen.queryByTestId('mode-switch')).toBeNull()
     await waitFor(() => expect(screen.getByTestId('quick-digest')).toBeTruthy())
     expect(left.contains(screen.getByTestId('quick-digest'))).toBe(false)
+    fireEvent.click(screen.getByTestId('mode-toggle'))
     fireEvent.click(screen.getByTestId('mode-goals'))
     expect(localStorage.getItem('cosmic:chat-mode:vp-ashutosh-card-profilehome')).toBe('goals')
   })

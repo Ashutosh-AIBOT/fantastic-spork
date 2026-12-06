@@ -91,32 +91,27 @@ export function RightSidebarWebCompanion({ scope, id, title, profileId }: { scop
     void navigator.clipboard?.writeText(url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) }).catch(() => undefined)
   }
 
-  const pillBtn: React.CSSProperties = { fontSize: 10.5, padding: '3px 9px', borderRadius: 999, border: '1px solid var(--border-strong)', background: 'rgba(255,255,255,0.06)', color: 'var(--text)', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }
+  const pillBtn: React.CSSProperties = { fontSize: 10.5, padding: '3px 9px', fontWeight: 500, whiteSpace: 'nowrap' }
 
   return (
-    <div style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid var(--border-subtle)', borderRadius: 10, padding: 9, display: 'flex', flexDirection: 'column', gap: 7 }}>
+    <div className="rp-card" style={{ padding: 9, display: 'flex', flexDirection: 'column', gap: 7 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, fontSize: 11 }}>
         <span style={{ fontWeight: 600 }}>🌐 Web Companion</span>
         <button
           type="button"
           onClick={() => void toggleAllow()}
-          style={{
-            ...pillBtn,
-            background: allowed ? 'rgba(34,197,94,0.18)' : 'rgba(217,119,87,0.16)',
-            borderColor: allowed ? 'rgba(34,197,94,0.5)' : 'rgba(217,119,87,0.5)',
-            color: allowed ? '#86efac' : '#f3a68c',
-            fontWeight: 600
-          }}
+          className={`rp-toggle ${allowed ? 'rp-toggle--on' : 'rp-toggle--off'}`}
+          style={{ ...pillBtn, borderRadius: 999, fontWeight: 600 }}
         >
           {allowed ? '✓ Allowed in Localhost' : 'Allow in Localhost'}
         </button>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 10.5 }}>
-        <code style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', padding: '3px 7px', borderRadius: 6, background: 'rgba(0,0,0,0.25)', border: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }} title={url}>{url}</code>
-        <button type="button" onClick={() => window.open(url, '_blank', 'noopener,noreferrer')} style={pillBtn} title="Open Web Companion in browser">Open</button>
-        <button type="button" onClick={copyUrl} style={pillBtn}>{copied ? 'Copied' : 'Copy'}</button>
-        <input aria-label="Web companion port" value={port} onChange={(e) => setPort(e.target.value)} style={{ width: 52, fontSize: 10.5, padding: '3px 6px', borderRadius: 6, border: '1px solid var(--border-subtle)', background: 'rgba(0,0,0,0.25)', color: 'var(--text)', textAlign: 'center' }} />
-        <button type="button" onClick={() => void savePort()} style={pillBtn}>Set</button>
+        <code className="rp-code-chip" style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', padding: '3px 7px', borderRadius: 6 }} title={url}>{url}</code>
+        <button type="button" onClick={() => window.open(url, '_blank', 'noopener,noreferrer')} className="rp-pill" style={{ ...pillBtn, borderRadius: 999 }} title="Open Web Companion in browser">Open</button>
+        <button type="button" onClick={copyUrl} className="rp-pill" style={{ ...pillBtn, borderRadius: 999 }}>{copied ? 'Copied' : 'Copy'}</button>
+        <input aria-label="Web companion port" value={port} onChange={(e) => setPort(e.target.value)} className="rp-input-dark" style={{ width: 52, fontSize: 10.5, padding: '3px 6px', borderRadius: 6, textAlign: 'center' }} />
+        <button type="button" onClick={() => void savePort()} className="rp-pill" style={{ ...pillBtn, borderRadius: 999 }}>Set</button>
       </div>
     </div>
   )

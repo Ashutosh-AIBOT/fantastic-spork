@@ -1,7 +1,7 @@
 import { join } from 'node:path'
 import type { EveningCardTarget } from '../mirror'
 import { log } from '../logging'
-import { MyGoalsStore } from '../people/my-goals-store'
+import { MyGoalsStore } from '../people'
 import { CARD_TYPES } from '../../shared/card-types'
 import { extractPlan } from '../../shared/day-plan'
 import { localDateIso } from '../../shared/system-mode'

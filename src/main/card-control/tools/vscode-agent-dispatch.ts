@@ -1,7 +1,6 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { registerAgentMcp } from '../../laptop/agent-bridge'
-import { ensureCosmicHermesProfile } from '../../laptop/hermes-profile'
+import { registerAgentMcp, ensureCosmicHermesProfile } from '../../laptop'
 import { atomicWriteFileSync } from '../../storage/atomic-write'
 import type { CodingController, VsCodeAgentKind } from '../freelancer-goals'
 import { callCuaTool, enableKwinCapture } from './cua-runner'

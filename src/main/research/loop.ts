@@ -1,5 +1,5 @@
 import type { ResearchJob, ResearchStep } from '../../shared/research'
-import type { ResearchGate } from '../knowledge/research-gate'
+import type { ResearchGate } from '../knowledge'
 import { parseAction, buildAnswer, finalAnswer, type Action, type Observation } from './actions'
 import { needsBrowserEscalation } from './browser-read'
 import type { Page } from './read-page'

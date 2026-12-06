@@ -4,7 +4,7 @@ import { getPersonBrief } from '../people'
 import { laptopAnswer, reportOf } from './answer'
 import { readLaptopHealth } from './platform'
 import { XOMNI_MISSION } from './mission'
-import { retrieveCardXomniRag } from '../research/xomni-rag'
+import { retrieveCardXomniRag } from '../research'
 
 /** The direct answer of a Profile Home card's chat to a question about this laptop (a live reading, no AI), or null when the question is about something else. */
 export async function smartCardReply(question: string): Promise<string | null> { return (await laptopAnswer(question))?.text ?? null }

@@ -47,7 +47,8 @@ const EXPECTED_L5_CARD_PACK = [
   'computer_use_toggle', 'computer_use_a2a_request', 'computer_use_action', 'computer_use_vscode_task',
   'card_guardrails_read', 'card_guardrails_improve', 'skill_evaluate_bar', 'skill_propose_to_parent',
   'skill_vault_list', 'skill_retire_inherited', 'mirror_evening_improvement', 'xomni_files_list', 'xomni_file_read',
-  'xomni_suggest_rule', 'list_approvals'
+  'xomni_suggest_rule', 'agency_project_list', 'agency_project_create', 'agency_status', 'agency_ticket_list',
+  'agency_ticket_update_status', 'agency_gate_update', 'agency_finding_record', 'list_approvals'
 ]
 const call = async (c: CardControl, name: string, args: Record<string, unknown>, cardId?: string) =>
   c.call(name, args, { personId: 'vp-person-ashutosh', caller: 'mcp:test', ...(cardId ? { card: card(cardId) } : {}) })

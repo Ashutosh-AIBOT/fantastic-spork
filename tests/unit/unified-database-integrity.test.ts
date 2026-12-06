@@ -21,9 +21,9 @@ describe('Unified SQLite Database & Git Backup Disaster Recovery Test', () => {
 
       const sharedDb = cardStore.getDatabase()
 
-      // 2. Attach CardTypeSqliteStore (32 card types)
+      // 2. Attach CardTypeSqliteStore (33 card types)
       const cardTypeStore = new CardTypeSqliteStore(sharedDb, { autoSeed: true })
-      expect(cardTypeStore.getAll()).toHaveLength(32)
+      expect(cardTypeStore.getAll()).toHaveLength(33)
 
       // 3. Attach DomainSqliteStore (101 domains)
       const domainStore = new DomainSqliteStore(sharedDb, { autoSeed: true })

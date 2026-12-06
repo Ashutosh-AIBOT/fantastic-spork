@@ -1,10 +1,8 @@
 import { gateItem, interestOf } from '../../shared/desk'
 import type { MyGoalsDocument } from '../../shared/my-goals'
-import { detectFieldDomain, scoreFieldCriteria, type FieldDomain } from '../knowledge/field-criteria'
-import { normalizeTimelineItem } from '../knowledge/person-timeline'
-import type { InItem, KnowledgeStore } from '../knowledge/store'
-import type { DeskStore } from '../knowledge-desk/store'
-import type { MyGoalsStore } from '../people/my-goals-store'
+import { detectFieldDomain, scoreFieldCriteria, type FieldDomain, normalizeTimelineItem, type InItem, type KnowledgeStore } from '../knowledge'
+import type { DeskStore } from '../knowledge-desk'
+import type { MyGoalsStore } from '../people'
 
 export interface GoalScrapeSpec {
   id: string

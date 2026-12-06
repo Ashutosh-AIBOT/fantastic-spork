@@ -80,16 +80,16 @@ export function RightSidebarAudio(): React.JSX.Element {
   }
 
   return (
-    <div style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid var(--border-subtle)', borderRadius: 10, padding: 9, display: 'flex', flexDirection: 'column', gap: 7 }}>
+    <div className="rp-card" style={{ padding: 9, display: 'flex', flexDirection: 'column', gap: 7 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, fontWeight: 600 }}>
         <span>🎧 Audio &amp; Voice</span>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
           {modelsReady === false ? (
-            <button type="button" onClick={() => { setDlMsg('Starting…'); void window.api?.collections?.xomniVoiceModelsDownload?.().then((r) => { if (r?.ok && r.value.ready) { setModelsReady(true); setDlMsg('') } }) }} style={{ background: 'rgba(217,119,87,0.18)', border: '1px solid rgba(217,119,87,0.5)', borderRadius: 6, color: '#f3a68c', cursor: 'pointer', fontSize: 10, padding: '1px 6px' }}>
+            <button type="button" onClick={() => { setDlMsg('Starting…'); void window.api?.collections?.xomniVoiceModelsDownload?.().then((r) => { if (r?.ok && r.value.ready) { setModelsReady(true); setDlMsg('') } }) }} className="rp-setup-btn" style={{ borderRadius: 6, fontSize: 10, padding: '1px 6px' }}>
               {dlMsg || '⬇️ Setup Models'}
             </button>
-          ) : modelsReady === true ? <span style={{ fontSize: 10, color: '#86efac' }}>● Local Ready</span> : null}
-          <button type="button" onClick={() => void refresh()} title="Refresh connected audio devices" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)', borderRadius: 6, color: 'var(--text-muted)', cursor: 'pointer', fontSize: 11, padding: '1px 6px' }}>↻</button>
+          ) : modelsReady === true ? <span className="rp-success-text" style={{ fontSize: 10 }}>● Local Ready</span> : null}
+          <button type="button" onClick={() => void refresh()} title="Refresh connected audio devices" className="rp-icon-btn" style={{ borderRadius: 6, fontSize: 11, padding: '1px 6px' }}>↻</button>
         </div>
       </div>
       <select

@@ -1,4 +1,4 @@
-import { sanitizeDataNote } from '../knowledge/research-gate'
+import { sanitizeDataNote } from '../knowledge'
 import { extractText, pageDate, type Page } from './read-page'
 import { assertPublic } from './ssrf'
 

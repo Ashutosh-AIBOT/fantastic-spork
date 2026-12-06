@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { MalwareScanReport } from '../../src/shared/laptop'
@@ -18,8 +18,12 @@ import { executeApprovedCleanup, parseDockerSystemDf, parseHumanBytes } from '..
 import { SafeDelete } from '../../security-scanner/cleanup/safe-delete'
 
 const temps: string[] = []
+// Not os.tmpdir(): in some sandboxes it resolves under a path containing ".cache", which
+// scanGitRepos() always excludes (-not -path '*/.cache/*'), silently hiding every repo made there.
+const SCRATCH_ROOT = join(homedir(), '.cosmic-test-scratch')
 function makeTemp(prefix: string): string {
-  const dir = mkdtempSync(join(tmpdir(), prefix))
+  mkdirSync(SCRATCH_ROOT, { recursive: true })
+  const dir = mkdtempSync(join(SCRATCH_ROOT, prefix))
   temps.push(dir)
   return dir
 }

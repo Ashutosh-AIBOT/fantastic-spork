@@ -5,7 +5,10 @@
 @import './02-components/card.css';
 @import './02-components/person.css';
 @import './02-components/my-goals.css';
+@import './02-components/right-panels.css';
+@import './02-components/mascot.css';
 @import './02-components/sidebar.css';
 @import './02-components/menu-modal.css';
 @import './02-components/table-loading.css';
+@import './02-components/chat-answer.css';
 

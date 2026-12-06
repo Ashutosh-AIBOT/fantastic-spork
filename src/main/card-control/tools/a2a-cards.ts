@@ -4,7 +4,7 @@ import * as cardCollections from '../../../cards-collection'
 import { WORLD_SCRAPPER_FEEDS } from '../../card-runtime'
 import type { ProjectCardType } from '../../../shared/dashboard-contract'
 import type { CardControlDeps } from '../deps'
-import { askAgentEngine, registerAgentMcp } from '../../laptop/agent-bridge'
+import { askAgentEngine, registerAgentMcp } from '../../laptop'
 import type { CardTool } from '../types'
 import { ownProject } from './projects'
 

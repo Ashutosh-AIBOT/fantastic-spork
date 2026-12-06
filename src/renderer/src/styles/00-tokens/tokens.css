@@ -9,63 +9,25 @@
 /* ---- Layer 1: primitives ------------------------------------------------ */
 :root {
   /* paper (light surfaces) */
-  --paper-0: #ffffff;
-  --paper-50: #faf9f5;
-  --paper-100: #f5f4ed;
-  --paper-200: #efede4;
-  --paper-250: #efede5;
-  --paper-300: #e3e0d3;
-  --paper-500: #8f8d84;
+  --paper-0: #ffffff; --paper-50: #faf9f5; --paper-100: #f5f4ed; --paper-200: #efede4; --paper-250: #efede5; --paper-300: #e3e0d3; --paper-500: #8f8d84;
   /* ink (light-theme text) */
-  --ink-900: #141413;
-  --ink-600: #5e5d59;
-  --ink-500: #67665f;
+  --ink-900: #141413; --ink-600: #5e5d59; --ink-500: #67665f;
   /* charcoal (dark surfaces and text) */
-  --char-950: #181716;
-  --char-900: #1f1e1d;
-  --char-800: #262624;
-  --char-700: #30302e;
-  --char-600: #3a3935;
-  --char-500: #74726b;
-  --char-300: #a3a199;
-  --char-200: #c2c0b6;
-  --char-50: #faf9f5;
+  --char-950: #181716; --char-900: #1f1e1d; --char-800: #262624; --char-700: #30302e; --char-600: #3a3935; --char-500: #74726b; --char-300: #a3a199; --char-200: #c2c0b6; --char-50: #faf9f5;
   /* clay (the one accent) */
-  --clay-300: #e58c6d;
-  --clay-400: #d97757;
-  --clay-500: #b5502f;
-  --clay-600: #a4482a;
+  --clay-300: #e58c6d; --clay-400: #d97757; --clay-500: #b5502f; --clay-600: #a4482a;
   /* status, light theme */
-  --moss-600: #4f6e31;
-  --amber-700: #8a5c0f;
-  --blue-600: #3a6a99;
-  --crimson-600: #b01e45;
+  --moss-600: #4f6e31; --amber-700: #8a5c0f; --blue-600: #3a6a99; --crimson-600: #b01e45;
   /* status, dark theme */
-  --moss-300: #8fb06a;
-  --amber-300: #e0b050;
-  --blue-300: #7faedb;
-  --coral-300: #f2877f;
+  --moss-300: #8fb06a; --amber-300: #e0b050; --blue-300: #7faedb; --coral-300: #f2877f;
   /* embedded workspace brand primitives */
-  --slack-accent: #7a6b8a;
-  --slack-pressed: #63586f;
-  --slack-text-l: #5c4e6b;
-  --slack-text-d: #c4b5d6;
-  --slack-side-l: #f3f1f5;
-  --slack-side-d: #1a1820;
-  --teams-accent: #6264a7;
-  --teams-pressed: #5059c9;
-  --teams-text-l: #4f5296;
-  --teams-text-d: #a5a8f0;
-  --teams-side-l: #eef0fa;
-  --teams-side-d: #1b1f3b;
-  --wa-accent-l: #16803d;
-  --wa-pressed-l: #126932;
-  --wa-text-l: #156e35;
-  --wa-accent-d: #25d366;
-  --wa-pressed-d: #1da851;
-  --wa-text-d: #4ade80;
-  --wa-side-l: #e8f8ee;
-  --wa-side-d: #111b21;
+  --slack-accent: #7a6b8a; --slack-pressed: #63586f; --slack-text-l: #5c4e6b; --slack-text-d: #c4b5d6; --slack-side-l: #f3f1f5; --slack-side-d: #1a1820;
+  --teams-accent: #6264a7; --teams-pressed: #5059c9; --teams-text-l: #4f5296; --teams-text-d: #a5a8f0; --teams-side-l: #eef0fa; --teams-side-d: #1b1f3b;
+  --wa-accent-l: #16803d; --wa-pressed-l: #126932; --wa-text-l: #156e35; --wa-accent-d: #25d366; --wa-pressed-d: #1da851; --wa-text-d: #4ade80; --wa-side-l: #e8f8ee; --wa-side-d: #111b21;
+  /* mascot packs (6 ready-made colour themes for the floating assistant avatar) */
+  --mascot-purple-1: #a78bfa; --mascot-purple-2: #6d28d9; --mascot-blue-1: #7dd3fc; --mascot-blue-2: #1d4ed8;
+  --mascot-teal-1: #5eead4; --mascot-teal-2: #0f766e; --mascot-pink-1: #f9a8d4; --mascot-pink-2: #be185d;
+  --mascot-orange-1: #fdba74; --mascot-orange-2: #c2410c; --mascot-green-1: #86efac; --mascot-green-2: #15803d;
 }
 
 /* ---- Layer 2: semantic, light (default) --------------------------------- */
@@ -82,7 +44,7 @@
   --circle: var(--surface-1);
   --hover: var(--surface-2);
   --border: var(--paper-300);
-  --border-strong: var(--paper-500);
+  --border-strong: var(--paper-500); --border-subtle: color-mix(in srgb, var(--border) 50%, transparent);
   --text: var(--ink-900);
   --text-secondary: var(--ink-600);
   --text-muted: var(--ink-500);
@@ -117,7 +79,7 @@
   --circle: var(--surface-1);
   --hover: var(--surface-2);
   --border: var(--char-600);
-  --border-strong: var(--char-500);
+  --border-strong: var(--char-500); --border-subtle: color-mix(in srgb, var(--border) 50%, transparent);
   --text: var(--char-50);
   --text-secondary: var(--char-200);
   --text-muted: var(--char-300);
@@ -154,6 +116,7 @@
     --hover: var(--surface-2);
     --border: var(--char-600);
     --border-strong: var(--char-500);
+    --border-subtle: color-mix(in srgb, var(--border) 50%, transparent);
     --text: var(--char-50);
     --text-secondary: var(--char-200);
     --text-muted: var(--char-300);
@@ -278,6 +241,15 @@
   --menu-row-hover: var(--surface-2);
   --menu-row-selected: var(--accent-soft);
   --menu-selected-marker: var(--accent-text);
+
+  /* Right-sidebar / agent-panel accents (same wash in both themes, matches prior literal values). */
+  --overlay-1: rgba(255, 255, 255, 0.02); --overlay-2: rgba(255, 255, 255, 0.025); --overlay-3: rgba(255, 255, 255, 0.03); --overlay-4: rgba(255, 255, 255, 0.04);
+  --overlay-5: rgba(255, 255, 255, 0.05); --overlay-6: rgba(255, 255, 255, 0.06); --overlay-7: rgba(255, 255, 255, 0.07); --overlay-8: rgba(255, 255, 255, 0.08);
+  --field-dark: rgba(0, 0, 0, 0.25); --accent2-text: #a5b4fc; --accent2-soft: rgba(99, 102, 241, 0.16);
+  --success-soft: color-mix(in srgb, var(--success) 16%, transparent); --success-border: color-mix(in srgb, var(--success) 45%, transparent);
+  --warning-soft: color-mix(in srgb, var(--warning) 18%, transparent); --warning-border: color-mix(in srgb, var(--warning) 50%, transparent);
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent); --info-border: color-mix(in srgb, var(--info) 30%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 16%, transparent); --danger-border: color-mix(in srgb, var(--danger) 50%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

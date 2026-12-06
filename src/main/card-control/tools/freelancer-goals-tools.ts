@@ -4,7 +4,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { resolveRolePolicy } from '../../../shared/card-roles'
-import { askAgentEngine, registerAgentMcp } from '../../laptop/agent-bridge'
+import { askAgentEngine, registerAgentMcp } from '../../laptop'
 import { cuaCoordinator } from '../cua-coordinator'
 import type { CardControlDeps } from '../deps'
 import {

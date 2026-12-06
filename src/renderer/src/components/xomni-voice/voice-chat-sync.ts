@@ -1,6 +1,5 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
-import type { EngineType } from '../agents/engine-themes'
-import type { ChatMsg } from '../agents/ChatMessageThread'
+import type { EngineType, ChatMsg } from '../agents'
 import { extractPlan } from '../../lib/planner/day-plan'
 import type { ChatMode } from '../../lib/chats/chat-mode'
 

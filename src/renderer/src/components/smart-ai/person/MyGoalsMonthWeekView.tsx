@@ -136,7 +136,7 @@ export function MyGoalsMonthWeekView({
           </>
         ) : null}
 
-        <div className="mg-pill-row" style={{ paddingTop: 8, borderTop: '1px solid var(--border)' }}>
+        <div className="mg-pill-row mg-pill-row-divider" style={{ paddingTop: 8 }}>
           <span className="u-label">Weeks</span>
           {month.weeks.map((w) => (
             <button key={w.week} type="button" onClick={() => selectWeek(w)} className={`mg-pill ${selectedWeek === w.week ? 'is-active' : ''}`}>
@@ -181,7 +181,7 @@ export function MyGoalsMonthWeekView({
             </>
           ) : null}
 
-          <div className="mg-pill-row" style={{ paddingTop: 8, borderTop: '1px solid var(--border)' }}>
+          <div className="mg-pill-row mg-pill-row-divider" style={{ paddingTop: 8 }}>
             <span className="u-label">Days</span>
             {weekNode.days.map((d) => {
               const res = resultsByDate[d.date]
@@ -189,7 +189,7 @@ export function MyGoalsMonthWeekView({
               const isToday = d.date === todayIso
               return (
                 <button key={d.date} type="button" data-testid={`mygoals-day-pill-${d.date}`} onClick={() => setSelectedDate(d.date)} className={`mg-pill ${selectedDate === d.date ? 'is-active' : ''}`}>
-                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: meta?.color ?? '#6b7280' }} />
+                  <span className={meta ? meta.className.replace('mg-status--', 'mg-dot--') : 'mg-dot--pending'} style={{ width: 7, height: 7, borderRadius: '50%' }} />
                   <span>{d.date.slice(5)}</span>
                   {isToday ? <span className="mg-today-chip">Today</span> : null}
                   {typeof res?.score === 'number' ? <span style={{ fontSize: 11, opacity: 0.85 }}>{res.score}%</span> : null}

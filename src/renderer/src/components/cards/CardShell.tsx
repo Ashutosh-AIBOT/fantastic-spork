@@ -2,10 +2,9 @@ import React, { useState } from 'react'
 import { newConvId } from '../../lib/chats/conversations'
 import { BASE_CARD_LEVELS, type CardLevelId } from '../../../../shared/card-levels'
 import type { AgentAnswer, AgentScope } from '../../../../shared/contracts/collections'
+import { CHAT_MODES } from '../../lib/chats/chat-mode'
 import { engineSeed, ModeSwitch, RecentChats, ScopeAgentChat, useChatSession, type EngineType } from '../agents'
-import { AgentBridgePanel } from '../smart-ai'
-import { RightSidebarControls } from '../smart-ai/RightSidebarControls'
-import { usePanelResize } from '../smart-ai/usePanelResize'
+import { AgentBridgePanel, RightSidebarControls, usePanelResize } from '../smart-ai'
 
 const KEY = 'cosmic:smart-ai-panels'
 const read = (): { l: boolean; r: boolean } => {
@@ -21,6 +20,7 @@ const toggleBtn: React.CSSProperties = {
   fontSize: 18,
   cursor: 'pointer'
 }
+const MODE_ICON: Record<string, string> = { normal: '💬', goals: '🎯', system: '⚙️' }
 
 interface CardXomniViewProps {
   testId: string
@@ -51,6 +51,8 @@ export function CardXomniView({
   const [seed, setSeed] = useState<AgentAnswer | null>(null)
   const [, setActive] = useState<AgentAnswer | null>(null)
   const [version, setVersion] = useState(0)
+  const [showModes, setShowModes] = useState(false)
+  const modeMeta = CHAT_MODES.find((m) => m.id === mode) ?? CHAT_MODES[0]!
 
   const set = (p: Partial<{ l: boolean; r: boolean }>): void =>
     setPanels((cur) => {
@@ -88,12 +90,19 @@ export function CardXomniView({
         style={{ position: 'relative' }}
       >
         {panels.l ? <div role="separator" aria-orientation="vertical" title="Drag to resize left sidebar" onPointerDown={startLeftDrag} style={{ position: 'absolute', top: 0, right: -3, bottom: 0, width: 6, cursor: 'col-resize', zIndex: 10 }} /> : null}
-        <button type="button" className="btn-ghost" style={toggleBtn} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>
-          {panels.l ? '‹' : '›'}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button type="button" className="btn-ghost" style={toggleBtn} aria-label={panels.l ? 'Minimise the chats' : 'Open the chats'} data-testid="toggle-left" onClick={() => set({ l: !panels.l })}>
+            {panels.l ? '‹' : '›'}
+          </button>
+          {panels.l ? (
+            <button type="button" className="cosmic-btn-secondary cx-mode-toggle" data-testid="mode-toggle" aria-expanded={showModes} onClick={() => setShowModes((v) => !v)} title="Switch between Chat, Goals and System mode">
+              {MODE_ICON[modeMeta.id] ?? '💬'} {modeMeta.label} {showModes ? '▴' : '▾'}
+            </button>
+          ) : null}
+        </div>
+        {panels.l && showModes ? <ModeSwitch mode={mode} onChange={(m) => { setMode(m); setShowModes(false) }} /> : null}
         {panels.l ? (
           <>
-            <ModeSwitch mode={mode} onChange={setMode} />
             <button
               type="button"
               className="cosmic-btn-secondary s-027d4b21"
@@ -102,7 +111,7 @@ export function CardXomniView({
             >
               + New chat
             </button>
-            <div className="cx-sec u-muted s-80bd27e1">This card's chats</div>
+            <div className="cx-sec cx-chats-heading s-80bd27e1">🗂️ This card's chats</div>
             <RecentChats scope={resolvedScope} id={id} mode={mode} version={version} onOpen={openPast} activeConv={session} onPickConv={(c) => { setSeed(null); setActive(null); setSession(c) }} onOpenTurn={(t) => { setSeed(engineSeed(t)); setSession(newConvId()) }} />
           </>
         ) : null}

@@ -225,7 +225,7 @@ const CLASSIC_TEAMS_GATE_SCRIPT = `(() => {
     if (/Classic Teams is no longer available/i.test(text)) {
       location.replace('https://teams.microsoft.com/v2/');
     }
-  } catch (_) {}
+  } catch (_) { /* page script: redirect is best-effort, never block load */ }
 })()`
 
 const MICROSOFT_PASSKEY_BYPASS_SCRIPT = `(() => {
@@ -245,7 +245,7 @@ const MICROSOFT_PASSKEY_BYPASS_SCRIPT = `(() => {
               const err = new DOMException('Passkey setup aborted for desktop environment', 'NotAllowedError');
               return Promise.reject(err);
             }
-          } catch (_) {}
+          } catch (_) { /* page script: fall through to real credentials.create below */ }
           return origCreate.apply(this, arguments);
         };
         window.navigator.credentials.create.__hooked = true;
@@ -267,7 +267,7 @@ const MICROSOFT_PASSKEY_BYPASS_SCRIPT = `(() => {
     dismissPasskeyPrompt();
     const interval = setInterval(dismissPasskeyPrompt, 400);
     setTimeout(() => clearInterval(interval), 15000);
-  } catch (_) {}
+  } catch (_) { /* page script: passkey auto-dismiss is best-effort */ }
 })()`
 
 /**
@@ -348,7 +348,7 @@ export function applyWhatsAppWebContentsTweaks(contents: WebContents): void {
             if (document.documentElement) {
               obs.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['class'] });
             }
-          } catch (_) {}
+          } catch (_) { /* page script: dark-theme injection is best-effort */ }
         })()`,
         true
       )

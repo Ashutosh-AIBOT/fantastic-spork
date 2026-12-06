@@ -17,7 +17,7 @@ export function XomniVoiceGlobalSettings(): React.JSX.Element {
   }
 
   return (
-    <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div className="rp-top-divider" style={{ marginTop: 14, paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
         <strong style={{ fontSize: 13 }}>🎙️ Groq API Key (Xomni Voice Text Gen Only)</strong>
         <span className="settings-hint">{cfg?.groqConfigured ? `Saved: ${cfg.groqKeyMask}` : 'Not set (Voice uses Local Whisper STT + NVIDIA NIM)'}</span>

@@ -1,0 +1,78 @@
+/* Chat thread + answer rendering: the `pa-*` classes used by ChatMessageThread/FormattedAnswer
+   and friends (ScopeAgentChat, ToolCalls, AnswerSources, TracePage, ProfileAgentPage). */
+.pa-thread { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-3) 0; }
+.pa-row { display: flex; gap: var(--space-2); max-width: 100%; }
+.pa-row.me { justify-content: flex-end; }
+.pa-row.agent { justify-content: flex-start; }
+.pa-bub { background: var(--accent); color: var(--accent-label); border-radius: var(--radius-lg); padding: var(--space-2) var(--space-3); max-width: 72%; white-space: pre-wrap; }
+.pa-reply { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-3); max-width: 86%; display: flex; flex-direction: column; gap: var(--space-2); }
+.pa-mark { font-size: var(--fs-caption); color: var(--text-muted); }
+.pa-note { font-size: var(--fs-small); color: var(--text-secondary); font-style: italic; }
+.pa-label { font-size: var(--fs-caption); font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.pa-box { background: var(--surface-2); border-radius: var(--radius-md); padding: var(--space-3); }
+.pa-chat { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.pa-hello { color: var(--text-muted); font-size: var(--fs-small); padding: var(--space-4); text-align: center; }
+.pa-composer { display: flex; gap: var(--space-2); align-items: flex-end; padding-top: var(--space-2); border-top: 1px solid var(--border); }
+.pa-send { background: var(--accent); color: var(--accent-label); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); font-weight: 600; font-size: var(--fs-small); }
+.pa-dots { display: inline-flex; gap: 3px; align-items: center; }
+.pa-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); animation: pa-dot-bounce 1.2s var(--ease) infinite; }
+.pa-dot:nth-child(2) { animation-delay: 0.15s; }
+.pa-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pa-dot-bounce { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+/* Actions row under an agent reply (Show information / Copy / Keep / Research deeper) */
+.pa-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.pa-info-btn { font-size: var(--fs-caption); color: var(--text-secondary); background: var(--surface-2); border-radius: var(--radius-sm); padding: 2px var(--space-2); }
+.pa-info-btn:hover { background: var(--hover); color: var(--text); }
+
+/* The answer body itself */
+.pa-ans { display: flex; flex-direction: column; gap: var(--space-2); color: var(--text); font-size: var(--fs-body); line-height: 1.5; }
+.pa-spacer { height: var(--space-2); }
+.pa-p { margin: 0; }
+.pa-grp { font-weight: 600; color: var(--text-secondary); margin-top: var(--space-2); }
+.pa-li { display: flex; gap: var(--space-2); align-items: flex-start; }
+.pa-li > span:first-child { color: var(--accent-text); flex-shrink: 0; }
+
+/* Todo checkbox lines */
+.pa-todo { display: flex; gap: var(--space-2); align-items: flex-start; }
+.pa-todo input { margin-top: 3px; accent-color: var(--accent); }
+.pa-todo-done span:last-child { color: var(--text-muted); text-decoration: line-through; }
+
+/* A bullet/numbered item that is a link: title, optional description, source domain */
+.pa-link { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); text-decoration: none; }
+.pa-link:hover { background: var(--hover); border-color: var(--border-strong); }
+.pa-link-t { color: var(--accent-text); font-weight: 600; font-size: var(--fs-small); }
+.pa-link-d { color: var(--text-secondary); font-size: var(--fs-caption); }
+.pa-link-s { color: var(--text-muted); font-size: var(--fs-caption); }
+.pa-code { font-family: var(--font-mono); font-size: 0.92em; background: var(--field-dark); border-radius: 4px; padding: 1px 5px; }
+
+/* GFM table */
+.pa-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.pa-table th, .pa-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); text-align: left; }
+.pa-table th { background: var(--surface-2); color: var(--text-secondary); font-weight: 600; }
+.pa-table tr:last-child td { border-bottom: none; }
+.pa-table tr:nth-child(even) td { background: var(--overlay-2); }
+
+/* Fenced code block — a plain tinted panel, no outline, the way Claude renders code */
+.pa-code-block { background: var(--field-dark); border-radius: var(--radius-md); padding: var(--space-3); overflow-x: auto; font-family: var(--font-mono); font-size: 0.86em; line-height: 1.5; }
+.pa-code-block code { color: var(--text); white-space: pre; }
+
+/* Collapsible labelled process sections (Reasoning / Browser search / Reading, …) — borderless,
+   like Claude's own "Thought for a bit" row: a quiet clickable header line, no box, no fill;
+   the opened body just sits under it with a thin colour-coded rule on the left, nothing boxed. */
+.pa-section { }
+.pa-section-toggle { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; font-size: var(--fs-small); font-weight: 500; font-style: italic; color: var(--text-muted); text-align: left; }
+.pa-section-toggle:hover { color: var(--text-secondary); }
+.pa-section-chevron { font-size: var(--fs-caption); color: var(--text-muted); font-style: normal; }
+.pa-section-body { margin: var(--space-1) 0 var(--space-2); padding-left: var(--space-3); border-left: 2px solid var(--border-subtle); display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--fs-small); color: var(--text-secondary); font-style: italic; }
+.pa-section-toggle-all { align-self: flex-start; font-size: var(--fs-caption); font-weight: 500; color: var(--accent-text); padding: 0; margin-bottom: var(--space-1); }
+.pa-section-toggle-all:hover { text-decoration: underline; }
+
+.pa-section-think .pa-section-toggle { color: var(--accent2-text); }
+.pa-section-search .pa-section-toggle { color: var(--info); }
+.pa-section-search .pa-section-body { border-left-color: var(--info-border); }
+.pa-section-read .pa-section-toggle { color: var(--success); }
+.pa-section-read .pa-section-body { border-left-color: var(--success-border); }
+.pa-section-plan .pa-section-toggle { color: var(--warning); }
+.pa-section-plan .pa-section-body { border-left-color: var(--warning-border); }
+.pa-section-think .pa-section-body { border-left-color: color-mix(in srgb, var(--accent2-text) 45%, transparent); }

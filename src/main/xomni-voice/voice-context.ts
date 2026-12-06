@@ -1,8 +1,8 @@
 import { slugOfCard } from '../../shared/profile-home'
 import { ASHUTOSH_ID, personBySlug } from '../../voidsplan'
-import { DeskStore } from '../knowledge-desk/store'
+import { DeskStore } from '../knowledge-desk'
 import { getPersonBrief } from '../people'
-import { retrieveCardXomniRag } from '../research/xomni-rag'
+import { retrieveCardXomniRag } from '../research'
 
 /**
  * Builds bounded live context for real-time voice answers:

@@ -29,7 +29,7 @@ export function FreelancerWorkspaceBar({
   ]
 
   return (
-    <div data-testid="l12-workspace-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '6px 12px', borderBottom: '1px solid var(--border-subtle)', background: 'rgba(255,255,255,0.02)' }}>
+    <div data-testid="l12-workspace-bar" className="l12-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '6px 12px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
         {tabs.map((t) => (
           <button
@@ -37,15 +37,12 @@ export function FreelancerWorkspaceBar({
             type="button"
             data-testid={`l12-tab-${t.id}`}
             onClick={() => onTab(t.id)}
+            className={`l12-tab ${activeTab === t.id ? 'l12-tab--active' : 'l12-tab--inactive'}`}
             style={{
               fontSize: 11.5,
               fontWeight: activeTab === t.id ? 600 : 500,
               padding: '4px 10px',
-              borderRadius: 999,
-              border: activeTab === t.id ? '1px solid var(--accent)' : '1px solid var(--border-subtle)',
-              background: activeTab === t.id ? 'color-mix(in srgb, var(--accent) 16%, transparent)' : 'transparent',
-              color: 'var(--text)',
-              cursor: 'pointer'
+              borderRadius: 999
             }}
           >
             {t.label}
@@ -56,7 +53,8 @@ export function FreelancerWorkspaceBar({
         type="button"
         data-testid="l12-toggle-right-sidebar"
         onClick={onToggleRight}
-        style={{ fontSize: 11, padding: '3px 9px', borderRadius: 999, border: '1px solid var(--border-subtle)', background: rightOpen ? 'rgba(56,189,248,0.14)' : 'transparent', color: 'var(--text)', cursor: 'pointer' }}
+        className={`l12-toggle-right ${rightOpen ? 'l12-toggle-right--open' : 'l12-toggle-right--closed'}`}
+        style={{ fontSize: 11, padding: '3px 9px', borderRadius: 999 }}
       >
         {rightOpen ? 'Hide Controls' : '🎛️ Controls'}
       </button>

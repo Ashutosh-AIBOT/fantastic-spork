@@ -95,19 +95,21 @@ export function useLiveVoiceVad(opts: {
 
     processor.onaudioprocess = (ev) => {
       const now = Date.now()
-      if (optsRef.current.isAiActive()) {
-        if (!wasAiActive) optsRef.current.onBargeIn()
-        wasAiActive = true
-        lastAiActive = now; speechStart = 0; captured = []; setSpeaking(false); return
-      }
-      wasAiActive = false
-      if (now - lastAiActive < ECHO_COOLDOWN_MS) return
-
       const input = ev.inputBuffer.getChannelData(0)
       const copy = new Float32Array(input)
       let sum = 0
       for (let i = 0; i < copy.length; i++) sum += copy[i] * copy[i]
       const rms = Math.sqrt(sum / copy.length)
+
+      if (optsRef.current.isAiActive()) {
+        // Only a genuine barge-in (real speech-level sound) should ever abort the in-flight turn —
+        // firing on the very next processing tick regardless of sound used to self-abort every turn
+        // the instant it started "thinking", before it could ever finish.
+        if (rms > SPEECH_THRESHOLD && !wasAiActive) { wasAiActive = true; optsRef.current.onBargeIn() }
+        lastAiActive = now; speechStart = 0; captured = []; setSpeaking(false); return
+      }
+      wasAiActive = false
+      if (now - lastAiActive < ECHO_COOLDOWN_MS) return
 
       if (rms > SPEECH_THRESHOLD) {
         if (!speechStart) { speechStart = now; captured = [...preRoll]; setSpeaking(true) }

@@ -30,6 +30,7 @@ import { startLaptop } from '../laptop'
 import { registerCardActivity } from '../card-activity'
 import { registerSchedules } from '../schedules'
 import { registerXomniVoiceIpc } from '../xomni-voice/ipc'
+import { ensureAgencyEngineServer, registerAgencyEngineEverywhere } from '../laptop'
 import { registerKeys } from '../keys'
 import { CardProcessRegistry, createAppCardControl, createCardAgentRunner, handleCardControlHttp, resolveAppCardWithProjects, type CardControl } from '../card-control'
 import { runContentStudio } from '../content-creation/studio'
@@ -107,7 +108,7 @@ function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRo
     processes
   })
   const control = createAppCardControl(projectsApi, { cardAgents, processes, ...(contentStudio ? { contentStudio } : {}) })
-  const resolvePerson = async (card: NonNullable<import('../card-control/types').ToolContext['card']>): Promise<string | null> => {
+  const resolvePerson = async (card: NonNullable<import('../card-control').ToolContext['card']>): Promise<string | null> => {
     const [projects, people] = await Promise.all([deps.monitorStore.listProjects().catch(() => []), getPeopleStore()?.listAll().catch(() => []) ?? []])
     const cardProj = projects.find((p) => p.id === card.id)
     if (card.level === 'L12') {
@@ -183,6 +184,6 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)
   handleInvoke(IpcChannels.CollectionsSessionsAudit, async () => { try { return { ok: true as const, value: await runSessionAudit(await cards()) } } catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : String(e) } } })
   if (deps.userData && deps.profileStore) registerHubsIpc({ userData: deps.userData, monitorStore: deps.monitorStore, profileStore: deps.profileStore, companyStore: deps.companyStore })
-  if (deps.userData) { const siteChat = deps.aiProvider ? async (m: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, projectId?: string) => { const p = await deps.aiProvider!(projectId); return p ? (await p.chat(m, { maxTokens: 500, temperature: 0.2 })).content : null } : undefined; const scraping = wireScraping(deps.userData, deps.monitorStore, sc, system?.cards, siteChat); wireAgents(deps, scraping.ask, siteChat, { sites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id).length : 0), websites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id) : scopeOfCard(id)), cardControl: cardCtrl.control }); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData); registerCardActivity(deps.userData); registerSchedules(deps.userData); registerXomniVoiceIpc(deps.userData, deps.aiProvider); void registerKeys(deps.userData).catch((e) => log.warn('keys could not start', { error: String(e) })) }
+  if (deps.userData) { const siteChat = deps.aiProvider ? async (m: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>, projectId?: string) => { const p = await deps.aiProvider!(projectId); return p ? (await p.chat(m, { maxTokens: 500, temperature: 0.2 })).content : null } : undefined; const scraping = wireScraping(deps.userData, deps.monitorStore, sc, system?.cards, siteChat); wireAgents(deps, scraping.ask, siteChat, { sites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id).length : 0), websites: (id) => (system?.cards.has(id) ? system.cards.siteIds(id) : scopeOfCard(id)), cardControl: cardCtrl.control }); registerNaukriIpc(deps.userData, deps.aiProvider ? { chat: async (m) => { const p = await deps.aiProvider!(); return p ? (await p.chat(m, { maxTokens: 700, temperature: 0.3 })).content : null } } : undefined); registerPeopleIpc(deps.userData); registerCardActivity(deps.userData); registerSchedules(deps.userData); registerXomniVoiceIpc(deps.userData, deps.aiProvider); void registerKeys(deps.userData).catch((e) => log.warn('keys could not start', { error: String(e) })); setTimeout(() => { void ensureAgencyEngineServer().catch(() => undefined); void registerAgencyEngineEverywhere().catch(() => undefined) }, 2000) }
   return { agents }
 }

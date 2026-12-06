@@ -5,10 +5,10 @@ import { CountrySqliteStore } from '../../src/main/storage/country-sqlite-store'
 import { CosmosSqliteStore } from '../../src/main/storage/cosmos-sqlite-store'
 
 describe('Extended SQLite Stores (Card Types, Domains, Countries, Cosmos)', () => {
-  it('CardTypeSqliteStore seeds 32 card types and performs O(1) lookups', () => {
+  it('CardTypeSqliteStore seeds 33 card types and performs O(1) lookups', () => {
     const store = new CardTypeSqliteStore(':memory:', { autoSeed: true })
     const all = store.getAll()
-    expect(all).toHaveLength(32)
+    expect(all).toHaveLength(33)
 
     const start = performance.now()
     const freelance = store.getById('freelancer')

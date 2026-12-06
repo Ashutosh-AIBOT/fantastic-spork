@@ -51,6 +51,26 @@ describe('synthesizeEdgeWs', () => {
     expect(sherpaKokoroSynthesize).toHaveBeenCalledWith('Hello there, friend.', 3)
   })
 
+  it('falls back to Kokoro when edge-tts hangs forever — no data, no error, ever', async () => {
+    vi.useFakeTimers()
+    const closed = vi.fn()
+    vi.mocked(Communicate).mockImplementationOnce(function () {
+      return {
+        stream: () => ({
+          [Symbol.asyncIterator]() { return this },
+          next: () => new Promise(() => undefined), // never resolves — simulates a stalled websocket
+          return: closed
+        })
+      }
+    } as never)
+    const resultPromise = synthesizeEdgeWs('Hello there, friend.', 'en')
+    await vi.advanceTimersByTimeAsync(4100)
+    const res = await resultPromise
+    expect(res.provider).toBe('kokoro')
+    expect(closed).toHaveBeenCalled() // the stalled connection must be closed, not leaked
+    vi.useRealTimers()
+  })
+
   it('stops consuming the stream and skips Kokoro once aborted mid-stream', async () => {
     const ac = new AbortController()
     vi.mocked(Communicate).mockImplementationOnce(function () {

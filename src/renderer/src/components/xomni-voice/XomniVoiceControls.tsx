@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import type { XomniVoiceTurnRes } from '../../../../shared/xomni-voice'
 import { playVoiceAudioChunk, saveVoiceOutputHint, stopVoiceAudio, unlockVoiceAudio } from './audio-player'
-import { readMicPermMode, readVoicePreference } from '../smart-ai/RightSidebarAudio'
+import { readMicPermMode, readVoicePreference } from '../smart-ai'
 import { useLiveVoiceVad } from './useLiveVoiceVad'
 import { VoiceSetupCard } from './VoiceSetupCard'
 
@@ -83,7 +83,22 @@ export function XomniVoiceControls({
 
   useEffect(() => {
     const unsub = window.api?.collections?.onXomniVoiceStream?.((ev) => {
-      if (!activeTurnRef.current || ev.turnId !== activeTurnRef.current) return
+      const isActive = activeTurnRef.current === ev.turnId
+      // "done"/"error" must resolve that turn's own chat placeholder even when a newer turn has
+      // already taken over (e.g. live mode's barge-in aborts it) — otherwise the old "✨ …" message
+      // is dropped along with its event and sits stuck forever instead of settling to an answer or "Stopped.".
+      if (ev.type === 'done') {
+        onStreamUpdate?.(ev.turnId, 'done', ev.result.reply)
+        if (isActive) onTurn(ev.result)
+        return
+      }
+      if (ev.type === 'error') {
+        const stopped = ev.error === 'Turn aborted' || ev.error.includes('Could not hear speech')
+        onStreamUpdate?.(ev.turnId, 'error', stopped ? (ev.error.includes('Could not hear speech') ? 'No speech detected.' : 'Stopped.') : ev.error)
+        if (isActive && !stopped) setErr(ev.error)
+        return
+      }
+      if (!isActive) return
       if (ev.type === 'stt') {
         onStreamUpdate?.(ev.turnId, 'stt', ev.transcript)
       } else if (ev.type === 'delta') {
@@ -93,16 +108,6 @@ export function XomniVoiceControls({
         playNext()
       } else if (ev.type === 'device') {
         saveVoiceOutputHint(ev.device)
-      } else if (ev.type === 'done') {
-        onStreamUpdate?.(ev.turnId, 'done', ev.result.reply)
-        onTurn(ev.result)
-      } else if (ev.type === 'error') {
-        if (ev.error !== 'Turn aborted' && !ev.error.includes('Could not hear speech')) {
-          setErr(ev.error)
-          onStreamUpdate?.(ev.turnId, 'error', ev.error)
-        } else {
-          onStreamUpdate?.(ev.turnId, 'error', ev.error.includes('Could not hear speech') ? 'No speech detected.' : 'Stopped.')
-        }
       }
     })
     return () => { unsub?.() }
@@ -201,20 +206,20 @@ export function XomniVoiceControls({
         />
       ) : null}
       {pendingLive ? (
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 6px', borderRadius: 999, background: 'rgba(245,158,11,0.14)', border: '1px solid rgba(245,158,11,0.35)', fontSize: 11, color: '#fcd34d' }}>
+        <span className="xv-pending-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 6px', borderRadius: 999, fontSize: 11 }}>
           <span>Allow mic?</span>
-          <button type="button" onClick={() => { setPendingLive(false); unlockVoiceAudio(); void startLiveInternal() }} style={{ border: 'none', background: '#22c55e', color: '#fff', borderRadius: 999, padding: '1px 7px', fontSize: 10, fontWeight: 600, cursor: 'pointer' }}>Allow</button>
-          <button type="button" onClick={() => setPendingLive(false)} style={{ border: 'none', background: 'rgba(255,255,255,0.12)', color: 'var(--text)', borderRadius: 999, padding: '1px 6px', fontSize: 10, cursor: 'pointer' }}>Cancel</button>
+          <button type="button" onClick={() => { setPendingLive(false); unlockVoiceAudio(); void startLiveInternal() }} className="xv-allow-btn" style={{ borderRadius: 999, padding: '1px 7px', fontSize: 10, fontWeight: 600 }}>Allow</button>
+          <button type="button" onClick={() => setPendingLive(false)} className="xv-cancel-btn" style={{ borderRadius: 999, padding: '1px 6px', fontSize: 10 }}>Cancel</button>
         </span>
       ) : null}
-      {err ? <span role="alert" style={{ fontSize: 11, color: '#f87171', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={err}>{err}</span> : null}
+      {err ? <span role="alert" className="xv-err-text" style={{ fontSize: 11, maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={err}>{err}</span> : null}
       {statusLabel ? (
-        <span style={{ fontSize: 11, fontWeight: 500, color: speaking ? '#fca5a5' : live ? '#86efac' : 'var(--text-muted)', padding: '2px 8px', borderRadius: 999, background: speaking ? 'rgba(239,68,68,0.14)' : live ? 'rgba(34,197,94,0.14)' : 'rgba(255,255,255,0.06)', whiteSpace: 'nowrap' }}>
+        <span className={speaking ? 'xv-status-chip--speaking' : live ? 'xv-status-chip--live' : 'xv-status-chip--idle'} style={{ fontSize: 11, fontWeight: 500, padding: '2px 8px', borderRadius: 999, whiteSpace: 'nowrap' }}>
           {statusLabel}
         </span>
       ) : null}
       {playing ? (
-        <button type="button" onClick={abortTurn} title="Stop voice playback" aria-label="Stop voice playback" style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid var(--border-strong)', background: 'rgba(255,255,255,0.06)', color: 'var(--text)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+        <button type="button" onClick={abortTurn} title="Stop voice playback" aria-label="Stop voice playback" className="xv-stop-btn" style={{ width: 32, height: 32, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
         </button>
       ) : null}
@@ -222,7 +227,8 @@ export function XomniVoiceControls({
         type="button"
         onClick={() => void handleToggleLive()}
         title={live ? 'Stop hands-free Live Voice' : 'Start hands-free Live Voice (VAD + barge-in)'}
-        style={{ height: 30, padding: '0 10px', borderRadius: 999, border: live ? 'none' : '1px solid var(--border-strong)', background: live ? '#16a34a' : 'rgba(255,255,255,0.06)', color: live ? '#fff' : 'var(--text)', fontSize: 11, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+        className={live ? 'xv-live-btn--on' : 'xv-live-btn--off'}
+        style={{ height: 30, padding: '0 10px', borderRadius: 999, fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}
       >
         {live ? '● Live' : '🎙 Live'}
       </button>

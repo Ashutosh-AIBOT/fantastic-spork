@@ -7,7 +7,8 @@ import { reportTools } from '../../src/main/card-control/tools/report'
 import { cleanWorkEvent, goalProgress, localDay, rollupDay } from '../../src/shared/report-centre'
 import { stageKey } from '../../src/shared/profile-schema'
 
-const T0 = new Date(2026, 10, 29, 9, 0, 0).getTime()
+// report_work_day/report_task_update default to localDay(Date.now()), so T0 must be "today", not a hardcoded date.
+const T0 = new Date(new Date().setHours(9, 0, 0, 0)).getTime()
 const mk = (now = T0) => new WorkJournal(mkdtempSync(join(tmpdir(), 'wj-')), () => now)
 
 describe('work journal', () => {
