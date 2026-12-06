@@ -14,7 +14,7 @@ describe('agencyEngineTools: Xomni\'s native, always-on access to the agency-eng
 
   it('exposes read and write tools, all scoped to the card pack (so every card may use them)', () => {
     const names = agencyEngineTools().map((t) => t.name)
-    expect(names).toEqual(['agency_project_list', 'agency_project_create', 'agency_status', 'agency_ticket_list', 'agency_ticket_update_status', 'agency_gate_update', 'agency_finding_record'])
+    expect(names).toEqual(['agency_project_list', 'agency_project_create', 'agency_status', 'agency_phase_create', 'agency_phase_list', 'agency_phase_accept', 'agency_ticket_list', 'agency_ticket_create', 'agency_ticket_update_status', 'agency_gate_list', 'agency_gate_update', 'agency_finding_record'])
     expect(agencyEngineTools().every((t) => t.cardPack)).toBe(true)
     expect(tool('agency_project_list').tier).toBe('read')
     expect(tool('agency_project_create').tier).toBe('write')
