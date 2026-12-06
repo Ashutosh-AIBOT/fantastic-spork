@@ -105,10 +105,14 @@ export function mcpCardStatus(control: CardControl, cardId: string, level: strin
 /** Stops the automatic scans (app quit). */
 export function stopLaptopSchedules(): void { stopScanSchedule?.(); stopScanSchedule = null; stopSelfGrowing?.(); stopSelfGrowing = null }
 
-export function startLaptop(hasSmartCard: () => Promise<boolean>, card?: { control: CardControl; mcpRoute: McpRoute }): void {
+export function startLaptop(
+  hasSmartCard: () => Promise<boolean>,
+  card?: { control: CardControl; mcpRoute: McpRoute },
+  skillsDistribution?: Parameters<typeof registerSkillsEvolutionIpc>[1]
+): void {
   startHealthServer(card?.mcpRoute)
   registerProtectionIpc()
-  registerSkillsEvolutionIpc(card?.control)
+  registerSkillsEvolutionIpc(card?.control, skillsDistribution)
   stopScanSchedule?.()
   stopScanSchedule = startScanSchedule()
   // Stop the scan schedule and the activity log timers when the app quits (kept here so src/main/index.ts stays at its size).

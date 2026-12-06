@@ -37,7 +37,7 @@ import { appKnowledge } from '../knowledge'
 import { workspace } from '../workspace'
 import { desk } from '../knowledge-desk'
 import { workJournal } from '../report-centre'
-import type { ProjectInsight } from '../../shared/dashboard-contract'
+import type { DashboardProject, ProjectInsight } from '../../shared/dashboard-contract'
 import type { AgentActionContext } from '../dashboard/agent-action-engine'
 import { initAppVaultService, registerVaultIpc } from '../data-vault'
 import type { McpRoute } from '../laptop'
@@ -72,7 +72,7 @@ export interface CollectionsIpcDeps {
 }
 
 /** Card control over the dashboard's project cards; every change is broadcast so open windows update live. */
-function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRoute: McpRoute } {
+function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRoute: McpRoute; listProjects: () => Promise<DashboardProject[]>; askChildAgent: (cardId: string, question: string, personId: string) => Promise<{ answer: string }> } {
   const changed = (): void => { void deps.broadcastSnapshot?.().catch((err) => log.warn('could not broadcast project change', { error: String(err) })) }
   const projectsApi = {
     list: () => deps.monitorStore.listProjects(),
@@ -131,7 +131,12 @@ function cardControlFor(deps: CollectionsIpcDeps): { control: CardControl; mcpRo
     }
     return null
   }
-  return { control, mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId, (id) => resolveAppCardWithProjects(id, () => deps.monitorStore.listProjects()), resolvePerson) }
+  return {
+    control,
+    mcpRoute: (req, res, path, personId) => handleCardControlHttp(control, req, res, path, personId, (id) => resolveAppCardWithProjects(id, () => deps.monitorStore.listProjects()), resolvePerson),
+    listProjects: projectsApi.list,
+    askChildAgent: async (cardId, question, personId) => cardAgents.ask(cardId, question, personId)
+  }
 }
 
 /** Powers, the 15-minute trace and tab keys for the screens; also keeps each card's child agents in step with its powers. */
@@ -172,7 +177,7 @@ export function registerCollectionsIpc(deps: CollectionsIpcDeps): { agents: Chil
   handleInvoke(IpcChannels.CollectionsScrapingToggle, sc.toggle)
   handleInvoke(IpcChannels.CollectionsScrapingLinks, sc.links)
   const cardCtrl = cardControlFor(deps)
-  startLaptop(async () => (await deps.monitorStore.listProjects()).some((p) => p.cardType === 'smart_ai'), cardCtrl)
+  startLaptop(async () => (await deps.monitorStore.listProjects()).some((p) => p.cardType === 'smart_ai'), cardCtrl, { listProjects: cardCtrl.listProjects, askChildAgent: cardCtrl.askChildAgent })
   handleInvoke(IpcChannels.CollectionsTraceRead, h.traceRead)
   handleInvoke(IpcChannels.CollectionsTabKeysList, h.tabKeysList)
   handleInvoke(IpcChannels.CollectionsTabKeySet, h.tabKeySet)

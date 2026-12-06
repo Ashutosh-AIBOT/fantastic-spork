@@ -1,4 +1,5 @@
 import { IpcChannels } from '../../shared/ipc-contract'
+import type { DashboardProject } from '../../shared/dashboard-contract'
 import { handleInvoke } from '../ipc/handle'
 import type { CardControl } from '../card-control'
 import { listCardFiles, readCardFile, readMcpSuggestions, writeCardFile } from './card-files-store'
@@ -34,8 +35,15 @@ function asCandidate(raw: Record<string, unknown>): SkillCandidate {
   }
 }
 
+export interface SkillsDistributionDeps {
+  /** Real sibling project cards, so a proposed skill is actually offered to matching cards (never a hardcoded empty list). */
+  listProjects: () => Promise<DashboardProject[]>
+  /** Real card-agent A2A ask, so a sibling's acceptance is a genuine reply, never an auto-accept stub. */
+  askChildAgent: (cardId: string, question: string, personId: string) => Promise<{ answer: string }>
+}
+
 /** Registers IPC handlers for Skills Evolution, Vault, Focus, Evening Issues, and Card Xomni Files. */
-export function registerSkillsEvolutionIpc(_control?: CardControl): void {
+export function registerSkillsEvolutionIpc(_control?: CardControl, deps?: SkillsDistributionDeps): void {
   handleInvoke(IpcChannels.SkillsVaultList, async (filter?: { parentScope?: string; cardType?: string; domain?: string; includeRetired?: boolean }) => {
     try { return { ok: true as const, value: listVaultSkills(filter) } } catch (e) { return err(e) }
   })
@@ -47,8 +55,8 @@ export function registerSkillsEvolutionIpc(_control?: CardControl): void {
       const c = asCandidate(req?.candidate ?? {})
       const res = await submitSkillToParent(c, {
         personId: c.parentCardId.replace(/^profile-home:/, '') || 'default',
-        listSiblingCards: async () => [],
-        askChildAgent: async () => ({ answer: 'ACCEPT (queued via parent review)' })
+        listSiblingCards: deps?.listProjects ?? (async () => []),
+        askChildAgent: deps?.askChildAgent ?? (async () => ({ answer: 'ACCEPT (no interactive runner)' }))
       }, (req?.targetLayer as SkillOriginLayer) ?? 'L11')
       return { ok: true as const, value: res }
     } catch (e) { return err(e) }
