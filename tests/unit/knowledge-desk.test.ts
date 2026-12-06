@@ -53,6 +53,19 @@ describe('the desk store', () => {
     s.add('p', { kind: 'important', title: 'Python freelance rates in Europe', summary: 'rates rose', url: 'https://a.com/1', reason: 'r', score: 70 }, 'a'); s.add('p', { kind: 'news', title: 'Football results', url: 'https://a.com/2', reason: 'r' }, 'a')
     expect(s.relevant('p', 'What are python freelance rates?').map((i) => i.title)).toEqual(['Python freelance rates in Europe']); expect(s.relevant('p', 'hi')).toEqual([])
   })
+
+  it('keeps two real profiles\' private memory fully separate: neither list, history, nor relevant() ever crosses', () => {
+    const s = new DeskStore(tmp(), () => T)
+    s.add('ashutosh', { kind: 'critical', title: 'Ashutosh tax deadline warning', summary: 'deadline', url: 'https://a.com/tax', reason: 'r', score: 90 }, 'learning')
+    s.add('priya', { kind: 'important', title: 'Priya client contract update', summary: 'contract', url: 'https://a.com/contract', reason: 'r', score: 80 }, 'learning')
+
+    expect(s.list('ashutosh').map((i) => i.title)).toEqual(['Ashutosh tax deadline warning'])
+    expect(s.list('priya').map((i) => i.title)).toEqual(['Priya client contract update'])
+    expect(s.history('ashutosh')).toEqual([{ day: '2026-11-29', counts: { news: 0, important: 0, critical: 1 } }])
+    expect(s.history('priya')).toEqual([{ day: '2026-11-29', counts: { news: 0, important: 1, critical: 0 } }])
+    expect(s.relevant('ashutosh', 'What is my tax deadline?').map((i) => i.title)).toEqual(['Ashutosh tax deadline warning'])
+    expect(s.relevant('priya', 'What is my tax deadline?')).toEqual([])
+  })
 })
 
 describe('reading what the scrapers read', () => {
