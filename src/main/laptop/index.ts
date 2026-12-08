@@ -32,7 +32,6 @@ import { readToolkit } from '../../../security-scanner/tools/detect'
 import { startScanSchedule } from './scan-schedule'
 import { hasCardToken, rotateCardToken } from './mcp-card-tokens'
 import { mcpConnectSnippets, mcpHierarchySnippets } from './mcp-connect'
-import { agencyEngineConnectSnippets } from './agency-engine-connect'
 import type { McpCardStatus } from '../../shared/card-control'
 import { stopCardActivity } from '../card-activity'
 import { registerAgentLaneIpc } from '../agent-lane'
@@ -76,7 +75,6 @@ export { mcpScriptPath, mcpConnectSnippets } from './mcp-connect'
 export { askAcp } from './acp'
 export { getAgentBridgeStatus, setAgentBridge, syncProfileToAgents, registerAgentMcp, askAgentEngine } from './agent-bridge'
 export { ensureCosmicHermesProfile } from './hermes-profile'
-export { ensureAgencyEngineServer, registerAgencyEngineEverywhere, registerAgencyEngineMcp } from './agency-engine-bridge'
 
 /**
  * The laptop side of a Smart AI card: serves its System health page and A2A Agent Bridge, and, when the person has a Smart AI card, starts Hermes and Paperclip if they are not running
@@ -99,7 +97,6 @@ export function mcpCardStatus(control: CardControl, cardId: string, level: strin
     tokenPresent: hasCardToken(cardId),
     tools: control.tiersFor({ card: hierarchyController ? { ...card!, hierarchy: hierarchyController.role } : card }),
     connect: mcpConnectSnippets(cardId),
-    agencyEngine: { connect: agencyEngineConnectSnippets() },
     ...(hierarchyController ? { hierarchyController } : {})
   }
 }

@@ -22,9 +22,14 @@ export function modePrompt(mode: Exclude<ChatMode, 'normal'>, text: string, fact
   if (mode === 'goals') {
     const cards = facts.trim() || goalCardFacts()
     return [
-      'GOALS MODE. The owner states something they want to reach. Turn it into a plan they can start today and route each step to the right card.',
-      'Answer with these sections: **Goal** (one line), **Card routing** (which card owns which part of the work and why), **Plan** (numbered steps, each with [Card] and a rough time), **Needs your approval** (anything that delegates to a card agent, changes files, installs, deletes or spends), **First step now**.',
-      'Tie it to the owner\'s goals and stage. Profile Home plans and delegates card work to that card\'s own agent (ask_card_agent / run_card_agent_task) after approval. Do not claim to have done anything; this is a plan only.',
+      'GOALS MODE. The owner states something they want to reach. Turn it into a compact, scannable plan they can start today and route each step to the right card.',
+      'Format concisely like AGY:',
+      '- Start with `**Goal:** <one crisp line>`',
+      '- Include a collapsible `Reasoning:` block (own line `Reasoning:` followed by 2–3 short bullets on card routing & tradeoffs)',
+      '- Include a collapsible `Skills & tools:` block (own line `Skills & tools:` followed by 1–3 short bullets naming the card tools / MCP / skills needed)',
+      '- Then `**Plan**` as numbered 1-line action points, each with `[Card]` and rough minutes',
+      '- Then `**Needs your approval**` (one short line if delegating, editing files, installing, or spending)',
+      'Tie it to the owner\'s goals and stage. Profile Home plans and delegates card work to that card\'s own agent (create_profile_project / assign_card_task_to_agent / ask_card_agent) after approval. Do not claim to have done anything; this is a plan only.',
       `Cards & owners:\n${cards}`,
       'End with ONE fenced ```json block listing today\'s tasks: [{"title":"...","card":"<card id>","minutes":30,"priority":1,"reason":"..."}] (priority 1 = most important, minutes 5 to 480, at most 8 tasks). Nothing after the block.',
       `Goal: ${text}`

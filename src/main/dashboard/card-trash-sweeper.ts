@@ -10,6 +10,7 @@ export interface CardTrashSweeperDeps {
   }
   aiSettings?: { clearProject: (projectId: string) => Promise<void> }
   clearPartition?: (projectId: string) => Promise<void>
+  retentionDays?: number
   onPurged?: (purgedIds: string[]) => Promise<void> | void
 }
 
@@ -25,13 +26,13 @@ export async function purgeCardCompletely(
   if (deps.clearPartition) await deps.clearPartition(projectId).catch(() => undefined)
 }
 
-/** Scans trashed cards and permanently purges any whose 7-day recovery window has expired. */
+/** Scans trashed cards and permanently purges any whose 7–15 day recovery window has expired. */
 export async function sweepExpiredTrashedCards(
   deps: CardTrashSweeperDeps,
   now = Date.now()
 ): Promise<string[]> {
   const projects = await deps.monitorStore.listProjects()
-  const expired = projects.filter((p) => !p.system && isTrashExpired(p, now))
+  const expired = projects.filter((p) => !p.system && isTrashExpired(p, now, deps.retentionDays))
   if (expired.length === 0) return []
 
   const purgedIds: string[] = []

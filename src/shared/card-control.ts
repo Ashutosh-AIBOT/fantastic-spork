@@ -64,6 +64,4 @@ export interface McpCardStatus {
   connect: { claude: string; agy: string; hermes: string; openclaw: string }
   /** Present on L7 (Observer) and L8 (Identity) cards: a dedicated single MCP controlling the entire subtree. */
   hierarchyController?: HierarchyControllerConnect
-  /** The project/phase/ticket/quality-gate tracker (agency-engine): one tracker for every project, so its connect snippets are the same on every card. */
-  agencyEngine: { connect: { claude: string; agy: string; hermes: string; openclaw: string } }
 }

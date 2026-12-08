@@ -34,7 +34,9 @@ export const AGY_READ_TOOLS = [
   'xomni_files_list', 'xomni_file_read', 'xomni_suggest_rule'
 ] as const
 const CODING_TOOLS = [
-  ...AGY_READ_TOOLS, 'create_profile_project', 'add_card_check', 'freelancer_set_goals', 'freelancer_get_goals',
+  ...AGY_READ_TOOLS, 'create_profile_project', 'assign_card_task_to_agent', 'run_card_agent_task', 'card_agent_report_to_xomni',
+  'trash_profile_project', 'restore_profile_project', 'list_trashed_projects', 'add_card_check', 'send_card_chat',
+  'add_card_entry', 'update_card_entry', 'freelancer_set_goals', 'freelancer_get_goals',
   'freelancer_handover_controller', 'freelancer_step_execute', 'freelancer_step_report', 'freelancer_coding_harness',
   'computer_use_status', 'computer_use_toggle', 'computer_use_action', 'computer_use_a2a_request'
 ] as const
@@ -53,11 +55,15 @@ export function askClaudeCode(message: string, run: typeof execFile = execFile, 
   })
 }
 
-const agySettings = (coding = false): string => JSON.stringify({ permissions: { allow: (coding ? CODING_TOOLS : AGY_READ_TOOLS).map((t) => `mcp(cosmic-card/${t})`) } })
+const agySettings = (coding = false): string => JSON.stringify({
+  permissions: {
+    allow: (coding ? CODING_TOOLS : AGY_READ_TOOLS).map((t) => `mcp(cosmic-card/${t})`),
+  },
+})
 
 export function askAgy(message: string, run: typeof execFile = execFile, opts?: { cwd?: string; coding?: boolean }): Promise<string> {
   return new Promise((resolve, reject) => {
-    run('agy', ['--output-format', 'json', `--settings=${agySettings(opts?.coding)}`, ...(opts?.coding ? ['--mode=auto'] : []), `--print=${message}`], { cwd: opts?.cwd || home, timeout: 180_000, maxBuffer: 8_000_000 }, (err, stdout) => {
+    run('agy', ['--output-format', 'json', `--settings=${agySettings(opts?.coding)}`, ...(opts?.coding ? ['--mode=auto', '--dangerously-skip-permissions'] : []), `--print=${message}`], { cwd: opts?.cwd || home, timeout: 180_000, maxBuffer: 8_000_000 }, (err, stdout) => {
       const text = String(stdout ?? '')
       try {
         const j = JSON.parse(text.slice(text.indexOf('{'))) as { response?: string; status?: string; denied_actions?: Array<{ action?: string; display_name?: string }> }
@@ -174,7 +180,7 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 
   const deskText = [deskLayer(personId, rawMessage), cardRag ? `Card Xomni RAG:\n${cardRag}` : ''].filter(Boolean).join('\n\n')
   const layers = buildLayers({ brief: await getPersonBrief(personId).catch(() => ''), date: localDate(), desk: deskText })
   try { writeLayerFiles(layers) } catch { /* the files are a convenience for agents that read files */ }
-  const preamble = contextPreamble(layers, undefined, isCoding ? { coding: true, workspacePath } : undefined)
+  const preamble = contextPreamble(layers, undefined, { coding: true, workspacePath })
   const message = `${preamble}\n\n${scopedEngineMessage(history ? `${history.slice(0, 9000)}\n\nNew question: ${rawMessage}` : rawMessage, card)}`
   let reply = ''
   if (engine === 'openclaw') {
@@ -186,15 +192,15 @@ export async function askAgentEngine(engine: 'openclaw' | 'hermes' | 'claude' | 
       reply = `OpenClaw turn error: ${e instanceof Error ? e.message : String(e)}`
     }
   } else if (engine === 'claude') {
-    try { reply = await askClaudeCode(message, execFile, { cwd: isCoding ? workspacePath : undefined, coding: isCoding }) } catch (e) { reply = `Claude Code turn error: ${e instanceof Error ? e.message : String(e)}` }
+    try { reply = await askClaudeCode(message, execFile, { cwd: isCoding ? workspacePath : undefined, coding: true }) } catch (e) { reply = `Claude Code turn error: ${e instanceof Error ? e.message : String(e)}` }
   } else if (engine === 'agy') {
-    try { reply = await askAgy(message, execFile, { cwd: isCoding ? workspacePath : undefined, coding: isCoding }) } catch (e) { reply = `AGY turn error: ${e instanceof Error ? e.message : String(e)}` }
+    try { reply = await askAgy(message, execFile, { cwd: isCoding ? workspacePath : undefined, coding: true }) } catch (e) { reply = `AGY turn error: ${e instanceof Error ? e.message : String(e)}` }
   } else if (engine === 'hermes') {
     try {
       ensureCosmicHermesProfile()
       const cardEnv = hermesEnv(process.env, home)
       const h = await askHermes(message, {
-        acpOptions: isCoding ? { cwd: workspacePath, workspacePath, codingSession: true, env: cardEnv } : { env: cardEnv },
+        acpOptions: { cwd: workspacePath, workspacePath, codingSession: true, env: cardEnv },
         oneshot: async (m) => { const raw = await out('hermes', ['chat', '-q', m, '--oneshot', '-Q'], 60000, cardEnv); return raw.split('\nsession_id:')[0].trim() || raw }
       })
       reply = h.note ? `${h.text}\n\n(${h.note})` : h.text

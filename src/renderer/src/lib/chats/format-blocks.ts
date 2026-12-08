@@ -15,10 +15,11 @@ const SECTION_CATEGORY: Record<string, SectionCategory> = {
   reasoning: 'think', thinking: 'think', analysis: 'think',
   'browser search': 'search', 'web search': 'search', searching: 'search',
   reading: 'read', research: 'read', sources: 'read',
-  plan: 'plan', steps: 'plan'
+  'skills & tools': 'read', 'skills and tools': 'read', skills: 'read', tools: 'read',
+  plan: 'plan', steps: 'plan', actions: 'plan'
 }
 const categoryOf = (label: string): SectionCategory => {
-  const key = label.toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/:$/, '')
+  const key = label.toLowerCase().replace(/[^a-z& ]/g, '').trim().replace(/:$/, '')
   return SECTION_CATEGORY[key] ?? 'think'
 }
 
@@ -28,7 +29,7 @@ const CODE_FENCE_RE = /^```(\w*)\s*$/
 // Known step-labels the agent emits for its own process ("Reasoning:", "💭 Reasoning:", "Browser search:") —
 // deliberately NOT "any capitalized word + colon", so an ordinary lead-in line ("Note:", "Here:") never
 // gets swallowed into a collapsible section by mistake.
-const SECTION_KEYWORDS = ['reasoning', 'thinking', 'browser search', 'web search', 'searching', 'reading', 'research', 'sources', 'plan', 'steps', 'analysis']
+const SECTION_KEYWORDS = ['reasoning', 'thinking', 'browser search', 'web search', 'searching', 'reading', 'research', 'sources', 'skills & tools', 'skills and tools', 'skills', 'tools', 'plan', 'steps', 'actions', 'analysis']
 const SECTION_LABEL_RE = new RegExp(
   `^(?:\\p{Extended_Pictographic}\\uFE0F?\\s*)?(${SECTION_KEYWORDS.join('|')}):\\s*$`,
   'iu'

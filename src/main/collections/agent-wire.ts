@@ -16,7 +16,6 @@ import type { CollectionsIpcDeps } from './ipc'
 import { askAcp, laptopAnswer, XOMNI_MISSION } from '../laptop'
 import type { CardControl } from '../card-control'
 import { orchestrateProfileXomni } from './profile-xomni-orchestrator'
-import { orchestrateProfileXomniAgency } from './profile-xomni-agency-orchestrator'
 import { loadBoard } from '../../All-Scrapping/shared-leader-readers'
 import { BOARD_USERS } from '../../shared/system'
 import { registry } from '../../All-Scrapping/tester-website-scrapers/shared-website-scraper'
@@ -107,7 +106,6 @@ export function wireAgents(deps: CollectionsIpcDeps, askCard: (req: ScrapingAskR
     if (card?.cardType !== 'smart_ai') return other()
     const live = await laptopAnswer(message); if (live) return { ok: true, value: live.text }
     if (extra.cardControl) {
-      try { const agency = await orchestrateProfileXomniAgency({ control: extra.cardControl, message, chat }); if (agency) return { ok: true, value: agency } } catch (e) { return { ok: true, value: e instanceof Error ? e.message : String(e) } }
       try { const orch = await orchestrateProfileXomni({ control: extra.cardControl, projectId, message, chat }); if (orch) return { ok: true, value: orch } } catch (e) { return { ok: true, value: e instanceof Error ? e.message : String(e) } }
     }
     if (chat) { try { const t = await chat([{ role: 'system', content: `${XOMNI_MISSION}\nYou are Xomni, the agent of the Smart AI card "${card.name}". You know this laptop, the agents on it (Hermes, Paperclip, OpenClaw), and you can create/edit/schedule project cards or delegate to child card agents over A2A. Answer briefly and never invent.` }, { role: 'user', content: `${deskLayer(personOfCardId(projectId), message)}${deskLayer(personOfCardId(projectId), message) ? '\n\n' : ''}${message}` }], projectId); if (t?.trim()) return { ok: true, value: t.trim() } } catch { /* the plain answer below */ } }

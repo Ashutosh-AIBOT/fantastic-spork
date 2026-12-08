@@ -30,7 +30,6 @@ import { skillsUseTools } from './tools/skills-use'
 import { skillsEvolutionTools } from './tools/skills-evolution'
 import { xomniFilesTools } from './tools/xomni-files'
 import { freelancerHarnessTools } from './tools/freelancer-harness'
-import { agencyEngineTools } from './tools/agency-engine'
 import type { CardTool } from './types'
 
 /** Every tool of the card, in the order agents see them. */
@@ -64,7 +63,6 @@ export function cardTools(d: CardControlDeps, approvals: () => ReturnType<Approv
     ...skillsEvolutionTools(d),
     ...xomniFilesTools(),
     ...freelancerHarnessTools(d),
-    ...agencyEngineTools(),
     {
       name: 'list_approvals', title: 'List approval requests', tier: 'read', cardPack: true,
       description: 'Actions waiting for the person’s approval, and the outcome of recent ones (find your approvalId here).',

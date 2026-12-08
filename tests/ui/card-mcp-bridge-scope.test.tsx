@@ -19,8 +19,7 @@ const mcpCardStatus = vi.fn(async () => ({
     cardId: 'proj-free-1',
     tokenPresent: false,
     tools: [],
-    connect: { claude: '', agy: '', hermes: '', openclaw: '' },
-    agencyEngine: { connect: { claude: '', agy: '', hermes: '', openclaw: '' } }
+    connect: { claude: '', agy: '', hermes: '', openclaw: '' }
   }
 }))
 

@@ -4,7 +4,7 @@
 .pa-row { display: flex; gap: var(--space-2); max-width: 100%; }
 .pa-row.me { justify-content: flex-end; }
 .pa-row.agent { justify-content: flex-start; }
-.pa-bub { background: var(--accent); color: var(--accent-label); border-radius: var(--radius-lg); padding: var(--space-2) var(--space-3); max-width: 72%; white-space: pre-wrap; }
+.pa-bub { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-2) var(--space-3); max-width: 72%; white-space: pre-wrap; }
 .pa-reply { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-3); max-width: 86%; display: flex; flex-direction: column; gap: var(--space-2); }
 .pa-mark { font-size: var(--fs-caption); color: var(--text-muted); }
 .pa-note { font-size: var(--fs-small); color: var(--text-secondary); font-style: italic; }
@@ -61,12 +61,12 @@
    like Claude's own "Thought for a bit" row: a quiet clickable header line, no box, no fill;
    the opened body just sits under it with a thin colour-coded rule on the left, nothing boxed. */
 .pa-section { }
-.pa-section-toggle { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; font-size: var(--fs-small); font-weight: 500; font-style: italic; color: var(--text-muted); text-align: left; }
-.pa-section-toggle:hover { color: var(--text-secondary); }
+.pa-section-toggle { display: inline-flex; align-items: center; gap: var(--space-2); padding: 2px 0; background: transparent; border: none; box-shadow: none; width: auto; font-size: var(--fs-small); font-weight: 500; font-style: italic; color: var(--text-muted); text-align: left; cursor: pointer; }
+.pa-section-toggle:hover { color: var(--text-secondary); background: transparent; }
 .pa-section-chevron { font-size: var(--fs-caption); color: var(--text-muted); font-style: normal; }
 .pa-section-body { margin: var(--space-1) 0 var(--space-2); padding-left: var(--space-3); border-left: 2px solid var(--border-subtle); display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--fs-small); color: var(--text-secondary); font-style: italic; }
-.pa-section-toggle-all { align-self: flex-start; font-size: var(--fs-caption); font-weight: 500; color: var(--accent-text); padding: 0; margin-bottom: var(--space-1); }
-.pa-section-toggle-all:hover { text-decoration: underline; }
+.pa-section-toggle-all { align-self: flex-start; background: transparent; border: none; box-shadow: none; width: auto; font-size: var(--fs-caption); font-weight: 500; color: var(--accent-text); padding: 0; margin-bottom: var(--space-1); cursor: pointer; }
+.pa-section-toggle-all:hover { text-decoration: underline; background: transparent; }
 
 .pa-section-think .pa-section-toggle { color: var(--accent2-text); }
 .pa-section-search .pa-section-toggle { color: var(--info); }

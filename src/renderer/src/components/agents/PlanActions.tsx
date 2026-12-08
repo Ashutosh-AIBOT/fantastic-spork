@@ -47,12 +47,15 @@ export function PlanActions({ tasks }: { tasks: PlanTask[] }): React.JSX.Element
     setNote(`${n} task(s) added to Schedules & checks${failed ? `, ${failed} could not be added` : ''}${reviews ? `, plus ${reviews} plan review reminder(s)` : ''}${plan.dropped.length ? `; ${plan.dropped.length} did not fit today` : ''}.`)
   }
   if (!tasks.length) return <></>
+  const shown: ReadonlyArray<PlanTask & { start?: string; end?: string }> = mine.length ? mine : plan.dropped
   return (
     <div data-testid="plan-actions" className="cx-plan">
-      <div className="pa-note">Today's plan{existing.length ? ' (after what is already scheduled)' : ''}</div>
-      <ol>{mine.map((p) => <li key={p.title} data-testid="plan-task"><b>{p.start}–{p.end}</b> {p.card ? <span className="mg-badge rp-badge-card" style={{ marginRight: 6 }}>{p.card}</span> : null}{p.title}{p.reason ? <span className="u-muted"> · {p.reason}</span> : null}</li>)}</ol>
-      {plan.dropped.length ? <div className="pa-note">Did not fit today: {plan.dropped.map((d) => d.title).join(', ')}</div> : null}
+      <div className="pa-note">{mine.length ? `Today's plan${existing.length ? ' (after what is already scheduled)' : ''}` : 'Action plan (past 21:00 — ready to execute now)'}</div>
+      <ol>{shown.map((p) => <li key={p.title} data-testid="plan-task">{p.start && p.end ? <b>{p.start}–{p.end} </b> : null}{p.card ? <span className="mg-badge rp-badge-card" style={{ marginRight: 6 }}>{p.card}</span> : null}{p.title}{p.reason ? <span className="u-muted"> · {p.reason}</span> : null}</li>)}</ol>
+      {mine.length && plan.dropped.length ? <div className="pa-note">Did not fit today: {plan.dropped.map((d) => d.title).join(', ')}</div> : null}
       <div className="pa-actions">
+        <button type="button" className="pa-info-btn" data-testid="plan-approve-execute" disabled={busy !== null} onClick={() => window.dispatchEvent(new CustomEvent('cosmic:chat-quick-send', { detail: 'Approved — execute this plan now.' }))}>✓ Approve & Execute</button>
+        <button type="button" className="pa-info-btn" data-testid="plan-refine" disabled={busy !== null} onClick={() => window.dispatchEvent(new CustomEvent('cosmic:chat-prefill', { detail: 'Refine this plan: ' }))}>✎ Refine Plan</button>
         <button type="button" className="pa-info-btn" data-testid="plan-add-today" disabled={busy !== null || !mine.length} onClick={() => void add('today')}>Add to today's schedule</button>
         <button type="button" className="pa-info-btn" data-testid="plan-add-daily" disabled={busy !== null || !mine.length} onClick={() => void add('daily')}>Repeat every day</button>
       </div>

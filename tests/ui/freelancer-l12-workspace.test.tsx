@@ -31,7 +31,7 @@ const cuaHubState = vi.fn(async () => ({ ok: true, value: { ram: { totalGb: 16, 
 const cuaHubToggle = vi.fn(async () => ({ ok: true, value: {} }))
 const freelancerGoalsGet = vi.fn(async () => ({ ok: true, value: { current: goalsState, all: [goalsState] } }))
 const freelancerGoalsHandover = vi.fn(async ({ controller }: { controller: string }) => ({ ok: true, value: { goals: { ...goalsState, activeController: controller } } }))
-const mcpCardStatus = vi.fn(async () => ({ ok: true, value: { cardId: 'proj-free-ui-1', tokenPresent: false, tools: [], connect: { claude: 'c', agy: 'a', hermes: 'h', openclaw: 'o' }, agencyEngine: { connect: { claude: 'c', agy: 'a', hermes: 'h', openclaw: 'o' } } } }))
+const mcpCardStatus = vi.fn(async () => ({ ok: true, value: { cardId: 'proj-free-ui-1', tokenPresent: false, tools: [], connect: { claude: 'c', agy: 'a', hermes: 'h', openclaw: 'o' } } }))
 
 beforeEach(() => {
   ;(window as any).api = {

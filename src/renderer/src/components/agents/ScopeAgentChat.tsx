@@ -106,9 +106,22 @@ export function ScopeAgentChat({
     t.style.height = `${Math.min(t.scrollHeight, 180)}px`
   }, [text])
 
+  useEffect(() => {
+    const onSend = (e: Event): void => {
+      const d = (e as CustomEvent<string>).detail
+      if (typeof d !== 'string') return
+      const execute = d.startsWith('Approved')
+      if (execute) setChosen({ mode: 'fast' })
+      void send(d, { execute })
+    }
+    const onPre = (e: Event): void => { const d = (e as CustomEvent<string>).detail; if (typeof d === 'string') setText(d) }
+    window.addEventListener('cosmic:chat-quick-send', onSend); window.addEventListener('cosmic:chat-prefill', onPre)
+    return () => { window.removeEventListener('cosmic:chat-quick-send', onSend); window.removeEventListener('cosmic:chat-prefill', onPre) }
+  })
+
   const push = (m: Omit<ChatMsg, 'id'>): void => setMessages((list) => [...list, { ...m, id: (list.at(-1)?.id ?? 0) + 1 }])
 
-  const send = async (q: string): Promise<void> => {
+  const send = async (q: string, opts?: { execute?: boolean }): Promise<void> => {
     let message = q.trim()
     if (!message || busy) return
     setText('')
@@ -136,7 +149,7 @@ export function ScopeAgentChat({
       return
     }
 
-    if (mode !== 'normal') { runJob(mode, message); return } // Goals / System: a background job, the chat stays free
+    if (mode !== 'normal' && !opts?.execute) { runJob(mode, message); return } // Goals / System: a background job, unless executing an approved plan
 
     push({ mine: true, text: message })
     setBusy(true)
@@ -173,56 +186,24 @@ export function ScopeAgentChat({
   const handleInputChange = (val: string): void => {
     setText(val)
     const match = val.match(/(?:^|\s)\/([a-zA-Z0-9_-]*)$/)
-    if (match) {
-      setSlashQuery(match[1] || '')
-      setSlashIndex(0)
-    } else {
-      setSlashQuery(null)
-    }
+    if (match) { setSlashQuery(match[1] || ''); setSlashIndex(0) } else setSlashQuery(null)
   }
 
   const matchingCommands = slashQuery !== null ? matchSlashCommands(slashQuery) : []
 
   const handleSelectSlash = (cmd: SlashCommand): void => {
-    if (cmd.syntax.includes('<')) {
-      setText(`${cmd.syntax.split('<')[0]}`)
-      setSlashQuery(null)
-      box.current?.focus()
-    } else {
-      void send(cmd.syntax)
-    }
+    if (cmd.syntax.includes('<')) { setText(`${cmd.syntax.split('<')[0]}`); setSlashQuery(null); box.current?.focus() }
+    else void send(cmd.syntax)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>): void => {
     if (matchingCommands.length > 0) {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault()
-        setSlashIndex((i) => (i + 1) % matchingCommands.length)
-        return
-      }
-      if (e.key === 'ArrowUp') {
-        e.preventDefault()
-        setSlashIndex((i) => (i - 1 + matchingCommands.length) % matchingCommands.length)
-        return
-      }
-      if (e.key === 'Enter' || e.key === 'Tab') {
-        if (!e.shiftKey) {
-          e.preventDefault()
-          handleSelectSlash(matchingCommands[slashIndex] ?? matchingCommands[0])
-          return
-        }
-      }
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        setSlashQuery(null)
-        return
-      }
+      if (e.key === 'ArrowDown') { e.preventDefault(); setSlashIndex((i) => (i + 1) % matchingCommands.length); return }
+      if (e.key === 'ArrowUp') { e.preventDefault(); setSlashIndex((i) => (i - 1 + matchingCommands.length) % matchingCommands.length); return }
+      if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey) { e.preventDefault(); handleSelectSlash(matchingCommands[slashIndex] ?? matchingCommands[0]); return }
+      if (e.key === 'Escape') { e.preventDefault(); setSlashQuery(null); return }
     }
-
-    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-      e.preventDefault()
-      void send(text)
-    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(text) }
   }
 
   const empty = messages.length === 0 && !busy
