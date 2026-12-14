@@ -17,14 +17,17 @@ const activeTurns = new Map<string, AbortController>()
 export function registerXomniVoiceIpc(userData: string, nimProvider?: NimProviderFn): void {
   const store = new XomniVoiceStore(userData)
   registerWebCompanionIpc(userData, store, nimProvider)
-  // Pre-warm greeting audio & offline Whisper fallback in background so clicking Live speaks immediately
+  // Pre-warm greeting audio in background so clicking Live speaks immediately. The offline Whisper model
+  // (~700 MB in this process) loads on first use; preloading it at start is opt-in with COSMIC_VOICE_PREWARM=1.
   setTimeout(() => {
     const cfg = store.readRaw()
     if (cfg.autoSpeak) {
       void buildLiveGreeting({ level: 'L1', cardId: 'app' }, true).catch(() => undefined)
       void buildLiveGreeting({ level: 'L11', cardId: 'profile-home:ashutosh' }, true).catch(() => undefined)
     }
-    prewarmJsWhisper()
+    const prewarm = process.env.COSMIC_VOICE_PREWARM === '1'
+    console.info(`[VOICE] event=whisper_prewarm decision=${prewarm ? 'start' : 'skip'} reason=${prewarm ? 'env_opt_in' : 'loads_on_first_use'}`)
+    if (prewarm) prewarmJsWhisper()
   }, 1500)
   handleInvoke(XomniVoiceChannels.ConfigGet, async () => { try { return { ok: true as const, value: store.getView() } } catch (e) { return fail(e) } })
   handleInvoke(XomniVoiceChannels.ConfigSave, async (patch: XomniVoiceConfigSave) => { try { return { ok: true as const, value: store.save(patch ?? {}) } } catch (e) { return fail(e) } })
