@@ -1,6 +1,7 @@
 import { ipcMain, BrowserWindow } from 'electron'
 import { XomniVoiceChannels, type XomniVoiceConfigSave, type XomniVoiceGreetReq, type XomniVoiceTurnReq } from '../../shared/xomni-voice'
 import { handleInvoke } from '../ipc/handle'
+import { log } from '../logging'
 import { listAudioOutputs, setAudioOutput, syncStreamsToDefaultSink } from './audio-devices'
 import { registerWebCompanionIpc } from '../web-companion/ipc'
 import { buildLiveGreeting } from './greet'
@@ -26,7 +27,7 @@ export function registerXomniVoiceIpc(userData: string, nimProvider?: NimProvide
       void buildLiveGreeting({ level: 'L11', cardId: 'profile-home:ashutosh' }, true).catch(() => undefined)
     }
     const prewarm = process.env.COSMIC_VOICE_PREWARM === '1'
-    console.info(`[VOICE] event=whisper_prewarm decision=${prewarm ? 'start' : 'skip'} reason=${prewarm ? 'env_opt_in' : 'loads_on_first_use'}`)
+    log.info('[VOICE] event=whisper_prewarm', { decision: prewarm ? 'start' : 'skip', reason: prewarm ? 'env_opt_in' : 'loads_on_first_use' })
     if (prewarm) prewarmJsWhisper()
   }, 1500)
   handleInvoke(XomniVoiceChannels.ConfigGet, async () => { try { return { ok: true as const, value: store.getView() } } catch (e) { return fail(e) } })
