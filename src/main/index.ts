@@ -62,6 +62,7 @@ import { loadAppEnv } from './load-app-env'
 import { log } from './logging'
 import { listChannels } from '../All-Scrapping/suites-collection/full-control/slack'
 import { getChromeStayEmbed, getPendingChromeBrowserAuth } from './profiles/chrome-browser-auth'
+import { startTabSleep } from './profiles/tab-sleep'
 import { defaultProfileStorePath } from './profiles/profile-store'
 import { CHROME_USER_AGENT, partitionForCard } from './profiles/session-partition'
 import { splitUnreadKey, sumUnread } from './profiles/unread-from-title'
@@ -971,23 +972,13 @@ if (!app.requestSingleInstanceLock()) {
       }
     })
 
-    sleepTimer = setInterval(() => {
-      void (async () => {
-        if (getPendingChromeBrowserAuth() || getChromeStayEmbed()) return
-        const settings = await settingsStore.get()
-        if (!settings.idleSleepMinutes || settings.idleSleepMinutes <= 0) return
-        const ms = settings.idleSleepMinutes * 60_000
-        if (Date.now() - lastEmbedActivity < ms) return
-        const keep = [
-          browserViewManager.getActiveKey(),
-          browserViewManager.getSecondaryKey()
-        ].filter(Boolean) as string[]
-        const win = mainWindow
-        if (win && !win.isDestroyed()) {
-          browserViewManager.destroyInactiveExcept(keep, win)
-        }
-      })()
-    }, 30_000)
+    sleepTimer = startTabSleep({
+      manager: browserViewManager,
+      window: () => mainWindow,
+      blocked: () => Boolean(getPendingChromeBrowserAuth() || getChromeStayEmbed()),
+      idleSleepMinutes: async () => (await settingsStore.get()).idleSleepMinutes ?? 0,
+      lastActivity: () => lastEmbedActivity
+    })
 
     createWindow()
     lock.startIdleWatch()

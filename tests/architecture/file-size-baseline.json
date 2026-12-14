@@ -47,7 +47,7 @@
   "src/main/dashboard/project-chat-service.ts": 541,
   "src/main/dashboard/scheduler.ts": 537,
   "src/main/dashboard/sync-engine.ts": 1962,
-  "src/main/index.ts": 1027,
+  "src/main/index.ts": 1018,
   "src/main/ipc/dashboard.ipc.ts": 1205,
   "src/main/ipc/profiles.ipc.ts": 994,
   "src/main/profiles/browser-view-manager.ts": 950,

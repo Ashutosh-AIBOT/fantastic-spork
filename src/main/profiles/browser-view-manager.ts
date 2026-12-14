@@ -207,6 +207,8 @@ export class BrowserViewManager {
   getActiveKey(): string | null {
     return this.activeKey
   }
+  /** Every open site tab and whether it is playing sound (tab-sleep.ts). */
+  viewStates(): Array<{ key: string; audible: boolean }> { return [...this.views].map(([key, v]) => ({ key, audible: !v.webContents.isDestroyed() && v.webContents.isCurrentlyAudible() })) }
 
   getSecondaryKey(): string | null {
     return this.secondaryKey
@@ -812,9 +814,7 @@ export class BrowserViewManager {
       if (this.secondaryKey === key) this.secondaryKey = null
       removed += 1
     }
-    if (removed > 0) {
-      log.info('destroyed inactive embeds', { removed, kept: [...keep] })
-    }
+    if (removed > 0) log.info('destroyed inactive embeds', { removed, kept: [...keep] })
     return removed
   }
 
