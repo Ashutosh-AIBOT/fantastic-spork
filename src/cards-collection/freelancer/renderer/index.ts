@@ -1,4 +1,5 @@
 // Public door of the freelancer card's screens. Outside code imports only from here.
+import { lazy } from 'react'
 export { ProjectCardLogsModal } from './ProjectCardLogsModal'
 export { DeleteConfirmNoticeModal } from './DeleteConfirmNoticeModal'
 export type { ProfileDeleteTarget } from './DeleteConfirmNoticeModal'
@@ -26,5 +27,7 @@ export type { ConnectorKey, InfoGroupKey, NavEntry, OpenGroup, SectionKey, Selec
 export { ScrapeNavbar } from './overlay/ScrapeNavbar'
 export type { NavbarState, ScrapeSnippet } from './overlay/ScrapeNavbar'
 export { scrollToMessage, takeMessageJump } from './jump-to-message'
-export { AddPowerPage } from './add-power/AddPowerPage'
 export { default as CardLiveWebEmbed } from './CardLiveWebEmbed'
+
+// The Add Power page carries the 1.5 MB folder tree of every power, so it loads when Add Power is first opened, not with the window.
+export const LazyAddPowerPage = lazy(() => import('./add-power/AddPowerPage').then((m) => ({ default: m.AddPowerPage })))

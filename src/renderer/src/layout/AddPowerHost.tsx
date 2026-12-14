@@ -1,5 +1,5 @@
 import React from 'react'
-import { AddPowerPage } from '../../../cards-collection/freelancer/renderer'
+import { LazyAddPowerPage } from '../../../cards-collection/freelancer/renderer'
 import { useAddPowerUi } from '../lib/add-power-ui'
 import { useDashboardStore } from '../hooks/useDashboard'
 import { ModalShell } from './ModalShell'
@@ -11,7 +11,7 @@ export function AddPowerHost(): React.JSX.Element | null {
   if (!projectId || !project) return null
   return (
     <ModalShell title="Add Power" icon="⚡" subtitle={project.name} label="Add Power" wide onClose={hide}>
-      <AddPowerPage project={project} />
+      <React.Suspense fallback={null}><LazyAddPowerPage project={project} /></React.Suspense>
     </ModalShell>
   )
 }

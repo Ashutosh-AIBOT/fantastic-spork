@@ -1,5 +1,4 @@
 import React from 'react'
-import { DomainScrapersTab } from './DomainScrapersTab'
 import { CardDefaultsTab } from './CardDefaultsTab'
 import { BaseCardsSettingsPanel } from './BaseCardsSettingsPanel'
 import { LogsObservabilityTab } from '../../LogsObservabilityTab'
@@ -14,6 +13,9 @@ import { AiTab } from './AiTab'
 import { AccountsTab } from './AccountsTab'
 import { MaintenanceTab } from './MaintenanceTab'
 import type { SettingsTabKey } from '../../global-settings-nav'
+
+// Uses the 1.5 MB folder tree of every power, so it loads when its tab is first opened.
+const DomainScrapersTab = React.lazy(() => import('./DomainScrapersTab').then((m) => ({ default: m.DomainScrapersTab })))
 import type { useSettingsState } from './use-settings-state'
 
 export function UnifiedSettingsBody({ activeTab, c }: { activeTab: SettingsTabKey; c: ReturnType<typeof useSettingsState> }): React.JSX.Element {
@@ -24,7 +26,7 @@ export function UnifiedSettingsBody({ activeTab, c }: { activeTab: SettingsTabKe
       {activeTab === 'advance' && <AdvanceTab c={c} />}
       {activeTab === 'card-defaults' && <CardDefaultsTab c={c} />}
       {activeTab === 'base-cards' && <BaseCardsSettingsPanel />}
-      {activeTab === 'domain-scrapers' && <DomainScrapersTab />}
+      {activeTab === 'domain-scrapers' && <React.Suspense fallback={null}><DomainScrapersTab /></React.Suspense>}
       {activeTab === 'sidebar' && <SidebarTab c={c} />}
       {activeTab === 'mascot' && <MascotTab c={c} />}
       {activeTab === 'ai' && <AiTab c={c} />}
