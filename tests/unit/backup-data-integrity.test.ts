@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { ALL_HARDCODED_CARDS, TOTAL_HARDCODED_CARDS, getBackupCardById } from '../../src/main/cards-data'
-import { ALL_HARDCODED_PROFILES, TOTAL_HARDCODED_PROFILES, getBackupProfileById } from '../../src/main/profiles-data'
+import { loadHardcodedCards, TOTAL_HARDCODED_CARDS, getBackupCardById } from '../../src/main/cards-data'
+import { loadHardcodedProfiles, TOTAL_HARDCODED_PROFILES, getBackupProfileById } from '../../src/main/profiles-data'
+
+const ALL_HARDCODED_CARDS = loadHardcodedCards()
+const ALL_HARDCODED_PROFILES = loadHardcodedProfiles()
 import { ALL_HARDCODED_COMPANIES, TOTAL_HARDCODED_COMPANIES, getBackupCompanyById } from '../../src/main/companies-data'
 import { ALL_HARDCODED_PEOPLE } from '../../src/main/people-data'
 

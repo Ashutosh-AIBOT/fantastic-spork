@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import type { DashboardProject } from '../../shared/dashboard-contract'
-import { ALL_HARDCODED_CARDS } from '../cards-data'
+import { loadHardcodedCards } from '../cards-data'
 
 export class CardSqliteStore {
   private readonly db: DatabaseSync
@@ -59,13 +59,13 @@ export class CardSqliteStore {
     const row = this.db.prepare('SELECT COUNT(*) AS total FROM cards').get() as { total: number } | undefined
     const count = row?.total ?? 0
     if (count === 0) {
-      this.upsertCardsBatch(ALL_HARDCODED_CARDS)
+      this.upsertCardsBatch(loadHardcodedCards())
     }
   }
 
   /** Force restore from backup (useful in recovery scenarios). */
   public restoreFromBackup(): void {
-    this.upsertCardsBatch(ALL_HARDCODED_CARDS)
+    this.upsertCardsBatch(loadHardcodedCards())
   }
 
   public getCard(id: string): DashboardProject | null {

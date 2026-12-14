@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync, StatementSync } from 'node:sqlite'
 import type { Profile } from '../../shared/types'
-import { ALL_HARDCODED_PROFILES } from '../profiles-data'
+import { loadHardcodedProfiles, TOTAL_HARDCODED_PROFILES } from '../profiles-data'
 
 export class ProfileSqliteStore {
   private readonly db: DatabaseSync
@@ -97,14 +97,14 @@ export class ProfileSqliteStore {
   private ensureHardcodedProfiles(): void {
     const currentCount = this.count()
     if (currentCount === 0) {
-      this.upsertProfilesBatch(ALL_HARDCODED_PROFILES)
+      this.upsertProfilesBatch(loadHardcodedProfiles())
       return
     }
 
-    if (currentCount < ALL_HARDCODED_PROFILES.length) {
+    if (currentCount < TOTAL_HARDCODED_PROFILES) {
       const checkStmt = this.db.prepare('SELECT 1 FROM profiles WHERE id = ?')
       const missing: Profile[] = []
-      for (const p of ALL_HARDCODED_PROFILES) {
+      for (const p of loadHardcodedProfiles()) {
         if (!checkStmt.get(p.id)) {
           missing.push(p)
         }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { ALL_HARDCODED_CARDS } from '../../src/main/cards-data'
+import { loadHardcodedCards } from '../../src/main/cards-data'
 import { CardSqliteStore } from '../../src/main/storage/card-sqlite-store'
 
-const SAMPLE = ALL_HARDCODED_CARDS[0]! // a built-in system (website scraper) card
+const SAMPLE = loadHardcodedCards()[0]! // a built-in system (website scraper) card
 
 describe('CardSqliteStore', () => {
   it('initializes in-memory database and auto-seeds all 7,172 system cards from backup', () => {

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { ALL_HARDCODED_CARD_TYPES, TOTAL_HARDCODED_CARD_TYPES } from '../../src/main/card-types-data'
 import { ALL_HARDCODED_DOMAINS, TOTAL_HARDCODED_DOMAINS } from '../../src/main/domains-data'
-import { ALL_HARDCODED_COUNTRIES, TOTAL_HARDCODED_COUNTRIES } from '../../src/main/countries-data'
+import { loadHardcodedCountries, TOTAL_HARDCODED_COUNTRIES } from '../../src/main/countries-data'
+
+const ALL_HARDCODED_COUNTRIES = loadHardcodedCountries()
 import { ALL_HARDCODED_COSMOS } from '../../src/main/cosmos-data'
 
 describe('Card Types, Domains, Countries & Cosmos Backup Integrity', () => {

@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync, StatementSync } from 'node:sqlite'
 import type { CountryData } from '../../All-Scrapping/countries-scrapper'
-import { ALL_HARDCODED_COUNTRIES } from '../countries-data'
+import { loadHardcodedCountries } from '../countries-data'
 
 export class CountrySqliteStore {
   private readonly db: DatabaseSync
@@ -98,7 +98,7 @@ export class CountrySqliteStore {
     if ((row?.total ?? 0) === 0) {
       this.db.exec('BEGIN TRANSACTION')
       try {
-        for (const country of ALL_HARDCODED_COUNTRIES) {
+        for (const country of loadHardcodedCountries()) {
           this.upsert(country)
         }
         this.db.exec('COMMIT')
