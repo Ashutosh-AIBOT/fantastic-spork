@@ -40,5 +40,6 @@ Thumbs.db
 
 # Local Chrome auth profiles (runtime)
 chrome-login-profiles/
+.agentworks/
 .agents/teamwork/
 .superpowers/
