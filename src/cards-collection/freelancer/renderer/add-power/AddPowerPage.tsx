@@ -4,7 +4,7 @@ import type { DashboardProject } from '../../../../shared/dashboard-contract'
 import { FollowingFeed } from './FollowingFeed'
 import { FolderView } from './FolderView'
 import { PowerTree } from './PowerTree'
-import { nodeAt, onCount, ROOT } from './tree-model'
+import { isBranchLoaded, loadBranch, nodeAt, onCount, ROOT } from './tree-model'
 import { usePowers } from './use-powers'
 import { cardScope } from './scope-api'
 import { useScraping } from './use-scraping'
@@ -22,11 +22,14 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
   const [tab, setTab] = useState<'powers' | 'news'>('powers')
   const [path, setPath] = useState<string[]>(START)
   const [open, setOpen] = useState<Set<string>>(new Set(['', 'suites-collection', 'suites-collection/full-control']))
+  const [, setTreeTick] = useState(0)
   const rows = useMemo(() => new Map((view?.powers ?? []).map((p): [string, Row] => [p.id, p])), [view])
-  const node = nodeAt(path) ?? ROOT
+  const node = nodeAt(path)
   const total = onCount(ROOT, rows)
-  const select = (next: string[]): void => { setPath(next); setOpen((o) => new Set([...o, '', ...next.map((_, i) => next.slice(0, i + 1).join('/'))])) }
-  const fold = (key: string): void => setOpen((o) => { const n = new Set(o); if (n.has(key)) n.delete(key); else n.add(key); return n })
+  // A large top-level branch (jobs/world scrapper) loads its full subtree on first open; the skeleton already shows its folders, and this re-renders once the chunk lands.
+  const ensureBranch = (next: string[]): void => { const top = next[0]; if (top && !isBranchLoaded(top)) void loadBranch(top).then(() => setTreeTick((t) => t + 1), () => setTreeTick((t) => t + 1)) }
+  const select = (next: string[]): void => { ensureBranch(next); setPath(next); setOpen((o) => new Set([...o, '', ...next.map((_, i) => next.slice(0, i + 1).join('/'))])) }
+  const fold = (key: string): void => { ensureBranch(key.split('/').filter(Boolean)); setOpen((o) => { const n = new Set(o); if (n.has(key)) n.delete(key); else n.add(key); return n }) }
   return (
     <section className="ws-settings-section powers-page" aria-label="Add Power">
       <header className="ws-settings-head">
@@ -50,7 +53,7 @@ export function AddPowerPage({ project }: { project: DashboardProject }): React.
             <>
               {!view.gated ? <p className="powers-note">Powers mode is off for this card, so every site works as before. Your first change here turns it on and keeps the sites you already use switched on.</p>
                 : [...rows.values()].filter((p) => p.group !== 'domains' && p.group !== 'world-leaders').every((p) => p.state === 'not-added') ? <p className="powers-note">No powers are on. Xomni will not act on any website until you add one.</p> : null}
-              <FolderView node={node} path={path} rows={rows} saving={saving} projectId={project.id} scraping={scraping} onOpen={select} onToggle={(id, on) => void toggle(id, on)} />
+              {node ? <FolderView node={node} path={path} rows={rows} saving={saving} projectId={project.id} scraping={scraping} onOpen={select} onToggle={(id, on) => void toggle(id, on)} /> : <p className="powers-empty" role="status">Loading folder…</p>}
             </>
           ) : null}
         </div>

@@ -2,11 +2,11 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { currentFiles, scanTree, slug, TREE_FILE, treeText } from '../../scripts/gen-all-scrapping.mjs'
+import { currentFiles, scanTree, slug, treeFiles } from '../../scripts/gen-all-scrapping.mjs'
 import { DOMAINS, WORLD_LEADERS } from '../../src/All-Scrapping/catalog.generated'
 import { CATALOG_POWERS, isCatalogPower } from '../../src/shared/powers'
 import { suiteRegistry } from '../../src/shared/suites'
-import { powersIn, ROOT } from '../../src/cards-collection/freelancer/renderer/add-power/tree-model'
+import { loadBranch, powersIn, ROOT } from '../../src/cards-collection/freelancer/renderer/add-power/tree-model'
 
 // These tests walk the whole generated folder tree (about 1 s alone, ten times that when the full suite runs in parallel), so they get a longer limit than the default 15 s.
 vi.setConfig({ testTimeout: 90_000 })
@@ -79,13 +79,20 @@ describe('world leaders', () => {
 
 describe('the folder tree the Add Power page shows', () => {
   it('is the disk as it is now (run node scripts/gen-all-scrapping.mjs)', () => {
-    expect(readFileSync(join(__dirname, '../..', TREE_FILE), 'utf8')).toBe(treeText())
+    const files = treeFiles(); const stale: string[] = []
+    for (const [rel, content] of Object.entries(files)) { const p = join(__dirname, '../..', rel); if (!existsSync(p) || readFileSync(p, 'utf8') !== content) stale.push(rel) }
+    expect(stale.slice(0, 5)).toEqual([])
+    // the pre-split single file is gone; large branches live in their own chunks
+    expect(existsSync(join(ALL, 'tree.generated.json'))).toBe(false)
+    expect(Object.keys(files).some((r) => r.endsWith('tree.branches/world-scrapper.json'))).toBe(true)
   }, 30000)
   it('starts with the nine folders of All-Scrapping in the order people use them', () => {
     expect(ROOT.n).toBe('All-Scrapping'); expect(ROOT.c?.map((c) => c.n)).toEqual(['suites-collection', 'domains-scrapper', 'jobs-scrapper', 'leads-scrapper', 'world-scrapper', 'tester-website-scrapers', 'countries-scrapper', 'world-leaders', 'worldcompanies'])
     expect(scanTree().c?.[0].c?.map((c) => c.n)).toEqual(['_template', 'automation-flows', 'full-control'])
   })
-  it('every folder says what it is for; every power it carries is a real suite, domain or field (195: 6 suites, 101 domains, 23 fields, 11 job and lead workspaces, 54 world workspaces)', () => {
+  it('every folder says what it is for; every power it carries is a real suite, domain or field (195: 6 suites, 101 domains, 23 fields, 11 job and lead workspaces, 54 world workspaces)', async () => {
+    // load every lazy branch so the walk below sees the full tree, as the page does after opening each folder
+    await Promise.all((ROOT.c ?? []).map((c) => loadBranch(c.n)))
     const missing: string[] = []; const walkNode = (n: typeof ROOT, path: string): void => { if (!n.p && n.n !== 'All-Scrapping') missing.push(path); (n.c ?? []).forEach((c) => walkNode(c, `${path}/${c.n}`)) }
     walkNode(ROOT, ''); expect(missing.slice(0, 5)).toEqual([])
     const ids = powersIn(ROOT); expect(ids).toHaveLength(195)

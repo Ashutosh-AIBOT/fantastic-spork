@@ -5,7 +5,7 @@
 **Interface:** `AddPowerPage({ project })`, opened from the Add Power buttons (right rail, sidebar header, the locked note) through the app's Add Power window.
 
 **Rules:**
-- The tree is read from the disk by `scripts/gen-all-scrapping.mjs` (`All-Scrapping/tree.generated.json`): a new folder or suite appears here after running it; nothing is typed by hand.
+- The tree is read from the disk by `scripts/gen-all-scrapping.mjs` (`All-Scrapping/tree.index.json` plus `All-Scrapping/tree.branches/<folder>.json` for large branches, loaded on first open via `loadBranch` in `tree-model.ts`): a new folder or suite appears here after running it; nothing is typed by hand.
 - A power is a suite (its folder name is its id), a domain (`domain-NNN`) or a field of world leaders (`leaders-<field>`); only those folders have a switch.
 - Nothing shows as changed until the app confirms it; after a change the card is reloaded so every screen follows at once.
 

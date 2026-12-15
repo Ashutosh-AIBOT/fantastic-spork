@@ -5,7 +5,7 @@
 //  - domains-scrapper/<nn>-<group>/<nnn>-<name>/   the 100 knowledge domains of src/shared/domains.json (1..100), each inside its group folder
 //  - world-leaders/<field>/<person>/           the 20 fields and their public people in scripts/data/world-leaders.mjs
 //  - catalog.generated.ts                      the lists for the Add Power page (never hand-typed)
-//  - tree.generated.json                       every folder of src/All-Scrapping with what it is for, read from the disk, for the Add Power page
+//  - tree.index.json + tree.branches/<folder>.json  every folder of src/All-Scrapping with what it is for, read from the disk, for the Add Power page (small branches inline in the index; large ones load on demand)
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -150,7 +150,7 @@ function powerOf(rel) {
 }
 /** Folders that hold a family's own code, not something to switch on: never shown on the Add Power page. */
 const CODE_FOLDERS = new Set(['main', 'renderer', 'shared', 'tests', 'ui', 'domain-engine'])
-const GENERATED = new Set(['tree.generated.json', 'catalog.generated.ts', 'sites.generated.ts', 'surfaces.ts'])
+const GENERATED = new Set(['tree.generated.json', 'tree.index.json', 'catalog.generated.ts', 'sites.generated.ts', 'surfaces.ts'])
 
 /**
  * The folders of src/All-Scrapping as the Add Power page shows them: every folder with what it is for (its AGENTS.md), the files directly inside it, and the power it
@@ -178,13 +178,59 @@ export function scanTree(dir = ALL, rel = '') {
   // the most famous fields come first in world-leaders, in this order; the rest follow alphabetically
   const PIN = ['trending-leaders', 'famous-richest-people', 'indian-top-founders', 'tech-founders']
   const rank = (x) => (rel === '' ? ORDER.indexOf(x) : rel === 'world-leaders' ? (PIN.includes(x) ? PIN.indexOf(x) : PIN.length) : 0)
-  const dirNames = entries.filter((e) => e.isDirectory() && !isItem && !CODE_FOLDERS.has(e.name) && !e.name.startsWith('shared-')).map((e) => e.name).sort((x, y) => rank(x) - rank(y) || x.localeCompare(y))
+  const dirNames = entries.filter((e) => e.isDirectory() && !isItem && !CODE_FOLDERS.has(e.name) && e.name !== 'tree.branches' && !e.name.startsWith('shared-')).map((e) => e.name).sort((x, y) => rank(x) - rank(y) || x.localeCompare(y))
   const kids = dirNames.map((name) => scanTree(join(dir, name), rel ? `${rel}/${name}` : name))
   if (kids.length) node.c = kids
   return node
 }
-export const TREE_FILE = 'src/All-Scrapping/tree.generated.json'
-export const treeText = () => JSON.stringify(scanTree()) + '\n'
+export const TREE_INDEX_FILE = 'src/All-Scrapping/tree.index.json'
+export const TREE_BRANCH_DIR = 'src/All-Scrapping/tree.branches'
+/** Branches whose full subtree serializes to at most this many bytes ride inside the index; bigger ones become on-demand chunks (world-scrapper alone was 1.2 MB of the old single file). */
+export const TREE_INLINE_LIMIT = 64_000
+
+const pwIdsOf = (node) => [...(node.pw ? [node.pw] : []), ...(node.c ?? []).flatMap(pwIdsOf)]
+/** Level-2 skeleton of a lazy branch: name/purpose/power/files + every power id below it, so counts and rows render before the branch chunk loads. `k` marks "has children, not loaded yet". */
+const skeletonOf = (node) => {
+  const sk = { n: node.n }
+  if (node.p) sk.p = node.p
+  if (node.pw) sk.pw = node.pw
+  if (node.f) sk.f = node.f
+  sk.pwIds = pwIdsOf(node)
+  if (node.c) sk.k = true
+  return sk
+}
+const branchSkeleton = (node) => {
+  const sk = { n: node.n }
+  if (node.p) sk.p = node.p
+  if (node.pw) sk.pw = node.pw
+  if (node.f) sk.f = node.f
+  if (node.i) sk.i = node.i
+  if (node.c) sk.c = node.c.map(skeletonOf)
+  return sk
+}
+
+/** Pure: the full tree split into { index, branches } — small top-level branches inline in the index, large ones as their full subtree under their folder name. */
+export function splitTree(root, inlineLimit = TREE_INLINE_LIMIT) {
+  const branches = {}
+  const index = { n: root.n }
+  if (root.p) index.p = root.p
+  if (root.f) index.f = root.f
+  index.c = (root.c ?? []).map((branch) => {
+    const text = JSON.stringify(branch)
+    if (text.length <= inlineLimit) return branch
+    branches[branch.n] = branch
+    return branchSkeleton(branch)
+  })
+  return { index, branches }
+}
+
+/** Every file the split tree is written to, as { relativePath: content } (same compact JSON the old single file used). */
+export function treeFiles() {
+  const { index, branches } = splitTree(scanTree())
+  const files = { [TREE_INDEX_FILE]: JSON.stringify(index) + '\n' }
+  for (const [name, branch] of Object.entries(branches)) files[`${TREE_BRANCH_DIR}/${name}.json`] = JSON.stringify(branch) + '\n'
+  return files
+}
 
 const owned = (dir) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }) : [])
 
@@ -246,8 +292,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // The jobs and leads folders also hold code folders: only a workspace folder (it has workspace.json) that is no longer in the data file is removed
   for (const b of BOARD_ROOTS) for (const d of owned(join(ROOT, 'src/All-Scrapping', b.dir))) if (d.isDirectory() && existsSync(join(ROOT, 'src/All-Scrapping', b.dir, d.name, 'workspace.json')) && !BOARD_KEYS.get(b.dir).has(d.name)) { stale++; if (!check) rmSync(join(ROOT, 'src/All-Scrapping', b.dir, d.name), { recursive: true }) }
   // the tree is read last, after stale folders were removed, so it matches the disk
-  const treeOut = join(ROOT, TREE_FILE)
-  if (!existsSync(treeOut) || readFileSync(treeOut, 'utf8') !== treeText()) { stale++; if (!check) writeFileSync(treeOut, treeText()) }
+  const treeOut = treeFiles()
+  for (const [rel, content] of Object.entries(treeOut)) {
+    const path = join(ROOT, rel)
+    if (existsSync(path) && readFileSync(path, 'utf8') === content) continue
+    stale++
+    if (!check) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, content) }
+  }
+  // the pre-split single file, and branch chunks no longer wanted, are stale
+  const legacyTree = join(ROOT, 'src/All-Scrapping/tree.generated.json')
+  if (existsSync(legacyTree)) { stale++; if (!check) rmSync(legacyTree) }
+  for (const f of owned(join(ROOT, TREE_BRANCH_DIR))) {
+    if (!f.isFile() || Object.hasOwn(treeOut, `${TREE_BRANCH_DIR}/${f.name}`)) continue
+    stale++
+    if (!check) rmSync(join(ROOT, TREE_BRANCH_DIR, f.name))
+  }
   if (check && stale) { console.error(`out of date: ${stale} item(s). Run: node scripts/gen-all-scrapping.mjs`); process.exit(1) }
   console.log(check ? 'in step' : `wrote ${Object.keys(files).length} files`)
 }
