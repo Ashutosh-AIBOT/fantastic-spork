@@ -38,3 +38,19 @@
    - Never push untested code to `main`.
 3. **Card State as Single Source of Truth**:
    - Card chats, check-ins, and target entries are stored in the Card's persistent SQLite database.
+
+---
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues at `yamilogic/Cosmic-Workstation`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles map to identically named labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`.
