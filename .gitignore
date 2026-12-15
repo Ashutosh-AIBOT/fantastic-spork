@@ -43,3 +43,5 @@ chrome-login-profiles/
 .agentworks/
 .agents/teamwork/
 .superpowers/
+# AgentWorks factory records and settings (never part of the product)
+.automated-project/
