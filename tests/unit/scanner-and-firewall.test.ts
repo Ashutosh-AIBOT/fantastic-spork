@@ -79,15 +79,24 @@ describe('3-mode runner guards & verbatim script', () => {
     expect(order).toEqual(['start-1', 'end-1', 'start-2', 'end-2'])
   })
 
-  it('keeps scan-mac-linux.sh verbatim identical to original', () => {
-    const origPath = '/home/creator/Downloads/laptop-malware-scan/scan-mac-linux.sh'
+  // The "original" lives outside the repo; in sandboxes it may exist but be
+  // unreadable (EACCES — accessSync can pass while open() is denied, so this
+  // must be handled at read time, not pre-checked).
+  const origPath = '/home/creator/Downloads/laptop-malware-scan/scan-mac-linux.sh'
+
+  it('keeps scan-mac-linux.sh verbatim identical to original', (ctx) => {
     const copyPath = join(__dirname, '../../security-scanner/modules/polinrider/scan-mac-linux.sh')
     expect(existsSync(copyPath)).toBe(true)
-    if (existsSync(origPath)) {
-      const h1 = createHash('sha256').update(readFileSync(origPath)).digest('hex')
-      const h2 = createHash('sha256').update(readFileSync(copyPath)).digest('hex')
-      expect(h2).toBe(h1)
+    let original: Buffer
+    try {
+      original = readFileSync(origPath)
+    } catch {
+      ctx.skip()
+      return
     }
+    const h1 = createHash('sha256').update(original).digest('hex')
+    const h2 = createHash('sha256').update(readFileSync(copyPath)).digest('hex')
+    expect(h2).toBe(h1)
   })
 })
 

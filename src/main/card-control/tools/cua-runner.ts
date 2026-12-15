@@ -89,8 +89,15 @@ export async function ensureCuaDaemon(
   } catch {
     try {
       const child = runSpawn(exe, ['serve'], { env: cuaEnv(), detached: true, stdio: 'ignore' })
+      // A missing binary fails ASYNCHRONOUSLY ('error' event), not by throwing here.
+      // Without this listener the ENOENT becomes an unhandled exception.
+      let spawnError: Error | null = null
+      if (typeof child.on === 'function') {
+        child.on('error', (e: Error) => { spawnError = e })
+      }
       child.unref()
       for (let attempt = 0; attempt < 4; attempt++) {
+        if (spawnError) return { ok: false, bin: bin ?? null, error: (spawnError as Error).message }
         await sleep(450)
         try {
           await runExec(exe, ['status'], { env: cuaEnv(), timeout: 3_000 })

@@ -1,3 +1,4 @@
+import { EventEmitter } from 'node:events'
 import { describe, expect, it, vi } from 'vitest'
 import { CUA_ALLOWED_TOOLS, callCuaTool, ensureCuaDaemon } from '../../src/main/card-control/tools/cua-runner'
 
@@ -37,6 +38,20 @@ describe('cua-runner', () => {
     })
     expect(fail.ok).toBe(false)
     expect(fail.error).toContain('did not respond')
+  })
+
+  it('returns ok:false instead of an unhandled ENOENT when the binary is missing', async () => {
+    // Real spawn() of a missing binary does not throw synchronously — it emits
+    // an async 'error' event. ensureCuaDaemon must capture it, not leak it.
+    const child = Object.assign(new EventEmitter(), { unref: vi.fn() })
+    const res = await ensureCuaDaemon('cua-driver', {
+      execFileAsync: async () => { throw new Error('status failed') },
+      spawnFn: (() => { setTimeout(() => child.emit('error', new Error('spawn cua-driver ENOENT')), 0); return child }) as never,
+      // Real sleep yields to the event loop, letting the async 'error' land.
+      sleep: async () => { await new Promise((r) => setTimeout(r, 1)) }
+    })
+    expect(res.ok).toBe(false)
+    expect(res.error).toContain('ENOENT')
   })
 
   it('passes --screenshot-out-file to cua-driver call when screenshot_out_file is provided', async () => {

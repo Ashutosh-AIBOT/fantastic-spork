@@ -46,7 +46,7 @@ Removed as not needed: `dist/` and `out/` (build output, rebuilt by `npm run bui
 |---|---|
 | `registry.json` | Names of the cards and suites. The only file to edit to add one. |
 | `cards-collection/` | One folder per card type: `freelancer/` (with all its screens in `renderer/`), `content-creation/`, `auto-job-apply/`, `domain-scraper/`, `social-media/`, plus `_template/`. |
-| `suites-collection/` | Site integrations: `full-control/{slack,whatsapp,teams,agentwork}/`, plus empty `website-scrapers/` and `automation-flows/`. |
+| `All-Scrapping/suites-collection/` | Site integrations: `full-control/{slack,whatsapp,teams,agentwork}/`, plus empty `website-scrapers/` and `automation-flows/`. |
 | `xomni/` | The card agent: `chat/`, `powers/`, `actions/` (and `actions/run/`), `delegation/`, `memory/`, `ui/`. |
 | `hubs/` | Collection hub rules: model, grants, routing checks, store. No screens yet. |
 | `components/` | Shared UI, keys, logging and auth pieces. |
